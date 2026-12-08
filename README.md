@@ -24,6 +24,8 @@ With the private catalog and packs available under `private/packs/`, start `pyth
 
 [Shared lexicon and collection packs](docs/shared-lexicon.md) explains the file formats, catalog setup, permissions, and recovery workflow.
 
+Use the [daily media workbench](docs/daily-media.md) to create and review small image and audio batches as you have time.
+
 ## Develop and test
 
 The app uses React, TypeScript, Vite, Dexie, ts-fsrs, and Workbox. Use standalone Node.js 24 and pnpm 11.25.0. Python 3.11 or newer runs the stdlib-only authoring tools.

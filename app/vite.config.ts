@@ -26,6 +26,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{html,js,css,svg,png,ico,webp,woff2,webmanifest}'],
+        navigateFallbackDenylist: [/^\/media-today(?:\/|$)/],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
       },

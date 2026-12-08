@@ -519,6 +519,7 @@ function Preferences({ snapshot, busy, perform, notify, select }: {
     <section className="panel section-panel" id="packs">
       <div className="section-icon"><CloudDownload size={22} /></div><h2>Collection packs</h2>
       <p className="muted">Import a LusoLex pack to make its vocabulary and media available offline.</p>
+      {['127.0.0.1', 'localhost'].includes(location.hostname) && <p><a href="/media-today/">Daily media workbench</a></p>}
       <input type="file" accept=".json,application/json" ref={importRef} className="sr-only" tabIndex={-1}
         aria-label="Select a collection pack" onChange={(event) => { onImport(event.currentTarget.files?.[0]); event.currentTarget.value = ''; }} />
       <button className="button secondary" onClick={() => importRef.current?.click()} disabled={busy}><FolderInput size={19} /> Import pack</button>

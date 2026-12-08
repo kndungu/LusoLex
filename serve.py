@@ -6,6 +6,9 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import json
 import re
+from urllib.parse import urlsplit
+
+from author.media_day import MediaDay, ROUTE as MEDIA_ROUTE, handle as handle_media_day
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent
@@ -15,6 +18,20 @@ PACK_ROUTE = re.compile(r"/collection-packs/([A-Za-z0-9][A-Za-z0-9_.-]{0,119}\.j
 
 
 class LusoLexHandler(SimpleHTTPRequestHandler):
+    def media_request(self, method):
+        path = urlsplit(self.path).path
+        if path != MEDIA_ROUTE and not path.startswith(MEDIA_ROUTE + "/"):
+            return False
+        return handle_media_day(self, MediaDay(PROJECT_ROOT / "private" / "media-production", PROJECT_ROOT), method)
+
+    def do_GET(self):
+        if not self.media_request("GET"):
+            super().do_GET()
+
+    def do_POST(self):
+        if not self.media_request("POST"):
+            self.send_error(404)
+
     def translate_path(self, path):
         if path == "/pack-catalog.json" and CATALOG.is_file():
             return str(CATALOG)

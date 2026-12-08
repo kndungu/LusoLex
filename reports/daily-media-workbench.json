@@ -1,0 +1,21 @@
+{
+  "verified_at": "2026-12-08T23:44:01.279822+00:00",
+  "selected_reviewed_sense_ids": 14,
+  "image_briefs": 7,
+  "audio_jobs": 28,
+  "days_at_default_capacity": 7,
+  "default_daily_caps": {
+    "image": 1,
+    "audio": 4,
+    "timezone": "Europe/Lisbon"
+  },
+  "checks": [
+    "Default batch remains fixed across reloads. Unfinished work carries across dates.",
+    "Four real local recordings rendered in an isolated ledger. Repeated generation created no additional files.",
+    "A test PNG was converted into a reviewable WebP and retained as an independent master.",
+    "Reviews require the exact candidate checksum. Flagged audio waits for a revised recipe.",
+    "Verified the visible workbench in the existing browser and checked same-origin request enforcement.",
+    "22 Python tests, 9 app tests, TypeScript, and production build passed."
+  ],
+  "progress": "Starter queue staged and awaiting the first production batch."
+}

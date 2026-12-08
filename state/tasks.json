@@ -112,9 +112,9 @@
       "depends_on": [
         "P06"
       ],
-      "status": "pending",
+      "status": "running",
       "evidence": [
-        "reports/shared-pack-distribution-recovery.json"
+        "reports/daily-media-workbench.json"
       ],
       "blockers": []
     },

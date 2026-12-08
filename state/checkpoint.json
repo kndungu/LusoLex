@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Completed the shared lexicon project milestone. Tested public distribution checks, archived the exact private assets, rebuilt both packs from the archive, and restored shared progress in a fresh Chrome profile.",
-  "next_action": "Open PLAN.md P07. Reconcile reports/cidade-de-deus-reviewed-senses.csv with reports/cidade-de-deus-pilot-illustrations.json and plan the first bounded image production batch. Reuse shared lexicon sense IDs and record contextual alternatives for entries that do not need an illustration.",
+  "last_completed_unit": "Reconciled the initial workbench queue with reviewed source senses and the completed pilot. Staged seven image prompts and 28 audio jobs, and verified bounded resume, local rendering, exact-hash review, and PNG-to-WebP conversion.",
+  "next_action": "Open the local /media-today/ workbench and start the first production batch. Review the candidates against their stable sense IDs, then extend the starter queue from the reviewed inventory using docs/daily-media.md.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
   "blockers": [],
@@ -62,6 +62,7 @@
     "reports/cidade-de-deus-source-audit.json",
     "reports/cidade-de-deus-source-review.md",
     "reports/cidade-de-deus-voice-evaluation.json",
+    "reports/daily-media-workbench.json",
     "reports/frequency.csv",
     "reports/legacy-audit.json",
     "reports/linguistic-audit.json",
@@ -91,6 +92,6 @@
     "reports/test-text-draft-runtime.log",
     "reports/test-voice-preflight.log"
   ],
-  "updated_at": "2026-12-08T23:21:11.464033+00:00",
-  "status": "pending"
+  "updated_at": "2026-12-08T23:44:01.328009+00:00",
+  "status": "running"
 }

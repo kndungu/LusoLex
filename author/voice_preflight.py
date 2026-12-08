@@ -14,9 +14,6 @@ import sys
 import tempfile
 import wave
 
-from .decisions import canonical
-
-
 VOICE_CODES = {"pt_BR": "pt-BR", "pt_PT": "pt-PT"}
 SAMPLE_ID = re.compile(r"[a-z0-9][a-z0-9-]{0,59}\Z")
 PEAK_TARGET = 10 ** (-1.5 / 20) * 32767
@@ -104,6 +101,7 @@ def run(jobs, models, output):
     import imageio_ffmpeg
     import onnxruntime
     from piper_tts import PiperVoice, SynthesisConfig
+    from .decisions import canonical
 
     onnxruntime.disable_telemetry_events()
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()

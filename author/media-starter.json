@@ -1,0 +1,16 @@
+[
+  {"id":"cdd-br-foto","word":"foto","gloss":"photograph","example":"A foto do jardim ficou na gaveta.","visual":"A hand holds a single printed photograph of a garden. Show its white paper edge and the garden inside the small picture. Keep the printed photo the main subject."},
+  {"id":"cdd-br-carro-car","word":"carro","gloss":"car","example":"O carro azul está na garagem.","visual":"One ordinary blue passenger car parked in an open garage, shown clearly from the front and side. Give the car simple shapes and no recognizable brand."},
+  {"id":"cdd-br-casa-home","word":"casa","gloss":"house or home","example":"Minha casa tem uma varanda pequena.","visual":"One small, welcoming house with a front door, a short pathway, and a modest porch. Keep the whole house visible and silhouettes simple."},
+  {"id":"cdd-br-bola-ball","word":"bola","gloss":"ball used in play","example":"A bola rolou até o portão.","visual":"One colorful round play ball resting on a quiet courtyard. A low angle emphasizes the sphere and its simple two-tone panels. Keep the background uncluttered."},
+  {"id":"cdd-br-escola-school","word":"escola","gloss":"school","example":"A escola fica perto da praça.","visual":"A small fictional school with a few pupils walking through an open gate with backpacks. Use a welcoming schoolyard and a row of classroom windows to convey the setting without signage."},
+  {"id":"cdd-br-porta-door","word":"porta","gloss":"door","example":"Deixei a porta da cozinha aberta.","visual":"A single wooden household door half open, clearly framed by hinges and a handle. Show a soft view of a simple kitchen beyond the threshold."},
+  {"id":"cdd-br-rua-street","word":"rua","gloss":"street","example":"A rua ficou tranquila depois da chuva.","visual":"A quiet neighborhood street lined with buildings on both sides. A gently receding road and visible sidewalks establish the street as the subject."},
+  {"id":"cdd-br-estar-condition","word":"estar","gloss":"to be in a temporary state","example":"Hoje a sala está fria.","context":"The example shows the room's temporary temperature."},
+  {"id":"cdd-br-querer","word":"querer","gloss":"to want","example":"Eu quero aprender a fazer pão.","context":"The following action states what the speaker wants to do."},
+  {"id":"cdd-br-mas","word":"mas","gloss":"but","example":"O passeio foi curto, mas valeu a pena.","context":"The two clauses demonstrate contrast."},
+  {"id":"cdd-br-isso","word":"isso","gloss":"that","example":"Você pode guardar isso na segunda gaveta?","context":"The sentence uses the demonstrative to refer to an object."},
+  {"id":"cdd-br-fazer-do","word":"fazer","gloss":"to do or perform","example":"Vou fazer um exercício depois do almoço.","context":"The sentence identifies what the speaker plans to do."},
+  {"id":"cdd-br-so-only","word":"só","gloss":"only","example":"Hoje eu trouxe só uma mochila.","context":"The sentence demonstrates restriction to a single item."},
+  {"id":"cdd-br-ir-future","word":"ir","gloss":"to be going to","example":"Nós vamos preparar o café mais tarde.","context":"The auxiliary and following infinitive express a future action."}
+]

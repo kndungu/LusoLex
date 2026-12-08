@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily media · LusoLex</title>
+<style>
+:root{color-scheme:light dark;font:100%/1.5 system-ui,sans-serif;color:light-dark(#142b30,#effaf7);background:light-dark(#eff5f3,#10282e)}
+*{box-sizing:border-box}main{max-width:785px;margin:auto;padding:2rem 1rem}a{color:inherit}header{margin:1rem 0 1.25rem}
+h1{font:500 clamp(2.6rem,6vw,4.2rem)/1 Georgia,serif;letter-spacing:-.05em;margin:0}h2{font-size:1.1rem;margin:0}p{margin:.4rem 0}
+.card{background:light-dark(#fff,#18343a);border:1px solid light-dark(#c9d9d4,#3c5a5f);border-radius:1rem;padding:1rem;margin:.75rem 0}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end}label{display:grid;gap:.25rem;font-size:.95rem}input,button,textarea{font:inherit}
+input,button{padding:.35rem .65rem;min-height:44px;border-radius:.5rem}input,textarea{border:1px solid light-dark(#708985,#85a3a0)}
+input[type=number]{width:5rem}input[type=file]{max-width:100%}textarea{width:100%;margin:.5rem 0;padding:.6rem;resize:vertical;border-radius:.5rem}
+button{color:#082427;background:#82f4d0;border:1px solid transparent;font-weight:650;cursor:pointer}button.secondary{color:inherit;background:transparent;border-color:light-dark(#708985,#85a3a0)}
+button:disabled,form:has(fieldset:disabled){opacity:.6;cursor:default}img{display:block;width:min(100%,360px);margin:.65rem 0;border-radius:.55rem}audio{display:block;width:min(100%,360px);margin:.65rem 0}
+small,.muted{color:light-dark(#3e5b5c,#aec5c0)}#message{font-weight:600;min-height:1.5rem}#message.error{color:light-dark(#a02620,#ffaaa2)}[hidden]{display:none}
+fieldset{border:0;margin:0;padding:0;min-width:0}input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid light-dark(#006a60,#80f3da);outline-offset:3px}
+</style>
+<main>
+<a href="/#today">LusoLex</a>
+<header><h1>Daily media</h1><p id="date" class="muted"></p></header>
+<section class="card">
+  <h2>Today’s batch</h2>
+  <form id="start" class="row">
+    <label>Images<input name="image" type="number" min="0" max="5" value="1" required></label>
+    <label>Audio clips<input name="audio" type="number" min="0" max="10" value="4" required></label>
+    <button>Start batch</button>
+  </form>
+  <p id="summary"></p>
+  <button id="generate" type="button" hidden>Render today’s audio locally</button>
+</section>
+<p id="message" role="status" aria-live="polite"></p>
+<div id="jobs"></div>
+</main>
+<script>
+const start = document.querySelector('#start');
+const generate = document.querySelector('#generate');
+const jobs = document.querySelector('#jobs');
+const message = document.querySelector('#message');
+let busy = false;
+
+function el(tag, text) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  return node;
+}
+function button(text, action, secondary = false) {
+  const node = el('button', text);
+  node.type = 'button';
+  if (secondary) node.className = 'secondary';
+  node.addEventListener('click', action);
+  return node;
+}
+function label(text, input) {
+  const node = el('label', text);
+  node.append(input);
+  return node;
+}
+function show(text, error = false) {
+  message.textContent = text;
+  message.className = error ? 'error' : '';
+}
+async function request(action, data = {}, pending = '') {
+  if (busy) return;
+  busy = true;
+  document.querySelector('main').setAttribute('aria-busy', 'true');
+  show(pending);
+  try {
+    const response = await fetch('/media-today/state', action
+      ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action,...data})}
+      : {cache:'no-store'});
+    const state = await response.json();
+    if (!response.ok) throw new Error(state.error || 'Unable to open the daily queue');
+    render(state);
+    show(action === 'audio' ? 'Audio is ready to listen to.' : '');
+  } catch (error) {
+    show(error.message, true);
+  } finally {
+    busy = false;
+    document.querySelector('main').setAttribute('aria-busy', 'false');
+  }
+}
+function imageForm(job) {
+  const section = el('div');
+  const prompt = el('textarea');
+  prompt.readOnly = true;
+  prompt.rows = 4;
+  prompt.value = job.prompt;
+  section.append(label('Image prompt', prompt), button('Copy prompt', async () => {
+    try { await navigator.clipboard.writeText(job.prompt); show('Prompt copied.'); }
+    catch { prompt.focus(); prompt.select(); }
+  }, true));
+  const form = el('form');
+  const fields = el('fieldset');
+  fields.className = 'row';
+  const file = el('input');
+  file.type = 'file';
+  file.accept = 'image/png,.png';
+  file.required = true;
+  const provider = el('input');
+  provider.required = true;
+  provider.maxLength = 120;
+  provider.placeholder = 'Image tool or creator';
+  fields.append(label('PNG master', file), label('Created with', provider), el('button', 'Add candidate'));
+  form.append(fields);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (busy) return;
+    if (file.files[0].size > 16 * 1024 * 1024) return show('Select a PNG up to 16 MiB.', true);
+    const reader = new FileReader();
+    reader.addEventListener('error', () => show('Could not read the PNG.', true));
+    reader.addEventListener('load', () => request('image', {
+      key:job.key, provider:provider.value, png:reader.result.split(',')[1]
+    }, 'Checking the PNG and building the WebP…'));
+    reader.readAsDataURL(file.files[0]);
+  });
+  section.append(form);
+  return section;
+}
+function reviewForm(job) {
+  const section = el('div');
+  const path = '/media-today/asset/' + job.key + '/' + job.attempt.sha256;
+  const preview = el(job.kind === 'image' ? 'img' : 'audio');
+  preview.src = path;
+  if (job.kind === 'image') preview.alt = job.word + ' illustration candidate';
+  else { preview.controls = true; preview.preload = 'none'; }
+  const note = el('input');
+  note.maxLength = 500;
+  const controls = el('div');
+  controls.className = 'row';
+  function decide(verdict) {
+    if (verdict === 'rejected' && !note.value.trim()) {
+      show('Add a reason before requesting a replacement.', true);
+      note.focus();
+      return;
+    }
+    request('review', {key:job.key, sha256:job.attempt.sha256, verdict, note:note.value});
+  }
+  controls.append(label('Review note', note), button('Approve', () => decide('approved')),
+    button('Request replacement', () => decide('rejected'), true));
+  section.append(preview, controls);
+  return section;
+}
+function render(state) {
+  document.querySelector('#date').textContent = state.date;
+  start.hidden = state.batch;
+  const counts = state.counts;
+  document.querySelector('#summary').textContent =
+    (counts.approved || 0) + ' approved · ' + (counts.needs_review || 0) + ' to review · ' + (counts.queued || 0) + ' queued'
+    + (counts.rejected ? ' · ' + counts.rejected + ' rejected' : '');
+  generate.hidden = !state.rows.some(job => job.kind === 'audio' && job.actionable);
+  jobs.replaceChildren();
+  if (state.batch && !state.rows.length) jobs.append(el('p', 'No jobs are ready in these lanes.'));
+  for (const job of state.rows) {
+    const row = el('section');
+    row.className = 'card';
+    row.append(el('h2', job.word + ' · ' + (job.kind === 'image' ? 'Illustration' : job.role === 'word_audio'
+      ? 'Word audio' : 'Example audio')));
+    if (job.kind === 'audio') {
+      const phrase = el('p', job.text);
+      phrase.lang = job.locale;
+      row.append(el('small', job.locale + ' · ' + job.voice), phrase);
+    } else row.append(el('p', job.gloss));
+    if (job.attempt?.status === 'needs_review') {
+      row.append(el('p', job.kind === 'image' ? 'Check that the illustration shows the intended meaning and is readable on a phone.'
+        : 'Listen for the intended words, pronunciation, and dialect before approving.'), reviewForm(job));
+    } else if (job.actionable && job.kind === 'image') row.append(imageForm(job));
+    else if (!job.actionable) {
+      row.append(el('p', job.attempt?.status === 'approved' ? 'Approved'
+        : job.kind === 'audio' ? 'Flagged for pronunciation review' : 'Replacement queued for a later day'));
+    }
+    if (job.attempt?.status === 'rejected' && job.attempt.review.note) {
+      row.append(el('small', job.attempt.review.note));
+    }
+    jobs.append(row);
+  }
+}
+start.addEventListener('submit', event => {
+  event.preventDefault();
+  request('start', {image:start.elements.image.valueAsNumber, audio:start.elements.audio.valueAsNumber});
+});
+generate.addEventListener('click', () => request('audio', {}, 'Rendering the assigned audio locally…'));
+request();
+</script>
+</html>
