@@ -1,0 +1,10 @@
+{
+  "collection_id": "cidade-de-deus-2002",
+  "database": "private/registry.sqlite",
+  "source_locale": "pt-BR",
+  "translation_locale": "en",
+  "comparison_locale": "pt-PT",
+  "default_daily_new": 40,
+  "max_daily_new": 60,
+  "media_budget": 0
+}

@@ -1,0 +1,13 @@
+{
+  "applied": true,
+  "entries": 20,
+  "example_audio_references": 0,
+  "image_hashes_verified": 20,
+  "image_statuses": {
+    "needs_review": 20
+  },
+  "ipa_present": 0,
+  "rights_evidence": 0,
+  "source_sha256": "0cacc1326c05f0ec881183f71e5aef83926051c85fa1cc35c497831558cb46b4",
+  "word_audio_references": 0
+}

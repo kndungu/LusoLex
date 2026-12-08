@@ -1,0 +1,13 @@
+{
+  "first_cue_index": 433,
+  "last_cue_index": 576,
+  "input_sha256": "cc6591bb555ab544a341183e4498b950d6202f3d2d9d6514a8eea5d3ecaa7a94",
+  "assessed": 199,
+  "resolved": 195,
+  "deferred": 4,
+  "by_disposition": {
+    "eligible": 189,
+    "proper_name": 6
+  },
+  "batches": 8
+}

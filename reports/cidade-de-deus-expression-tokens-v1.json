@@ -1,0 +1,14 @@
+{
+  "matched_tokens": 296,
+  "batches": 12,
+  "counts": {
+    "cdd-expr-a-gente": 88,
+    "cdd-expr-dar-um-jeito": 4,
+    "cdd-expr-de-olho": 2,
+    "cdd-expr-e-ai": 39,
+    "cdd-expr-ir-embora": 12,
+    "cdd-expr-por-causa-de": 28,
+    "cdd-expr-ter-que": 78,
+    "cdd-expr-vambora": 45
+  }
+}

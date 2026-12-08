@@ -1,0 +1,14 @@
+{
+  "cues": 1492,
+  "dispositions": {
+    "punctuation": 4333,
+    "unresolved": 12375
+  },
+  "edition": "User-supplied SRT labeled 25 fps (matching video edition and sync unverified)",
+  "eligible_including_unresolved": 12375,
+  "locale": "pt-BR",
+  "reconciled": true,
+  "sha256": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "source_id": "sub-6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "total_accounted_tokens": 16708
+}

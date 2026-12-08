@@ -1,0 +1,115 @@
+{
+  "model": "Systran/faster-whisper-base",
+  "model_revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+  "language": "pt",
+  "model_input": "local MP3 evaluation clips; no reference text supplied to recognizer",
+  "counts": {
+    "samples": 10,
+    "exact_word_matches": 4,
+    "expected_words": 94,
+    "word_errors": 22
+  },
+  "samples": [
+    {
+      "sample_id": "expr-por-causa-de-br-example",
+      "locale": "pt-BR",
+      "text": "O voo foi adiado por causa de uma tempestade perto do aeroporto.",
+      "asr_output": "O voo foi adiado por causa de uma tempestade perto do aeroporto.",
+      "audio_sha256": "78dd79aa6d3c61f697ebfc49d0b1ecd8b3f1d1a21d251d2ac4abd91b85c746eb",
+      "expected_words": 12,
+      "word_errors": 0,
+      "result": "exact_word_match"
+    },
+    {
+      "sample_id": "expr-ter-que-br-word",
+      "locale": "pt-BR",
+      "text": "tem que",
+      "asr_output": "Thank you!",
+      "audio_sha256": "64cb3293509cd116e5a86b7857fbaf364b0159881c12634cfda005d1a2f89f0c",
+      "expected_words": 2,
+      "word_errors": 2,
+      "result": "needs_listening"
+    },
+    {
+      "sample_id": "expr-ter-que-br-example",
+      "locale": "pt-BR",
+      "text": "Para entrar no museu, você tem que guardar a mochila.",
+      "asr_output": "Para entrar na museu, você tem que guardar a mochila.",
+      "audio_sha256": "2304f22c54c91917cace161c822f4ce028b67580c62503df86ee33be2aa2d439",
+      "expected_words": 10,
+      "word_errors": 1,
+      "result": "needs_listening"
+    },
+    {
+      "sample_id": "expr-de-olho-br-example",
+      "locale": "pt-BR",
+      "text": "A porteira está de olho no portão enquanto eu busco as chaves.",
+      "asr_output": "A porteira está de olho no portão enquanto eu busco as chaves.",
+      "audio_sha256": "4cf26422402201a8292a5fd52cdd958681f8263c31cd2fc54773797c47c5acb3",
+      "expected_words": 12,
+      "word_errors": 0,
+      "result": "exact_word_match"
+    },
+    {
+      "sample_id": "expr-dar-um-jeito-br-example",
+      "locale": "pt-BR",
+      "text": "Vou dar um jeito nessa torneira antes do fim de semana.",
+      "asr_output": "Vou dar um jeito nessa torneira antes do fim de semana.",
+      "audio_sha256": "92928fd9884f421a2fc9e95ff66e65d8470ec60116bb181990b57bcf46a6ed99",
+      "expected_words": 11,
+      "word_errors": 0,
+      "result": "exact_word_match"
+    },
+    {
+      "sample_id": "expr-vambora-br-example",
+      "locale": "pt-BR",
+      "text": "Vam'bora preparar o café antes que os convidados cheguem.",
+      "asr_output": "Vambora preparar o café antes que os convidados cheguem.",
+      "audio_sha256": "9da1fa514572b620cd6bc852047a536f49dd8d87e6791456bf3be8c06b40a4c4",
+      "expected_words": 9,
+      "word_errors": 0,
+      "result": "exact_word_match"
+    },
+    {
+      "sample_id": "expr-por-causa-de-pt-example",
+      "locale": "pt-PT",
+      "text": "O encontro foi adiado por causa de uma avaria no comboio.",
+      "asr_output": "O encontro foi adiado por causa de uma avarinha no cumbô.",
+      "audio_sha256": "9bba4cf1f6144d43eda0e50052756ad8277e6ad1b415da9a0bd95a49fcaa0580",
+      "expected_words": 11,
+      "word_errors": 2,
+      "result": "needs_listening"
+    },
+    {
+      "sample_id": "expr-ter-que-pt-example",
+      "locale": "pt-PT",
+      "text": "Temos de deixar os casacos no bengaleiro.",
+      "asr_output": "Temos que deixar os casacres no bengalore.",
+      "audio_sha256": "7520d04f4f2b1743e9a3219efbf89bbbd6186602f7914834958c1ec539062e48",
+      "expected_words": 7,
+      "word_errors": 3,
+      "result": "needs_listening"
+    },
+    {
+      "sample_id": "expr-de-olho-pt-example",
+      "locale": "pt-PT",
+      "text": "A porteira vigia o portão enquanto vou buscar as chaves.",
+      "asr_output": "Por para o vídeo, eu curto um enquanto vou buscar as chaps.",
+      "audio_sha256": "e4acf503acfb24aa36b71852dc6e00268e43bd0ecb79c998eb7a12d184da7c9e",
+      "expected_words": 10,
+      "word_errors": 8,
+      "result": "needs_listening"
+    },
+    {
+      "sample_id": "expr-dar-um-jeito-pt-example",
+      "locale": "pt-PT",
+      "text": "Ainda consigo dar um jeito à cadeira antes do jantar.",
+      "asr_output": "e ainda consigo dar um jeito a caderno estudiantar.",
+      "audio_sha256": "f4f366c8185cb60653ab9a666e9a995e10d326c3b56dbf326cf89f6e02c1d0be",
+      "expected_words": 10,
+      "word_errors": 6,
+      "result": "needs_listening"
+    }
+  ],
+  "pronunciation_review": "pending"
+}

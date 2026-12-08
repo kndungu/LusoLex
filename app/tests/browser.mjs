@@ -1,0 +1,94 @@
+import assert from 'node:assert/strict';
+import { mkdir, readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { chromium } from 'playwright';
+
+const url = process.env.LUSOLEX_PREVIEW_URL || 'http://127.0.0.1:4173/';
+const screenshots = process.env.LUSOLEX_SCREENSHOTS;
+const browser = await chromium.launch({
+  executablePath: process.env.LUSOLEX_CHROME || undefined,
+  headless: true,
+  args: ['--disable-background-networking'],
+});
+try {
+  const desktop = await browser.newContext({ viewport: { width: 1360, height: 900 } });
+  // An installed system voice varies by host. The fixture checks the text-only fallback.
+  await desktop.addInitScript(() => {
+    Object.defineProperty(window.speechSynthesis, 'getVoices', { value: () => [] });
+  });
+  const page = await desktop.newPage();
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(url);
+  await page.getByRole('heading', { name: 'Today', exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Start learning' }).waitFor();
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 15_000 });
+  if (screenshots) {
+    await mkdir(screenshots, { recursive: true });
+    await page.screenshot({ path: resolve(screenshots, 'desktop.png') });
+  }
+
+  await page.getByRole('link', { name: 'Library', exact: true }).click();
+  await page.getByRole('textbox', { name: 'Search words' }).fill('onibus');
+  await page.getByRole('button', { name: /ônibus/ }).click();
+  await page.getByRole('button', { name: 'European Portuguese' }).click();
+  await page.getByRole('heading', { name: 'autocarro' }).waitFor();
+
+  await page.getByRole('link', { name: 'Today', exact: true }).click();
+  await page.getByRole('button', { name: 'Start learning' }).click();
+  await page.getByRole('heading', { name: 'janela' }).waitFor();
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByRole('radio', { name: 'window', exact: true }).check();
+  await page.getByRole('button', { name: 'Check answer' }).click();
+  await page.getByText('Correct', { exact: true }).waitFor();
+
+  await desktop.setOffline(true);
+  await page.reload();
+  await page.getByText('Correct', { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByRole('heading', { name: 'chuva' }).waitFor();
+  await page.getByRole('link', { name: 'Progress', exact: true }).click();
+  await page.getByText('100%', { exact: true }).waitFor();
+
+  await page.getByRole('link', { name: 'Settings', exact: true }).click();
+  const downloadEvent = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export backup' }).click();
+  const download = await downloadEvent;
+  const backupPath = await download.path();
+  const contents = JSON.parse(await readFile(backupPath, 'utf8'));
+  assert.equal(contents.reviews.length, 1);
+  assert.equal(contents.introductions.length, 1);
+  await page.getByRole('button', { name: 'End current session' }).click();
+  await page.getByRole('button', { name: 'End session', exact: true }).click();
+  await page.getByText('Session ended.', { exact: true }).waitFor();
+  await page.getByLabel('Select a backup').setInputFiles(backupPath);
+  await page.getByRole('heading', { name: 'Backup contents' }).waitFor();
+  await page.getByRole('button', { name: 'Merge backup' }).click();
+  await page.getByText('Backup merged. No additional review events.', { exact: true }).waitFor();
+
+  const fixture = process.env.LUSOLEX_TEST_BUNDLE;
+  if (fixture) {
+    await page.getByLabel('Select a collection pack').setInputFiles(fixture);
+    await page.getByText('QA snapshot is available offline.', { exact: true }).waitFor();
+    await page.getByRole('link', { name: 'Library', exact: true }).click();
+    await page.getByRole('button', { name: /café/ }).click();
+    await page.getByRole('button', { name: 'Word', exact: true }).click();
+    await page.waitForFunction(() => Array.from(document.querySelectorAll('audio')).some((audio) => audio.currentTime > 0.05));
+    console.log('PASS authoring bundle import and actual MP3 playback in offline Chrome');
+  }
+
+  const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const small = await mobile.newPage();
+  small.on('pageerror', (error) => errors.push(error.message));
+  await small.goto(url);
+  await small.getByRole('button', { name: 'Start learning' }).waitFor();
+  assert.ok(await small.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  if (screenshots) await small.screenshot({ path: resolve(screenshots, 'mobile.png') });
+  await small.getByRole('link', { name: 'Library', exact: true }).click();
+  await small.getByRole('button', { name: /janela/ }).click();
+  await small.getByRole('heading', { name: 'janela' }).waitFor();
+  assert.deepEqual(errors, []);
+  console.log('PASS desktop study, dialect comparison, interrupted offline session, review accuracy, export/merge, mobile layout');
+} finally {
+  await browser.close();
+}

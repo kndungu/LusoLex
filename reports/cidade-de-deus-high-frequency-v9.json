@@ -1,0 +1,1007 @@
+{
+  "source_id": "sub-6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "input_sha256": "d2c87c3b83c69d748b4a816447a0f3ee160b139f7a61a072e90aa7ca747cfdfe",
+  "groups": [
+    {
+      "proposed_lemmas": [
+        "atirar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-atirar-shoot": 4
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "bermuda"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-bermuda-shorts": 4
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "buscar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-buscar-fetch": 4
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "causa"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-causa-reason": 4
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "conceito"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-conceito-esteem": 4
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "destino"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-destino-fate": 4
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "em",
+        "ele"
+      ],
+      "proposed_pos": [
+        "PRON"
+      ],
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-em-object + cdd-br-ele": 4
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "galinha"
+      ],
+      "proposed_pos": [
+        "ADJ"
+      ],
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-galinha-bird": 4
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "junto"
+      ],
+      "proposed_pos": [
+        "ADV"
+      ],
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-junto-together": 2,
+        "cdd-br-junto-approach": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "ler"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-ler-read": 3,
+        "cdd-br-ler-interpret": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "muito"
+      ],
+      "proposed_pos": [
+        "DET"
+      ],
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-muito-quantity": 4
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "otto"
+      ],
+      "proposed_pos": [
+        "PROPN"
+      ],
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "@proper_name": 4
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "passa"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-passar-transfer": 4
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "revelar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-revelar-develop": 4
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "sair"
+      ],
+      "proposed_pos": [
+        "PROPN"
+      ],
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-sair-leave": 4
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "salvar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-salvar-save": 4
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "seguinte"
+      ],
+      "proposed_pos": [
+        "ADJ"
+      ],
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-o-following": 3,
+        "cdd-br-seguinte-next": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "senhora"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-senhora-address": 4
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "trio"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "@proper_name": 4
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "acontecer"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-acontecer-happen": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "ai"
+      ],
+      "proposed_pos": [
+        "INTJ"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-ai-exclamation": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "arriscar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-arriscar-risk": 2,
+        "cdd-br-arriscado-risky": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "aí"
+      ],
+      "proposed_pos": [
+        "ADV"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-ai-followup": 1,
+        "cdd-br-ai-agree": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "baixo"
+      ],
+      "proposed_pos": [
+        "ADV"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-baixo-quiet": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "baixo"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-baixo-low": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "barbantinho"
+      ],
+      "proposed_pos": [
+        "PROPN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "@proper_name": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "briga"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-briga-fight": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "cabeça"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-cabeca-head": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "cadê"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-cade-where": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "calmo"
+      ],
+      "proposed_pos": [
+        "ADJ"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-calma-call": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "camisa"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-camisa-shirt": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "chão"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-chao-floor": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "coragem"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-coragem-courage": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "coração"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-coracao-heart": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "corno"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-corno-insult": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "criança"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-crianca-child": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "dar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 0,
+      "deferred": 3,
+      "by_sense": {}
+    },
+    {
+      "proposed_lemmas": [
+        "demorar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-demorar-acknowledge": 1,
+        "cdd-br-demorar-take-time": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "doer"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-doer-hurt": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "droga"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-droga-narcotic": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "emprego"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-emprego-job": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "fazer"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-fazer-do": 2,
+        "cdd-br-fazer-photo": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "fim"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-fim-end": 1,
+        "cdd-br-fim-desire": 1,
+        "cdd-br-fim-insult": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "frente"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-frente-front": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "fumo"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-fumo-drug": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "funcionar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-funcionar-work": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "galinho"
+      ],
+      "proposed_pos": [
+        "ADJ"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-galinha-bird": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "gigante"
+      ],
+      "proposed_pos": [
+        "PROPN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "@proper_name": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "gostoso"
+      ],
+      "proposed_pos": [
+        "ADJ"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-gostoso-attractive": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "imprensa"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-imprensa-press": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "inimigo"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-inimigo-enemy": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "inocente"
+      ],
+      "proposed_pos": [
+        "ADJ"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-inocente-innocent": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "jogar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-jogar-play": 1,
+        "cdd-br-jogar-throw": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "medo"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-medo-fear": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "menino"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-menino-boy": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "meu"
+      ],
+      "proposed_pos": [
+        "PRON"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-meu": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "molequinho"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-molequinho-kid": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "para"
+      ],
+      "proposed_pos": [
+        "SCONJ"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-pra-possibility": 1,
+        "cdd-br-pra": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "parceiro"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-parceiro-companion": 1,
+        "cdd-br-parceiro-address": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "passar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 1,
+      "deferred": 2,
+      "by_sense": {
+        "cdd-br-passar-kill": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "patrão"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-patrao-boss": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "pedir"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-pedir-request": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "pequeno"
+      ],
+      "proposed_pos": [
+        "ADJ"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-menor-young-person": 1,
+        "cdd-br-menor-young": 1,
+        "cdd-br-menor-least": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "pessoal"
+      ],
+      "proposed_pos": [
+        "ADJ"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-pessoal-group": 1,
+        "cdd-br-pessoal-personal": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "pior"
+      ],
+      "proposed_pos": [
+        "ADJ"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-pior-regret": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "pára"
+      ],
+      "proposed_pos": [
+        "PROPN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-parar-stop": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "rapaz"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-rapaz-address": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "rolar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-rolar-happen": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "senão"
+      ],
+      "proposed_pos": [
+        "ADV"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-senao-otherwise": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "sobrar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-sobrar-fall-to": 2,
+        "cdd-br-sobrar-remain": 1
+      }
+    }
+  ],
+  "resolved": 224,
+  "mapped": 210,
+  "proper_names": 14,
+  "deferred": 5,
+  "batches": 9,
+  "applied": true
+}

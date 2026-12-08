@@ -1,0 +1,163 @@
+{
+  "source_id": "sub-6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "input_sha256": "6327a36da8dc5aa3f0fd9d70addbdffae3e51ee0e1114f44d14760e2d3cbbdae",
+  "groups": [
+    {
+      "proposed_lemmas": [
+        "lá"
+      ],
+      "proposed_pos": [
+        "ADV"
+      ],
+      "starting_occurrences": 61,
+      "resolved": 55,
+      "deferred": 6,
+      "by_sense": {
+        "cdd-br-la-place": 37,
+        "cdd-br-la-urge": 15,
+        "cdd-br-la-rhetorical": 1,
+        "cdd-br-la-softener": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "mais"
+      ],
+      "proposed_pos": [
+        "ADV"
+      ],
+      "starting_occurrences": 56,
+      "resolved": 53,
+      "deferred": 3,
+      "by_sense": {
+        "cdd-br-mais-degree": 20,
+        "cdd-br-mais-no-longer": 15,
+        "cdd-br-mais-additional": 10,
+        "cdd-br-mais-preference": 1,
+        "cdd-br-mais-later": 3,
+        "cdd-br-mais-roughly": 4
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "moleque"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 56,
+      "resolved": 54,
+      "deferred": 2,
+      "by_sense": {
+        "cdd-br-moleque-address": 30,
+        "cdd-br-moleque-immature": 2,
+        "cdd-br-moleque-boy": 22
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "falar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 52,
+      "resolved": 52,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-falar-report": 28,
+        "cdd-br-falar": 17,
+        "cdd-br-falar-hear-of": 2,
+        "cdd-br-falar-greeting": 4,
+        "cdd-br-falar-addition": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "fazer"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 52,
+      "resolved": 47,
+      "deferred": 5,
+      "by_sense": {
+        "cdd-br-fazer-pretend": 1,
+        "cdd-br-fazer-history": 1,
+        "cdd-br-fazer-do": 33,
+        "cdd-br-fazer-create": 6,
+        "cdd-br-fazer-age": 2,
+        "cdd-br-fazer-procedure": 3,
+        "cdd-br-fazer-deserved": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "saber"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 52,
+      "resolved": 47,
+      "deferred": 5,
+      "by_sense": {
+        "cdd-br-saber-know": 25,
+        "cdd-br-saber": 16,
+        "cdd-br-saber-informed": 4,
+        "cdd-br-saber-tag": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "matar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 50,
+      "resolved": 49,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-matar-kill": 46,
+        "cdd-br-matar-satisfy": 1,
+        "cdd-br-matar-dead": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "o"
+      ],
+      "proposed_pos": [
+        "PRON"
+      ],
+      "starting_occurrences": 47,
+      "resolved": 44,
+      "deferred": 3,
+      "by_sense": {
+        "cdd-br-o-question": 33,
+        "cdd-br-o-relative": 10,
+        "cdd-br-o-nominalizer": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "agora"
+      ],
+      "proposed_pos": [
+        "ADV"
+      ],
+      "starting_occurrences": 30,
+      "resolved": 29,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-agora-now": 29
+      }
+    }
+  ],
+  "resolved": 430,
+  "deferred": 26,
+  "batches": 18,
+  "applied": true
+}

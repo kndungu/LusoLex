@@ -1,0 +1,491 @@
+{
+  "source_id": "sub-6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "input_sha256": "d0001df1d65a8cb2ff60d5c2c5ea294495441a873b38311a8d1717adccf91922",
+  "groups": [
+    {
+      "proposed_lemmas": [
+        "dar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 13,
+      "resolved": 9,
+      "deferred": 4,
+      "by_sense": {
+        "cdd-br-dar-pretend": 1,
+        "cdd-br-dar-raid": 1,
+        "cdd-br-dar-hard": 1,
+        "cdd-br-dar-talk": 1,
+        "cdd-br-dar-value": 1,
+        "cdd-br-dar-flirt": 1,
+        "cdd-br-dar-help": 1,
+        "cdd-br-dar-impulse": 1,
+        "cdd-br-dar-mistake": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "morar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 13,
+      "resolved": 13,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-morar-reside": 5,
+        "cdd-br-morou-tag": 8
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "um"
+      ],
+      "proposed_pos": [
+        "DET"
+      ],
+      "starting_occurrences": 13,
+      "resolved": 13,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-um-count": 7,
+        "cdd-br-indefinite": 6
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "vez"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 13,
+      "resolved": 13,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-vez-occasion": 7,
+        "cdd-br-vez-instead": 3,
+        "cdd-br-vez-sometimes": 2,
+        "cdd-br-vez-finally": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "ainda"
+      ],
+      "proposed_pos": [
+        "ADV"
+      ],
+      "starting_occurrences": 12,
+      "resolved": 12,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-ainda-still": 7,
+        "cdd-br-ainda-yet": 2,
+        "cdd-br-ainda-also": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "assalto"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 12,
+      "resolved": 12,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-assalto-robbery": 12
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "começar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 12,
+      "resolved": 12,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-comecar-start": 12
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "como"
+      ],
+      "proposed_pos": [
+        "ADP"
+      ],
+      "starting_occurrences": 12,
+      "resolved": 12,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-como-how": 1,
+        "cdd-br-como-role": 2,
+        "cdd-br-como-comparison": 7,
+        "cdd-br-como-state": 1,
+        "cdd-br-como-echo": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "de",
+        "o"
+      ],
+      "proposed_pos": [
+        "ADP"
+      ],
+      "starting_occurrences": 12,
+      "resolved": 10,
+      "deferred": 2,
+      "by_sense": {
+        "cdd-br-do-comparison": 3,
+        "cdd-br-de-affiliation + cdd-br-definite": 4,
+        "cdd-br-de-replacement + cdd-br-definite": 1,
+        "cdd-br-de-verb-complement + cdd-br-o-question": 1,
+        "cdd-br-de-complement + cdd-br-o-question": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "deixar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 12,
+      "resolved": 12,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-deixar-allow": 5,
+        "cdd-br-deixar-cause": 1,
+        "cdd-br-deixar-leave": 3,
+        "cdd-br-deixar-assurance": 2,
+        "cdd-br-deixar-stop": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "mulher"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 12,
+      "resolved": 12,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-mulher-partner": 6,
+        "cdd-br-mulher-woman": 6
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "não"
+      ],
+      "proposed_pos": [
+        "INTJ"
+      ],
+      "starting_occurrences": 12,
+      "resolved": 12,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-nao-reply": 5,
+        "cdd-br-nao-emphasis": 7
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "olha"
+      ],
+      "proposed_pos": [
+        "PROPN"
+      ],
+      "starting_occurrences": 12,
+      "resolved": 12,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-olhar-alert": 6,
+        "cdd-br-olhar-look": 6
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "otário"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 12,
+      "resolved": 12,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-otario-fool": 12
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "problema"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 12,
+      "resolved": 12,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-problema-issue": 12
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "tirar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 12,
+      "resolved": 12,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-tirar-remove": 7,
+        "cdd-br-tirar-photo": 4,
+        "cdd-br-tirar-showoff": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "arma"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 11,
+      "resolved": 11,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-arma-weapon": 11
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "atrás"
+      ],
+      "proposed_pos": [
+        "ADV"
+      ],
+      "starting_occurrences": 11,
+      "resolved": 11,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-atras-position": 3,
+        "cdd-br-atras-pursuit": 8
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "bicho"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 11,
+      "resolved": 11,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-bicho-animal": 2,
+        "cdd-br-bicho-outlaw": 3,
+        "cdd-br-bicho-address": 5,
+        "cdd-br-bicho-intense": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "botar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 11,
+      "resolved": 11,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-botar-put": 6,
+        "cdd-br-botar-provocation": 1,
+        "cdd-br-botar-remember": 1,
+        "cdd-br-botar-catch": 2,
+        "cdd-br-botar-include": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "com"
+      ],
+      "proposed_pos": [
+        "ADP"
+      ],
+      "starting_occurrences": 11,
+      "resolved": 10,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-com-served": 1,
+        "@proper_name": 2,
+        "cdd-br-com-complement": 5,
+        "cdd-br-com-state": 1,
+        "cdd-br-com-means": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "cá"
+      ],
+      "proposed_pos": [
+        "ADV"
+      ],
+      "starting_occurrences": 11,
+      "resolved": 11,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-ca-here": 11
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "levar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 11,
+      "resolved": 11,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-levar-carry": 7,
+        "cdd-br-leve-easy": 1,
+        "cdd-br-levar-talk": 1,
+        "cdd-br-levar-skill": 1,
+        "cdd-br-levar-rejection": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "malandro"
+      ],
+      "proposed_pos": [
+        "PROPN"
+      ],
+      "starting_occurrences": 11,
+      "resolved": 11,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-malandro-streetwise": 10,
+        "cdd-br-malandro-address": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "mundo"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 11,
+      "resolved": 11,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-mundo-everyone": 10,
+        "cdd-br-mundo-world": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "por",
+        "o"
+      ],
+      "proposed_pos": [
+        "ADP"
+      ],
+      "starting_occurrences": 11,
+      "resolved": 11,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-por-appeal + cdd-br-definite": 4,
+        "cdd-br-por-general-cause + cdd-br-definite": 3,
+        "cdd-br-por-agent + cdd-br-definite": 2,
+        "cdd-br-por-at-least + cdd-br-definite": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "roubar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 11,
+      "resolved": 11,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-roubar-steal": 10,
+        "cdd-br-roubada-trap": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "sem"
+      ],
+      "proposed_pos": [
+        "SCONJ"
+      ],
+      "starting_occurrences": 11,
+      "resolved": 11,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-sem-unintentional": 2,
+        "cdd-br-sem": 8,
+        "cdd-br-sem-addition": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "tiro"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 11,
+      "resolved": 11,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-tiro": 11
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "cara"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 10,
+      "resolved": 10,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-cara-person": 9,
+        "cdd-br-cara-face": 1
+      }
+    }
+  ],
+  "resolved": 342,
+  "mapped": 340,
+  "proper_names": 2,
+  "deferred": 7,
+  "batches": 14,
+  "applied": true
+}

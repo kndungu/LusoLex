@@ -1,0 +1,839 @@
+{
+  "source_id": "sub-6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "input_sha256": "b5d4e1c119401846f242b12b21a0822e091b1aaf6c71c6382b40b2c134a30398",
+  "groups": [
+    {
+      "cue_number": 1042,
+      "starting_occurrences": 5,
+      "resolved": 4,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-neguinho-person": 1,
+        "cdd-br-estar-condition": 1,
+        "cdd-br-muito-quantity": 1,
+        "cdd-br-pra": 1
+      }
+    },
+    {
+      "cue_number": 1051,
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-fazer-do": 1,
+        "cdd-br-favor-help": 1,
+        "cdd-br-apanhar-pickup": 1,
+        "cdd-br-pozinho-drug": 1,
+        "cdd-br-magico-magic": 1
+      }
+    },
+    {
+      "cue_number": 1129,
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-nove-number": 1,
+        "cdd-br-milimetro-unit": 1,
+        "@proper_name": 1,
+        "cdd-br-fabricacao-making": 1,
+        "cdd-br-israelita-israeli": 1
+      }
+    },
+    {
+      "cue_number": 1135,
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-vir-come": 1,
+        "cdd-br-vosso-possess": 1,
+        "cdd-br-reino-realm": 1,
+        "cdd-br-fazer-do": 1,
+        "cdd-br-vontade-will": 1
+      }
+    },
+    {
+      "cue_number": 1139,
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-deixar-allow": 1,
+        "cdd-br-tentacao-temptation": 1,
+        "cdd-br-livrar-save": 1,
+        "cdd-br-mal-evil": 1,
+        "cdd-br-amen-prayer": 1
+      }
+    },
+    {
+      "cue_number": 1142,
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-feioso-ugly": 1,
+        "cdd-br-aguentar-bear": 1,
+        "cdd-br-partir-begin": 1,
+        "cdd-br-pra-direction + cdd-br-definite": 1,
+        "cdd-br-contraataque-counter": 1
+      }
+    },
+    {
+      "cue_number": 1177,
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-expulsar-expel": 1,
+        "cdd-br-familia-family": 1,
+        "cdd-br-haver-elapsed": 1,
+        "cdd-br-tres-number": 1,
+        "cdd-br-desempregado-jobless": 1
+      }
+    },
+    {
+      "cue_number": 1266,
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-aproveitar-use": 1,
+        "cdd-br-usar-use": 1,
+        "cdd-br-tanque-tank": 1,
+        "cdd-br-quatro-number": 1,
+        "cdd-br-falou-tag": 1
+      }
+    },
+    {
+      "cue_number": 1316,
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-ir-future": 1,
+        "cdd-br-arrumar-obtain": 1,
+        "cdd-br-filme-film": 1,
+        "cdd-br-lente-lens": 1,
+        "cdd-br-maquina-camera": 1
+      }
+    },
+    {
+      "cue_number": 1320,
+      "starting_occurrences": 5,
+      "resolved": 4,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-onde-question": 1,
+        "cdd-br-dormir-sleep": 1,
+        "cdd-br-a-time + cdd-br-definite": 1,
+        "cdd-br-noite-night": 1
+      }
+    },
+    {
+      "cue_number": 1345,
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-lado-side": 1,
+        "cdd-br-cidade-city": 1,
+        "cdd-br-rolar-happen": 1,
+        "cdd-br-cena-scene": 1,
+        "cdd-br-sexo-sex": 1
+      }
+    },
+    {
+      "cue_number": 1355,
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-pedir-request": 2,
+        "@proper_name": 3
+      }
+    },
+    {
+      "cue_number": 1366,
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-problema-issue": 1,
+        "cdd-br-seu-independent": 1,
+        "@proper_name": 2,
+        "cdd-br-dar-solution": 1
+      }
+    },
+    {
+      "cue_number": 1385,
+      "starting_occurrences": 5,
+      "resolved": 4,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-comer-eat": 1,
+        "cdd-br-galinha-bird": 1,
+        "cdd-br-almoco-lunch": 1,
+        "cdd-br-tarde-later": 1
+      }
+    },
+    {
+      "cue_number": 1395,
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-ou": 1,
+        "cdd-br-menos-less": 1,
+        "@proper_name": 2,
+        "cdd-br-auxiliar-help": 1
+      }
+    },
+    {
+      "cue_number": 1405,
+      "starting_occurrences": 5,
+      "resolved": 1,
+      "deferred": 4,
+      "by_sense": {
+        "cdd-br-ir-directive": 1
+      }
+    },
+    {
+      "cue_number": 1447,
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-ficar-become": 1,
+        "cdd-br-famoso-famous": 1,
+        "cdd-br-ate-even": 1,
+        "cdd-br-capa-cover": 1,
+        "cdd-br-revista-magazine": 1
+      }
+    },
+    {
+      "cue_number": 1471,
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-botar-include": 2,
+        "@proper_name": 2,
+        "cdd-br-dever-owe": 1
+      }
+    },
+    {
+      "cue_number": 1480,
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-receber-receive": 1,
+        "cdd-br-alta-discharge": 1,
+        "cdd-br-reporter-journalist": 1,
+        "@proper_name": 2
+      }
+    },
+    {
+      "cue_number": 8,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-o-attention": 1,
+        "cdd-br-segurar-hold": 1,
+        "cdd-br-galinha-bird": 1,
+        "cdd-br-rapaz-address": 1
+      }
+    },
+    {
+      "cue_number": 32,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-oito-number": 1,
+        "cdd-br-nove-number": 1,
+        "cdd-br-dez-number": 1,
+        "cdd-br-onze-number": 1
+      }
+    },
+    {
+      "cue_number": 36,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-bobo-idle": 1,
+        "cdd-br-acreditar-believe": 1,
+        "cdd-br-negar-fail": 1,
+        "cdd-br-fogo-fire": 1
+      }
+    },
+    {
+      "cue_number": 45,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-parar-stop": 1,
+        "cdd-br-te-indirect": 1,
+        "cdd-br-meter-shoot": 1,
+        "cdd-br-bala-bullet": 1
+      }
+    },
+    {
+      "cue_number": 74,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-pra-viewpoint + cdd-br-definite": 1,
+        "cdd-br-governo-government": 1,
+        "cdd-br-rico-wealthy": 1,
+        "cdd-br-importar-matter": 1
+      }
+    },
+    {
+      "cue_number": 76,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-longe-far": 1,
+        "cdd-br-cartao-postal": 1,
+        "@proper_name": 2
+      }
+    },
+    {
+      "cue_number": 90,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-foder-dismiss": 1,
+        "cdd-br-roubar-steal": 1,
+        "cdd-br-caminhao-truck": 1,
+        "cdd-br-gas-fuel": 1
+      }
+    },
+    {
+      "cue_number": 120,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-teu": 1,
+        "cdd-br-afoito-hasty": 1,
+        "cdd-br-pra-viewpoint + cdd-br-definite": 1,
+        "cdd-br-gosto-judgment": 1
+      }
+    },
+    {
+      "cue_number": 122,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-honestamente-honestly": 1,
+        "cdd-br-estudar-study": 1,
+        "cdd-br-nem-even": 1,
+        "cdd-br-parecer-seem": 1
+      }
+    },
+    {
+      "cue_number": 161,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-ficar-become": 1,
+        "cdd-br-bobo-astonished": 1,
+        "cdd-br-invadir-enter": 1,
+        "cdd-br-birosca-bar": 1
+      }
+    },
+    {
+      "cue_number": 169,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "@proper_name": 2,
+        "cdd-br-fechar-close": 1,
+        "cdd-br-viatura-vehicle": 1
+      }
+    },
+    {
+      "cue_number": 201,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-a-position + cdd-br-definite": 1,
+        "cdd-br-sombra-shade": 1,
+        "cdd-br-omnipresente-title": 1,
+        "cdd-br-descansar-rest": 1
+      }
+    },
+    {
+      "cue_number": 202,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-dizer-say": 1,
+        "cdd-br-senhor-title": 1,
+        "cdd-br-refugio-refuge": 1,
+        "cdd-br-fortaleza-fortress": 1
+      }
+    },
+    {
+      "cue_number": 205,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-temer-fear": 1,
+        "cdd-br-peste-plague": 1,
+        "cdd-br-andar-walk": 1,
+        "cdd-br-escuridao-dark": 1
+      }
+    },
+    {
+      "cue_number": 209,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-pois-explain": 1,
+        "cdd-br-habitar-inhabit": 1,
+        "cdd-br-esconderijo-hideout": 1,
+        "@proper_name": 1
+      }
+    },
+    {
+      "cue_number": 210,
+      "starting_occurrences": 4,
+      "resolved": 3,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-a-position + cdd-br-definite": 1,
+        "cdd-br-sombra-shade": 1,
+        "cdd-br-descansar-rest": 1
+      }
+    },
+    {
+      "cue_number": 239,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-rir-laugh": 1,
+        "cdd-br-tomar-hit": 1,
+        "cdd-br-tapa-slap": 1,
+        "cdd-br-eu": 1
+      }
+    },
+    {
+      "cue_number": 245,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-quando-time": 1,
+        "cdd-br-escolher-choose": 1,
+        "cdd-br-onde-position": 1,
+        "cdd-br-sacanagem-trick": 1
+      }
+    },
+    {
+      "cue_number": 246,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-ouvir-hear": 1,
+        "cdd-br-a-time + cdd-br-definite": 1,
+        "cdd-br-primeiro-ordinal": 1,
+        "cdd-br-vista-sight": 1
+      }
+    },
+    {
+      "cue_number": 247,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-amar-love": 1,
+        "cdd-br-malandro-streetwise": 1,
+        "cdd-br-sentir-feel": 1,
+        "cdd-br-desejo-desire": 1
+      }
+    },
+    {
+      "cue_number": 250,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-parar-stop": 1,
+        "cdd-br-gastar-expend": 1,
+        "cdd-br-portugues-language": 1,
+        "cdd-br-foda-difficult": 1
+      }
+    },
+    {
+      "cue_number": 263,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-porque-question": 1,
+        "cdd-br-largar-quit": 1,
+        "cdd-br-arrumar-obtain": 1,
+        "cdd-br-trabalho-work": 1
+      }
+    },
+    {
+      "cue_number": 265,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-vagabundo-insult": 2,
+        "cdd-br-que-interrogative": 1,
+        "cdd-br-benzinho-endearment": 1
+      }
+    },
+    {
+      "cue_number": 270,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-plantar-plant": 1,
+        "cdd-br-varios-several": 1,
+        "cdd-br-maconha-cannabis": 1,
+        "cdd-br-doidao-high": 1
+      }
+    },
+    {
+      "cue_number": 275,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-teu": 1,
+        "cdd-br-morte-death": 1,
+        "cdd-br-motel-venue": 1,
+        "cdd-br-lembrar-remember": 1
+      }
+    },
+    {
+      "cue_number": 312,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-marido-husband": 1,
+        "cdd-br-capaz-capable": 1,
+        "cdd-br-ate-even": 1,
+        "cdd-br-de-source + cdd-br-ele": 1
+      }
+    },
+    {
+      "cue_number": 315,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-filha-address": 1,
+        "cdd-br-egua-mare": 1,
+        "cdd-br-meretriz-sex-worker": 1,
+        "cdd-br-cao-dog": 1
+      }
+    },
+    {
+      "cue_number": 317,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-ir-directive": 1,
+        "cdd-br-tomar-dismiss": 1,
+        "cdd-br-tirar-remove": 1,
+        "cdd-br-bermuda-shorts": 1
+      }
+    },
+    {
+      "cue_number": 329,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-ser-tag": 1,
+        "cdd-br-entrar-place": 1,
+        "cdd-br-ue-surprise": 1,
+        "cdd-br-fazer-do": 1
+      }
+    },
+    {
+      "cue_number": 350,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-imprensa-press": 1,
+        "cdd-br-marrom-sensational": 1,
+        "cdd-br-manchete-headline": 1,
+        "cdd-br-capa-cover": 1
+      }
+    },
+    {
+      "cue_number": 352,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-quando-time": 1,
+        "cdd-br-imprensa-press": 1,
+        "cdd-br-favela": 1,
+        "cdd-br-encher-fill": 1
+      }
+    },
+    {
+      "cue_number": 367,
+      "starting_occurrences": 4,
+      "resolved": 3,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-prender-arrest": 1,
+        "cdd-br-pois-explain": 1,
+        "cdd-br-olhar-look": 1
+      }
+    },
+    {
+      "cue_number": 377,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-crescer-grow": 1,
+        "cdd-br-parado-idle": 1,
+        "cdd-br-ideia-idea": 1,
+        "cdd-br-fotografico-photo": 1
+      }
+    },
+    {
+      "cue_number": 387,
+      "starting_occurrences": 4,
+      "resolved": 2,
+      "deferred": 2,
+      "by_sense": {
+        "cdd-br-continuar-continue": 1,
+        "cdd-br-mesmo-same": 1
+      }
+    },
+    {
+      "cue_number": 398,
+      "starting_occurrences": 4,
+      "resolved": 3,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-grana-money": 1,
+        "cdd-br-copia-copy": 1,
+        "cdd-br-querer": 1
+      }
+    },
+    {
+      "cue_number": 404,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-estar-condition": 1,
+        "cdd-br-em-state + cdd-br-esse-pronoun": 1,
+        "cdd-br-cheirar-snort": 1,
+        "cdd-br-baseado-joint": 1
+      }
+    },
+    {
+      "cue_number": 409,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-salgado-salty": 1,
+        "cdd-br-garota-girl": 1,
+        "cdd-br-ir-directive": 1,
+        "cdd-br-a-direction + cdd-br-definite": 1
+      }
+    },
+    {
+      "cue_number": 418,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-bagulho-thing": 1,
+        "cdd-br-responsa-impressive": 1,
+        "cdd-br-preco-price": 1,
+        "cdd-br-honesto-fair": 1
+      }
+    },
+    {
+      "cue_number": 419,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-frente-front": 1,
+        "cdd-br-ex-colega-classmate": 1,
+        "cdd-br-largar-quit": 1,
+        "cdd-br-escola-school": 1
+      }
+    },
+    {
+      "cue_number": 441,
+      "starting_occurrences": 4,
+      "resolved": 3,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-maconha-cannabis": 1,
+        "cdd-br-fumar-smoke": 1,
+        "cdd-br-de-source + cdd-br-definite": 1
+      }
+    },
+    {
+      "cue_number": 447,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-subir-rise": 1,
+        "cdd-br-posto-rank": 1,
+        "cdd-br-ate-limit": 1,
+        "cdd-br-gerente-manager": 1
+      }
+    },
+    {
+      "cue_number": 451,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-familia-family": 1,
+        "cdd-br-comida-food": 1,
+        "cdd-br-lavado-washed": 1,
+        "cdd-br-pra-recipient + cdd-br-definite": 1
+      }
+    },
+    {
+      "cue_number": 454,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-ir-future": 1,
+        "cdd-br-bagulho-thing": 1,
+        "cdd-br-grana-money": 1,
+        "cdd-br-sexta-weekday": 1
+      }
+    },
+    {
+      "cue_number": 456,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-quebrar-help": 1,
+        "cdd-br-galhao-favor": 1,
+        "cdd-br-pra-recipient + cdd-br-definite": 1,
+        "cdd-br-sexta-weekday": 1
+      }
+    },
+    {
+      "cue_number": 507,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-assaltante-robber": 1,
+        "cdd-br-procurado-wanted": 1,
+        "@proper_name": 2
+      }
+    },
+    {
+      "cue_number": 533,
+      "starting_occurrences": 4,
+      "resolved": 3,
+      "deferred": 1,
+      "by_sense": {
+        "@proper_name": 1,
+        "cdd-br-luz-light": 1,
+        "cdd-br-chegar": 1
+      }
+    },
+    {
+      "cue_number": 535,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-porque-question": 1,
+        "cdd-br-encruzilhada-crossroads": 1,
+        "cdd-br-donde-from-where": 1,
+        "cdd-br-pensar-think": 1
+      }
+    },
+    {
+      "cue_number": 536,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-voce": 3,
+        "cdd-br-poder-power": 1
+      }
+    },
+    {
+      "cue_number": 543,
+      "starting_occurrences": 4,
+      "resolved": 2,
+      "deferred": 2,
+      "by_sense": {
+        "cdd-br-voce": 2
+      }
+    },
+    {
+      "cue_number": 545,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-acordar-wake": 1,
+        "cdd-br-cedo-early": 1,
+        "@proper_name": 2
+      }
+    },
+    {
+      "cue_number": 572,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-onde-question": 1,
+        "cdd-br-movimento-activity": 1,
+        "cdd-br-virar-turn": 1,
+        "cdd-br-esquerda-left": 1
+      }
+    }
+  ],
+  "resolved": 283,
+  "mapped": 261,
+  "proper_names": 22,
+  "deferred": 16,
+  "batches": 12,
+  "applied": true
+}

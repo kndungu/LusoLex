@@ -1,0 +1,54 @@
+{
+  "scope": "Source-independent bootstrap and local-first study runtime",
+  "recorded_at": "2026-12-08T00:02:02.953044+00:00",
+  "app": {
+    "name": "LusoLex",
+    "version": "0.1.0",
+    "origin": "New standalone project",
+    "node": "24.22.3",
+    "package_manager": "pnpm 11.25.0"
+  },
+  "authoring": {
+    "python": "3.12.16",
+    "registry_schema_version": 3,
+    "source_revision": null,
+    "dependencies": "Python standard library"
+  },
+  "checks": [
+    {
+      "command": "python3 -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "evidence": "reports/test-author.log",
+      "tests": 7
+    },
+    {
+      "command": "pnpm typecheck && pnpm test && pnpm build",
+      "exit_code": 0,
+      "evidence": "reports/test-runtime.log",
+      "tests": 6
+    },
+    {
+      "command": "pnpm test:browser",
+      "exit_code": 0,
+      "evidence": "reports/test-browser.log",
+      "target": "macOS Chrome desktop and emulated mobile"
+    },
+    {
+      "command": "python3 -m author migrate-legacy",
+      "exit_code": 0,
+      "evidence": "reports/legacy-audit.json",
+      "verified_images": 20
+    }
+  ],
+  "capabilities": {
+    "filesystem": "Local workspace available",
+    "network": "Public research and approved dependency installation verified",
+    "nlp": "Deterministic fixture parsing and reviewed adjudication; no film benchmark until source is locked",
+    "media": "Media import and offline decoding tested with synthetic audio; no film image or TTS provider selected",
+    "review": "Pilot reviewers pending",
+    "budget": 0
+  },
+  "blocked": [
+    "Authorized PT-BR film subtitle file for an identified edition"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "batches": 2,
+  "by_expression": {
+    "cdd-expr-de-novo": 6,
+    "cdd-expr-e-ai-prompt": 10,
+    "cdd-expr-pra-caralho": 7,
+    "cdd-expr-pra-caramba": 7,
+    "cdd-expr-so-que": 2
+  },
+  "draft_token_decisions": 32
+}

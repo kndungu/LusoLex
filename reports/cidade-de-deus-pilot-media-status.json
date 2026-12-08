@@ -1,0 +1,33 @@
+{
+  "stage": "P06",
+  "status": "in_progress",
+  "candidate_audio_files": 15,
+  "audio_approved_for_pilot": 0,
+  "illustrations_approved_for_private_pilot": 1,
+  "audio_jobs_in_full_pilot_queue": 106,
+  "pt_br_clips_tested": 6,
+  "pt_pt_same_script_comparison": {
+    "clips_per_voice": 4,
+    "expected_words": 38,
+    "tugao_errors": 19,
+    "dii_errors": 14,
+    "complete_matches_by_voice": {
+      "tugao": 0,
+      "dii": 0
+    }
+  },
+  "dii": {
+    "revision": "ef4d3ffe3da83ff12a010d0b12c827cb08125112",
+    "source": "https://huggingface.co/Phoonnx/pipertts_pt-PT_dii",
+    "license": "CC BY-NC-ND 4.0, model used for private local evaluation",
+    "attribution": "TigreGotico Lda.",
+    "model_sha256": "1cfdb672fd9ff00aa76ae7c7a5d032bf85c2d7b48b596997383b0131acc522d2"
+  },
+  "remaining": [
+    "Listening review and voice selection",
+    "Remaining pilot illustrations and audio",
+    "40-entry pack assembly and import",
+    "Offline playback and pilot smoke tests"
+  ],
+  "pt_br_exact_transcriptions": 4
+}

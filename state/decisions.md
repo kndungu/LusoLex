@@ -1,0 +1,30 @@
+# Decision log
+
+- D001: Existing LusoLex IDs and learning history preserved; actual legacy archive uses ptpt-####.
+- D002: Canonical source PT-BR; PT-PT comparison and productive skills retained.
+- D003: Authoring SQLite/Python, runtime existing local-first PWA.
+- D004: No paid generation without explicit authorization; budget default zero.
+- D005: Pilot crops require review and are not high-resolution masters.
+- D006: All film counts and source revision remain unknown until authorized input.
+- D007: Initial phase-level ledger is pending; expand into smaller units during P00.
+- D008: Build a standalone React/TypeScript PWA because the user confirmed there is no existing LusoLex application. Keep original IDs in the private legacy registry and use distinct IDs for the practice collection.
+- D009: Keep subtitle rows in the private registry. Export grouped token totals keyed by start-time segment and required senses, with no subtitle sequence.
+- D010: Use reviewed hash-verified bundles for runtime media. Device speech is available only as an explicitly labeled practice preview.
+- D011: Verify the local production build on Chrome desktop and emulated mobile. Film QA and physical Android testing remain open.
+- D012: Use spaCy pt_core_news_sm 3.8.0 with ordered contraction components and narrowly scoped Brazilian Portuguese form normalization for review proposals. The independently sampled occurrence benchmark scored 114 of 120 with this setup.
+- D013: Keep lexical review distinct from proposal counts. Save contextual decisions and narrow form/POS/name rule batches in the private SQLite ledger, with exact source-bound token IDs.
+- D014: Store reviewed contextual expressions separately from ordinary token mappings in schema 4. Expression overlap and draft import do not alter film token coverage.
+- D015: Release a private text-only draft with 40 source-linked items. The draft has no film-wide coverage, carries no audio or images, and uses the same sense and expression IDs planned for the reviewed pilot.
+- D016: Test Piper locally with Cadu for pt-BR and Tugão for pt-PT. Preserve the pinned voice revisions, hashes, sample text, and engineering checks. Keep default and IPA-targeted variants separate and leave listening-review status pending.
+- D017: Apply constrained contextual rules to additional grammatical and slang occurrences. Keep compound contraction links separate so the source denominator still counts a contraction once. Stage the 20 legacy PT-PT entries and preserve their original IDs for later comparison.
+- D018: Track accepted expression occurrences independently of constituent-token coverage. Permit reviewed fixed expressions to supply a required sense after explicit selection and adjudication.
+- D019: Keep frequency ranks provisional until the source inventory is reviewed. Use local recognition for audio triage and keep pronunciation, dialect, and naturalness approval pending listening review.
+- D020: Preserve the existing e aí? greeting ID. Track the follow-up prompt with a distinct ID for explicitly reviewed contexts where the earlier greeting classification was rejected. Keep com and em prepositional senses contextual and require the article as a second sense for reviewed no and na contractions.
+- D021: Prioritize P03 by recurring lemma and part-of-speech proposals, reviewing each proposed family as one unit and retaining sources, exact token IDs, and bounded transactions. Use previous required sense sets as contextual review aids. Track single-occurrence proposals and audit ambiguous groups before the final source reconciliation.
+- D022: Use a cue-ordered review within dialogue that contains several unresolved items. Stage the selected cue and both available neighbors privately, use exact source token IDs for every decision, and verify that the cue and lemma/POS queues cover the same unresolved IDs.
+- D023: Normalize recoverable source spelling only in lexical analysis and retain the original form and offsets. Record a disposition for the one broken source fragment. Keep rare context readings subject to matching audio verification.
+- D024: Keep the 20 legacy PT-PT entries in a separate collection using their exact original IDs and staged payloads. Treat cross-locale lemma and POS matches as review candidates. Calculate cumulative coverage only when all required mapped senses are in the selected set, and maintain an independent expression denominator.
+- D025: Keep the 40 existing study IDs during enrichment. Review them as two batches of 25 and 15. Distinguish source-checked IPA from recording approval, and leave unsupported transcriptions empty. Use European Portuguese equivalents where the Brazilian form is appropriate only for recognition.
+- D026: Close the pilot linguistic review at revision 2. Record six broad citation-form transcriptions assembled from checked components separately from dictionary-confirmed complete forms. Listening review concerns the actual recording and connected speech.
+- D027: Compare Cadu, Tugão, and Dii as local pilot candidates. Use ASR to pinpoint listening priorities. Keep Tugão and Dii European Portuguese files in private evaluation while comparing dialect and naturalness. Keep the photographer pilot master and its independently verified WebP derivative.
+- D028: Adopt the user-supplied LusoLex Icon Library v1.0.0 as the app identity. Preserve the full versioned library and approved reference. Use the transparent gradient symbol in the app, platform-specific web icons and metadata for PWA installs, and native exports where a native packaging target exists.

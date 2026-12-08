@@ -1,0 +1,44 @@
+{
+  "asset_id": "cdd-br-fotografo-v1",
+  "entry_id": "cdd-br-fotografo",
+  "role": "image",
+  "locale": null,
+  "version": 1,
+  "status": "approved",
+  "path": "pilot-media/illustrations/cdd-br-fotografo-v1.webp",
+  "sha256": "c9297d64aba0fee902cb4a9777c86b59c2991ea3678a996852959731c944116e",
+  "provenance": {
+    "provider": "OpenAI built-in ImageGen",
+    "model_version": null,
+    "provider_request_id": null,
+    "style": "anime-manga-v1",
+    "input_source": "Text brief for the photographer sense based on the project style notes.",
+    "terms": "https://openai.com/policies/eu-terms-of-use/",
+    "prompt": "Create one original square, text-free vocabulary illustration for the Brazilian Portuguese word fotógrafo (photographer). Stylized concept for a personal language-learning flashcard. A fictional adult photographer, standing in a modest Brazilian neighborhood public square, brings a clearly recognizable camera with a viewfinder up to one eye to take a picture. Three-quarter waist-up view. The camera and the hands holding it are the strongest recognizable shapes, large enough to read on a phone. Keep the photographer and camera well inside the frame. Soft, uncluttered greenery and pavement behind them. Cinematic slice-of-life anime and manga, crisp ink lines, controlled cel shading, subtle warm afternoon light, balanced color, and a clean expressive silhouette. Draw one continuous composition that fills the square. No lettering, signage, logos, watermarks, borders, panels, interface elements, celebrity likenesses or movie imagery. Make a native square master suitable for 1024-pixel flashcard art.",
+    "master": {
+      "path": "pilot-media/illustrations/cdd-br-fotografo-v1.png",
+      "sha256": "ca3de76745f65cbd08a7a2febb1328ba26912738eab19294db34f9096589f813",
+      "bytes": 2279380,
+      "width": 1254,
+      "height": 1254
+    },
+    "runtime": {
+      "path": "pilot-media/illustrations/cdd-br-fotografo-v1.webp",
+      "sha256": "c9297d64aba0fee902cb4a9777c86b59c2991ea3678a996852959731c944116e",
+      "bytes": 98642,
+      "width": 768,
+      "height": 768
+    },
+    "pilot_only": true
+  },
+  "review": {
+    "verdict": "approved_for_private_pilot",
+    "reviewer": "Codex",
+    "checks": [
+      "Camera-to-eye gesture identifies a photographer at small sizes.",
+      "Clear subject within composition and clean silhouette.",
+      "No discernible text, logo, watermark, film still or copied visual reference.",
+      "Both independent master and runtime derivative decoded at expected dimensions."
+    ]
+  }
+}

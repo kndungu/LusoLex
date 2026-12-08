@@ -1,0 +1,212 @@
+{
+  "source_id": "sub-6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "input_sha256": "6327a36da8dc5aa3f0fd9d70addbdffae3e51ee0e1114f44d14760e2d3cbbdae",
+  "groups": [
+    {
+      "proposed_lemmas": [
+        "ir"
+      ],
+      "proposed_pos": [
+        "AUX"
+      ],
+      "starting_occurrences": 122,
+      "resolved": 115,
+      "deferred": 7,
+      "by_sense": {
+        "cdd-br-ir-future": 73,
+        "cdd-br-ir-directive": 28,
+        "cdd-br-ir-movement": 13,
+        "cdd-br-ir-leave": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "ir"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 57,
+      "resolved": 54,
+      "deferred": 3,
+      "by_sense": {
+        "cdd-br-ir-movement": 27,
+        "cdd-br-ir-future": 4,
+        "cdd-br-vai-embora": 4,
+        "cdd-br-ir-directive": 16,
+        "cdd-br-ir-leave": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "ser"
+      ],
+      "proposed_pos": [
+        "AUX"
+      ],
+      "starting_occurrences": 111,
+      "resolved": 92,
+      "deferred": 19,
+      "by_sense": {
+        "cdd-br-ser-description": 53,
+        "cdd-br-ser-event": 8,
+        "cdd-br-ser-origin": 1,
+        "cdd-br-ir-movement": 5,
+        "cdd-br-ser-passive": 8,
+        "cdd-br-ser-possessive": 7,
+        "cdd-br-ir-gradual": 1,
+        "cdd-br-ser-reason": 2,
+        "cdd-br-ser-affirmative": 5,
+        "cdd-br-ir-leave": 1,
+        "cdd-br-ser-intended": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "e"
+      ],
+      "proposed_pos": [
+        "CCONJ"
+      ],
+      "starting_occurrences": 102,
+      "resolved": 94,
+      "deferred": 8,
+      "by_sense": {
+        "cdd-br-e-addition": 56,
+        "cdd-br-ser-description": 6,
+        "cdd-br-e-follow-up": 26,
+        "cdd-br-ser-affirmative": 4,
+        "cdd-br-ser-possessive": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "o"
+      ],
+      "proposed_pos": [
+        "DET"
+      ],
+      "starting_occurrences": 99,
+      "resolved": 93,
+      "deferred": 6,
+      "by_sense": {
+        "cdd-br-definite": 81,
+        "cdd-br-o-nominalizer": 12
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "dar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 90,
+      "resolved": 77,
+      "deferred": 13,
+      "by_sense": {
+        "cdd-br-dar-transfer": 33,
+        "cdd-br-dar-abstract": 6,
+        "cdd-br-dar-shoot": 6,
+        "cdd-br-dar-outcome": 3,
+        "cdd-br-dar-break": 3,
+        "cdd-br-dar-result": 3,
+        "cdd-br-dar-attack": 5,
+        "cdd-br-dar-possible": 9,
+        "cdd-br-dar-walk": 3,
+        "cdd-br-dar-work-out": 2,
+        "cdd-br-dar-kiss": 2,
+        "cdd-br-dar-look": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "meu"
+      ],
+      "proposed_pos": [
+        "DET"
+      ],
+      "starting_occurrences": 85,
+      "resolved": 85,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-meu-address": 59,
+        "cdd-br-meu": 18,
+        "cdd-br-meu-predicate": 8
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "ter"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 83,
+      "resolved": 80,
+      "deferred": 3,
+      "by_sense": {
+        "cdd-br-ter-state": 11,
+        "cdd-br-ter-possess": 33,
+        "cdd-br-ter-existential": 33,
+        "cdd-br-ter-obligation": 1,
+        "cdd-br-estar-condition": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "ficar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 77,
+      "resolved": 75,
+      "deferred": 2,
+      "by_sense": {
+        "cdd-br-ficar-become": 22,
+        "cdd-br-ficar-remain": 30,
+        "cdd-br-ficar-located": 1,
+        "cdd-br-ficar-repeated": 9,
+        "cdd-br-ficar-keep": 12,
+        "cdd-br-ficar-missing": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "querer"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 76,
+      "resolved": 76,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-querer": 74,
+        "cdd-br-querer-unintentional": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "estar"
+      ],
+      "proposed_pos": [
+        "AUX"
+      ],
+      "starting_occurrences": 71,
+      "resolved": 66,
+      "deferred": 5,
+      "by_sense": {
+        "cdd-br-estar-condition": 44,
+        "cdd-br-estar-location": 13,
+        "cdd-br-estar-progressive": 4,
+        "cdd-br-estar-tag": 5
+      }
+    }
+  ],
+  "resolved": 907,
+  "deferred": 66,
+  "batches": 37,
+  "applied": true
+}

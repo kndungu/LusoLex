@@ -1,0 +1,10 @@
+$ vitest run
+
+ RUN  v5.1.2 app
+
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  16:50:00
+   Duration  257ms (import 42%, transform 30%, tests 26%, worker 2%)
+

@@ -1,0 +1,260 @@
+{
+  "source_id": "sub-6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "input_sha256": "a77fcc521ce3df6fb4827913bb5232d408f4a66a89918da18d28a4135ff449a7",
+  "groups": [
+    {
+      "proposed_lemmas": [
+        "tomar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 23,
+      "resolved": 21,
+      "deferred": 2,
+      "by_sense": {
+        "cdd-br-tomar-hit": 4,
+        "cdd-br-tomar-care": 3,
+        "cdd-br-tomar-drink": 2,
+        "cdd-br-tomar-seize": 10,
+        "cdd-br-tomar-step": 1,
+        "cdd-br-tomar-bathe": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "assim"
+      ],
+      "proposed_pos": [
+        "ADV"
+      ],
+      "starting_occurrences": 22,
+      "resolved": 20,
+      "deferred": 2,
+      "by_sense": {
+        "cdd-br-assim-manner": 17,
+        "cdd-br-assim-temporal": 1,
+        "cdd-br-assim-comparison": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "como"
+      ],
+      "proposed_pos": [
+        "ADV"
+      ],
+      "starting_occurrences": 22,
+      "resolved": 20,
+      "deferred": 2,
+      "by_sense": {
+        "cdd-br-como-how": 12,
+        "cdd-br-como-state": 7,
+        "cdd-br-como-degree": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "morrer"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 22,
+      "resolved": 22,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-morrer": 20,
+        "cdd-br-morrer-fear": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "muito"
+      ],
+      "proposed_pos": [
+        "ADV"
+      ],
+      "starting_occurrences": 22,
+      "resolved": 22,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-muito-degree": 18,
+        "cdd-br-muito-duration": 2,
+        "cdd-br-muito-quantity": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "porra"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 22,
+      "resolved": 22,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-porra-exclamation": 20,
+        "cdd-br-porra-emphasis": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "ter"
+      ],
+      "proposed_pos": [
+        "AUX"
+      ],
+      "starting_occurrences": 22,
+      "resolved": 21,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-ter-perfect": 16,
+        "cdd-br-ter-possess": 3,
+        "cdd-br-ter-existential": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "zé"
+      ],
+      "proposed_pos": [
+        "PROPN"
+      ],
+      "starting_occurrences": 22,
+      "resolved": 22,
+      "deferred": 0,
+      "by_sense": {
+        "@proper_name": 22
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "amigo"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 21,
+      "resolved": 21,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-amigo-address": 10,
+        "cdd-br-amigo-friend": 11
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "de",
+        "ele"
+      ],
+      "proposed_pos": [
+        "PRON"
+      ],
+      "starting_occurrences": 21,
+      "resolved": 19,
+      "deferred": 2,
+      "by_sense": {
+        "cdd-br-de-affiliation + cdd-br-ela": 5,
+        "cdd-br-de-affiliation + cdd-br-ele": 11,
+        "cdd-br-de-reference + cdd-br-ele": 1,
+        "cdd-br-de-complement + cdd-br-ele": 1,
+        "cdd-br-de-verb-complement + cdd-br-ele": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "em"
+      ],
+      "proposed_pos": [
+        "ADP"
+      ],
+      "starting_occurrences": 21,
+      "resolved": 20,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-em-place": 4,
+        "cdd-br-em-replacement": 3,
+        "cdd-br-em-object": 7,
+        "cdd-br-em-position": 2,
+        "cdd-br-em-exchange": 1,
+        "cdd-br-em-packaging": 2,
+        "cdd-br-em-frequency": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "nada"
+      ],
+      "proposed_pos": [
+        "PRON"
+      ],
+      "starting_occurrences": 21,
+      "resolved": 18,
+      "deferred": 3,
+      "by_sense": {
+        "cdd-br-nada-dismissal": 6,
+        "cdd-br-nada": 10,
+        "cdd-br-nada-no-action": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "sair"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 21,
+      "resolved": 19,
+      "deferred": 2,
+      "by_sense": {
+        "cdd-br-sair-leave": 13,
+        "cdd-br-sair-quit": 2,
+        "cdd-br-sair-outing": 2,
+        "cdd-br-sair-publication": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "vida"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 21,
+      "resolved": 21,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-vida-survival": 4,
+        "cdd-br-vida-experience": 7,
+        "cdd-br-vida-lifestyle": 9,
+        "cdd-br-vida-ever": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "dia"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 20,
+      "resolved": 20,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-dia-calendar": 8,
+        "cdd-br-dia-daylight": 3,
+        "cdd-br-dia-duration": 7,
+        "cdd-br-dia-unspecified": 2
+      }
+    }
+  ],
+  "resolved": 308,
+  "mapped": 286,
+  "proper_names": 22,
+  "deferred": 15,
+  "batches": 13,
+  "applied": true
+}

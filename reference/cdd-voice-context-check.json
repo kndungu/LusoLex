@@ -1,0 +1,6 @@
+[
+  {"id":"pt-autocarro-sentence","locale":"pt-PT","voice":"pt_PT-tugão-medium","role":"contextual test, default","text":"Apanhei o autocarro para o centro antes das oito."},
+  {"id":"pt-autocarro-sentence-reference","locale":"pt-PT","voice":"pt_PT-tugão-medium","role":"contextual test, reference target","text":"Apanhei o autocarro para o centro antes das oito.","phonemes":"ˌaʊtɔkˈaʁʊ","override_target":"autocarro"},
+  {"id":"br-vambora-sentence","locale":"pt-BR","voice":"pt_BR-cadu-medium","role":"contextual test, default","text":"Vam'bora preparar o café antes que os convidados cheguem."},
+  {"id":"br-vambora-sentence-reference","locale":"pt-BR","voice":"pt_BR-cadu-medium","role":"contextual test, reference target","text":"Vam'bora preparar o café antes que os convidados cheguem.","phonemes":"vɐ̃bˈɔɾɐ","override_target":"Vam'bora"}
+]

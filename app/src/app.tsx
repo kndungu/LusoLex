@@ -1,0 +1,519 @@
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { liveQuery } from 'dexie';
+import brandSymbol from '../../reference/lusolex-icon-library-v1.0.0/masters/symbol-gradient.svg?no-inline';
+import {
+  AudioLines, BookOpenText, ChartNoAxesCombined, Check, ChevronDown, CircleHelp, Clapperboard,
+  CloudDownload, DatabaseBackup, FolderInput, Headphones, LayoutGrid, LibraryBig, ListFilter,
+  Search, Settings2, Timer, WifiOff, X,
+} from 'lucide-react';
+import { activatePack, db, endSession, initialize, installPack, readStudy, startSession, updateSettings, type StudySnapshot } from './db';
+import { makeBackup, previewBackup, restoreBackup, settingsSchema, type Backup } from './backup';
+import { AssetImage, AudioButton, localeVoice, useVoices } from './media';
+import { MAX_BUNDLE_BYTES, verifyBundle, type Entry, type Pack } from './pack';
+import { SessionView } from './session';
+import { coverage, dailyPlan, dayKey, skillLabels } from './study';
+
+const pages = [
+  { id: 'today', label: 'Today', icon: LayoutGrid },
+  { id: 'library', label: 'Library', icon: LibraryBig },
+  { id: 'progress', label: 'Progress', icon: ChartNoAxesCombined },
+  { id: 'settings', label: 'Settings', icon: Settings2 },
+] as const;
+type Page = typeof pages[number]['id'] | 'study';
+type Perform = (action: () => Promise<void>) => void;
+const number = new Intl.NumberFormat('en');
+const percent = new Intl.NumberFormat('en', { style: 'percent', maximumFractionDigits: 1 });
+const dateLabel = new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric' });
+const filmId = 'cidade-de-deus-2002';
+
+function currentPage(): Page {
+  const value = location.hash.slice(1);
+  if (value === 'study' || pages.some(({ id }) => id === value)) return value as Page;
+  return 'today';
+}
+
+function timestamp(ms: number) {
+  const seconds = Math.floor(ms / 1000);
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+}
+
+function useOnline() {
+  const [online, setOnline] = useState(navigator.onLine);
+  useEffect(() => {
+    const update = () => setOnline(navigator.onLine);
+    window.addEventListener('online', update);
+    window.addEventListener('offline', update);
+    return () => {
+      window.removeEventListener('online', update);
+      window.removeEventListener('offline', update);
+    };
+  }, []);
+  return online;
+}
+
+function downloadJson(value: unknown, name: string) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(value, null, 2)], { type: 'application/json' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function Blank({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
+  return <section className="panel blank"><div className="section-icon">{icon}</div><h2>{title}</h2><p>{children}</p></section>;
+}
+
+export function App() {
+  const [snapshot, setSnapshot] = useState<StudySnapshot>();
+  const [fatal, setFatal] = useState('');
+  const [page, setPage] = useState<Page>(currentPage);
+  const [collection, setCollection] = useState('practice');
+  const [notice, setNotice] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const running = useRef(false);
+  const [now, setNow] = useState(() => new Date());
+  const voices = useVoices();
+  const online = useOnline();
+
+  useEffect(() => {
+    let disposed = false;
+    let subscription: { unsubscribe: () => void } | undefined;
+    const onError = (problem: unknown) => {
+      if (!disposed) setFatal(problem instanceof Error ? problem.message : String(problem));
+    };
+    void initialize().then(() => {
+      if (disposed) return;
+      subscription = liveQuery(() => readStudy()).subscribe({
+        next: (value) => { if (!disposed) setSnapshot(value); },
+        error: onError,
+      });
+    }).catch(onError);
+    const onHash = () => { setPage(currentPage()); window.scrollTo(0, 0); };
+    const timer = window.setInterval(() => setNow(new Date()), 30_000);
+    window.addEventListener('hashchange', onHash);
+    return () => {
+      disposed = true;
+      subscription?.unsubscribe();
+      window.removeEventListener('hashchange', onHash);
+      clearInterval(timer);
+    };
+  }, []);
+
+  function go(destination: Page) {
+    setPage(destination);
+    location.hash = destination;
+  }
+
+  const perform: Perform = (action) => {
+    if (running.current) return;
+    running.current = true;
+    setError('');
+    setNotice('');
+    setBusy(true);
+    void action().then(() => setNow(new Date())).catch((problem: unknown) => {
+      setError(problem instanceof Error ? problem.message : String(problem));
+    }).finally(() => { running.current = false; setBusy(false); });
+  };
+
+  const pack = snapshot?.packs.find((candidate) => candidate.id === collection) ?? snapshot?.packs[0];
+  const session = snapshot?.session;
+  const sessionPack = snapshot?.releases.find((candidate) => candidate.key === session?.packKey);
+  const hasPracticeAudio = Boolean(pack?.kind === 'practice' && localeVoice(voices, pack.locale));
+  const openFilm = () => {
+    if (snapshot?.packs.some(({ id }) => id === filmId)) {
+      setCollection(filmId);
+      go('library');
+    } else {
+      go('settings');
+      window.setTimeout(() => document.getElementById('packs')?.scrollIntoView(), 50);
+    }
+  };
+
+  function learn(intent: 'learn' | 'review') {
+    if (session) return go('study');
+    if (!pack) return;
+    perform(async () => {
+      if (await startSession(pack.key, intent, hasPracticeAudio)) go('study');
+      else setNotice('There is nothing due in this collection.');
+    });
+  }
+
+  const title = page === 'library' ? 'Library' : page === 'progress' ? 'Progress' : page === 'settings' ? 'Settings' : 'Today';
+  return <div className="app-shell">
+    <a className="skip-link" href="#main-content">Skip to content</a>
+    <aside className="sidebar">
+      <a className="brand" href="#today" aria-label="LusoLex home">
+        <img className="brand-symbol" src={brandSymbol} width={43} height={43} alt="" />
+        <span>LusoLex</span>
+      </a>
+      <nav aria-label="Main navigation">
+        {pages.map(({ id, icon: Icon, label }) => <a href={`#${id}`} key={id}
+          className={page === id || (id === 'today' && page === 'study') ? 'active-link' : undefined}
+          aria-current={page === id ? 'page' : undefined}><Icon size={20} /> <span>{label}</span></a>)}
+      </nav>
+      <div className="sidebar-footer">
+        <span className="status-dot" />
+        <span>{online ? 'Stored on this device' : 'Offline mode'}</span>
+      </div>
+    </aside>
+    <main className="workspace" id="main-content">
+      <header className="topbar">
+        <a className="top-brand" href="#today" aria-label="LusoLex home">
+          <img className="brand-symbol" src={brandSymbol} width={32} height={32} alt="" />
+          <span>LusoLex</span>
+        </a>
+        <div className="top-actions">
+          {!online && <span className="offline-indicator"><WifiOff size={17} /> Offline</span>}
+          {snapshot && pack && <label className="select-shell">
+            <BookOpenText size={18} />
+            <span className="sr-only">Active collection</span>
+            <select value={pack.id} onChange={(event) => {
+              setCollection(event.target.value);
+              if (page === 'study') go('today');
+            }}>
+              {snapshot.packs.map((candidate) => <option value={candidate.id} key={candidate.id}>{candidate.title}</option>)}
+            </select>
+            <ChevronDown size={16} className="select-chevron" />
+          </label>}
+        </div>
+      </header>
+
+      <div className="page">
+        {page !== 'study' && <header className="page-heading">
+          <div><h1>{title}</h1>
+            <p>{page === 'today' ? dateLabel.format(now)
+              : page === 'library' ? 'Browse words, forms, and examples.'
+                : page === 'progress' ? 'See what you’ve learned and what’s due.'
+                  : 'Manage practice, collections, and local backups.'}</p>
+          </div>
+          {page === 'today' && <span className="dialect"><Headphones size={17} /> {pack?.locale ?? 'pt-BR'}</span>}
+        </header>}
+        {fatal && <Blank icon={<CircleHelp size={24} />} title="Local storage is unavailable">{fatal}</Blank>}
+        {!fatal && !snapshot && <p role="status" className="muted">Opening your library…</p>}
+        {error && <div role="alert" className="message error"><span>{error}</span><button aria-label="Dismiss error" onClick={() => setError('')}><X size={17} /></button></div>}
+        {notice && <div role="status" className="message"><Check size={18} /><span>{notice}</span><button aria-label="Dismiss message" onClick={() => setNotice('')}><X size={17} /></button></div>}
+        {snapshot && pack && page === 'today' && <Today pack={pack} snapshot={snapshot} now={now}
+          busy={busy} audio={hasPracticeAudio} onLearn={learn} onFilm={openFilm} onLibrary={() => go('library')} />}
+        {snapshot && pack && page === 'library' && <Library key={pack.key} pack={pack} snapshot={snapshot} voices={voices} />}
+        {snapshot && pack && page === 'progress' && <Progress pack={pack} snapshot={snapshot} now={now} />}
+        {snapshot && pack && page === 'settings' && <Preferences key={JSON.stringify(snapshot.config)}
+          snapshot={snapshot} busy={busy} perform={perform} notify={setNotice} select={(id) => setCollection(id)} />}
+        {snapshot && page === 'study' && session && sessionPack && <SessionView key={`${session.sessionId}:${session.cursor}`}
+          session={session} pack={sessionPack} voices={voices} busy={busy} perform={perform}
+          onBack={() => go('today')} onFinish={() => { go('today'); setNotice('Session complete. Your progress is saved.'); }} />}
+        {snapshot && page === 'study' && !session && !busy && <Blank icon={<BookOpenText size={24} />} title="No session in progress">
+          <a href="#today">Go to today’s practice</a>
+        </Blank>}
+      </div>
+    </main>
+  </div>;
+}
+
+function Today({ pack, snapshot, now, busy, audio, onLearn, onFilm, onLibrary }: {
+  pack: Pack; snapshot: StudySnapshot; now: Date; busy: boolean; audio: boolean;
+  onLearn: (intent: 'learn' | 'review') => void; onFilm: () => void; onLibrary: () => void;
+}) {
+  const plan = dailyPlan(pack, snapshot.introductions, snapshot.progress, snapshot.config, now, audio);
+  const session = snapshot.session;
+  const film = snapshot.packs.find(({ id }) => id === filmId);
+  const next = plan.next[0];
+  const due = plan.due.length;
+  const ready = Boolean(due || plan.next.length || session);
+  const action = session ? 'Resume session' : due ? 'Start review' : 'Start learning';
+  const heading = session ? 'Pick up where you left off.' : due ? 'Time for a review.' : ready ? 'Learn new words.' : 'You’re caught up.';
+  return <>
+    <section className="hero" aria-labelledby="daily-practice">
+      <div className="hero-copy">
+        <div className="hero-kicker"><span /> Daily practice</div>
+        <h2 id="daily-practice">{heading}</h2>
+        <p>{session ? 'Your previous session is saved on this device.'
+          : due ? `${number.format(due)} ${due === 1 ? 'review is' : 'reviews are'} due in this collection.`
+            : ready ? `${number.format(plan.next.length)} ${plan.next.length === 1 ? 'word is' : 'words are'} available in ${pack.title}.`
+              : 'Browse your library or adjust your daily goal in Settings.'}</p>
+        <button type="button" className="button hero-button" disabled={busy}
+          onClick={ready ? () => onLearn(due ? 'review' : 'learn') : onLibrary}>
+          <BookOpenText size={20} /> {ready ? action : 'Open library'}
+        </button>
+      </div>
+      {next && !session && !due && <div className="hero-word">
+        <div className="hero-word-icon"><AudioLines size={22} /></div>
+        <span>Next word</span>
+        <strong lang={next.locale}>{next.lemma}</strong>
+        <small>{next.gloss}</small>
+      </div>}
+      <div className="hero-lines" aria-hidden="true"><i /><i /><i /></div>
+    </section>
+    <div className="metrics" aria-label="Today's totals">
+      <Metric icon={<Timer size={20} />} label="Due reviews" value={number.format(due)} detail="In this collection" />
+      <Metric icon={<BookOpenText size={20} />} label="New words today"
+        value={`${plan.learnedToday} / ${snapshot.config.dailyNew}`} detail="Across collections" />
+      <Metric icon={<LibraryBig size={20} />} label="Collection size"
+        value={number.format(pack.entries.length)} detail={pack.kind === 'practice' ? 'Original practice words' : pack.kind === 'pilot' ? 'Pilot entries' : pack.kind === 'draft' ? 'Draft film entries' : 'Study entries'} />
+    </div>
+    <section className="collections" aria-labelledby="collection-title">
+      <div className="section-heading"><h2 id="collection-title">Collections</h2><button className="button subtle compact" onClick={onLibrary}>Browse library</button></div>
+      <div className="collection-grid">
+        <article className="panel collection-card">
+          <div className="section-icon"><BookOpenText size={22} /></div>
+          <div><h3>{pack.title}</h3>
+            <p>{pack.kind === 'practice' ? 'Original sample lessons in Brazilian Portuguese.' : pack.kind === 'draft' ? 'Film vocabulary draft. Text practice available.' : pack.edition}</p></div>
+          <button type="button" className="button secondary compact" onClick={onLibrary}>Browse words</button>
+        </article>
+        {pack.id !== filmId && <article className="panel collection-card">
+          <div className="section-icon film-icon"><Clapperboard size={22} /></div>
+          <div><h3>Cidade de Deus</h3>
+            <p>{film?.kind === 'draft' ? 'Text practice available. Pronunciation and media pending.' : film ? film.edition : 'Awaiting the film vocabulary pack.'}</p></div>
+          <button type="button" className="button secondary compact" onClick={onFilm}>{film ? 'Browse words' : 'Import a pack'}</button>
+        </article>}
+      </div>
+    </section>
+  </>;
+}
+
+function Metric({ icon, label, value, detail }: { icon: ReactNode; label: string; value: string; detail: string }) {
+  return <section className="panel metric">
+    <div className="metric-label"><span>{icon}</span>{label}</div><div className="metric-value">{value}</div><span className="muted small">{detail}</span>
+  </section>;
+}
+
+function Library({ pack, snapshot, voices }: { pack: Pack; snapshot: StudySnapshot; voices: SpeechSynthesisVoice[] }) {
+  const [search, setSearch] = useState('');
+  const [sort, setSort] = useState('frequency');
+  const [register, setRegister] = useState('');
+  const [active, setActive] = useState<Entry>();
+  const fold = (text: string) => text.toLocaleLowerCase('pt').normalize('NFD').replace(/\p{M}/gu, '');
+  const phrase = fold(search.trim());
+  const registers = [...new Set(pack.entries.map((entry) => entry.register))].sort();
+  const filtered = pack.entries.filter((entry) => (!register || entry.register === register)
+    && (!phrase || [entry.lemma, entry.gloss, entry.comparison?.lemma ?? '', ...entry.forms].some((text) => fold(text).includes(phrase))));
+  filtered.sort((a, b) => {
+    if (sort === 'chronological') return (a.first_ms ?? Infinity) - (b.first_ms ?? Infinity) || a.id.localeCompare(b.id);
+    if (sort === 'alphabetical') return a.lemma.localeCompare(b.lemma, 'pt') || a.id.localeCompare(b.id);
+    return pack.kind === 'practice' ? 0 : (b.frequency ?? 0) - (a.frequency ?? 0) || a.id.localeCompare(b.id);
+  });
+  const [limit, setLimit] = useState(60);
+
+  return <>
+    {pack.kind === 'draft' && <div className="message"><BookOpenText size={18} />
+      <span>Draft film vocabulary. Counts reflect reviewed occurrences. Pronunciation and media are pending.</span>
+    </div>}
+    <div className="library-toolbar">
+      <label className="search-field"><Search size={20} /><span className="sr-only">Search words</span>
+        <input placeholder="Search words or meanings" value={search} onChange={(event) => { setSearch(event.target.value); setLimit(60); }} /></label>
+      <label className="select-shell"><ListFilter size={17} /><span className="sr-only">Sort order</span>
+        <select value={sort} onChange={(event) => setSort(event.target.value)}>
+          <option value="frequency">{pack.kind === 'practice' ? 'Collection order' : pack.kind === 'draft' ? 'Reviewed frequency' : 'Frequency'}</option>
+          {pack.kind !== 'practice' && <option value="chronological">{pack.kind === 'draft' ? 'First reviewed appearance' : 'First appearance'}</option>}
+          <option value="alphabetical">Alphabetical</option>
+        </select><ChevronDown size={16} className="select-chevron" /></label>
+      {registers.length > 1 && <label className="select-shell"><span className="sr-only">Register</span>
+        <select value={register} onChange={(event) => { setRegister(event.target.value); setLimit(60); }}>
+          <option value="">All registers</option>
+          {registers.map((value) => <option key={value}>{value}</option>)}
+        </select><ChevronDown size={16} className="select-chevron" /></label>}
+    </div>
+    <div className="library-caption"><strong>{pack.title}</strong><span>{number.format(filtered.length)} {filtered.length === 1 ? 'word' : 'words'}</span></div>
+    <div className={active ? 'library-grid with-detail' : 'library-grid'}>
+      <div className="panel word-list">
+        {filtered.slice(0, limit).map((entry) => <button key={entry.id} className={active?.id === entry.id ? 'word-row active-word' : 'word-row'}
+          type="button" onClick={() => setActive(entry)} aria-pressed={active?.id === entry.id}>
+          <span><strong lang={entry.locale}>{entry.lemma}</strong><small>{entry.gloss}</small></span>
+          <span className="word-pos">{entry.pos}</span>
+          {typeof entry.frequency === 'number' && <span className="muted small">{entry.frequency}×</span>}
+        </button>)}
+        {!filtered.length && <p className="list-empty">No words match your filters.</p>}
+        {filtered.length > limit && <button className="button secondary compact show-more" onClick={() => setLimit(limit + 60)}>Show more words</button>}
+      </div>
+      {active && <WordDetail key={active.id} entry={active} demo={pack.kind === 'practice'} voices={voices}
+        hideTiming={snapshot.config.spoilers || pack.kind === 'draft'} onClose={() => setActive(undefined)} />}
+    </div>
+  </>;
+}
+
+function WordDetail({ entry, demo, voices, hideTiming, onClose }: {
+  entry: Entry; demo: boolean; voices: SpeechSynthesisVoice[]; hideTiming: boolean; onClose: () => void;
+}) {
+  const [comparison, setComparison] = useState(false);
+  const selected = comparison ? entry.comparison : undefined;
+  const locale = selected ? 'pt-PT' : entry.locale;
+  const pronunciation = selected ? selected.pronunciation : entry.pronunciation;
+  const example = selected?.example ?? entry.example;
+  const voice = demo ? localeVoice(voices, locale) : undefined;
+  return <article className="panel word-detail">
+    <button className="icon-button word-close" onClick={onClose} aria-label="Close word details"><X size={19} /></button>
+    <div className="word-detail-tags"><span>{locale}</span><span>{entry.register}</span></div>
+    <h2 lang={locale}>{selected?.lemma ?? entry.lemma}</h2><p>{entry.gloss}</p>
+    {pronunciation && <p className="ipa">{pronunciation.ipa}</p>}
+    {entry.media.image && <AssetImage id={entry.media.image} label={entry.gloss} />}
+    {entry.comparison && <button type="button" className="button secondary compact" aria-pressed={comparison}
+      onClick={() => setComparison(!comparison)}>{comparison ? 'Brazilian Portuguese' : 'European Portuguese'}</button>}
+    {entry.usage_note && <p className="muted">{entry.usage_note}</p>}
+    {selected?.note && <p className="muted">{selected.note}</p>}
+    <div className="example-box"><p lang={locale}>{example.sentence}</p><span>{example.translation}</span></div>
+    <div className="word-audio" key={locale}>
+      <AudioButton id={selected ? selected.word_audio : entry.media.word_audio}
+        text={selected?.lemma ?? entry.lemma} label="Word" voice={voice} />
+      <AudioButton id={selected ? selected.example_audio : entry.media.example_audio}
+        text={example.sentence} label="Example" voice={voice} />
+    </div>
+    {entry.forms.length > 1 && <p className="forms"><b>Observed forms</b><span lang={entry.locale}>{entry.forms.join(', ')}</span></p>}
+    {!hideTiming && typeof entry.first_ms === 'number' && <p className="muted">First appearance at {timestamp(entry.first_ms)}</p>}
+  </article>;
+}
+
+function Progress({ pack, snapshot, now }: { pack: Pack; snapshot: StudySnapshot; now: Date }) {
+  const result = coverage(pack, snapshot.progress, now);
+  const ids = new Set(pack.entries.map((entry) => entry.id));
+  const learned = snapshot.introductions.filter((intro) => ids.has(intro.entryId)).length;
+  const zone = snapshot.config.timezone;
+  const today = dayKey(now, zone);
+  const reviews = snapshot.reviews.filter((review) => ids.has(review.entryId));
+  const todayReviews = reviews.filter((review) => dayKey(new Date(review.at), zone) === today).length;
+  const skills = [...new Set(reviews.map(({ skill }) => skill))];
+  return <>
+    <div className="metrics">
+      <Metric icon={<BookOpenText size={20} />} label="Words introduced" value={number.format(learned)} detail={pack.title} />
+      <Metric icon={<Timer size={20} />} label="Answers today" value={number.format(todayReviews)} detail="All practice modes" />
+      <Metric icon={<ChartNoAxesCombined size={20} />} label="Lexical coverage" value={result.fraction === null ? '—' : percent.format(result.fraction)}
+        detail={result.fraction === null ? 'Requires film occurrence data' : `${result.familiar} of ${result.total} eligible tokens`} />
+    </div>
+    <div className="progress-grid">
+      <section className="panel section-panel"><h2>Accuracy by skill</h2>
+        {skills.length ? skills.map((skill) => {
+          const answers = reviews.filter((review) => review.skill === skill);
+          const accuracy = answers.filter(({ result }) => result === 'correct').length / answers.length;
+          return <div className="stat-line" key={skill}>
+            <div><span>{skillLabels[skill]}</span><b>{percent.format(accuracy)}</b></div>
+            <progress value={accuracy} max={1} aria-label={`Accuracy for ${skillLabels[skill]}`} />
+            <small>{answers.length} {answers.length === 1 ? 'answer' : 'answers'}</small>
+          </div>;
+        }) : <p className="muted">Complete a practice session to see your results here.</p>}
+      </section>
+      <section className="panel section-panel"><h2>Film coverage</h2>
+        {!result.total ? <p className="muted">Coverage will appear when you install a pack with verified film occurrences.</p> : <>
+          <p className="muted">A word counts toward coverage after a successful delayed meaning review and an estimated recall of at least 90%.</p>
+          {!snapshot.config.spoilers && [...result.segments].sort(([a], [b]) => a - b).map(([time, segment]) => <div className="stat-line" key={time}>
+            <div><span>{timestamp(time)}–{timestamp(time + 300_000)}</span><b>{percent.format(segment.mastered / segment.total)}</b></div>
+            <progress value={segment.mastered} max={segment.total} aria-label={`Coverage at ${timestamp(time)}`} />
+          </div>)}
+        </>}
+      </section>
+    </div>
+  </>;
+}
+
+function Preferences({ snapshot, busy, perform, notify, select }: {
+  snapshot: StudySnapshot; busy: boolean; perform: Perform; notify: (message: string) => void; select: (id: string) => void;
+}) {
+  const [form, setForm] = useState(snapshot.config);
+  const [preview, setPreview] = useState<Backup>();
+  const [restoreSettings, setRestoreSettings] = useState(false);
+  const [confirmEnd, setConfirmEnd] = useState(false);
+  const importRef = useRef<HTMLInputElement>(null);
+  const backupRef = useRef<HTMLInputElement>(null);
+
+  function save(event: FormEvent) {
+    event.preventDefault();
+    perform(async () => { await updateSettings(settingsSchema.parse(form)); notify('Practice preferences saved.'); });
+  }
+
+  function onImport(file?: File) {
+    if (!file) return;
+    perform(async () => {
+      if (file.size > MAX_BUNDLE_BYTES) throw new Error('Pack exceeds the supported size');
+      const staged = await verifyBundle(JSON.parse(await file.text()));
+      const installed = await installPack(staged.pack, staged.assets);
+      select(staged.pack.id);
+      notify(installed ? `${staged.pack.title} is available offline.` : 'This pack version is already installed.');
+    });
+  }
+
+  function onPreview(file?: File) {
+    if (!file) return;
+    setPreview(undefined);
+    perform(async () => {
+      if (file.size > 64 * 1024 * 1024) throw new Error('Backup exceeds the supported size');
+      setPreview(previewBackup(JSON.parse(await file.text())));
+    });
+  }
+
+  return <div className="settings-grid">
+    <section className="panel section-panel">
+      <div className="section-icon"><Settings2 size={22} /></div><h2>Practice preferences</h2>
+      <form className="preferences-form" onSubmit={save}>
+        <label className="input-label">New words per day
+          <input required type="number" min={0} max={60} value={form.dailyNew}
+            onChange={(event) => setForm({ ...form, dailyNew: event.currentTarget.valueAsNumber })} />
+        </label>
+        <label className="input-label">Target retention
+          <input required type="number" min={70} max={99} step={1} value={Math.round(form.retention * 100)}
+            onChange={(event) => setForm({ ...form, retention: event.currentTarget.valueAsNumber / 100 })} />
+        </label>
+        <label className="input-label">Time zone
+          <input required value={form.timezone} onChange={(event) => setForm({ ...form, timezone: event.target.value })} />
+        </label>
+        <label className="checkbox"><input type="checkbox" checked={form.spoilers}
+          onChange={(event) => setForm({ ...form, spoilers: event.target.checked })} /> Hide film timestamps and segment coverage</label>
+        <button type="submit" className="button primary" disabled={busy}>Save preferences</button>
+      </form>
+    </section>
+    <section className="panel section-panel" id="packs">
+      <div className="section-icon"><CloudDownload size={22} /></div><h2>Collection packs</h2>
+      <p className="muted">Import a LusoLex pack to make its vocabulary and media available offline.</p>
+      <input type="file" accept=".json,application/json" ref={importRef} className="sr-only" tabIndex={-1}
+        aria-label="Select a collection pack" onChange={(event) => { onImport(event.currentTarget.files?.[0]); event.currentTarget.value = ''; }} />
+      <button className="button secondary" onClick={() => importRef.current?.click()} disabled={busy}><FolderInput size={19} /> Import pack</button>
+      <div className="installed-packs">
+        {snapshot.releases.map((release) => {
+          const active = snapshot.packs.some((pack) => pack.key === release.key);
+          return <div className="release-row" key={release.key}>
+            <div><strong>{release.title}</strong><small>{release.kind === 'practice' ? 'Practice collection' : `${release.kind === 'pilot' ? 'Pilot' : release.kind === 'draft' ? 'Text-only draft' : 'Complete pack'} · v${release.version}`}</small></div>
+            {active ? <span className="installed-status"><Check size={16} /> Active</span>
+              : <button className="button secondary compact" disabled={busy} onClick={() => perform(async () => {
+                await activatePack(release.key); select(release.id); notify(`Activated version ${release.version}.`);
+              })}>Use release</button>}
+          </div>;
+        })}
+      </div>
+    </section>
+    <section className="panel section-panel">
+      <div className="section-icon"><DatabaseBackup size={22} /></div><h2>Backup and restore</h2>
+      <p className="muted">Save your review history and preferences. Keep collection packs separately for reinstalling media.</p>
+      <div className="button-group">
+        <button className="button secondary" disabled={busy} onClick={() => perform(async () => {
+          downloadJson(await makeBackup(), `lusolex-backup-${new Date().toISOString().slice(0, 10)}.json`);
+        })}>Export backup</button>
+        <button className="button secondary" disabled={busy} onClick={() => backupRef.current?.click()}>Preview restore</button>
+      </div>
+      <input type="file" accept=".json,application/json" ref={backupRef} className="sr-only" tabIndex={-1}
+        aria-label="Select a backup" onChange={(event) => { onPreview(event.currentTarget.files?.[0]); event.currentTarget.value = ''; }} />
+      {preview && <div className="restore-preview">
+        <h3>Backup contents</h3><p>{preview.reviews.length} reviews · {preview.introductions.length} introduced words</p>
+        {preview.releases.some((key) => !snapshot.releases.some((pack) => pack.key === key))
+          && <p className="muted">Some collections need to be reinstalled to use the restored progress.</p>}
+        <label className="checkbox"><input type="checkbox" checked={restoreSettings}
+          onChange={(event) => setRestoreSettings(event.target.checked)} /> Restore practice preferences too</label>
+        <div className="button-group">
+          <button className="button primary compact" disabled={busy} onClick={() => perform(async () => {
+            const count = await restoreBackup(preview, restoreSettings); setPreview(undefined);
+            notify(count ? `Restored ${count} review ${count === 1 ? 'event' : 'events'}.` : 'Backup merged. No additional review events.');
+          })}>Merge backup</button>
+          <button className="button subtle compact" onClick={() => setPreview(undefined)}>Cancel</button>
+        </div>
+      </div>}
+      {snapshot.session && <div className="restore-preview">
+        {confirmEnd ? <>
+          <p>End the current session? Saved answers will remain in your history.</p>
+          <div className="button-group">
+            <button type="button" className="button secondary compact" disabled={busy} onClick={() => perform(async () => {
+              await endSession(snapshot.session!.sessionId); setConfirmEnd(false); notify('Session ended.');
+            })}>End session</button>
+            <button type="button" className="button subtle compact" onClick={() => setConfirmEnd(false)}>Cancel</button>
+          </div>
+        </> : <button className="button subtle compact" onClick={() => setConfirmEnd(true)}>End current session</button>}
+      </div>}
+    </section>
+  </div>;
+}

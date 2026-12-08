@@ -1,0 +1,1081 @@
+{
+  "revision": 2,
+  "source_sha256": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "draft_spec_sha256": "6733fbbb0cf0fb487b79b9332fd89a73d665f8f91f0e3e7567d060f40ceaec65",
+  "entry_ids": [
+    "cdd-br-boca-dealing",
+    "cdd-br-boca-mouth",
+    "cdd-br-mane",
+    "cdd-br-ir-movement",
+    "cdd-br-valeu",
+    "cdd-br-falar",
+    "cdd-br-voltar",
+    "cdd-expr-a-gente",
+    "cdd-expr-por-causa-de",
+    "cdd-expr-ter-que",
+    "cdd-expr-e-ai",
+    "cdd-expr-de-olho",
+    "cdd-expr-ir-embora",
+    "cdd-expr-vambora",
+    "cdd-expr-dar-um-jeito"
+  ],
+  "status": "linguistic_pilot_review_complete",
+  "entries": [
+    {
+      "id": "cdd-br-boca-dealing",
+      "revision": 2,
+      "target": "boca",
+      "english": "street-level drug-selling spot",
+      "pos": "noun",
+      "register": "Slang; receptive priority",
+      "dialect": "pt-BR",
+      "grammar": "Feminine count noun used in Brazilian informal speech as a shortened form of boca de fumo.",
+      "observed_forms": [
+        "boca",
+        "bocas"
+      ],
+      "source_evidence": {
+        "occurrence_count": 44,
+        "first_ms": 2064220,
+        "references_sha256": "563c5f6cdf35ddc5f812678bcf2d6276744d4131f2356f1ecbadbc509bbfc2ee"
+      },
+      "definition_source": "https://dicionario.priberam.org/boca",
+      "example_pt_br": {
+        "text": "Na reportagem, moradores disseram que a antiga boca fechou no mês passado.",
+        "translation": "In the report, residents said the old drug-selling spot closed last month.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": "This slang sense is distinct from the ordinary anatomical use of boca.",
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": "Recognition only. In this context boca refers to an illicit drug-selling location.",
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/ˈbo.kɐ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "boca",
+          "source": "https://en.wiktionary.org/wiki/boca#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": null,
+          "status": "not_applicable",
+          "convention": null,
+          "region": null,
+          "source": null,
+          "reviewer_note": "This Brazilian recognition-only use has no PT-PT production target in the pilot."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-boca-mouth",
+      "revision": 2,
+      "target": "boca",
+      "english": "mouth",
+      "pos": "noun",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Feminine count noun for the anatomical mouth. The plural is bocas.",
+      "observed_forms": [
+        "boca"
+      ],
+      "source_evidence": {
+        "occurrence_count": 11,
+        "first_ms": 695420,
+        "references_sha256": "cc404054020f5a2df72288a0209b31521f7acf50b649959e5390e0f4ac560502"
+      },
+      "definition_source": "https://dicionario.priberam.org/boca",
+      "example_pt_br": {
+        "text": "O dentista pediu que eu abrisse a boca mais devagar.",
+        "translation": "The dentist asked me to open my mouth more slowly.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/ˈbo.kɐ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "boca",
+          "source": "https://en.wiktionary.org/wiki/boca#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/ˈbo.kɐ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "boca",
+          "source": "https://en.wiktionary.org/wiki/boca#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-mane",
+      "revision": 2,
+      "target": "mané",
+      "english": "fool; an informal put-down or teasing form of address",
+      "pos": "noun",
+      "register": "Slang; can be insulting",
+      "dialect": "pt-BR",
+      "grammar": "Informal Brazilian noun or direct form of address. Tone can make it teasing or insulting.",
+      "observed_forms": [
+        "mané"
+      ],
+      "source_evidence": {
+        "occurrence_count": 25,
+        "first_ms": 269860,
+        "references_sha256": "54549e579697480d30563d03993527accb22badae111aa186682e9f508e5cd0b"
+      },
+      "definition_source": "https://dicionario.priberam.org/man%C3%A9",
+      "example_pt_br": {
+        "text": "Ele chamou o amigo de mané e logo pediu desculpa.",
+        "translation": "He called his friend a fool and quickly apologized.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": "Use for recognition. The force can change with tone and relationship.",
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": "Recognition only in insulting contexts. Tone can range from teasing to contemptuous.",
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/maˈnɛ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "mané",
+          "source": "https://en.wiktionary.org/wiki/man%C3%A9#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": null,
+          "status": "not_applicable",
+          "convention": null,
+          "region": null,
+          "source": null,
+          "reviewer_note": "This Brazilian recognition-only use has no PT-PT production target in the pilot."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-ir-movement",
+      "revision": 2,
+      "target": "ir",
+      "english": "to go",
+      "pos": "verb",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Irregular verb of motion. A and para commonly introduce a destination. A pé specifies travel on foot.",
+      "observed_forms": [
+        "foi",
+        "forem",
+        "fui",
+        "ia",
+        "iam",
+        "indo",
+        "ir",
+        "vai",
+        "vamos",
+        "vou"
+      ],
+      "source_evidence": {
+        "occurrence_count": 49,
+        "first_ms": 314620,
+        "references_sha256": "c8efff20bc4d42b9cff3e426db7f28a54209fa7e861251b636bc738b62f11250"
+      },
+      "definition_source": "https://dicionario.priberam.org/ir",
+      "example_pt_br": {
+        "text": "Se o ônibus atrasar, prefiro ir a pé até o mercado.",
+        "translation": "If the bus is late, I would rather walk to the market.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": "European Portuguese commonly uses vou a pé; autocarro is the usual equivalent of ônibus.",
+      "pt_pt_equivalent": {
+        "target": "ir",
+        "relation": "contextual European Portuguese equivalent"
+      },
+      "pt_pt_example": {
+        "target": "ir",
+        "text": "Se perder o autocarro, prefiro ir a pé até à biblioteca.",
+        "translation": "If I miss the bus, I'd rather walk to the library."
+      },
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/ˈi(ʁ)/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "ir",
+          "source": "https://en.wiktionary.org/wiki/ir#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified.",
+          "regional_variant": {
+            "region": "Rio de Janeiro",
+            "ipa": "/ˈi(ʁ)/"
+          }
+        },
+        "pt-PT": {
+          "ipa": "/ˈiɾ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "ir",
+          "source": "https://en.wiktionary.org/wiki/ir#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [
+        {
+          "form": "vai",
+          "ipa": "/ˈvaj/",
+          "grammar": "third-person singular present",
+          "example": "A técnica vai ao laboratório de bicicleta.",
+          "translation": "The technician goes to the lab by bike.",
+          "locale": "pt-BR",
+          "source": "https://en.wiktionary.org/wiki/vai#Portuguese",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region"
+        },
+        {
+          "form": "vou",
+          "ipa": "/ˈvo(w)/",
+          "grammar": "first-person singular present",
+          "example": "Vou ao centro buscar os meus óculos.",
+          "translation": "I'm going downtown to pick up my glasses.",
+          "locale": "pt-BR",
+          "source": "https://en.wiktionary.org/wiki/vou#Portuguese",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region"
+        },
+        {
+          "form": "vamos",
+          "ipa": "/ˈvɐ̃.mus/",
+          "grammar": "first-person plural present",
+          "example": "Aos domingos, vamos à feira de artesanato.",
+          "translation": "On Sundays we go to the craft fair.",
+          "locale": "pt-BR",
+          "source": "https://en.wiktionary.org/wiki/vamos#Portuguese",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region"
+        },
+        {
+          "form": "ia",
+          "ipa": "/ˈi.ɐ/",
+          "grammar": "first- or third-person singular imperfect",
+          "example": "Antes da mudança, eu ia à piscina a pé.",
+          "translation": "Before I moved, I used to walk to the pool.",
+          "locale": "pt-BR",
+          "source": "https://en.wiktionary.org/wiki/ia#Portuguese",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region"
+        },
+        {
+          "form": "indo",
+          "ipa": "/ˈĩ.du/",
+          "grammar": "gerund",
+          "example": "Estou indo ao mercado comprar limões.",
+          "translation": "I'm going to the market to buy lemons.",
+          "locale": "pt-BR",
+          "source": "https://en.wiktionary.org/wiki/indo#Portuguese",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region"
+        },
+        {
+          "form": "foi",
+          "ipa": "/ˈfoj/",
+          "grammar": "third-person singular preterite",
+          "example": "A pesquisadora foi ao arquivo de ônibus.",
+          "translation": "The researcher went to the archive by bus.",
+          "locale": "pt-BR",
+          "source": "https://en.wiktionary.org/wiki/foi#Portuguese",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region"
+        },
+        {
+          "form": "fui",
+          "ipa": "/ˈfuj/",
+          "grammar": "first-person singular preterite",
+          "example": "Fui ao correio devolver o pacote.",
+          "translation": "I went to the post office to return the package.",
+          "locale": "pt-BR",
+          "source": "https://en.wiktionary.org/wiki/fui#Portuguese",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region"
+        }
+      ],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-valeu",
+      "revision": 2,
+      "target": "Valeu",
+      "english": "thanks; okay",
+      "pos": "interjection",
+      "register": "Informal Brazilian Portuguese",
+      "dialect": "pt-BR",
+      "grammar": "Conversational interjection of thanks or acknowledgment, from the third-person singular preterite of valer.",
+      "observed_forms": [
+        "valeu"
+      ],
+      "source_evidence": {
+        "occurrence_count": 2,
+        "first_ms": 2677140,
+        "references_sha256": "d641ac422f77f222205295388cbfbb8dc780652cc51176dfc69a592c0e827b90"
+      },
+      "definition_source": "https://www.dicio.com.br/valeu/",
+      "example_pt_br": {
+        "text": "Valeu por trazer meu caderno de volta, Júlia.",
+        "translation": "Thanks for bringing my notebook back, Júlia.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": "Obrigado or obrigada fits the thanks sense in European Portuguese.",
+      "pt_pt_equivalent": {
+        "target": "obrigada",
+        "relation": "contextual European Portuguese equivalent"
+      },
+      "pt_pt_example": {
+        "target": "obrigada",
+        "text": "Obrigada por teres deixado o caderno na portaria.",
+        "translation": "Thanks for leaving the notebook at reception."
+      },
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/vaˈlew/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "valeu",
+          "source": "https://en.wiktionary.org/wiki/valeu#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/ɔ.bɾiˈɡa.dɐ/",
+          "variants": [],
+          "form": "obrigada",
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "source": "https://en.wiktionary.org/wiki/obrigada#Portuguese",
+          "reviewer_note": "IPA applies to the PT-PT comparison form. Recording was not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-falar",
+      "revision": 2,
+      "target": "falar",
+      "english": "to talk; to speak",
+      "pos": "verb",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Regular verb. Use falar com for a conversation partner and falar sobre or falar de for a topic.",
+      "observed_forms": [
+        "fala",
+        "falando",
+        "falar",
+        "falei"
+      ],
+      "source_evidence": {
+        "occurrence_count": 20,
+        "first_ms": 583420,
+        "references_sha256": "f92a2bf3cfb2db8335e2fd17aa829973b58b05c0ee475ef0c6b0548d285ef28a"
+      },
+      "definition_source": "https://dicionario.priberam.org/falar",
+      "example_pt_br": {
+        "text": "Preciso falar com a diretora antes da reunião.",
+        "translation": "I need to speak with the principal before the meeting.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/faˈla(ʁ)/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "falar",
+          "source": "https://en.wiktionary.org/wiki/falar#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified.",
+          "regional_variant": {
+            "region": "Rio de Janeiro",
+            "ipa": "/faˈla(ʁ)/"
+          }
+        },
+        "pt-PT": {
+          "ipa": "/fɐˈlaɾ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "falar",
+          "source": "https://en.wiktionary.org/wiki/falar#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-voltar",
+      "revision": 2,
+      "target": "voltar",
+      "english": "to come back; to return",
+      "pos": "verb",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Regular verb meaning return. A or para can introduce the destination. Voltar a plus infinitive commonly means to do something again.",
+      "observed_forms": [
+        "volta"
+      ],
+      "source_evidence": {
+        "occurrence_count": 2,
+        "first_ms": 3001060,
+        "references_sha256": "912bbbf9be76e546130cce7534d9a2a8bf6056046a8eef28f9b067f7587100a1"
+      },
+      "definition_source": "https://dicionario.priberam.org/voltar",
+      "example_pt_br": {
+        "text": "Posso voltar depois do almoço para pegar a encomenda.",
+        "translation": "I can come back after lunch to pick up the delivery.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/vowˈta(ʁ)/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "voltar",
+          "source": "https://en.wiktionary.org/wiki/voltar#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified.",
+          "regional_variant": {
+            "region": "Rio de Janeiro",
+            "ipa": "/vowˈta(ʁ)/"
+          }
+        },
+        "pt-PT": {
+          "ipa": "/volˈtaɾ/",
+          "variants": [
+            "/vɔlˈtaɾ/"
+          ],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "voltar",
+          "source": "https://en.wiktionary.org/wiki/voltar#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-expr-a-gente",
+      "revision": 2,
+      "target": "A gente",
+      "english": "we",
+      "pos": "expression",
+      "register": "Conversational",
+      "dialect": "pt-BR",
+      "grammar": "Conversational first-person plural meaning with standard third-person singular agreement.",
+      "observed_forms": [
+        "a gente"
+      ],
+      "source_evidence": {
+        "occurrence_count": 44,
+        "first_ms": 359540,
+        "references_sha256": "f78cd0827bc9978fcb5b7937f2172acf7a8d1f4a90008d1149c36c3d93f0eb24"
+      },
+      "definition_source": "https://ciberduvidas-ql.iscte-iul.pt/artigos/rubricas/idioma/concordancia-com-a-gente/5416",
+      "example_pt_br": {
+        "text": "A gente decidiu consertar a bicicleta em vez de comprar outra.",
+        "translation": "We decided to fix the bike instead of buying another one.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": "Nós or an implicit first-person plural subject suits many European Portuguese contexts.",
+      "pt_pt_equivalent": {
+        "target": "nós",
+        "relation": "contextual European Portuguese equivalent"
+      },
+      "pt_pt_example": {
+        "target": "nós",
+        "text": "Nós tratamos da bicicleta depois do almoço.",
+        "translation": "We'll take care of the bicycle after lunch."
+      },
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/a ˈʒẽ.t͡ʃi/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "a gente",
+          "source": "https://en.wiktionary.org/wiki/a_gente#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/ˈnɔʃ/",
+          "variants": [],
+          "form": "nós",
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "source": "https://en.wiktionary.org/wiki/n%C3%B3s#Portuguese",
+          "reviewer_note": "IPA applies to the PT-PT comparison form. Recording was not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-expr-por-causa-de",
+      "revision": 2,
+      "target": "por causa de",
+      "english": "because of",
+      "pos": "expression",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Prepositional expression introducing a cause or reason. De can contract with an article or demonstrative.",
+      "observed_forms": [
+        "por causa de"
+      ],
+      "source_evidence": {
+        "occurrence_count": 10,
+        "first_ms": 141380,
+        "references_sha256": "22ce4eee86acfec5c8564876e9ded82c8523d764a0cfad7d6e4ec0cf85e72c3a"
+      },
+      "definition_source": "https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/a-locucao-por-causa-de/39104",
+      "example_pt_br": {
+        "text": "O voo foi adiado por causa de uma tempestade perto do aeroporto.",
+        "translation": "The flight was delayed because of a storm near the airport.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": {
+        "target": "por causa de",
+        "relation": "contextual European Portuguese equivalent"
+      },
+      "pt_pt_example": {
+        "target": "por causa de",
+        "text": "O encontro foi adiado por causa de uma avaria no comboio.",
+        "translation": "The meeting was postponed because of a train breakdown."
+      },
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/puʁ ˈkaw.zɐ d͡ʒi/",
+          "status": "component_reviewed",
+          "convention": "Broad phonemic citation form, composed from cited component forms",
+          "region": "Southeastern Brazilian reference, compatible with the Rio forms in the components",
+          "source": null,
+          "reviewer_note": "Uses the cited Rio-compatible coda R in por and the palatalizing form of de. De may change in connected speech, including when it contracts with an article.",
+          "form": "por causa de",
+          "sources": [
+            {
+              "form": "por",
+              "ipa": "/puʁ/",
+              "url": "https://en.wiktionary.org/wiki/por#Portuguese"
+            },
+            {
+              "form": "causa",
+              "ipa": "/ˈkaw.zɐ/",
+              "url": "https://en.wiktionary.org/wiki/causa#Portuguese"
+            },
+            {
+              "form": "de",
+              "ipa": "/d͡ʒi/",
+              "url": "https://en.wiktionary.org/wiki/de#Portuguese"
+            }
+          ]
+        },
+        "pt-PT": {
+          "ipa": "/puɾ ˈkaw.zɐ dɨ/",
+          "status": "component_reviewed",
+          "convention": "Broad phonemic citation form, composed from cited component forms",
+          "region": "European Portuguese reference, no narrower region specified",
+          "source": null,
+          "reviewer_note": "Retains the reference vowels and the unstressed preposition. Connected-speech reductions may differ.",
+          "form": "por causa de",
+          "sources": [
+            {
+              "form": "por",
+              "ipa": "/puɾ/",
+              "url": "https://en.wiktionary.org/wiki/por#Portuguese"
+            },
+            {
+              "form": "causa",
+              "ipa": "/ˈkaw.zɐ/",
+              "url": "https://en.wiktionary.org/wiki/causa#Portuguese"
+            },
+            {
+              "form": "de",
+              "ipa": "/dɨ/",
+              "url": "https://en.wiktionary.org/wiki/de#Portuguese"
+            }
+          ]
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-expr-ter-que",
+      "revision": 2,
+      "target": "tem que",
+      "english": "to have to",
+      "pos": "expression",
+      "register": "Common in Brazilian Portuguese",
+      "dialect": "pt-BR",
+      "grammar": "Conjugate ter for person and tense, then add que and the infinitive to mark obligation.",
+      "observed_forms": [
+        "tem que"
+      ],
+      "source_evidence": {
+        "occurrence_count": 40,
+        "first_ms": 138940,
+        "references_sha256": "5158b04affc9a5efeb4a9269e6fa5b0604f7d9622d1f211838d653f715c20f23"
+      },
+      "definition_source": "https://ciberduvidas-ql.iscte-iul.pt/artigos/rubricas/idioma/ter-de-x-ter-que/5707",
+      "example_pt_br": {
+        "text": "Para entrar no museu, você tem que guardar a mochila.",
+        "translation": "To go into the museum, you have to put your backpack away.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": "Ter de is a widely used option in European Portuguese.",
+      "pt_pt_equivalent": {
+        "target": "ter de",
+        "relation": "contextual European Portuguese equivalent"
+      },
+      "pt_pt_example": {
+        "target": "ter de",
+        "text": "Temos de deixar os casacos no bengaleiro.",
+        "translation": "We have to leave our coats in the cloakroom."
+      },
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/ˈtẽj̃ ki/",
+          "status": "component_reviewed",
+          "convention": "Broad phonemic citation form, composed from cited component forms",
+          "region": "Brazilian reference, no narrower region specified",
+          "source": null,
+          "reviewer_note": "Uses the third-person singular form tem and the unstressed que. The infinitive ter que has a separate pronunciation.",
+          "reference_form": "ter que",
+          "reference_ipa": "/ˈte(ʁ) ki/",
+          "form": "tem que",
+          "sources": [
+            {
+              "form": "tem",
+              "ipa": "/ˈtẽj̃/",
+              "url": "https://en.wiktionary.org/wiki/tem#Portuguese"
+            },
+            {
+              "form": "que",
+              "ipa": "/ki/",
+              "url": "https://en.wiktionary.org/wiki/que#Portuguese"
+            }
+          ]
+        },
+        "pt-PT": {
+          "ipa": "/ˈteɾ dɨ/",
+          "variants": [],
+          "form": "ter de",
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "source": "https://en.wiktionary.org/wiki/ter_de#Portuguese",
+          "reviewer_note": "IPA applies to the PT-PT comparison form. Recording was not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-expr-e-ai",
+      "revision": 2,
+      "target": "E aí",
+      "english": "hey; how's it going?",
+      "pos": "expression",
+      "register": "Informal Brazilian Portuguese",
+      "dialect": "pt-BR",
+      "grammar": "Informal Brazilian salutation. The follow-up question with identical wording has a separate sense ID.",
+      "observed_forms": [
+        "e aí"
+      ],
+      "source_evidence": {
+        "occurrence_count": 20,
+        "first_ms": 900740,
+        "references_sha256": "9520167d33028c166fb9aae066e2ee37ac9e54b9cc89cef532bb8d7772bb0628"
+      },
+      "definition_source": "https://idiomas.ifsul.edu.br/conteudo/portugues/modulo_02/pdf/cadernos/caderno_1/POR_M2_C1_imp_estudante.pdf#page=78",
+      "example_pt_br": {
+        "text": "E aí, Marina? Gostou da aula de cerâmica?",
+        "translation": "Hey, Marina! Did you like the pottery class?",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": "Olá, tudo bem? works as a familiar greeting in European Portuguese.",
+      "pt_pt_equivalent": {
+        "target": "olá",
+        "relation": "contextual European Portuguese equivalent"
+      },
+      "pt_pt_example": {
+        "target": "olá",
+        "text": "Olá, tudo bem? Já começaste o curso de cerâmica?",
+        "translation": "Hi, how are you? Have you started the ceramics course yet?"
+      },
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/i aˈi/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "e aí",
+          "source": "https://en.wiktionary.org/wiki/e_a%C3%AD#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/ɔˈla/",
+          "variants": [],
+          "form": "olá",
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "source": "https://en.wiktionary.org/wiki/ol%C3%A1#Portuguese",
+          "reviewer_note": "IPA applies to the PT-PT comparison form. Recording was not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-expr-de-olho",
+      "revision": 2,
+      "target": "está de olho",
+      "english": "is keeping watch",
+      "pos": "expression",
+      "register": "Conversational",
+      "dialect": "pt-BR",
+      "grammar": "Use estar or ficar with de olho em to express watching something. Em contracts with a definite article.",
+      "observed_forms": [
+        "está de olho"
+      ],
+      "source_evidence": {
+        "occurrence_count": 1,
+        "first_ms": 3381620,
+        "references_sha256": "767c49044da04f0eaf1e9957fa5f374da8d4acda5f4821dde096947d3028d2b7"
+      },
+      "definition_source": "https://dicionario.priberam.org/olho",
+      "example_pt_br": {
+        "text": "A porteira está de olho no portão enquanto eu busco as chaves.",
+        "translation": "The doorkeeper is watching the gate while I go get the keys.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": {
+        "target": "vigia",
+        "relation": "contextual European Portuguese equivalent"
+      },
+      "pt_pt_example": {
+        "target": "vigia",
+        "text": "A porteira vigia o portão enquanto vou buscar as chaves.",
+        "translation": "The caretaker keeps an eye on the gate while I go get the keys."
+      },
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/iʃˈta d͡ʒi ˈɔ.ʎu/",
+          "status": "component_reviewed",
+          "convention": "Broad phonemic citation form, composed from cited component forms",
+          "region": "Rio de Janeiro for está, with Brazilian reference forms for de and olho",
+          "source": null,
+          "reviewer_note": "Careful form with vowels kept distinct across the word boundary. Casual speech may reduce está to tá.",
+          "form": "está de olho",
+          "sources": [
+            {
+              "form": "está",
+              "ipa": "/iʃˈta/",
+              "url": "https://en.wiktionary.org/wiki/est%C3%A1#Portuguese"
+            },
+            {
+              "form": "de",
+              "ipa": "/d͡ʒi/",
+              "url": "https://en.wiktionary.org/wiki/de#Portuguese"
+            },
+            {
+              "form": "olho",
+              "ipa": "/ˈɔ.ʎu/",
+              "url": "https://en.wiktionary.org/wiki/olho#Portuguese"
+            }
+          ]
+        },
+        "pt-PT": {
+          "ipa": "/viˈʒi.ɐ/",
+          "variants": [],
+          "form": "vigia",
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "source": "https://en.wiktionary.org/wiki/vigia#Portuguese",
+          "reviewer_note": "IPA applies to the PT-PT comparison form. Recording was not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-expr-ir-embora",
+      "revision": 2,
+      "target": "ir embora",
+      "english": "to leave; go away",
+      "pos": "expression",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Conjugate ir and leave embora unchanged for this departure expression.",
+      "observed_forms": [
+        "ir embora"
+      ],
+      "source_evidence": {
+        "occurrence_count": 6,
+        "first_ms": 2343700,
+        "references_sha256": "ff9bad1ae9f0e09b9a00e11779ce2e1589331eed67140025b8dc7d0f55ddd5ea"
+      },
+      "definition_source": "https://dicionario.priberam.org/embora",
+      "example_pt_br": {
+        "text": "Prefiro ir embora antes que comece a chover forte.",
+        "translation": "I'd rather leave before it starts raining hard.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/ˈi(ɾ) ẽˈbɔ.ɾɐ/",
+          "variants": [
+            "/ˈi(ɾ) ĩˈbɔ.ɾɐ/"
+          ],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "ir embora",
+          "source": "https://en.wiktionary.org/wiki/ir_embora#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/ˈiɾ ɐ̃j̃ˈbɔ.ɾɐ/",
+          "variants": [
+            "/ˈiɾ ĩˈbɔ.ɾɐ/"
+          ],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "ir embora",
+          "source": "https://en.wiktionary.org/wiki/ir_embora#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-expr-vambora",
+      "revision": 2,
+      "target": "Vam'bora",
+      "english": "let's go; come on",
+      "pos": "expression",
+      "register": "Colloquial Brazilian spelling",
+      "dialect": "pt-BR",
+      "grammar": "Conversational contraction of vamos embora used to urge departure or action. Vam'bora reflects the subtitle spelling.",
+      "observed_forms": [
+        "vam'bora"
+      ],
+      "source_evidence": {
+        "occurrence_count": 46,
+        "first_ms": 333100,
+        "references_sha256": "41b9589d99362f609340a1f9695e78b913942cd21f6123c06d2b5fb9c39f74d3"
+      },
+      "definition_source": "https://dicionario.priberam.org/vambora",
+      "example_pt_br": {
+        "text": "Vam'bora preparar o café antes que os convidados cheguem.",
+        "translation": "Come on, let's make coffee before the guests arrive.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": "Vamos lá expresses a similar invitation to get started.",
+      "pt_pt_equivalent": {
+        "target": "vamos lá",
+        "relation": "contextual European Portuguese equivalent"
+      },
+      "pt_pt_example": {
+        "target": "vamos lá",
+        "text": "Vamos lá arrumar a sala antes de chegarem as visitas.",
+        "translation": "Come on, let's tidy the living room before the visitors arrive."
+      },
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/vɐ̃ˈbɔ.ɾɐ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "vambora",
+          "source": "https://en.wiktionary.org/wiki/vambora#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/ˈvɐ.muʒ ˈla/",
+          "variants": [],
+          "form": "vamos lá",
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "source": "https://en.wiktionary.org/wiki/vamos_l%C3%A1#Portuguese",
+          "reviewer_note": "IPA applies to the PT-PT comparison form. Recording was not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-expr-dar-um-jeito",
+      "revision": 2,
+      "target": "dar um jeito",
+      "english": "to sort it out; find a way",
+      "pos": "expression",
+      "register": "Conversational",
+      "dialect": "pt-BR",
+      "grammar": "Conjugate dar in the expression. Em usually introduces what needs attention, or de can introduce what the speaker will find a way to do.",
+      "observed_forms": [
+        "dar um jeito"
+      ],
+      "source_evidence": {
+        "occurrence_count": 2,
+        "first_ms": 6283564,
+        "references_sha256": "7bab7e4a36062c730df4781fc9f35245f1d91c0d8f3e182cd9bfb16f55679271"
+      },
+      "definition_source": "https://dicionario.priberam.org/jeito",
+      "example_pt_br": {
+        "text": "Vou dar um jeito nessa torneira antes do fim de semana.",
+        "translation": "I'll sort out this faucet before the weekend.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": {
+        "target": "dar um jeito",
+        "relation": "contextual European Portuguese equivalent"
+      },
+      "pt_pt_example": {
+        "target": "dar um jeito",
+        "text": "Ainda consigo dar um jeito à cadeira antes do jantar.",
+        "translation": "I can still fix up the chair before dinner."
+      },
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/ˈda(ʁ) ũ ˈʒej.tu/",
+          "status": "component_reviewed",
+          "convention": "Broad phonemic citation form, composed from cited component forms",
+          "region": "Brazilian reference with the Rio-compatible rhotic form",
+          "source": null,
+          "reviewer_note": "Uses the infinitive, unstressed article, and masculine noun. The optional infinitive rhotic follows the source; its surface realization before um depends on connected speech.",
+          "form": "dar um jeito",
+          "sources": [
+            {
+              "form": "dar",
+              "ipa": "/ˈda(ʁ)/",
+              "url": "https://en.wiktionary.org/wiki/dar#Portuguese"
+            },
+            {
+              "form": "um",
+              "ipa": "/ũ/",
+              "url": "https://en.wiktionary.org/wiki/um#Portuguese"
+            },
+            {
+              "form": "jeito",
+              "ipa": "/ˈʒej.tu/",
+              "url": "https://en.wiktionary.org/wiki/jeito#Portuguese"
+            }
+          ]
+        },
+        "pt-PT": {
+          "ipa": "/ˈdaɾ ũ ˈʒɐj.tu/",
+          "status": "component_reviewed",
+          "convention": "Broad phonemic citation form, composed from cited component forms",
+          "region": "European Portuguese reference, with a central-southern-type diphthong in jeito",
+          "source": null,
+          "reviewer_note": "Uses the reference diphthong and the unstressed article. The tap may form the onset of the following syllable in connected speech.",
+          "form": "dar um jeito",
+          "sources": [
+            {
+              "form": "dar",
+              "ipa": "/ˈdaɾ/",
+              "url": "https://en.wiktionary.org/wiki/dar#Portuguese"
+            },
+            {
+              "form": "um",
+              "ipa": "/ũ/",
+              "url": "https://en.wiktionary.org/wiki/um#Portuguese"
+            },
+            {
+              "form": "jeito",
+              "ipa": "/ˈʒɐj.tu/",
+              "url": "https://en.wiktionary.org/wiki/jeito#Portuguese"
+            }
+          ]
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    }
+  ]
+}

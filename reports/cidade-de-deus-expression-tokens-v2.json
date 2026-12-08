@@ -1,0 +1,22 @@
+{
+  "batches": 4,
+  "by_expression": {
+    "cdd-expr-a-fim-de": 6,
+    "cdd-expr-cara-a-cara": 1,
+    "cdd-expr-com-certeza": 4,
+    "cdd-expr-de-maior": 2,
+    "cdd-expr-de-repente": 2,
+    "cdd-expr-de-verdade": 4,
+    "cdd-expr-do-nada": 4,
+    "cdd-expr-na-cara-obvious": 2,
+    "cdd-expr-na-moral": 4,
+    "cdd-expr-por-favor": 6,
+    "cdd-expr-qual-e-challenge": 12,
+    "cdd-expr-qual-e-greeting": 32,
+    "cdd-expr-se-liga": 4,
+    "cdd-expr-sei-la": 4,
+    "cdd-expr-ta-bom": 2,
+    "cdd-expr-tudo-bem": 4
+  },
+  "draft_token_decisions": 93
+}

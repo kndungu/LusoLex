@@ -1,0 +1,35 @@
+{
+  "cues": 1492,
+  "dispositions": {
+    "eligible": 11684,
+    "other_excluded": 1,
+    "proper_name": 690,
+    "punctuation": 4333
+  },
+  "edition": "User-supplied SRT labeled 25 fps (matching video edition and sync unverified)",
+  "eligible_including_unresolved": 11684,
+  "locale": "pt-BR",
+  "reconciled": true,
+  "sha256": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "source_id": "sub-6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "total_accounted_tokens": 16708,
+  "reviewed_word_senses": 1769,
+  "reviewed_lemmas": 1186,
+  "reviewed_surface_forms": 1776,
+  "required_sense_links": 12232,
+  "tokens_with_multiple_required_senses": 548,
+  "legacy_records_by_locale": {
+    "pt-PT": 20
+  },
+  "possible_cross_locale_lemma_matches": [
+    [
+      "cdd-br-praia",
+      "praia",
+      "ptpt-0019"
+    ]
+  ],
+  "status": "source-lexical-review-complete",
+  "expression_ids_used_for_required_senses": 26,
+  "accepted_expression_occurrences": 428,
+  "unresolved": 0
+}

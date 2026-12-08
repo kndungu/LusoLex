@@ -1,0 +1,41 @@
+id	target	english	register	example	translation	pt_pt_note
+cdd-br-definite	O	the	Neutral	O bilhete verde ficou na gaveta do escritório.	The green ticket was left in the office drawer.	
+cdd-br-nao	não	not; no	Neutral	Eu não salvei a planilha de ontem.	I didn't save yesterday's spreadsheet.	
+cdd-br-eu	eu	I	Neutral	Se chover, eu levo o guarda-chuva azul.	If it rains, I'll take the blue umbrella.	
+cdd-br-indefinite	um	a; an	Neutral	Comprei um caderno de capa azul para a aula de sábado.	I bought a blue notebook for Saturday's class.	
+cdd-br-voce	você	you (singular)	Common in Brazilian Portuguese	Você prefere receber a encomenda pela manhã?	Would you rather receive the delivery in the morning?	With friends, European Portuguese often uses tu or omits the subject. Explicit você can sound marked depending on the relationship.
+cdd-br-ele	ele	he; him	Neutral	Ele separou as chaves antes de fechar a loja.	He set the keys aside before closing the shop.	
+cdd-br-aqui	aqui	here	Neutral	Pode deixar seu casaco aqui, perto da estante.	You can leave your coat here, near the bookcase.	
+cdd-br-dinheiro	dinheiro	money	Neutral	Guardei o dinheiro da passagem no bolso da frente.	I put the money for the fare in my front pocket.	
+cdd-br-policia	polícia	police (collectively)	Neutral	Depois do concerto, a polícia orientou o trânsito.	After the concert, the police directed traffic.	
+cdd-br-eles	eles	they; them	Neutral	Eles chegaram cedo para montar a exposição.	They arrived early to set up the exhibition.	
+cdd-br-ninguem	Ninguém	nobody; no one	Neutral	Ninguém avisou que a reunião mudou de sala.	Nobody said the meeting had moved to a different room.	
+cdd-br-favela	favela	favela; a type of urban community in Brazil	Neutral	O projeto nasceu numa favela com uma associação de moradores ativa.	The project began in a favela with an active residents' association.	Keep favela when talking about the Brazilian social context.
+cdd-br-tu	Tu	you (singular, familiar)	Informal	Tu já escolheste a cor da bicicleta?	Have you picked the color of the bike yet?	Standard agreement with tu is familiar in Portugal. The film also uses Brazilian conversational forms such as tu with third-person agreement.
+cdd-br-ela	ela	she; her	Neutral	Deixei uma mensagem porque ela não estava no escritório.	I left a message because she wasn't at the office.	
+cdd-br-hoje	hoje	today	Neutral	A biblioteca fecha mais cedo hoje por causa da manutenção.	The library closes earlier today because of maintenance.	
+cdd-br-nunca	nunca	never	Neutral	Meu avô nunca aprendeu a andar de bicicleta.	My grandfather never learned to ride a bike.	
+cdd-br-sempre	sempre	always	Neutral	Minha vizinha sempre rega as plantas antes do café.	My neighbor always waters her plants before breakfast.	
+cdd-br-voces	vocês	you (plural)	Neutral	Se vocês chegarem primeiro, peçam uma mesa perto da janela.	If you get there first, ask for a table by the window.	
+cdd-br-nos-subject	Nós	we	Neutral	Nós combinamos de devolver os livros na segunda-feira.	We agreed to return the books on Monday.	
+cdd-br-fotografo	fotógrafo	photographer	Neutral	O fotógrafo pediu que a turma se aproximasse da janela.	The photographer asked the class to move closer to the window.	
+cdd-br-sem	sem	without	Neutral	Saí de casa sem os óculos e voltei para buscá-los.	I left home without my glasses and went back to get them.	
+cdd-br-ser-description	é	is (to be, for identity or description)	Neutral	Aquela moça é a nova bibliotecária do bairro.	That young woman is the neighborhood's new librarian.	
+cdd-br-ano	ano	year	Neutral	Passei um ano juntando dinheiro para fazer o curso.	I spent a year saving money to take the course.	
+cdd-br-praia	praia	beach	Neutral	Deixei a mochila no carro antes de caminhar pela praia.	I left the backpack in the car before walking along the beach.	
+cdd-br-cara-person	cara	guy; dude	Informal	Aquele cara da padaria lembrou do meu nome.	That guy at the bakery remembered my name.	Often a guy is um tipo in colloquial European Portuguese. The appropriate vocative varies by context.
+cdd-br-boca-dealing	boca	street-level drug-selling spot	Slang; receptive priority	O jornalista explicou o sentido de boca naquela reportagem.	The journalist explained what boca meant in that report.	This slang sense is distinct from the ordinary anatomical use of boca.
+cdd-br-boca-mouth	boca	mouth	Neutral	O dentista pediu que eu abrisse a boca mais devagar.	The dentist asked me to open my mouth more slowly.	
+cdd-br-mane	mané	fool; an informal put-down or teasing form of address	Slang; can be insulting	Ele chamou o amigo de mané e logo pediu desculpa.	He called his friend a fool and quickly apologized.	Use for recognition. The force can change with tone and relationship.
+cdd-br-ir-movement	ir	to go	Neutral	Se o ônibus atrasar, prefiro ir a pé até o mercado.	If the bus is late, I would rather walk to the market.	European Portuguese commonly uses vou a pé; autocarro is the usual equivalent of ônibus.
+cdd-br-valeu	Valeu	thanks; okay	Informal Brazilian Portuguese	Valeu por trazer meu caderno de volta, Júlia.	Thanks for bringing my notebook back, Júlia.	Obrigado or obrigada fits the thanks sense in European Portuguese.
+cdd-br-falar	falar	to talk; to speak	Neutral	Preciso falar com a diretora antes da reunião.	I need to speak with the principal before the meeting.	
+cdd-br-voltar	voltar	to come back; to return	Neutral	Posso voltar depois do almoço para pegar a encomenda.	I can come back after lunch to pick up the delivery.	
+cdd-expr-a-gente	A gente	we	Conversational	A gente decidiu consertar a bicicleta em vez de comprar outra.	We decided to fix the bike instead of buying another one.	Nós or an implicit first-person plural subject suits many European Portuguese contexts.
+cdd-expr-por-causa-de	por causa de	because of	Neutral	O voo foi adiado por causa de uma tempestade perto do aeroporto.	The flight was delayed because of a storm near the airport.	
+cdd-expr-ter-que	tem que	to have to	Common in Brazilian Portuguese	Para entrar no museu, você tem que guardar a mochila.	To go into the museum, you have to put your backpack away.	Ter de is a widely used option in European Portuguese.
+cdd-expr-e-ai	E aí	hey; how's it going?	Informal Brazilian Portuguese	E aí, Marina? Gostou da aula de cerâmica?	Hey, Marina! Did you like the pottery class?	Olá, tudo bem? works as a familiar greeting in European Portuguese.
+cdd-expr-de-olho	está de olho	is keeping watch	Conversational	A porteira está de olho no portão enquanto eu busco as chaves.	The doorkeeper is watching the gate while I go get the keys.	
+cdd-expr-ir-embora	ir embora	to leave; go away	Neutral	Prefiro ir embora antes que comece a chover forte.	I'd rather leave before it starts raining hard.	
+cdd-expr-vambora	Vam'bora	let's go; come on	Colloquial Brazilian spelling	Vam'bora preparar o café antes que os convidados cheguem.	Come on, let's make coffee before the guests arrive.	Vamos lá expresses a similar invitation to get started.
+cdd-expr-dar-um-jeito	dar um jeito	to sort it out; find a way	Conversational	Vou dar um jeito nessa torneira antes do fim de semana.	I'll sort out this faucet before the weekend.	

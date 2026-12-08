@@ -1,0 +1,1878 @@
+proposed_lemmas,proposed_pos,candidate_occurrences,first_cue_start_ms,observed_forms,status
+o,DET,697,106500,a | as | o | os,needs_review
+ser,AUX,473,224220,era | eram | foi | for | forem | fosse | fui | seja | ser | seria | será | sido | sou | são | é,needs_review
+de + o,ADP,275,146100,da | das | do | dos,needs_review
+não,ADV,273,156300,não,needs_review
+eu,PRON,258,156300,eu | me | mim,needs_review
+que,SCONJ,251,138940,que,needs_review
+aí,ADV,244,106500,aí,needs_review
+de,ADP,215,141380,de,needs_review
+ir,AUX,202,135940,ia | iam | vai | vamos | vou | vá | vão,needs_review
+e,CCONJ,186,220660,e,needs_review
+um,DET,183,214460,um | uma | umas | uns,needs_review
+em + o,ADP,160,135940,na | nas | no | nos,needs_review
+meu,DET,155,106500,meu | meus | minha | minhas,needs_review
+você,PRON,126,106500,você | vocês,needs_review
+para,ADP,123,185740,para | pra,needs_review
+estar,AUX,119,141380,estava | estavam | estão | tou | tá,needs_review
+que,PRON,110,236300,que,needs_review
+cara,NOUN,103,135940,cara | caras,needs_review
+esse,DET,98,135940,essa | essas | esse | esses,needs_review
+dar,VERB,91,204740,dado | dando | dar | dava | der | deu | dou | dá | dão,needs_review
+ter,VERB,91,185740,tem | temos | tenho | ter | teve | tinha | tive | tiver | tivesse | têm,needs_review
+ele,PRON,82,181980,ela | ele | eles,needs_review
+com,ADP,81,146100,com,needs_review
+tu,PROPN,78,138940,tu,needs_review
+ficar,VERB,77,135940,fica | ficado | ficando | ficar | ficou,needs_review
+querer,VERB,77,181980,quer | querendo | querer | queria | quero | quis | quiser,needs_review
+lá,ADV,74,490780,lá,needs_review
+aqui,ADV,73,204740,aqui,needs_review
+irmão,NOUN,72,106500,irmão,needs_review
+ir,VERB,63,314620,ia | iam | indo | ir | vai | vamos,needs_review
+isso,PRON,60,204740,isso,needs_review
+gente,NOUN,57,359540,gente,needs_review
+mas,CCONJ,57,217540,mas,needs_review
+mais,ADV,56,434860,mais,needs_review
+moleque,NOUN,56,197020,moleque | moleques,needs_review
+falar,VERB,55,452420,fala | falam | falando | falar | falei | falo | falou,needs_review
+pequeno,PROPN,55,181980,pequeno,needs_review
+saber,VERB,55,530540,sabe | sabendo | saber | sabia | sei,needs_review
+ter,AUX,54,138940,tem | ter | teria | teve | tinha | tinham | tive | têm,needs_review
+zé,PROPN,53,2314500,zé,needs_review
+fazer,VERB,52,253100,faz | fazendo | fazer | faço | feita | feito | fez | fizeram,needs_review
+só,ADV,52,281020,só,needs_review
+matar,VERB,50,181980,mata | matando | matar | mataram | matava | matei | mato | matou | morto,needs_review
+boca,NOUN,49,695420,boca | bocas,needs_review
+o,PRON,47,241300,o | os,needs_review
+buscapé,PROPN,46,138940,buscapé,needs_review
+filho,NOUN,46,156300,filho | filhos,needs_review
+puta,NOUN,44,146100,puta,needs_review
+se,SCONJ,44,135940,se,needs_review
+nada,PRON,42,580100,nada,needs_review
+poder,VERB,42,214460,pode | poder | podia | podiam | posso | pudesse,needs_review
+ir + embora,NOUN,41,333100,vam'bora,needs_review
+já,ADV,41,1048860,já,needs_review
+deus,PROPN,40,217540,deus,needs_review
+cenoura,PROPN,39,2188900,cenoura,needs_review
+estar,PROPN,39,377940,tou | tá,needs_review
+estar,VERB,38,580100,está | tava | tou,needs_review
+para,SCONJ,37,281020,para | pra,needs_review
+por,ADP,37,141380,por,needs_review
+seu,DET,37,210580,seu | seus | sua | suas,needs_review
+bené,PROPN,36,314620,bené,needs_review
+foto,NOUN,36,135940,foto | fotos,needs_review
+de,SCONJ,35,146100,de,needs_review
+galinha,PROPN,34,197020,galinha,needs_review
+ver,VERB,34,837740,vendo | ver | vi | via | viu | vê,needs_review
+achar,VERB,32,138940,acha | achamos | achando | achar | achava | achei | acho | achou,needs_review
+chegar,VERB,32,285540,chega | chegando | chegar | chegou,needs_review
+bom,ADJ,31,135940,boa | bom | bons | melhor,needs_review
+cidade,PROPN,31,217540,cidade,needs_review
+dinheiro,NOUN,31,365020,dinheiro,needs_review
+qual,PRON,31,633900,qual,needs_review
+agora,ADV,30,490780,agora,needs_review
+polícia,NOUN,30,202900,polícia,needs_review
+quem,PRON,30,1444220,quem,needs_review
+pegar,VERB,29,181980,pega | pegam | pegamos | pegando | pegar | pegaram | pegasse | pego,needs_review
+porra,NOUN,29,355580,porra,needs_review
+ser,VERB,29,224220,era | foi | ser | é,needs_review
+se,PRON,28,220660,se,needs_review
+te,PRON,27,181980,te,needs_review
+mané,NOUN,26,269860,mané,needs_review
+tudo,PRON,26,1255460,tudo,needs_review
+me,PRON,25,204740,me,needs_review
+eles,PRON,24,441940,eles,needs_review
+passar,VERB,24,247020,passa | passado | passam | passando | passar | passavam | passou,needs_review
+rapaz,ADJ,24,110580,rapaz,needs_review
+teu,DET,24,258380,teu,needs_review
+caralho,NOUN,23,695420,caralho,needs_review
+de + ele,PRON,23,750500,dela | dele,needs_review
+morrer,VERB,23,1684300,morrendo | morrer | morreu | morria | morrido,needs_review
+mão,NOUN,23,607860,mão | mãos,needs_review
+ninguém,PRON,23,837740,ninguém,needs_review
+todo,DET,23,570820,toda | todas | todo,needs_review
+tomar,VERB,23,377940,tomar | tomou,needs_review
+assim,ADV,22,224220,assim,needs_review
+como,ADV,22,258380,como,needs_review
+muito,ADV,22,236300,muito,needs_review
+porra,VERB,22,204740,porra,needs_review
+amigo,NOUN,21,570820,amigo | amigos,needs_review
+cabeleira,PROPN,21,271740,cabeleira,needs_review
+em,ADP,21,487940,em,needs_review
+sair,VERB,21,258380,sai | saindo | sair | saiu,needs_review
+vida,NOUN,21,141380,vida,needs_review
+dadinho,PROPN,20,266060,dadinho,needs_review
+dia,NOUN,20,570820,dia | dias,needs_review
+favela,NOUN,20,487940,favela | favelas,needs_review
+tu,PRON,20,287700,tu,needs_review
+de + esse,ADP,19,558780,dessa | dessas | desse | desses,needs_review
+entrar,VERB,19,621340,entra | entram | entrar | entravam | entrou,needs_review
+mano,ADJ,19,1042500,mano,needs_review
+ou,CCONJ,19,1959660,ou,needs_review
+trabalhar,VERB,19,683940,trabalhando | trabalhar | trabalhava | trabalhei | trabalhou,needs_review
+calma,PROPN,18,562420,calma,needs_review
+chamar,VERB,18,1732100,chama | chamado | chamar | chamava | chamo | chamou,needs_review
+em + esse,ADP,18,266060,nessa | nessas | nesse | nesses,needs_review
+mesmo,ADV,18,138940,mesmo,needs_review
+pai,NOUN,18,449900,pai,needs_review
+porque,SCONJ,18,247020,porque,needs_review
+também,ADV,18,565900,também,needs_review
+tu,VERB,18,631700,tu,needs_review
+a,ADP,17,377940,a,needs_review
+bandido,NOUN,17,146100,bandido | bandidos,needs_review
+dizer,VERB,17,506300,disse | diz | dizer,needs_review
+em + um,ADP,17,1177860,num | numa,needs_review
+fora,ADV,17,621340,fora,needs_review
+logo,ADV,17,365020,logo,needs_review
+um,NUM,17,598340,um | uma,needs_review
+valer,PROPN,17,456140,valeu,needs_review
+aquele,DET,16,146100,aquela | aquele | aqueles,needs_review
+compadre,NOUN,16,1616500,cumpadre,needs_review
+mané,PROPN,16,3797244,mané,needs_review
+merda,NOUN,16,583420,merda,needs_review
+nome,NOUN,16,258380,nome,needs_review
+né,ADP,16,1530260,né,needs_review
+tão,ADV,16,783060,tão,needs_review
+ali,ADV,15,1619540,ali,needs_review
+coisa,NOUN,15,1428820,coisa | coisas,needs_review
+depois,ADV,15,1113820,depois,needs_review
+então,ADV,15,541500,então,needs_review
+filé,PROPN,15,3385340,filé,needs_review
+grande,ADJ,15,266060,grande | maior,needs_review
+maluco,ADJ,15,556540,maluco,needs_review
+meter,VERB,15,573500,mete | metendo | meter | meteu,needs_review
+neguinho,PROPN,15,2064220,neguinho,needs_review
+porra,PROPN,15,633900,porra,needs_review
+porrar,VERB,15,236300,porra,needs_review
+tiro,NOUN,15,377940,tiro | tiros,needs_review
+vir,VERB,15,568780,veio | vem | venha | vindo | vir,needs_review
+causa,NOUN,14,141380,causa,needs_review
+esse,PRON,14,618500,essa | esse,needs_review
+negócio,NOUN,14,580100,negócio,needs_review
+olha,VERB,14,367180,olha,needs_review
+deixar,VERB,13,266060,deixa | deixando | deixar | deixava | deixou,needs_review
+hoje,ADV,13,573500,hoje,needs_review
+marreco,PROPN,13,311460,marreco,needs_review
+morar,VERB,13,495820,mora | morar | morava | morou,needs_review
+nunca,ADV,13,321540,nunca,needs_review
+vez,NOUN,13,661420,vez | vezes,needs_review
+você,NOUN,13,653380,suncê | vocês,needs_review
+ainda,ADV,12,868500,ainda,needs_review
+assalto,NOUN,12,678380,assalto | assaltos,needs_review
+começar,VERB,12,274300,comecei | começa | começado | começam | começando | começar | começou,needs_review
+como,ADP,12,926340,como,needs_review
+ela,PRON,12,1544060,ela,needs_review
+embora,SCONJ,12,636580,embora,needs_review
+mulher,NOUN,12,1499420,mulher | mulheres,needs_review
+não,INTJ,12,538380,não,needs_review
+olha,PROPN,12,461660,olha,needs_review
+otário,NOUN,12,1145260,otário | otários,needs_review
+problema,NOUN,12,503020,problema,needs_review
+sempre,ADV,12,224220,sempre,needs_review
+tirar,VERB,12,1600500,tira | tirando | tirar | tirou,needs_review
+arma,NOUN,11,558780,arma | armas,needs_review
+atrás,ADV,11,314620,atrás,needs_review
+bicho,NOUN,11,217540,bicho,needs_review
+botar,VERB,11,1527500,bota | botando | botar | botou,needs_review
+cá,ADV,11,247020,cá,needs_review
+jeito,NOUN,11,1469060,jeito,needs_review
+levar,VERB,11,449900,leva | levar | leve | levou,needs_review
+malandro,PROPN,11,1270380,malandro,needs_review
+mundo,NOUN,11,837740,mundo,needs_review
+por + o,ADP,11,236300,pela | pelo,needs_review
+que,DET,11,780500,que,needs_review
+roubar,VERB,11,950820,roubada | roubar | roubei | roubou,needs_review
+sem,SCONJ,11,834900,sem,needs_review
+valer,VERB,11,2059980,vale | valendo | valeu | valia,needs_review
+bem,ADV,10,532500,bem,needs_review
+caralho,PROPN,10,202900,caralho,needs_review
+conseguir,VERB,10,135940,consegue | consegui | conseguia | conseguir | conseguiu,needs_review
+fumar,VERB,10,1042500,fumando | fumar | fumava | fumou,needs_review
+gostar,VERB,10,146100,gosta | gostam | gostava | gosto | gostou,needs_review
+homem,NOUN,10,783060,homem | homens,needs_review
+mandar,VERB,10,156300,manda | mandando | mandar | mandaram | mandei | mandou,needs_review
+nem,CCONJ,10,544660,nem,needs_review
+nenhum,DET,10,1428820,nenhum | nenhuma,needs_review
+nós,PRON,10,959900,nós,needs_review
+outro,DET,10,573500,outra | outro | outros,needs_review
+pensar,VERB,10,359540,pensando | pensava | pensei | pensou,needs_review
+quando,ADV,10,541500,quando,needs_review
+quê,PRON,10,1042500,quê,needs_review
+tempo,NOUN,10,432100,tempo | tempos,needs_review
+tua,VERB,10,253100,tua,needs_review
+virar,VERB,10,2197260,vira | virar | virou,needs_review
+amor,NOUN,9,236300,amor,needs_review
+até,ADP,9,1420140,até,needs_review
+cu,NOUN,9,594620,cu,needs_review
+entender,VERB,9,910180,entendendo | entendeu | entendi,needs_review
+esperar,VERB,9,811260,espera | esperando | esperar,needs_review
+foder,VERB,9,627500,fode | fodendo | foder | foderem | fodeu,needs_review
+fotógrafo,NOUN,9,1990700,fotógrafo,needs_review
+hora,NOUN,9,667620,hora | horas,needs_review
+mesmo,ADJ,9,565900,mesma | mesmo,needs_review
+máquina,NOUN,9,1901820,máquina,needs_review
+nosso,DET,9,503020,nossa | nossas | nosso,needs_review
+outro,PRON,9,1155740,outro | outros,needs_review
+precisar,VERB,9,624940,precisa | precisando | precisar | precisava | precisou,needs_review
+primeiro,ADJ,9,1533380,primeira | primeiras | primeiro,needs_review
+roupa,NOUN,9,1164060,roupa | roupas,needs_review
+tranquilo,ADJ,9,667620,tranquila | tranquilo,needs_review
+tu,NOUN,9,141380,tu,needs_review
+a + o,ADP,8,715420,ao | às,needs_review
+acabar,VERB,8,1171460,acaba | acabar | acabei | acabou,needs_review
+apês,PROPN,8,2090940,apês,needs_review
+calar,VERB,8,695420,cala,needs_review
+carar,VERB,8,944020,cara,needs_review
+carro,NOUN,8,767700,carro,needs_review
+casa,NOUN,8,483420,casa,needs_review
+comigo,PRON,8,917260,comigo,needs_review
+como,SCONJ,8,506300,como,needs_review
+continuar,VERB,8,3616620,continua | continuar | continuava | continuem,needs_review
+de + aqui,ADV,8,1177860,daqui,needs_review
+dois,NUM,8,598340,dois | duas,needs_review
+grande,PROPN,8,2164100,grande,needs_review
+história,NOUN,8,274300,história,needs_review
+jornal,NOUN,8,5470524,jornal,needs_review
+legal,ADJ,8,2821220,legal,needs_review
+parada,NOUN,8,3198460,parada,needs_review
+pega,VERB,8,110580,pega,needs_review
+pé,NOUN,8,844860,pé,needs_review
+quase,ADV,8,1414580,quase,needs_review
+rapaz,VERB,8,3543180,rapaz,needs_review
+sair,ADV,8,141380,sai,needs_review
+tiago,PROPN,8,2005780,tiago,needs_review
+vem,VERB,8,1720860,vem,needs_review
+voltar,VERB,8,1074860,volta | voltar | voltava | volto,needs_review
+a,SCONJ,7,1117180,a,needs_review
+ah,INTJ,7,138940,ah,needs_review
+algum,DET,7,487940,algum | alguma | algumas | alguns,needs_review
+angélica,PROPN,7,1968260,angélica,needs_review
+bander,VERB,7,607860,bandido,needs_review
+cair,VERB,7,1437860,cai | cair | caiu,needs_review
+caramba,NOUN,7,2906780,caramba,needs_review
+cheio,ADJ,7,1060740,cheia | cheio,needs_review
+comprar,VERB,7,1950620,comprar | comprou,needs_review
+conhecer,VERB,7,1540620,conhece | conhecendo | conhecido | conheço,needs_review
+dever,VERB,7,693580,deve | devendo | devia | deviam,needs_review
+escolhe,PROPN,7,1261420,escolhe,needs_review
+guerra,NOUN,7,5396884,guerra,needs_review
+mais,DET,7,377940,mais,needs_review
+nem,ADV,7,683940,nem,needs_review
+pagar,VERB,7,2253900,paga | pagando | pagar | pagava | pagou,needs_review
+para,ADV,7,1735780,pra,needs_review
+paraíba,PROPN,7,864540,paraíba,needs_review
+peixeiro,NOUN,7,532500,peixeiro,needs_review
+qualquer,DET,7,2080420,qualquer,needs_review
+seguro,ADJ,7,197020,segura | seguro,needs_review
+sem,ADP,7,483420,sem,needs_review
+tarde,ADV,7,2816540,tarde,needs_review
+tira,PROPN,7,629700,tira,needs_review
+três,NUM,7,3003900,três,needs_review
+ano,NOUN,6,1950620,ano | anos,needs_review
+antes,ADV,6,1209180,antes,needs_review
+arrumar,VERB,6,1209180,arrumando | arrumar | arrumou,needs_review
+boca,PROPN,6,2132700,boca,needs_review
+bóra,PROPN,6,3498620,bóra,needs_review
+cocota,NOUN,6,1973780,cocota | cocotas,needs_review
+comer,VERB,6,220660,come | comer,needs_review
+conta,NOUN,6,1151180,conta | contas,needs_review
+contar,VERB,6,274300,contar | contava,needs_review
+correr,VERB,6,204740,corre | correndo | correr,needs_review
+câmara,NOUN,6,1950620,câmara,needs_review
+dadinho,NOUN,6,314620,dadinho,needs_review
+dançar,VERB,6,3198460,dançando | dançar,needs_review
+de + aquele,ADP,6,1109140,daquela | daquele,needs_review
+dentro,ADV,6,910180,dentro,needs_review
+desculpa,NOUN,6,261060,desculpa,needs_review
+dono,NOUN,6,2135140,dono | donos,needs_review
+droga,NOUN,6,2149820,droga | drogas,needs_review
+espera,VERB,6,811260,espera,needs_review
+estudar,VERB,6,683940,estudar | estudou,needs_review
+faz,VERB,6,1200740,faz,needs_review
+filha,NOUN,6,990740,filha | filhas,needs_review
+ganhar,VERB,6,2194460,ganhando | ganhar | ganhava | ganhou,needs_review
+grana,NOUN,6,934820,grana,needs_review
+lugar,NOUN,6,750500,lugar,needs_review
+menino,NOUN,6,2377380,menino | meninos,needs_review
+mexer,VERB,6,3341740,mexe | mexendo | mexer,needs_review
+morte,NOUN,6,621340,morte | mortes,needs_review
+muito,DET,6,1212860,muita | muito,needs_review
+negão,NOUN,6,2481300,negão,needs_review
+onde,PRON,6,1361780,onde,needs_review
+para,PRON,6,2906780,pra,needs_review
+para + o,NUM,6,449900,pro,needs_review
+parceiro,NOUN,6,2230940,parceiro,needs_review
+parecer,VERB,6,683940,parece | parecem | parecia,needs_review
+pedir,VERB,6,708700,pede | pedi | pedindo,needs_review
+praia,NOUN,6,1920940,praia,needs_review
+prender,VERB,6,1347100,prender | preso,needs_review
+sam,PROPN,6,6298604,sam,needs_review
+segura,PROPN,6,5824284,segura,needs_review
+tio,PROPN,6,6298604,tio,needs_review
+tua,ADP,6,141380,tua,needs_review
+tuba,PROPN,6,2476940,tuba,needs_review
+vender,VERB,6,1212860,vendendo | vender,needs_review
+área,NOUN,6,3228700,área,needs_review
+assaltar,VERB,5,3223820,assaltam | assaltando | assaltar,needs_review
+bagulho,NOUN,5,2093260,bagulho,needs_review
+bermuda,NOUN,5,1583140,bermuda,needs_review
+bola,NOUN,5,241300,bola,needs_review
+branquelo,NOUN,5,5781044,branquelo,needs_review
+buscar,VERB,5,241300,buscar,needs_review
+cabeção,PROPN,5,210580,cabeção,needs_review
+caixa,NOUN,5,2882260,caixa,needs_review
+camisa,NOUN,5,1595740,camisa,needs_review
+carar,NOUN,5,535500,cara,needs_review
+conceito,NOUN,5,562420,conceito,needs_review
+crescer,VERB,5,527620,crescer | cresceu,needs_review
+criança,NOUN,5,633900,criança,needs_review
+de + aí,ADV,5,1815780,daí,needs_review
+dez,NUM,5,278340,dez,needs_review
+emprego,NOUN,5,135940,emprego,needs_review
+entregar,VERB,5,1130460,entrega | entregar | entregou,needs_review
+escutar,VERB,5,645660,escutando,needs_review
+favor,NOUN,5,4371124,favor,needs_review
+fim,NOUN,5,377940,fim,needs_review
+fodir,VERB,5,4589924,fodido,needs_review
+galinha,ADJ,5,106500,galinha,needs_review
+galinho,ADJ,5,110580,galinha,needs_review
+gente,PRON,5,940860,gente,needs_review
+geral,ADJ,5,1435580,geral,needs_review
+gostoso,ADJ,5,3406820,gostosa | gostoso,needs_review
+gás,NOUN,5,285540,gás,needs_review
+ideia,NOUN,5,610700,ideia,needs_review
+imprensa,NOUN,5,1735780,imprensa,needs_review
+inteiro,ADJ,5,2625300,inteiro,needs_review
+marreco,NOUN,5,872180,marreco,needs_review
+mole,ADJ,5,1933660,mole,needs_review
+motel,NOUN,5,934820,motel,needs_review
+noite,NOUN,5,1037060,noite,needs_review
+olhar,VERB,5,1799940,olha | olhar | olhe,needs_review
+ouvir,VERB,5,1266620,ouviu,needs_review
+patrão,NOUN,5,377940,patrão,needs_review
+peixe,NOUN,5,1212860,peixe,needs_review
+perder,VERB,5,1641060,perde | perder,needs_review
+pó,NOUN,5,2084460,pó,needs_review
+quando,SCONJ,5,527620,quando,needs_review
+quanto,ADV,5,2734900,quanto,needs_review
+rapaz,NOUN,5,156300,rapaz,needs_review
+samango,NOUN,5,851260,samango | samangos,needs_review
+senhora,NOUN,5,695420,senhora,needs_review
+ser,INTJ,5,3471660,é,needs_review
+te,PROPN,5,355580,te,needs_review
+ternura,NOUN,5,283100,ternura,needs_review
+toma,VERB,5,1694380,toma,needs_review
+trazer,VERB,5,2562620,trazer | trouxe,needs_review
+tráfico,NOUN,5,2534740,tráfico,needs_review
+á,ADP,5,2331300,á,needs_review
+alguém,PRON,4,1347100,alguém,needs_review
+atirar,VERB,4,783060,atirando | atirar,needs_review
+até,ADV,4,1530260,até,needs_review
+baixo,ADV,4,3271580,baixo,needs_review
+baixo,NOUN,4,1953620,baixo,needs_review
+baseado,NOUN,4,2026420,baseado,needs_review
+cabeça,NOUN,4,610700,cabeça,needs_review
+calmo,ADJ,4,750500,calma,needs_review
+capa,NOUN,4,1735780,capa,needs_review
+comigo,NOUN,4,950820,comigo,needs_review
+corno,NOUN,4,3988644,corno,needs_review
+culpa,NOUN,4,1437860,culpa,needs_review
+dedo,NOUN,4,161660,dedo,needs_review
+deixa,PROPN,4,4649684,deixa,needs_review
+deixa,VERB,4,651060,deixa,needs_review
+destino,NOUN,4,1113820,destino,needs_review
+dormir,VERB,4,6161884,dormir,needs_review
+em + aquele,ADP,4,432100,naquela | naquele,needs_review
+em + ele,PRON,4,1086500,nele,needs_review
+em + esse,PRON,4,2026420,nessa,needs_review
+entra,PROPN,4,1636460,entra,needs_review
+espera,PROPN,4,3832964,espera,needs_review
+família,NOUN,4,483420,família | famílias,needs_review
+fodido,VERB,4,4583324,fodido,needs_review
+formar,VERB,4,3290540,formado | formando | formar,needs_review
+frente,NOUN,4,258380,frente,needs_review
+fumo,NOUN,4,2084460,fumo,needs_review
+fundo,NOUN,4,3635820,fundo,needs_review
+garantia,NOUN,4,3635820,garantia,needs_review
+gerente,NOUN,4,2197260,gerente,needs_review
+igreja,NOUN,4,738100,igreja,needs_review
+jogar,VERB,4,247020,joga | jogar,needs_review
+junto,ADV,4,1151180,junto,needs_review
+lado,NOUN,4,2511700,lado | lados,needs_review
+ler,VERB,4,5569484,ler,needs_review
+maconha,NOUN,4,594620,maconha,needs_review
+marido,NOUN,4,1515500,marido,needs_review
+medo,NOUN,4,548460,medo,needs_review
+menos,ADV,4,6452684,menos,needs_review
+menos,NOUN,4,3956164,menos,needs_review
+mina,NOUN,4,2857620,mina,needs_review
+nosso,PRON,4,1690380,nossa | nossos,needs_review
+onde,ADV,4,1261420,onde,needs_review
+otto,PROPN,4,5582004,otto,needs_review
+papo,NOUN,4,2498060,papo,needs_review
+para + o,ADV,4,1490100,pro,needs_review
+para + o,PROPN,4,503020,pro,needs_review
+parar,VERB,4,355580,parado | parar,needs_review
+passa,VERB,4,711380,passa,needs_review
+paz,NOUN,4,3789844,paz,needs_review
+pouquinho,NOUN,4,1533380,pouquinho,needs_review
+pára,PROPN,4,1095340,pára,needs_review
+quadrilha,NOUN,4,5426644,quadrilha | quadrilhas,needs_review
+resolver,VERB,4,2369420,resolver | resolveu,needs_review
+responsar,VERB,4,2093260,responsa,needs_review
+revelar,VERB,4,5898644,revelar,needs_review
+rogério,PROPN,4,5451404,rogério,needs_review
+rolar,VERB,4,2878780,rolando | rolar,needs_review
+sair,NOUN,4,1815780,sai,needs_review
+sair,PROPN,4,359540,sai,needs_review
+salvar,VERB,4,3868364,salvar | salvou,needs_review
+seguinte,ADJ,4,2208220,seguinte,needs_review
+senão,ADV,4,1469060,senão,needs_review
+solto,ADJ,4,565900,solto,needs_review
+sítio,NOUN,4,1394820,sítio,needs_review
+tira,VERB,4,1587220,tira,needs_review
+trabalho,NOUN,4,1369940,trabalho,needs_review
+trio,NOUN,4,283100,trio,needs_review
+tu,DET,4,4589924,tu,needs_review
+turma,NOUN,4,1990700,turma,needs_review
+tóxico,ADJ,4,2043540,tóxico,needs_review
+uma,NUM,4,2235060,uma,needs_review
+usar,VERB,4,2149820,usa | usando | usar | usava,needs_review
+velho,ADJ,4,3089540,velho | velhos,needs_review
+vira,PROPN,4,556540,vira,needs_review
+você,PROPN,4,2569980,suncê,needs_review
+acontecer,VERB,3,3640820,acontecendo | acontecer | aconteceram,needs_review
+ai,INTJ,3,544660,ai,needs_review
+alicate,PROPN,3,307020,alicate,needs_review
+apertar,VERB,3,2734900,apertada | apertar,needs_review
+apostar,VERB,3,1435580,apostar | aposto,needs_review
+ar-15,PROPN,3,6309884,ar-15,needs_review
+arriscar,VERB,3,138940,arriscado | arriscando | arriscar,needs_review
+assassino,NOUN,3,1895300,assassino,needs_review
+avô,NOUN,3,2945620,avô,needs_review
+barbantinho,PROPN,3,458620,barbantinho,needs_review
+berenice,NOUN,3,1136100,berenice,needs_review
+black,X,3,3832964,black,needs_review
+bota,PROPN,3,7102924,bota,needs_review
+braço,NOUN,3,2780700,braço,needs_review
+briga,NOUN,3,3787804,briga,needs_review
+bundinha,NOUN,3,3144020,bundinha,needs_review
+cabeleira,NOUN,3,1021020,cabeleira,needs_review
+cada,DET,3,1113820,cada,needs_review
+cadê,PROPN,3,1633020,cadê,needs_review
+cadê,VERB,3,5061164,cadê,needs_review
+caguetar,VERB,3,1698540,caguetando | caguetou,needs_review
+caixa,PROPN,3,3336860,caixa,needs_review
+caminhão,NOUN,3,285540,caminhão,needs_review
+certo,ADJ,3,2574220,certo,needs_review
+chão,NOUN,3,5320564,chão,needs_review
+cima,ADP,3,1437860,cima,needs_review
+cocaína,NOUN,3,2038980,cocaína,needs_review
+comecar,VERB,3,2943340,comecando | comecar | comecou,needs_review
+conquistar,VERB,3,2857620,conquistamos | conquistando | conquistava,needs_review
+contexto,NOUN,3,2691700,contexto,needs_review
+contigo,ADJ,3,1279140,contigo,needs_review
+contigo,NOUN,3,1390820,contigo,needs_review
+coragem,NOUN,3,321540,coragem,needs_review
+coração,NOUN,3,1257500,coração,needs_review
+criar,VERB,3,1394820,cria | criar,needs_review
+crime,NOUN,3,950820,crime,needs_review
+céu,NOUN,3,2762540,céu,needs_review
+demorar,VERB,3,3576220,demorando | demorou,needs_review
+descer,VERB,3,362260,desce,needs_review
+desde,SCONJ,3,224220,desde,needs_review
+doer,VERB,3,849300,doendo,needs_review
+encontrar,VERB,3,478780,encontrado | encontrar,needs_review
+escolher,VERB,3,1253180,escolhendo | escolheu,needs_review
+eu,PROPN,3,1216380,eu,needs_review
+excepção,NOUN,3,5311724,excepção,needs_review
+famoso,ADJ,3,303300,famoso,needs_review
+fechar,VERB,3,917260,fechado | fechar | feche,needs_review
+ferro,NOUN,3,3718644,ferro,needs_review
+festa,NOUN,3,4150964,festa,needs_review
+fico,ADJ,3,888580,fico,needs_review
+filho,ADJ,3,146100,filho,needs_review
+filme,NOUN,3,5895804,filme,needs_review
+fiz,VERB,3,1636460,fiz,needs_review
+foda,NOUN,3,1279140,foda,needs_review
+foda-se,VERB,3,570820,foda-se,needs_review
+fotográfico,ADJ,3,1901820,fotográfica,needs_review
+frita,NOUN,3,2921660,fritas,needs_review
+fugir,VERB,3,106500,fugiram | fugiu,needs_review
+funcionar,VERB,3,3721764,funciona | funcionar,needs_review
+galera,NOUN,3,2501900,galera,needs_review
+gigante,PROPN,3,7109684,gigante,needs_review
+hotel,NOUN,3,618500,hotel,needs_review
+inimigo,NOUN,3,2792980,inimigo,needs_review
+inocente,ADJ,3,5191124,inocente,needs_review
+ir,PROPN,3,900740,vou,needs_review
+ir + embora,VERB,3,1759500,vam'bora,needs_review
+janeiro,PROPN,3,434860,janeiro,needs_review
+laboratório,NOUN,3,5473444,laboratório,needs_review
+legal,PROPN,3,3087260,legal,needs_review
+lembrar,VERB,3,1422460,lembra | lembrava,needs_review
+ligar,VERB,3,645660,liga | ligar,needs_review
+lingua,NOUN,3,957700,lingua,needs_review
+longe,NOUN,3,6172524,longe,needs_review
+luz,NOUN,3,490780,luz,needs_review
+maconha,ADJ,3,2021540,maconha,needs_review
+mal,NOUN,3,4690924,mal,needs_review
+malandro,NOUN,3,1270380,malandro,needs_review
+maluco,ADV,3,3718644,maluco,needs_review
+maracanã,NOUN,3,1003340,maracanã,needs_review
+mato,NOUN,3,904780,mato,needs_review
+medir,VERB,3,3053820,mede | medir,needs_review
+meu,PRON,3,5721044,meu,needs_review
+mole,NOUN,3,959900,mole,needs_review
+molecar,VERB,3,3484220,molecada,needs_review
+molequinho,NOUN,3,1619540,molequinho,needs_review
+morador,NOUN,3,3341740,morador | moradores,needs_review
+movimento,NOUN,3,2720060,movimento,needs_review
+negar,VERB,3,287700,negar,needs_review
+nos,PRON,3,5409324,nos,needs_review
+novo,NOUN,3,1155740,novo,needs_review
+o,ADP,3,1417420,a,needs_review
+ouro,NOUN,3,2507740,ouro,needs_review
+padaria,NOUN,3,3341740,padaria,needs_review
+para + o,ADP,3,1212860,pro,needs_review
+para + o,NOUN,3,3308700,pro | pros,needs_review
+pena,NOUN,3,2849020,pena,needs_review
+pequeno,ADJ,3,247020,menor,needs_review
+perto,ADV,3,5479844,perto,needs_review
+pessoal,ADJ,3,4891444,pessoal,needs_review
+pior,ADJ,3,3814004,pior,needs_review
+piranha,NOUN,3,4252404,piranha,needs_review
+plano,NOUN,3,653380,plano | planos,needs_review
+poder,NOUN,3,2569980,poder,needs_review
+porque,ADV,3,1145260,porque,needs_review
+primeiro,ADV,3,185740,primeiro,needs_review
+quente,ADJ,3,6240844,quente,needs_review
+querer,CCONJ,3,253100,quer,needs_review
+rapidinho,NOUN,3,2771340,rapidinho,needs_review
+regra,NOUN,3,5311724,regra,needs_review
+relógio,NOUN,3,2816540,relógio | relógios,needs_review
+respeitar,VERB,3,2448740,respeitado | respeitava,needs_review
+respeito,NOUN,3,1754180,respeito,needs_review
+rio,PROPN,3,434860,rio,needs_review
+rouba,NOUN,3,570820,rouba,needs_review
+ser,SCONJ,3,1257500,foi | é,needs_review
+sobrar,VERB,3,1171460,sobra | sobrando | sobrou,needs_review
+soltar,VERB,3,4483044,solta,needs_review
+sério,ADJ,3,2868660,sério,needs_review
+toa,NOUN,3,2331300,toa,needs_review
+trabalhador,NOUN,3,1120340,trabalhador,needs_review
+tranquilo,PROPN,3,3242660,tranquilo,needs_review
+trocar,VERB,3,985580,trocando | trocar,needs_review
+tu,AUX,3,3028220,tu,needs_review
+tua,PROPN,3,3228700,tua,needs_review
+tuar,VERB,3,2145460,tua,needs_review
+vapor,VERB,3,2175460,vapor,needs_review
+vingar,VERB,3,2679420,vingar,needs_review
+vivo,ADJ,3,1738820,viva | vivo,needs_review
+você,ADJ,3,2584220,suncê | vocês,needs_review
+vocês,PRON,3,598340,vocês,needs_review
+volta,NOUN,3,3387060,volta,needs_review
+vontade,NOUN,3,2251100,vontade,needs_review
+á,DET,3,1080220,á,needs_review
+ônibus,NOUN,3,498900,ônibus,needs_review
+único,ADJ,3,1973780,única | único,needs_review
+18,NUM,2,2448740,18,needs_review
+9,NUM,2,5372084,9,needs_review
+abandonar,VERB,2,1460980,abandonar | abandonaram,needs_review
+acertar,VERB,2,577700,acerta | acertar,needs_review
+acreditar,VERB,2,287700,acredito,needs_review
+adriane,PROPN,2,2505220,adriane,needs_review
+alta,NOUN,2,4471564,alta | altas,needs_review
+altíssimo,PROPN,2,1078060,altíssimo,needs_review
+além,ADV,2,1255460,além,needs_review
+amanhecer,VERB,2,1060740,amanhece | amanhecer,needs_review
+amanhã,ADV,2,573500,amanhã,needs_review
+amar,VERB,2,1270380,ama,needs_review
+amiga,NOUN,2,1414580,amiga,needs_review
+ampliação,NOUN,2,5961884,ampliação,needs_review
+aonde,NOUN,2,2691700,aonde,needs_review
+apanhar,VERB,2,750500,apanhar | apanhava,needs_review
+arrengação,NOUN,2,2677140,arrengação,needs_review
+arrumeir,VERB,2,461660,arrumei,needs_review
+atacar,VERB,2,4047484,ataca | atacado,needs_review
+até,SCONJ,2,2197260,até,needs_review
+avisar,VERB,2,3583900,avisa,needs_review
+avião,NOUN,2,6306684,avião,needs_review
+aviãozinho,VERB,2,3433700,aviãozinho,needs_review
+aí,PROPN,2,4413924,aí,needs_review
+baile,NOUN,2,3144020,baile,needs_review
+baixa,PROPN,2,3336860,baixa,needs_review
+baixo,PROPN,2,2882260,baixa,needs_review
+balear,VERB,2,5699084,baleado,needs_review
+banana,NOUN,2,1537460,banana,needs_review
+bandidagem,NOUN,2,3138180,bandidagem,needs_review
+bando,NOUN,2,441940,bando,needs_review
+barra,NOUN,2,3856844,barra,needs_review
+baza,PROPN,2,2964900,baza,needs_review
+beijinho,NOUN,2,4649684,beijinho,needs_review
+boa,ADJ,2,577700,boa,needs_review
+bobó,NOUN,2,287700,bobó,needs_review
+bonitão,NOUN,2,4681244,bonitão,needs_review
+bora,PROPN,2,3543180,bora,needs_review
+bota,NOUN,2,6250044,bota,needs_review
+brigar,VERB,2,5211644,brigando,needs_review
+brincar,VERB,2,493580,brincar | brincava,needs_review
+cabecão,PROPN,2,1420140,cabecão,needs_review
+cada,NOUN,2,2835740,cada,needs_review
+cafofo,NOUN,2,2090940,cafofo,needs_review
+cama,NOUN,2,1373580,cama,needs_review
+cano,NOUN,2,3721764,cano,needs_review
+capaz,ADJ,2,1554860,capaz,needs_review
+carreira,NOUN,2,2749140,carreira,needs_review
+caso,NOUN,2,1117180,caso,needs_review
+caxanga,NOUN,2,575420,caxanga,needs_review
+certeza,NOUN,2,3783404,certeza,needs_review
+certo,DET,2,3228700,certa | certo,needs_review
+cerveja,NOUN,2,2057900,cerveja,needs_review
+chance,NOUN,2,2679420,chance,needs_review
+chato,ADJ,2,695420,chata | chato,needs_review
+chato,NOUN,2,2833540,chato,needs_review
+cheirar,VERB,2,2943340,cheirar | cheiro,needs_review
+china,PROPN,2,7105804,china,needs_review
+comeu,VERB,2,1246980,comeu,needs_review
+comigo,ADJ,2,1289460,comigo,needs_review
+compadre,PROPN,2,2962700,cumpadre,needs_review
+comunidade,NOUN,2,3764724,comunidade,needs_review
+condenar,VERB,2,1750220,condenada | condenado,needs_review
+consideração,NOUN,2,2194460,consideração,needs_review
+conversa,NOUN,2,1401500,conversa,needs_review
+corredor,NOUN,2,5874644,corredor,needs_review
+cuidado,PROPN,2,2452980,cuidado,needs_review
+dancar,VERB,2,3255260,dancado | dancar,needs_review
+de + esse,PRON,2,141380,dessa | desses,needs_review
+delegado,NOUN,2,5738484,delegado,needs_review
+demais,ADV,2,4147724,demais,needs_review
+descansar,VERB,2,1080220,descansará,needs_review
+desculpa,PROPN,2,2959140,desculpa,needs_review
+desde,ADP,2,950820,desde,needs_review
+digamos,VERB,2,5715844,digamos,needs_review
+dinheirinho,NOUN,2,7056724,dinheirinho,needs_review
+direito,ADJ,2,2780700,direito,needs_review
+doidão,NOUN,2,1398740,doidão,needs_review
+dou,VERB,2,653380,dou,needs_review
+duro,ADJ,2,2374300,duro,needs_review
+dólar,NOUN,2,2737340,dólar,needs_review
+em,SCONJ,2,3215300,em,needs_review
+embaixo,ADJ,2,1067340,embaixo,needs_review
+embaixo,ADV,2,2110380,embaixo,needs_review
+embalar,VERB,2,2737340,embalada,needs_review
+empurra,PROPN,2,1778820,empurra,needs_review
+endolacão,NOUN,2,2728180,endolacão,needs_review
+enquanto,ADV,2,3609300,enquanto,needs_review
+entocar,VERB,2,1024540,entocado | entocar,needs_review
+entre,ADP,2,2446020,entre,needs_review
+enxergar,VERB,2,926340,enxergam | enxergo,needs_review
+escolha,NOUN,2,2243580,escolha,needs_review
+esconderijo,NOUN,2,1078060,esconderijo,needs_review
+especial,ADJ,2,1504980,especial,needs_review
+esquecer,VERB,2,3183980,esquece,needs_review
+esquema,NOUN,2,2169700,esquema,needs_review
+esquentar,VERB,2,1544060,esquenta,needs_review
+estar,NOUN,2,957700,tou,needs_review
+estrupar,VERB,2,3330220,estrupa | estrupou,needs_review
+existir,VERB,2,6313644,existe,needs_review
+falou,VERB,2,5953764,falou,needs_review
+faltar,VERB,2,2638340,faltando | faltou,needs_review
+favelo,NOUN,2,3181980,favela,needs_review
+feioso,NOUN,2,4690924,feioso,needs_review
+felipe,PROPN,2,917260,felipe,needs_review
+filé,NOUN,2,2921660,filé,needs_review
+fino,ADJ,2,4147724,fina,needs_review
+fodeu,VERB,2,403500,fodeu,needs_review
+fogo,NOUN,2,287700,fogo,needs_review
+foi,SCONJ,2,834900,foi,needs_review
+fome,NOUN,2,3305980,fome,needs_review
+fornecedor,NOUN,2,2726140,fornecedor,needs_review
+força,NOUN,2,3856844,força,needs_review
+frio,NOUN,2,4787164,frio,needs_review
+fácil,ADJ,2,2688420,fácil,needs_review
+fã,NOUN,2,5488404,fã,needs_review
+galinha,NOUN,2,150340,galinha,needs_review
+garoto,NOUN,2,2752140,garoto | garotos,needs_review
+gerson,PROPN,2,4918924,gerson,needs_review
+gosto,NOUN,2,667620,gosto,needs_review
+governo,NOUN,2,493580,governo,needs_review
+guedes,PROPN,2,5738484,guedes,needs_review
+guiar,VERB,2,811260,guiar,needs_review
+habitar,VERB,2,1078060,habita,needs_review
+hospital,NOUN,2,5699084,hospital,needs_review
+igual,ADJ,2,2377380,igual,needs_review
+inocente,ADV,2,5199044,inocente,needs_review
+investir,VERB,2,6291124,investir | investiu,needs_review
+ir + embora,PROPN,2,4346604,vam'bora,needs_review
+irmã,NOUN,2,5548764,irmã,needs_review
+jerry,PROPN,2,2505220,jerry,needs_review
+jornalista,NOUN,2,5447324,jornalista,needs_review
+josé,PROPN,2,5738484,josé,needs_review
+largar,VERB,2,1369940,larga | largado,needs_review
+largo,VERB,2,4792244,larga,needs_review
+lei,NOUN,2,3338540,lei | leis,needs_review
+levanta,PROPN,2,3578660,levanta,needs_review
+linda,NOUN,2,1973780,linda,needs_review
+linha,NOUN,2,2731140,linha,needs_review
+loja,NOUN,2,3627420,loja,needs_review
+machado,PROPN,2,5696204,machado,needs_review
+macho,NOUN,2,4337204,macho,needs_review
+machucar,VERB,2,3376980,machuca | machucar,needs_review
+mais,NOUN,2,2943340,mais,needs_review
+mal,ADV,2,1347100,mal,needs_review
+maluco,NOUN,2,1064700,maluco,needs_review
+mancar,VERB,2,3583900,mancar,needs_review
+maneiro,ADJ,2,2810900,maneiro,needs_review
+manuel,PROPN,2,5696204,manuel,needs_review
+marina,PROPN,2,6024044,marina,needs_review
+mata,PROPN,2,2670340,mata,needs_review
+mau,NOUN,2,2218180,pior,needs_review
+meia,NUM,2,1525580,meia,needs_review
+mesmo,NOUN,2,1959660,mesma | mesmo,needs_review
+mesmo,PRON,2,4019204,mesmo,needs_review
+milagre,NOUN,2,4622324,milagre,needs_review
+milímetro,NOUN,2,5372084,milímetro | milímetros,needs_review
+minuto,NOUN,2,6053764,minuto,needs_review
+mixaria,NOUN,2,2374300,mixaria,needs_review
+molecada,NOUN,2,2158580,molecada,needs_review
+montão,NOUN,2,5152924,montão,needs_review
+moral,NOUN,2,4825204,moral,needs_review
+mostrar,VERB,2,5787124,mostrar,needs_review
+mudar,VERB,2,214460,mudar,needs_review
+máquina,PROPN,2,5795244,máquina,needs_review
+mãe,NOUN,2,3266420,mãe,needs_review
+mãe,PROPN,2,3392060,mãe,needs_review
+neguinho,NOUN,2,5039324,neguinho,needs_review
+nervoso,ADJ,2,1173900,nervosa | nervoso,needs_review
+nocturno,ADJ,2,1088020,nocturna | nocturno,needs_review
+oi,PROPN,2,3648620,oi,needs_review
+olheiro,NOUN,2,2758860,olheiro,needs_review
+onda,NOUN,2,2021540,onda,needs_review
+onde,SCONJ,2,495820,onde,needs_review
+oportunidade,NOUN,2,3660780,oportunidade,needs_review
+ou,ADP,2,6454804,ou,needs_review
+pacotinho,NOUN,2,2737340,pacotinho | pacotinhos,needs_review
+papelote,NOUN,2,2741500,papelote | papelotes,needs_review
+para,ADJ,2,5519284,pra,needs_review
+para,NOUN,2,3942804,pra,needs_review
+parceiro,PROPN,2,3183980,parceiro,needs_review
+parou,VERB,2,3427780,parou,needs_review
+paulista,NOUN,2,3860804,paulista,needs_review
+peito,NOUN,2,1702940,peito,needs_review
+pelo,ADP,2,3956164,pelo,needs_review
+pensei,VERB,2,1037060,pensei,needs_review
+pereira,PROPN,2,2511700,pereira,needs_review
+pessoal,NOUN,2,2110380,pessoal,needs_review
+pierre,PROPN,2,5483604,pierre,needs_review
+pior,PROPN,2,3868364,pior,needs_review
+piranhar,VERB,2,4256644,piranha,needs_review
+pisa,NOUN,2,1762620,pisa,needs_review
+pistola,NOUN,2,5220924,pistola,needs_review
+pobre,ADJ,2,1953620,pobre,needs_review
+por,SCONJ,2,2473940,por,needs_review
+porquê,PROPN,2,548460,porquê,needs_review
+precisa,VERB,2,610700,precisa,needs_review
+presente,ADJ,2,653380,presente,needs_review
+presente,NOUN,2,1106820,presente,needs_review
+preto,ADJ,2,583420,preto,needs_review
+procurar,VERB,2,2455340,procurados | procurando,needs_review
+prometer,VERB,2,5740604,promete,needs_review
+pára,NOUN,2,1833300,pára,needs_review
+párar,VERB,2,1282540,pára,needs_review
+pó,PROPN,2,2021540,pó,needs_review
+quadra,PROPN,2,4597044,quadra,needs_review
+qual,INTJ,2,4005564,qual,needs_review
+quantas,DET,2,661420,quantas,needs_review
+quartel,NOUN,2,3771684,quartel,needs_review
+quarto,NOUN,2,6252324,quarto,needs_review
+quatro,NUM,2,3959844,quatro,needs_review
+quebrar,VERB,2,5854884,quebrar | quebraram,needs_review
+quinze,PROPN,2,2633140,quinze,needs_review
+quê,INTJ,2,1377260,quê,needs_review
+ralar,VERB,2,1702940,ralar,needs_review
+rapaziada,NOUN,2,493580,rapaziada,needs_review
+receber,VERB,2,6341364,receber | recebeu,needs_review
+repórter,NOUN,2,5702484,repórter,needs_review
+resto,NOUN,2,6918564,resto,needs_review
+reunir,VERB,2,4150964,reunir,needs_review
+rir,VERB,2,1212860,rindo | riu,needs_review
+rua,NOUN,2,1589860,rua,needs_review
+sab,VERB,2,2383100,sabiam,needs_review
+sabe,VERB,2,4030244,sabe,needs_review
+sacanagem,NOUN,2,1261420,sacanagem | sacanagens,needs_review
+seguinte,NOUN,2,3308700,seguinte,needs_review
+segundo,ADJ,2,2225940,segunda | segundo,needs_review
+senhor,NOUN,2,1082460,senhor,needs_review
+sentir,VERB,2,2251100,sentiu,needs_review
+sim,ADV,2,3793804,sim,needs_review
+solta,VERB,2,6330324,solta,needs_review
+soltar,NOUN,2,3353900,solta,needs_review
+sombra,NOUN,2,1080220,sombra,needs_review
+sorte,NOUN,2,2579740,sorte,needs_review
+sozinho,ADJ,2,1451380,sozinho,needs_review
+subir,VERB,2,2197260,subindo | subir,needs_review
+sujeitar,VERB,2,5166444,sujeito,needs_review
+sumir,VERB,2,780500,sumiu,needs_review
+tapa,NOUN,2,1216380,tapa,needs_review
+tar,DET,2,1698540,teu,needs_review
+tar,VERB,2,5393764,tamos | tar,needs_review
+telefone,NOUN,2,862140,telefone,needs_review
+temerás,VERB,2,1088020,temerás,needs_review
+teu,NOUN,2,2200300,teu | teus,needs_review
+toca,PROPN,2,456140,toca,needs_review
+tocar,VERB,2,1202180,tocar | tocaram,needs_review
+trás,ADV,2,2005780,trás,needs_review
+tu,SCONJ,2,1428820,tu,needs_review
+tua,NOUN,2,636580,tua,needs_review
+vacilão,NOUN,2,1604700,vacilão,needs_review
+vagabundo,ADJ,2,746540,vagabunda,needs_review
+vagabur,VERB,2,1377260,vagabundo,needs_review
+vapor,NOUN,2,2184620,vapor,needs_review
+veado,ADJ,2,210580,veado,needs_review
+vear,VERB,2,3330220,veado,needs_review
+verdade,NOUN,2,2038980,verdade,needs_review
+vez,ADP,2,2835740,vez,needs_review
+viciar,VERB,2,2805340,viciado | viciam,needs_review
+vingança,NOUN,2,5368764,vingança,needs_review
+vinte,NUM,2,2200300,vinte,needs_review
+virgindade,NOUN,2,1977620,virgindade,needs_review
+visão,NOUN,2,1042500,visão,needs_review
+vão,AUX,2,1164060,vão,needs_review
+zé-ruela,PROPN,2,4456724,zé-ruela,needs_review
+zélia,PROPN,2,2149820,zélia,needs_review
+água,NOUN,2,6240844,água,needs_review
+12,NUM,1,5381964,12,needs_review
+22,NUM,1,5543684,22,needs_review
+30,PROPN,1,6301804,30,needs_review
+30-06,NUM,1,5392004,30-06,needs_review
+39,NUM,1,3060460,39,needs_review
+40,NUM,1,3060460,40,needs_review
+400,NUM,1,6330324,400,needs_review
+a,DET,1,2476940,a,needs_review
+abandonaram,PROPN,1,1464940,abandonaram,needs_review
+abençoe,NOUN,1,5037124,abençoe,needs_review
+abra,NOUN,1,1005020,abra,needs_review
+abraco,NOUN,1,3803884,abraco,needs_review
+abre,PROPN,1,3918404,abre,needs_review
+abrir,VERB,1,5295364,abrindo,needs_review
+academia,NOUN,1,3783404,academia,needs_review
+acerola,PROPN,1,7081484,acerola,needs_review
+acerta,PROPN,1,580100,acerta,needs_review
+acharam,PROPN,1,5757404,acharam,needs_review
+acompanhado,VERB,1,4207364,acompanhada,needs_review
+aconteciar,VERB,1,2955260,acontecia,needs_review
+acordar,VERB,1,2621220,acordou,needs_review
+acostumar,VERB,1,5522964,acostumou,needs_review
+adiantar,VERB,1,2704500,adianta,needs_review
+adoidar,VERB,1,5730324,adoidado,needs_review
+adorar,VERB,1,3835764,adoro,needs_review
+adrenalina,NOUN,1,5076404,adrenalina,needs_review
+afoito,ADJ,1,667620,afoito,needs_review
+agradar,VERB,1,2080420,agradar,needs_review
+aguarda,PROPN,1,6433124,aguarda,needs_review
+aguentar,VERB,1,5430764,aguentar,needs_review
+ajudar,VERB,1,2220460,ajuda,needs_review
+alberto,PROPN,1,7160604,alberto,needs_review
+aleluia,PROPN,1,1453300,aleluia,needs_review
+alicate,INTJ,1,698700,alicate,needs_review
+alivia,NOUN,1,2235060,alivia,needs_review
+almoçar,VERB,1,5956604,almoçar,needs_review
+almoço,NOUN,1,6427084,almoço,needs_review
+alto,NOUN,1,715420,alto,needs_review
+amador,ADJ,1,2169700,amador,needs_review
+amanhecer,NOUN,1,1732100,amanhecer,needs_review
+amarrar,VERB,1,4407604,amarrar,needs_review
+ambulância,NOUN,1,4529404,ambulância,needs_review
+amen,PROPN,1,5419204,amen,needs_review
+amiga,PROPN,1,3247620,amiga,needs_review
+amor,PROPN,1,1286940,amor,needs_review
+ampliar,VERB,1,5940164,ampliar,needs_review
+anda,ADV,1,2002140,anda,needs_review
+anda,VERB,1,1028380,anda,needs_review
+andamento,NOUN,1,3314260,andamento,needs_review
+andando,VERB,1,5152924,andando,needs_review
+andar,NOUN,1,3387060,andar,needs_review
+andar,VERB,1,2518700,anda,needs_review
+ander,VERB,1,1091300,ande,needs_review
+anel,NOUN,1,6915884,anel,needs_review
+angélica,ADJ,1,2900700,angélica,needs_review
+animal,NOUN,1,3966684,animal,needs_review
+aniversário,NOUN,1,2471260,aniversário,needs_review
+aonde,ADJ,1,3486820,aonde,needs_review
+apaixonar,VERB,1,3907564,apaixonado,needs_review
+apanha,PROPN,1,5071924,apanha,needs_review
+aparecer,VERB,1,2762540,aparece,needs_review
+aparecia,NOUN,1,5532404,aparecia,needs_review
+apartamento,NOUN,1,2149820,apartamento,needs_review
+apontar,VERB,1,558780,apontando,needs_review
+apresentar,VERB,1,261060,apresentar,needs_review
+aproveita,PROPN,1,5953764,aproveita,needs_review
+aproveitar,VERB,1,2679420,aproveitar,needs_review
+após,ADP,1,5609484,após,needs_review
+aquela,DET,1,3822284,aquela,needs_review
+aquele,PRON,1,3327100,aqueles,needs_review
+aquele,PROPN,1,5016084,aquele,needs_review
+aqui,NOUN,1,624940,aqui,needs_review
+areia,NOUN,1,2055140,areia,needs_review
+aristóteles,PROPN,1,2208220,aristóteles,needs_review
+armar,VERB,1,5152924,armado,needs_review
+arranca,PROPN,1,4376804,arranca,needs_review
+arrebentar,VERB,1,1160780,arrebentar,needs_review
+arrombado,NOUN,1,5753724,arrombado,needs_review
+arsenal,NOUN,1,6291124,arsenal,needs_review
+arte,NOUN,1,3931004,arte,needs_review
+asfalto,NOUN,1,498900,asfalto,needs_review
+assaltante,NOUN,1,2455340,assaltantes,needs_review
+assaltar,ADJ,1,3424900,assaltar,needs_review
+assinar,VERB,1,5196284,assino,needs_review
+assole,NOUN,1,1093740,assole,needs_review
+assumir,VERB,1,3444060,assumir,needs_review
+ataque,PROPN,1,6945084,ataque,needs_review
+atenção,NOUN,1,5099844,atenção,needs_review
+atirador,NOUN,1,5364684,atirador,needs_review
+atirador-combatente,NOUN,1,3775324,atirador-combatente,needs_review
+atitude,NOUN,1,5677124,atitude,needs_review
+atrapalhar,VERB,1,3314260,atrapalha,needs_review
+atravessar,VERB,1,2911780,atravessaram,needs_review
+auxiliar,VERB,1,6454804,auxilia,needs_review
+aviãozinho,ADJ,1,3436980,aviãozinho,needs_review
+aviãozinho,NOUN,1,2752140,aviãozinho,needs_review
+avé,PROPN,1,1530260,avé,needs_review
+aágua,PROPN,1,6240844,aágua,needs_review
+açogueirinho,PROPN,1,6454804,açogueirinho,needs_review
+aí,INTJ,1,3569060,aí,needs_review
+bacana,NOUN,1,575420,bacana,needs_review
+bagulho,VERB,1,3650580,bagulho,needs_review
+baixar,NOUN,1,3223820,baixa,needs_review
+balança,NOUN,1,3144020,balança,needs_review
+balar,VERB,1,355580,bala,needs_review
+banana,PROPN,1,1537460,banana,needs_review
+banco,NOUN,1,3424900,banco,needs_review
+banda,NOUN,1,2971300,banda,needs_review
+bandido,ADJ,1,689940,bandidos,needs_review
+bandido,PROPN,1,5424364,bandido,needs_review
+banho,NOUN,1,6244084,banho,needs_review
+banr,VERB,1,5513084,bandos,needs_review
+baptizei,NOUN,1,2962700,baptizei,needs_review
+barato,ADJ,1,3922884,barato,needs_review
+barrigudo,ADJ,1,748100,barrigudo,needs_review
+baseado,PROPN,1,6210644,baseado,needs_review
+basear,VERB,1,2904140,baseado,needs_review
+bastar,VERB,1,607860,basta,needs_review
+batalhão,NOUN,1,5364684,batalhão,needs_review
+baza,NOUN,1,2964900,baza,needs_review
+beber,VERB,1,6207164,beber,needs_review
+beijo,NOUN,1,2876460,beijo,needs_review
+bela,PROPN,1,6082604,bela,needs_review
+beleza,NOUN,1,1533380,beleza,needs_review
+beleza,PROPN,1,3929244,beleza,needs_review
+bem,NOUN,1,4690924,bem,needs_review
+benzinha,NOUN,1,1377260,benzinha,needs_review
+benzinha,PROPN,1,1390820,benzinha,needs_review
+berenice,PROPN,1,1425860,berenice,needs_review
+beretta,PROPN,1,5809364,beretta,needs_review
+berro,NOUN,1,4948284,berro,needs_review
+bicha,NOUN,1,877780,bicha,needs_review
+biquíni,NOUN,1,1933660,biquíni,needs_review
+biriba,PROPN,1,7102924,biriba,needs_review
+birosca,NOUN,1,888580,birosca,needs_review
+boa,NOUN,1,1414580,boa,needs_review
+bobagem,NOUN,1,5150244,bobagem,needs_review
+bobeira,NOUN,1,1926140,bobeira,needs_review
+bobo,ADJ,1,888580,bobo,needs_review
+bobo,NOUN,1,253100,bobo,needs_review
+bocetão,NOUN,1,4973484,bocetão,needs_review
+boi,PROPN,1,7076684,boi,needs_review
+bolar,VERB,1,580100,bolando,needs_review
+bolo,PROPN,1,653380,bolo,needs_review
+bolso,NOUN,1,2805340,bolso,needs_review
+bom,ADV,1,5572964,melhor,needs_review
+bondade,NOUN,1,3962964,bondade,needs_review
+bonzinho,ADJ,1,4030244,bonzinho,needs_review
+boo,ADJ,1,1540620,boas,needs_review
+boto,ADJ,1,3144020,bota,needs_review
+botou,VERB,1,5017764,botou,needs_review
+botucatu,PROPN,1,7079124,botucatu,needs_review
+brasil,PROPN,1,6313644,brasil,needs_review
+brigadão,NOUN,1,4165044,brigadão,needs_review
+brincadeira,NOUN,1,5333964,brincadeira,needs_review
+bronca,NOUN,1,4005564,bronca,needs_review
+browning,PROPN,1,6301804,browning,needs_review
+bucha,NOUN,1,3436980,bucha,needs_review
+bundinha,PROPN,1,4351404,bundinha,needs_review
+burro,ADJ,1,1190980,burro,needs_review
+busca,PROPN,1,5944004,busca,needs_review
+bêisi,NOUN,1,3910684,bêisi,needs_review
+cabaço,NOUN,1,3269380,cabaço,needs_review
+cabeca,NOUN,1,6788084,cabeca,needs_review
+cabeção,NOUN,1,3882284,cabeção,needs_review
+cabo,PROPN,1,7079124,cabo,needs_review
+cacau,NOUN,1,7070404,cacau,needs_review
+cachorro,NOUN,1,6197804,cachorro,needs_review
+caladinho,ADJ,1,837740,caladinho,needs_review
+calca,NOUN,1,3079260,calca,needs_review
+calibre,NOUN,1,6325644,calibre,needs_review
+calça,VERB,1,3060460,calça,needs_review
+camarada,NOUN,1,5473444,camarada,needs_review
+camarar,VERB,1,3648620,camarada,needs_review
+caminho,NOUN,1,2911780,caminho,needs_review
+cana,NOUN,1,5730324,cana,needs_review
+capo,VERB,1,1619540,capo,needs_review
+cara,ADJ,1,885100,cara,needs_review
+cara-a-cara,NOUN,1,146100,cara-a-cara,needs_review
+carga,NOUN,1,4043644,carga,needs_review
+cargo,NOUN,1,2774420,cargo,needs_review
+carioca,ADJ,1,3945564,carioca,needs_review
+carteira,NOUN,1,718060,carteira,needs_review
+cartão-postal,NOUN,1,507460,cartão-postal,needs_review
+castigar,VERB,1,4011084,castigou,needs_review
+castigo,NOUN,1,2369420,castigo,needs_review
+catão,PROPN,1,3001060,catão,needs_review
+caí,VERB,1,2854580,caí,needs_review
+cdd,NOUN,1,3740044,cdd,needs_review
+cedo,ADV,1,2621220,cedo,needs_review
+cela,NOUN,1,2257100,cela,needs_review
+cem,NUM,1,2744820,cem,needs_review
+cena,NOUN,1,6269404,cena,needs_review
+certinho,PROPN,1,908460,certinho,needs_review
+certo,NOUN,1,2679420,certo,needs_review
+cerveja,ADJ,1,3209980,cerveja,needs_review
+cervejinha,NOUN,1,2481300,cervejinha,needs_review
+chaleira,NOUN,1,6250044,chaleira,needs_review
+chamado,VERB,1,4641884,chamada,needs_review
+chance,ADJ,1,3936884,chance,needs_review
+chapadão,VERB,1,598340,chapadão,needs_review
+charles,PROPN,1,6394844,charles,needs_review
+charuto,NOUN,1,583420,charuto,needs_review
+chefe,NOUN,1,5693084,chefe,needs_review
+chefiar,VERB,1,6905644,chefia,needs_review
+cheira,NOUN,1,2026420,cheira,needs_review
+cheira,PROPN,1,2021540,cheira,needs_review
+cheirada,NOUN,1,4392364,cheirada,needs_review
+chevete,PROPN,1,2507740,chevete,needs_review
+chinfrur,VERB,1,2501900,chinfrudos,needs_review
+chovia,AUX,1,2805340,chovia,needs_review
+chuchuzinho,NOUN,1,4647644,chuchuzinho,needs_review
+chupar,VERB,1,1515500,chupa,needs_review
+chuto,NOUN,1,5541604,chuto,needs_review
+chuveiro,NOUN,1,6244084,chuveiro,needs_review
+cidade,NOUN,1,6269404,cidade,needs_review
+cima,NOUN,1,985580,cima,needs_review
+cinco,NUM,1,2200300,cinco,needs_review
+ciumento,NOUN,1,1983620,ciumento,needs_review
+claro,ADJ,1,5459764,claro,needs_review
+classificar,VERB,1,5776044,classificado,needs_review
+clique,NOUN,1,5816444,clique,needs_review
+cláudio,PROPN,1,7108244,cláudio,needs_review
+cobrar,VERB,1,6404604,cobrar,needs_review
+cobro,ADJ,1,4032964,cobra,needs_review
+colegial,NOUN,1,3771684,colegial,needs_review
+coleguinha,NOUN,1,3583900,coleguinhas,needs_review
+com + si,VERB,1,5801244,consigo,needs_review
+combinar,VERB,1,5285484,combinou,needs_review
+comer,NOUN,1,2214020,comida,needs_review
+começar,NOUN,1,5196284,começo,needs_review
+comi,VERB,1,3406820,comi,needs_review
+comigo,PROPN,1,1261420,comigo,needs_review
+comigo,VERB,1,6445244,comigo,needs_review
+compensar,VERB,1,3698604,compensa,needs_review
+competência,NOUN,1,3311100,competência,needs_review
+complicar,VERB,1,1286940,complicado,needs_review
+compr,VERB,1,1956540,comprei,needs_review
+compra,NOUN,1,6099044,compra,needs_review
+compra,PROPN,1,3049060,compra,needs_review
+comprei,PROPN,1,3034500,comprei,needs_review
+comédia,NOUN,1,5818124,comédia,needs_review
+concordar,VERB,1,5191124,concordo,needs_review
+condenado,PROPN,1,1751660,condenado,needs_review
+confiar,VERB,1,2270700,confiava,needs_review
+confiarar,VERB,1,1086500,confiarei,needs_review
+confusão,NOUN,1,1897860,confusão,needs_review
+conhecido,PROPN,1,5721044,conhecido,needs_review
+conhecido,VERB,1,7174564,conhecido,needs_review
+conselho,NOUN,1,263340,conselho,needs_review
+consigo,PROPN,1,6103924,consigo,needs_review
+consigo,VERB,1,7011284,consigo,needs_review
+contencão,NOUN,1,2774420,contencão,needs_review
+continua,VERB,1,1959660,continua,needs_review
+contra-ataque,NOUN,1,5430764,contra-ataque,needs_review
+contradicão,NOUN,1,4267284,contradicão,needs_review
+contrário,NOUN,1,3213580,contrário,needs_review
+convencer,VERB,1,1311820,convencendo,needs_review
+conversar,VERB,1,4825204,conversar,needs_review
+coracão,NOUN,1,2857620,coracão,needs_review
+corcel,NOUN,1,2516580,corcel,needs_review
+cordãozão,NOUN,1,2507740,cordãozão,needs_review
+corno,ADJ,1,4821444,corno,needs_review
+coroa,NOUN,1,748100,coroa,needs_review
+corpo,NOUN,1,3882284,corpo,needs_review
+corrida,NOUN,1,2997700,corrida,needs_review
+cortesia,NOUN,1,711380,cortesia,needs_review
+corvina,NOUN,1,1502940,corvina,needs_review
+coça,NOUN,1,1648460,coça,needs_review
+crente,ADJ,1,4163524,crente,needs_review
+crescir,VERB,1,1904660,cresci,needs_review
+crianca,NOUN,1,6200364,crianca,needs_review
+criança,ADJ,1,224220,criança,needs_review
+criançar,NOUN,1,5162204,criança,needs_review
+criminoso,ADJ,1,487940,criminosos,needs_review
+cruzeiro,NOUN,1,2928300,cruzeiros,needs_review
+cuer,VERB,1,3228700,cuido,needs_review
+cuida,PROPN,1,3228700,cuida,needs_review
+cuidado,NOUN,1,3138180,cuidado,needs_review
+cuidar,VERB,1,1394820,cuidar,needs_review
+cuzão,NOUN,1,385420,cuzão,needs_review
+cão,PROPN,1,1575380,cão,needs_review
+cópia,NOUN,1,1995700,cópia,needs_review
+daquele,ADP,1,7100644,daquele,needs_review
+dar,PROPN,1,4087724,dar,needs_review
+david,PROPN,1,5389164,david,needs_review
+de + eles,PRON,1,2541100,deles,needs_review
+de + um,PRON,1,5513084,dum,needs_review
+debaixo,ADV,1,1037060,debaixo,needs_review
+decidir,VERB,1,5445084,decidi,needs_review
+deitar,VERB,1,1373580,deitado,needs_review
+deixel,ADJ,1,5419204,deixeis,needs_review
+demora,NOUN,1,3440060,demora,needs_review
+depende,VERB,1,6423524,depende,needs_review
+derruba,PROPN,1,6306684,derruba,needs_review
+derrubar,VERB,1,6306684,derrubar,needs_review
+desalinhado,ADJ,1,5375124,desalinhada,needs_review
+desaparecer,VERB,1,6037244,desapareceu,needs_review
+desce,PROPN,1,362260,desce,needs_review
+descobrir,VERB,1,5311724,descobriu,needs_review
+descolar,VERB,1,3783404,descolar,needs_review
+descolei,VERB,1,6191084,descolei,needs_review
+descontinho,NOUN,1,5378244,descontinho,needs_review
+desejo,ADJ,1,1270380,desejo,needs_review
+desempregado,ADJ,1,5551484,desempregado,needs_review
+desenrolar,VERB,1,3202140,desenrola,needs_review
+deserto,ADJ,1,2873580,deserta,needs_review
+desgraçado,NOUN,1,4918924,desgraçado,needs_review
+deslocar,VERB,1,959900,deslocando,needs_review
+despedida,NOUN,1,4150964,despedida,needs_review
+despistar,VERB,1,851260,despistar,needs_review
+detalhe,NOUN,1,6262444,detalhes,needs_review
+deu,NOUN,1,5959884,deu,needs_review
+deus,VERB,1,5037124,deus,needs_review
+devagar,NOUN,1,811260,devagar,needs_review
+dezassil,DET,1,1950620,dezasseis,needs_review
+diferente,ADJ,1,2955260,diferente,needs_review
+directo,ADJ,1,2090940,directo,needs_review
+directo,NOUN,1,5727564,directo,needs_review
+direi,VERB,1,1082460,direi,needs_review
+direito,NOUN,1,5883924,direito,needs_review
+disparo,NOUN,1,5426644,disparo,needs_review
+dispensar,VERB,1,2854580,dispensou,needs_review
+disposição,NOUN,1,2495180,disposição,needs_review
+distribuía,PROPN,1,3209980,distribuía,needs_review
+divertir,VERB,1,2331300,divertem,needs_review
+dividido,ADJ,1,5510804,dividida,needs_review
+doerr,VERB,1,1530260,doer,needs_review
+dois,PROPN,1,2953020,dois,needs_review
+donar,NOUN,1,2149820,dona,needs_review
+donde,ADV,1,2564300,donde,needs_review
+dondoca,NOUN,1,6532124,dondocas,needs_review
+dondocar,VERB,1,4355644,dondoca,needs_review
+dou,NOUN,1,3298660,dou,needs_review
+doutor,NOUN,1,3956164,doutor,needs_review
+doze,NUM,1,5017764,doze,needs_review
+duplo,ADJ,1,6298604,duplo,needs_review
+durar,VERB,1,5594924,durar,needs_review
+dá,VERB,1,1496900,dá,needs_review
+dá-se,ADP,1,6346804,dá-se,needs_review
+dívida,NOUN,1,6404604,dívida,needs_review
+dói,PROPN,1,1533380,dói,needs_review
+ele,DET,1,490780,o,needs_review
+embora,ADV,1,3633540,embora,needs_review
+empresa,NOUN,1,3724124,empresa,needs_review
+empresta,ADJ,1,2971300,empresta,needs_review
+empresta,NOUN,1,862140,empresta,needs_review
+empurrar,VERB,1,1775300,empurrar,needs_review
+enchar,VERB,1,6918564,enche,needs_review
+enche,PROPN,1,594620,enche,needs_review
+enche,VERB,1,1741900,enche,needs_review
+enchente,NOUN,1,483420,enchentes,needs_review
+encher,VERB,1,7024324,encher,needs_review
+encostar,VERB,1,5814004,encostar,needs_review
+encruziada,NOUN,1,2564300,encruziada,needs_review
+enfermeira,NOUN,1,6283564,enfermeira,needs_review
+enfia,PROPN,1,2183020,enfia,needs_review
+enfiar,VERB,1,1546860,enfia,needs_review
+enfim,ADV,1,6120364,enfim,needs_review
+enfrentar,VERB,1,5358924,enfrentar,needs_review
+engraçado,ADJ,1,5004124,engraçado,needs_review
+engraçar,VERB,1,5012204,engraçado,needs_review
+enquanto,ADP,1,6288004,enquanto,needs_review
+entendeu,PROPN,1,5196284,entendeu,needs_review
+enterrar,VERB,1,1738820,enterra,needs_review
+entocado,ADJ,1,1361780,entocado,needs_review
+entocado,VERB,1,5064924,entocados,needs_review
+entra,VERB,1,3864004,entra,needs_review
+entrega,NOUN,1,2404860,entrega,needs_review
+enxerga,VERB,1,4652164,enxerga,needs_review
+equipamento,NOUN,1,6153084,equipamento,needs_review
+escapar,VERB,1,2369420,escapar,needs_review
+escola,NOUN,1,2097660,escola,needs_review
+escolhe,VERB,1,3546300,escolhe,needs_review
+escolhedor,NOUN,1,1255460,escolhedor,needs_review
+escolta,NOUN,1,663820,escolta,needs_review
+esconder,VERB,1,3718644,esconde,needs_review
+escrever,VERB,1,7093484,escrever,needs_review
+escroto,NOUN,1,3163340,escroto,needs_review
+escurecer,VERB,1,2628860,escurecer,needs_review
+escuridão,NOUN,1,1091300,escuridão,needs_review
+escutar,PROPN,1,4250684,escutar,needs_review
+espanto,NOUN,1,1088020,espanto,needs_review
+esperança,NOUN,1,478780,esperança,needs_review
+esperto,ADJ,1,2184620,esperto,needs_review
+espécie,NOUN,1,1990700,espécie,needs_review
+esquece,VERB,1,4262484,esquece,needs_review
+esqueci,NOUN,1,261060,esqueci,needs_review
+esqueci,VERB,1,7127444,esqueci,needs_review
+esquerdo,NOUN,1,2720060,esquerda,needs_review
+estal,ADJ,1,5400644,estais,needs_review
+estar,INTJ,1,2896420,tá,needs_review
+este,DET,1,4888684,este,needs_review
+estrada,NOUN,1,3001060,estrada,needs_review
+estrear,VERB,1,6082604,estreia,needs_review
+estrela,PROPN,1,5389164,estrela,needs_review
+estudo,NOUN,1,1196460,estudo,needs_review
+estuprar,VERB,1,5240844,estuprou,needs_review
+estágio,NOUN,1,7055004,estágio,needs_review
+esvaziar,VERB,1,5299684,esvaziando,needs_review
+evaporar,VERB,1,2771340,evaporar,needs_review
+ex-colega,ADJ,1,2097660,ex-colega,needs_review
+exemplo,NOUN,1,4016484,exemplo,needs_review
+experimentar,VERB,1,2885220,experimentar,needs_review
+experiência,NOUN,1,6262444,experiência,needs_review
+explode,NOUN,1,6636324,explode,needs_review
+expulsar,VERB,1,5551484,expulsou,needs_review
+exército,NOUN,1,5364684,exército,needs_review
+fabricacão,NOUN,1,5384284,fabricacão,needs_review
+facada,NOUN,1,4970844,facada,needs_review
+falange,PROPN,1,7086924,falange,needs_review
+falar,PROPN,1,1286940,falar,needs_review
+falecido,ADJ,1,2700620,falecido,needs_review
+falei,NOUN,1,4710204,falei,needs_review
+falta,NOUN,1,3778884,falta,needs_review
+favela,ADP,1,1338100,favela,needs_review
+favela,PROPN,1,4007764,favela,needs_review
+favelo,ADP,1,4641884,favela,needs_review
+favelo,PRON,1,1741900,favela,needs_review
+favor + o,ADP,1,5519284,favela,needs_review
+favorito,NOUN,1,2164100,favorito,needs_review
+favorzinho,NOUN,1,2161180,favorzinho,needs_review
+feder,VERB,1,535500,fede,needs_review
+feio,NOUN,1,4681244,feio,needs_review
+feio,VERB,1,3902964,feio,needs_review
+feliz,ADJ,1,2473940,feliz,needs_review
+feliz,NOUN,1,2471260,feliz,needs_review
+ferrar,VERB,1,3729204,ferra,needs_review
+ferreira,PROPN,1,5702484,ferreira,needs_review
+figura,NOUN,1,5767524,figuras,needs_review
+finalmente,ADV,1,1878460,finalmente,needs_review
+firma,NOUN,1,5572964,firma,needs_review
+fiscal,NOUN,1,3627420,fiscal,needs_review
+fizer,VERB,1,1751660,fizer,needs_review
+foco,NOUN,1,6180084,foco,needs_review
+fodar,VERB,1,1070220,fodam,needs_review
+foder,PROPN,1,832260,fode,needs_review
+fodi,VERB,1,844860,fodi,needs_review
+fodo,NOUN,1,6339444,fodo,needs_review
+foge,PROPN,1,1829020,foge,needs_review
+foi,AUX,1,2562620,foi,needs_review
+foi,VERB,1,2278260,foi,needs_review
+foice,NOUN,1,1273100,foice,needs_review
+folgado,NOUN,1,7105804,folgado,needs_review
+forca,NOUN,1,1196460,forca,needs_review
+formar,ADJ,1,5170804,formado,needs_review
+formiga,NOUN,1,1060740,formigas,needs_review
+fortaleza,NOUN,1,1082460,fortaleza,needs_review
+foto,VERB,1,6082604,foto,needs_review
+fotografia,NOUN,1,214460,fotografia,needs_review
+fotometrar,VERB,1,6175164,fotometrar,needs_review
+fralda,VERB,1,3321380,fraldas,needs_review
+frango,NOUN,1,3406820,frango,needs_review
+frangueiro,ADJ,1,236300,frangueiro,needs_review
+freguesa,NOUN,1,1504980,freguesa,needs_review
+fria,NOUN,1,4587764,fria,needs_review
+fuga,NOUN,1,3471660,fuga,needs_review
+fuma,PROPN,1,2180340,fuma,needs_review
+funcão,NOUN,1,2625300,funcão,needs_review
+fundo,ADV,1,2973940,fundo,needs_review
+furar,NOUN,1,1167980,furada,needs_review
+furunfar,VERB,1,2584220,furunfar,needs_review
+fé,NOUN,1,855220,fé,needs_review
+galhão,NOUN,1,2227900,galhão,needs_review
+galinho,PROPN,1,161660,galinha,needs_review
+garota,PROPN,1,2048340,garota,needs_review
+garoto,ADV,1,6147324,garoto,needs_review
+gastar,VERB,1,1279140,gastar,needs_review
+gato,NOUN,1,1246980,gato,needs_review
+gato,PROPN,1,6537644,gato,needs_review
+golinho,NOUN,1,2191660,golinho,needs_review
+gordo,NOUN,1,6352444,gordo,needs_review
+gorducho,NOUN,1,6352444,gorducho,needs_review
+gosta,PROPN,1,3905524,gosta,needs_review
+gosto,PROPN,1,4276084,gosto,needs_review
+gostou,VERB,1,5375124,gostou,needs_review
+grande,NOUN,1,2262180,grande,needs_review
+grandão,NOUN,1,6439364,grandão,needs_review
+grano,ADJ,1,1995700,grana,needs_review
+guia,NOUN,1,2584220,guia,needs_review
+guinômo,PROPN,1,6454804,guinômo,needs_review
+habilidade,NOUN,1,3933844,habilidade,needs_review
+herói,NOUN,1,5033044,herói,needs_review
+hippie,NOUN,1,4102964,hippie,needs_review
+história,PROPN,1,1109140,história,needs_review
+honestamente,ADV,1,683940,honestamente,needs_review
+honestidade,NOUN,1,3698604,honestidade,needs_review
+honesto,ADJ,1,2093260,honesto,needs_review
+honra,NOUN,1,4001844,honra,needs_review
+hospital,ADJ,1,6277164,hospital,needs_review
+há,VERB,1,5551484,há,needs_review
+importante,ADJ,1,6273084,importante,needs_review
+importar,VERB,1,503020,importava,needs_review
+impressão,NOUN,1,910180,impressão,needs_review
+imprestável,NOUN,1,651060,imprestável,needs_review
+incerta,NOUN,1,1338100,incerta,needs_review
+incompetente,ADJ,1,3298660,incompetente,needs_review
+incêndio,NOUN,1,487940,incêndios,needs_review
+indemnizacão,NOUN,1,3677260,indemnizacão,needs_review
+indigesto,ADJ,1,6120364,indigesto,needs_review
+infeliz,NOUN,1,6015244,infeliz,needs_review
+infelizmente,ADV,1,6255844,infelizmente,needs_review
+inferno,NOUN,1,5437204,inferno,needs_review
+inocente,NOUN,1,5201204,inocente,needs_review
+inteiro,NOUN,1,1160780,inteiro,needs_review
+inteligente,ADJ,1,1193380,inteligente,needs_review
+interessa,VERB,1,5776044,interessa,needs_review
+interessar,VERB,1,6099044,interessa,needs_review
+invader,VERB,1,888580,invade,needs_review
+invadir,VERB,1,914060,invadiram,needs_review
+investigar,VERB,1,6370564,investigar,needs_review
+invocar,VERB,1,950820,invocado,needs_review
+irmandade,NOUN,1,3572580,irmandade,needs_review
+israelita,ADJ,1,5384284,israelita,needs_review
+italiano,ADJ,1,5375124,italiano,needs_review
+italiano,NOUN,1,5369844,italianos,needs_review
+iô,PROPN,1,2602420,iô,needs_review
+jantar,VERB,1,6427084,jantar,needs_review
+jornal,PROPN,1,135940,jornal,needs_review
+jornalista,PROPN,1,7067084,jornalista,needs_review
+judeu,NOUN,1,5389164,judeu,needs_review
+junta,VERB,1,1987060,junta,needs_review
+juntar,VERB,1,1987060,junta,needs_review
+jurar,VERB,1,1665180,jurou,needs_review
+justamente,ADV,1,1499420,justamente,needs_review
+justo,NOUN,1,3673500,justa,needs_review
+justo,PROPN,1,1980420,justo,needs_review
+karaté,NOUN,1,3781444,karaté,needs_review
+la,SCONJ,1,5004124,la,needs_review
+ladrão,NOUN,1,950820,ladrão,needs_review
+lama,PROPN,1,5702484,lama,needs_review
+lance,NOUN,1,3837164,lance,needs_review
+larga,PROPN,1,2476940,larga,needs_review
+laru-exu,PROPN,1,2557260,laru-exu,needs_review
+lavar,VERB,1,2214020,lavada,needs_review
+lavação,NOUN,1,4001844,lavação,needs_review
+leitinho,NOUN,1,3305980,leitinho,needs_review
+lembro,NOUN,1,1897860,lembro,needs_review
+lente,NOUN,1,6150444,lente,needs_review
+leonardo,PROPN,1,7102924,leonardo,needs_review
+letra,NOUN,1,1275340,letra,needs_review
+leva,VERB,1,851260,leva,needs_review
+levanta,VERB,1,3654180,levanta,needs_review
+levantar,VERB,1,6940804,levantar,needs_review
+leve,ADJ,1,6325644,leve,needs_review
+liber,VERB,1,5074964,liberam,needs_review
+libera,PROPN,1,6913564,libera,needs_review
+liga,NOUN,1,3842364,liga,needs_review
+lindo,ADJ,1,2860260,lindas,needs_review
+lindo,NOUN,1,3276860,linda,needs_review
+lista,NOUN,1,7097884,lista,needs_review
+livrai-nos,VERB,1,5419204,livrai-nos,needs_review
+llha,NOUN,1,2257100,llha,needs_review
+lnclusive,VERB,1,447740,lnclusive,needs_review
+localizar,VERB,1,5500284,localizada,needs_review
+lograr,VERB,1,400900,logrou,needs_review
+longe,ADV,1,507460,longe,needs_review
+louco,ADJ,1,1977620,louco,needs_review
+louco,NOUN,1,1968260,louco,needs_review
+lutar,VERB,1,3781444,lutar,needs_review
+luís,PROPN,1,7160604,luís,needs_review
+macumba,NOUN,1,583420,macumba,needs_review
+madrugadão,PROPN,1,7100644,madrugadão,needs_review
+madureira,PROPN,1,3034500,madureira,needs_review
+magrela,NOUN,1,2971300,magrela,needs_review
+maior,ADJ,1,3922884,maior,needs_review
+makro,PROPN,1,3627420,makro,needs_review
+maldade,NOUN,1,5283604,maldade,needs_review
+maldito,ADJ,1,2268580,maldito,needs_review
+maluco,PROPN,1,3918404,maluco,needs_review
+manchete,NOUN,1,1735780,manchete,needs_review
+manda,NOUN,1,495820,manda,needs_review
+maneira,ADJ,1,3074620,maneira,needs_review
+maneira,PROPN,1,3038940,maneira,needs_review
+mango,NOUN,1,1359180,mangos,needs_review
+maníaco,NOUN,1,5152924,maníaco,needs_review
+mar,VERB,1,5753724,mando,needs_review
+marca,NOUN,1,3038940,marca,needs_review
+maria,PROPN,1,1530260,maria,needs_review
+marrom,VERB,1,1735780,marrom,needs_review
+matagalr,VERB,1,851260,matagal,needs_review
+matando,VERB,1,2616980,matando,needs_review
+matar,ADJ,1,5122524,morto,needs_review
+matou,VERB,1,5047444,matou,needs_review
+matuto,NOUN,1,6357724,matuto,needs_review
+meio,NOUN,1,904780,meio,needs_review
+meio-dia,NOUN,1,1093740,meio-dia,needs_review
+melodia,PROPN,1,3905524,melodia,needs_review
+menino,PROPN,1,693580,menino,needs_review
+menor,ADJ,1,2752140,menores,needs_review
+mensagem,NOUN,1,3694164,mensagem,needs_review
+merecer,VERB,1,1942140,merecem,needs_review
+meretriz,PROPN,1,1575380,meretriz,needs_review
+merreca,NOUN,1,568780,merreca,needs_review
+merréca,NOUN,1,7056724,merréca,needs_review
+mestre,NOUN,1,3931004,mestre,needs_review
+met,VERB,1,3341740,metiam,needs_review
+meti,VERB,1,1414580,meti,needs_review
+meto,PROPN,1,355580,meto,needs_review
+metralhar,VERB,1,5244204,metralhou,needs_review
+meu,NUM,1,2833540,meu,needs_review
+meu,PROPN,1,4950244,meu,needs_review
+mil,NUM,1,6901084,mil,needs_review
+mino,ADJ,1,2080420,mina,needs_review
+miolo,NOUN,1,3477180,miolo,needs_review
+mira,NOUN,1,5375124,mira,needs_review
+mm,NOUN,1,5381964,mm,needs_review
+moca,NOUN,1,5303404,moca,needs_review
+moleque,ADJ,1,3308700,moleques,needs_review
+moleza,NOUN,1,5223204,moleza,needs_review
+molinho,PROPN,1,5226484,molinho,needs_review
+momento,NOUN,1,3860804,momento,needs_review
+montagem,NOUN,1,2731140,montagem,needs_review
+monte,NOUN,1,483420,monte,needs_review
+morador,ADJ,1,3365820,moradores,needs_review
+morena,PROPN,1,4202484,morena,needs_review
+moro,VERB,1,6085404,moro,needs_review
+morra,NOUN,1,1589860,morra,needs_review
+morrio,ADJ,1,5530484,morria,needs_review
+mortandade,NOUN,1,1093740,mortandade,needs_review
+mostro,DET,1,6155404,mostro,needs_review
+mpb,NUM,1,3907564,mpb,needs_review
+mundo,PROPN,1,4264364,mundo,needs_review
+mágico,ADJ,1,5071924,mágico,needs_review
+mãos,NOUN,1,6788084,mãos,needs_review
+mãozinha,NOUN,1,3508820,mãozinha,needs_review
+nada,ADV,1,1964980,nada,needs_review
+namorada,NOUN,1,4056364,namorada,needs_review
+namorada,VERB,1,3616620,namorada,needs_review
+namorado,NOUN,1,1504980,namorado,needs_review
+namorar,VERB,1,1980420,namorado,needs_review
+namoro,NOUN,1,6856484,namoro,needs_review
+naquela,ADP,1,2356540,naquela,needs_review
+necessitar,VERB,1,2220460,necessitado,needs_review
+nega,NOUN,1,6537644,nega,needs_review
+negativo,NOUN,1,5476844,negativos,needs_review
+nego,ADJ,1,1570140,nego,needs_review
+negociação,NOUN,1,5572964,negociações,needs_review
+negro,ADJ,1,7097884,negra,needs_review
+nenhum,PRON,1,3822284,nenhuma,needs_review
+nesses,ADP,1,948220,nesses,needs_review
+ninho,NOUN,1,3581900,ninho,needs_review
+notícia,NOUN,1,5781044,notícia,needs_review
+nove,NUM,1,278340,nove,needs_review
+nãoé,NOUN,1,4256644,nãoé,needs_review
+nós,PROPN,1,959900,nós,needs_review
+objectivo,NOUN,1,5618364,objectivo,needs_review
+obrigada,PROPN,1,3276860,obrigada,needs_review
+obrigado,VERB,1,5919284,obrigado,needs_review
+obrigar,VERB,1,4207364,obrigada,needs_review
+ocupar,VERB,1,1705260,ocupado,needs_review
+ofender,VERB,1,5416004,ofendido,needs_review
+ofensa,NOUN,1,5414004,ofensas,needs_review
+oficial,ADJ,1,1990700,oficial,needs_review
+oito,NUM,1,278340,oito,needs_review
+ok,ADP,1,2200300,ok,needs_review
+ok,PROPN,1,5369844,ok,needs_review
+olhado,NOUN,1,5476844,olhada,needs_review
+olhar,NOUN,1,6118404,olhada,needs_review
+olheir,VERB,1,6045964,olhei,needs_review
+olho,NOUN,1,3381620,olho,needs_review
+omnipresente,NOUN,1,1080220,omnipresente,needs_review
+onde,INTJ,1,4097404,onde,needs_review
+onze,NUM,1,278340,onze,needs_review
+oração,NOUN,1,5396884,oração,needs_review
+ovo,NOUN,1,3144020,ovo,needs_review
+padario,NOUN,1,3822284,padaria,needs_review
+pai-nosso,PRON,1,5400644,pai-nosso,needs_review
+palmo,NOUN,1,3056140,palmo,needs_review
+pamparra,NOUN,1,381300,pamparra,needs_review
+para,AUX,1,607860,pra,needs_review
+para,NUM,1,2767660,pra,needs_review
+para,VERB,1,6940804,pra,needs_review
+para + o,ADJ,1,6345084,pro,needs_review
+para + o,PRON,1,667620,pro,needs_review
+para + o,X,1,5470524,pro,needs_review
+parabéns,NOUN,1,6147324,parabéns,needs_review
+parado,PROPN,1,1095340,parado,needs_review
+paradão,NOUN,1,1904660,paradão,needs_review
+parafuso,NOUN,1,2734900,parafusos,needs_review
+paraíso,NOUN,1,478780,paraíso,needs_review
+parceiro,ADJ,1,4395964,parceiro,needs_review
+parceiro,ADV,1,3245100,parceiro,needs_review
+parente,NOUN,1,5516884,parente,needs_review
+parte,NOUN,1,2787140,parte,needs_review
+partir,NOUN,1,1148700,partir,needs_review
+partir,VERB,1,5430764,partiu,needs_review
+passo,VERB,1,2240900,passo,needs_review
+patrão,PROPN,1,3744684,patrão,needs_review
+paular,VERB,1,3948084,paulada,needs_review
+paulista,ADJ,1,3942804,paulista,needs_review
+pede,PROPN,1,1550740,pede,needs_review
+peder,VERB,1,1559620,pede,needs_review
+pedrar,VERB,1,3948084,pedrada,needs_review
+pegar,ADJ,1,217540,pega,needs_review
+peguei,VERB,1,6045964,peguei,needs_review
+pelancudo,ADJ,1,748100,pelancudo,needs_review
+pelar,VERB,1,1589860,pelado,needs_review
+pensa,NOUN,1,2564300,pensa,needs_review
+pensar,PROPN,1,2688420,pensar,needs_review
+pequeno,NOUN,1,4681244,pequeno,needs_review
+perdeu,VERB,1,269860,perdeu,needs_review
+perdidão,ADJ,1,3856844,perdidão,needs_review
+perdoa,VERB,1,5416004,perdoamos,needs_review
+perdoai,PROPN,1,5414004,perdoai,needs_review
+perdoar,VERB,1,2359700,perdoar,needs_review
+perfeito,ADJ,1,1987060,perfeito,needs_review
+perigoso,ADJ,1,434860,perigosos,needs_review
+perna-de-pau,NOUN,1,266060,perna-de-pau,needs_review
+pertencer,VERB,1,2706700,pertence,needs_review
+perturbar,VERB,1,2787140,perturba,needs_review
+perícia,NOUN,1,3884324,perícia,needs_review
+pesar,VERB,1,6294524,pesado,needs_review
+peso,NOUN,1,2726140,peso,needs_review
+pessoa,NOUN,1,3660780,pessoas,needs_review
+peste,VERB,1,1091300,peste,needs_review
+peteca,NOUN,1,6688564,peteca,needs_review
+peteca,VERB,1,6742164,peteca,needs_review
+peça,NOUN,1,3041820,peças,needs_review
+picar,VERB,1,4032964,picado,needs_review
+pilha,NOUN,1,3158500,pilha,needs_review
+pingar,VERB,1,1995700,pingava,needs_review
+pinguim,NOUN,1,862140,pinguim,needs_review
+pinguinho,PROPN,1,3475180,pinguinho,needs_review
+pintoso,ADJ,1,4828604,pintoso,needs_review
+pintou,NOUN,1,2771340,pintou,needs_review
+pipa,NOUN,1,2762540,pipa,needs_review
+piranhar,NOUN,1,678380,piranha,needs_review
+pistola,PROPN,1,5226484,pistola,needs_review
+plantar,VERB,1,1398740,plantar,needs_review
+plantão,NOUN,1,6283564,plantão,needs_review
+playboyr,VERB,1,3133540,playboy,needs_review
+playboyzada,NOUN,1,2800380,playboyzada,needs_review
+poblema,PROPN,1,6346804,poblema,needs_review
+pois,ADV,1,1799940,pois,needs_review
+pois,INTJ,1,3471660,pois,needs_review
+pois,SCONJ,1,1104140,pois,needs_review
+policial,ADJ,1,544660,policial,needs_review
+policial,NOUN,1,6283564,policial,needs_review
+por + o,PRON,1,3484220,pelos,needs_review
+porquê,ADV,1,651060,porquê,needs_review
+porta,NOUN,1,1005020,porta,needs_review
+português,NOUN,1,1279140,português,needs_review
+portátil,ADJ,1,6325644,portátil,needs_review
+posso,VERB,1,2191660,posso,needs_review
+possível,ADJ,1,3355620,possível,needs_review
+poste,NOUN,1,490780,poste,needs_review
+posto,NOUN,1,2197260,posto,needs_review
+pouco,ADV,1,1177860,pouco,needs_review
+pouco,DET,1,3724124,poucos,needs_review
+pouco,NOUN,1,1417420,pouco,needs_review
+pozinho,NOUN,1,5071924,pozinho,needs_review
+prazer,NOUN,1,6064804,prazer,needs_review
+preciso,VERB,1,274300,preciso,needs_review
+preparar,VERB,1,5358924,preparar,needs_review
+presentinho,NOUN,1,6430684,presentinho,needs_review
+presta,ADJ,1,5099844,presta,needs_review
+prestar,ADJ,1,5135964,presta,needs_review
+presunto,NOUN,1,5174084,presunto,needs_review
+preço,NOUN,1,2093260,preço,needs_review
+primeira,ADJ,1,1266620,primeira,needs_review
+principalmente,ADV,1,3345140,principalmente,needs_review
+profissional,ADJ,1,5459764,profissional,needs_review
+promessa,NOUN,1,1200740,promessa,needs_review
+promete,PROPN,1,1202180,promete,needs_review
+pronto,ADJ,1,3003900,pronto,needs_review
+pronto,NOUN,1,583420,pronto,needs_review
+propor,VERB,1,5124164,propondo,needs_review
+protector,NOUN,1,2579740,protector,needs_review
+proteger,VERB,1,5361764,proteger,needs_review
+prá,VERB,1,959900,prá,needs_review
+próximo,ADJ,1,2487100,próxima,needs_review
+publicar,VERB,1,6043124,publicadas,needs_review
+publiquei,ADV,1,6045964,publiquei,needs_review
+pulinho,NOUN,1,4456724,pulinhos,needs_review
+punheteiro,NOUN,1,5381964,punheteira,needs_review
+purgatório,NOUN,1,5437204,purgatório,needs_review
+puta,PROPN,1,5451404,puta,needs_review
+putar,VERB,1,731220,putaria,needs_review
+página,NOUN,1,6029924,página,needs_review
+pára,VERB,1,1829020,pára,needs_review
+pão-nosso,NOUN,1,5409324,pão-nosso,needs_review
+pé-de-chinelo,PROPN,1,441940,pé-de-chinelo,needs_review
+pôr,VERB,1,3041820,põe,needs_review
+pôr-do-sol,NOUN,1,2873580,pôr-do-sol,needs_review
+quadra,NOUN,1,4612364,quadra,needs_review
+quanto,DET,1,3956164,quanto,needs_review
+quarta,NOUN,1,2225940,quarta,needs_review
+que,ADP,1,772740,que,needs_review
+quebrou,VERB,1,2227900,quebrou,needs_review
+queimar,VERB,1,3936884,queimado,needs_review
+quer,VERB,1,6134684,quer,needs_review
+querido,VERB,1,5369844,queridos,needs_review
+querir,VERB,1,1522460,querida,needs_review
+quero,VERB,1,4441484,quero,needs_review
+quietinho,NOUN,1,5295364,quietinho,needs_review
+quieto,ADJ,1,3432260,quieto,needs_review
+quinto,NUM,1,2225940,quinta,needs_review
+quiser,VERB,1,1995700,quisesse,needs_review
+quê,X,1,1537460,quê,needs_review
+rabo,NOUN,1,1646860,rabo,needs_review
+rangel,PROPN,1,917260,rangel,needs_review
+rapa,NOUN,1,5254324,rapa,needs_review
+rapaziar,VERB,1,4157484,rapaziada,needs_review
+rasgada,NOUN,1,1959660,rasgadas,needs_review
+rato,NOUN,1,3581900,ratos,needs_review
+raul,PROPN,1,4250684,raul,needs_review
+rebolar,VERB,1,4449564,rebolando,needs_review
+recado,NOUN,1,3138180,recado,needs_review
+recar,ADJ,1,2758860,recado,needs_review
+recebe,VERB,1,2787140,recebe,needs_review
+recebem,VERB,1,2756020,recebem,needs_review
+reconhecer,VERB,1,3743124,reconhecer,needs_review
+refrigerante,NOUN,1,2756020,refrigerante,needs_review
+refúgio,NOUN,1,1082460,refúgio,needs_review
+regra,PROPN,1,5288924,regra,needs_review
+regro,NOUN,1,5288924,regra,needs_review
+reino,NOUN,1,5404804,reino,needs_review
+reis,PROPN,1,5451404,reis,needs_review
+relativo,ADJ,1,6333284,relativo,needs_review
+relativo,PROPN,1,6334684,relativo,needs_review
+relaxa,NOUN,1,6069444,relaxa,needs_review
+relaxa,PROPN,1,3195660,relaxa,needs_review
+renato,PROPN,1,1145260,renato,needs_review
+render,VERB,1,2374300,render,needs_review
+repente,NOUN,1,5033044,repente,needs_review
+repetitivo,ADJ,1,6301804,repetitivo,needs_review
+resolvi,VERB,1,6321524,resolvi,needs_review
+respons,VERB,1,4043644,responsa,needs_review
+revela,VERB,1,5951404,revela,needs_review
+revista,NOUN,1,7017684,revista,needs_review
+revolução,NOUN,1,5054884,revolução,needs_review
+rico,ADJ,1,1417420,rico,needs_review
+rico,NOUN,1,503020,ricos,needs_review
+rodo,NOUN,1,948220,rodo,needs_review
+rodrigues,PROPN,1,7131324,rodrigues,needs_review
+rolo,NOUN,1,2939220,rolo,needs_review
+rolé,NOUN,1,4041324,rolé,needs_review
+roubaram,VERB,1,934820,roubaram,needs_review
+roubei,PROPN,1,6048164,roubei,needs_review
+roupa,ADJ,1,4355644,roupa,needs_review
+roupão,ADJ,1,2507740,roupão,needs_review
+rueger,PROPN,1,6321524,rueger,needs_review
+ruim,ADJ,1,2828540,ruim,needs_review
+rápido,ADJ,1,5500284,rápida,needs_review
+sacar,VERB,1,3918404,saca,needs_review
+saco,NOUN,1,7024324,saco,needs_review
+sair,ADP,1,6350044,sai,needs_review
+sair,INTJ,1,4787164,sai,needs_review
+sala,NOUN,1,6153084,sala,needs_review
+salgar,VERB,1,2048340,salgada,needs_review
+salgueirinho,PROPN,1,5765524,salgueirinho,needs_review
+salva-vida,NOUN,1,2055140,salva-vida,needs_review
+salva-vidas,NOUN,1,532500,salva-vidas,needs_review
+salva-vido,VERB,1,2052820,salva-vida,needs_review
+salva-vir,VERB,1,527620,salva-vidas,needs_review
+samba,NOUN,1,4169084,samba,needs_review
+sangrento,NOUN,1,1109140,sangrento,needs_review
+sangue-bom,ADJ,1,4262484,sangue-bom,needs_review
+santificado,VERB,1,5400644,santificado,needs_review
+sargento,ADJ,1,1983620,sargento,needs_review
+saí,VERB,1,2864740,saí,needs_review
+saída,NOUN,1,3621340,saída,needs_review
+secura,NOUN,1,2019020,secura,needs_review
+seda,NOUN,1,3924484,seda,needs_review
+seguinte,PROPN,1,6394844,seguinte,needs_review
+seguir,VERB,1,321540,seguir,needs_review
+segura,NOUN,1,6688564,segura,needs_review
+segurança,NOUN,1,3303220,segurança,needs_review
+segurar,VERB,1,156300,segurar,needs_review
+seixas,PROPN,1,4250684,seixas,needs_review
+semana,NOUN,1,2235060,semana,needs_review
+sempre,INTJ,1,3650580,sempre,needs_review
+senta,NOUN,1,3527740,senta,needs_review
+senta,PROPN,1,2121180,senta,needs_review
+senta,VERB,1,161660,senta,needs_review
+sentar,VERB,1,1646860,senta,needs_review
+sente,PROPN,1,1270380,sente,needs_review
+separar,VERB,1,5476844,separando,needs_review
+servi,PROPN,1,3771684,servi,needs_review
+serviço,NOUN,1,2245940,serviço,needs_review
+seta,NOUN,1,1088020,seta,needs_review
+sete,NUM,1,5594924,sete,needs_review
+seu,PRON,1,6346804,seu,needs_review
+sexo,NOUN,1,6269404,sexo,needs_review
+sexta,NOUN,1,2223300,sexta,needs_review
+sexta-feira,NOUN,1,2245940,sexta-feira,needs_review
+sexta-feira,PROPN,1,2227900,sexta-feira,needs_review
+sexual,ADJ,1,6262444,sexual,needs_review
+short,NOUN,1,3044300,short,needs_review
+simples,ADJ,1,4678004,simples,needs_review
+sinónimo,NOUN,1,5519284,sinónimo,needs_review
+sobe,VERB,1,885100,sobe,needs_review
+sobrou,VERB,1,3471660,sobrou,needs_review
+sociedade,NOUN,1,5124164,sociedade,needs_review
+sol,NOUN,1,1942140,sol,needs_review
+soldado,NOUN,1,5541604,soldado,needs_review
+soldado,PROPN,1,2774420,soldado,needs_review
+solta,NOUN,1,4792244,solta,needs_review
+sonho,NOUN,1,1390820,sonho,needs_review
+soviético,PROPN,1,6945084,soviético,needs_review
+sozinho,ADV,1,3266420,sozinho,needs_review
+sozinho,INTJ,1,1453300,sozinho,needs_review
+sozinho,NOUN,1,2383100,sozinhos,needs_review
+suas,DET,1,6037244,suas,needs_review
+sujeiro,ADJ,1,2771340,sujeira,needs_review
+sul,ADJ,1,3036180,sul,needs_review
+supermercar,VERB,1,3424900,supermercado,needs_review
+sócio,NOUN,1,5124164,sócio,needs_review
+tacada,NOUN,1,6191084,tacada,needs_review
+tainha,VERB,1,1510460,tainha,needs_review
+tal,PRON,1,7086924,tal,needs_review
+tamanduá,NOUN,1,957700,tamanduá,needs_review
+tamanher,VERB,1,5961884,tamanho,needs_review
+tamanho,VERB,1,5964284,tamanho,needs_review
+tamos,VERB,1,3864004,tamos,needs_review
+tanque,NOUN,1,5953764,tanque,needs_review
+tanto,VERB,1,3936884,tanta,needs_review
+te,VERB,1,5914804,te,needs_review
+teimoso,ADJ,1,3468500,teimoso,needs_review
+tele-135,PROPN,1,6169764,tele-135,needs_review
+teleguiado,NOUN,1,5246684,teleguiado,needs_review
+teleguiar,VERB,1,5141644,teleguiado,needs_review
+tempão,NOUN,1,3631300,tempão,needs_review
+tenha,VERB,1,3962964,tenha,needs_review
+tentação,NOUN,1,5419204,tentação,needs_review
+terceiro,ADJ,1,5338764,terceiro,needs_review
+terminei,VERB,1,5493684,terminei,needs_review
+terra,NOUN,1,5409324,terra,needs_review
+terça,NOUN,1,2225940,terça,needs_review
+teste,NOUN,1,1922980,teste,needs_review
+teu,ADJ,1,3583900,teus,needs_review
+teu,PRON,1,2904140,teu,needs_review
+teve,PROPN,1,2374300,teve,needs_review
+tio,NOUN,1,5240844,tio,needs_review
+tipo,NOUN,1,2758860,tipo,needs_review
+tiroteio,NOUN,1,2795660,tiroteio,needs_review
+toca,VERB,1,1205820,toca,needs_review
+toda,DET,1,3355620,toda,needs_review
+todinhar,VERB,1,1037060,todinha,needs_review
+todinho,ADJ,1,653380,todinho,needs_review
+todo,ADV,1,1250500,todo,needs_review
+todo,PRON,1,1942140,todos,needs_review
+toma,PROPN,1,2928300,toma,needs_review
+tomaer,VERB,1,6056244,toma,needs_review
+tomei,VERB,1,1216380,tomei,needs_review
+tomem,VERB,1,3138180,tomem,needs_review
+topa,VERB,1,6134684,topa,needs_review
+topo,NOUN,1,5201204,topo,needs_review
+torcer,VERB,1,3633540,torcendo,needs_review
+touro,PROPN,1,1420140,touro,needs_review
+trabalhei,VERB,1,3631300,trabalhei,needs_review
+traficante,ADV,1,2528620,traficante,needs_review
+traficante,NOUN,1,2950700,traficante,needs_review
+traficantezinho,NOUN,1,6404604,traficantezinho,needs_review
+traidor,NOUN,1,4035084,traidor,needs_review
+tranquila,ADJ,1,4047484,tranquila,needs_review
+tranquilidade,PROPN,1,624940,tranquilidade,needs_review
+tranquilão,PROPN,1,3242660,tranquilão,needs_review
+transar,VERB,1,1973780,transava,needs_review
+transformar,VERB,1,5503164,transformou,needs_review
+traz,VERB,1,5904844,traz,needs_review
+trepar,VERB,1,7067084,trepar,needs_review
+trio,ADJ,1,303300,trio,needs_review
+troca,NOUN,1,2161180,troca,needs_review
+troco,PROPN,1,4392364,troco,needs_review
+trouxe,VERB,1,3079260,trouxe,needs_review
+trouxer,VERB,1,6099044,trouxer,needs_review
+trouxinha,NOUN,1,2744820,trouxinhas,needs_review
+tua,ADJ,1,1422460,tuas,needs_review
+tudo,DET,1,5069804,tudo,needs_review
+tuo,ADJ,1,6048164,tuas,needs_review
+ténis,NOUN,1,3032100,ténis,needs_review
+tóchico,NOUN,1,2038980,tóchico,needs_review
+um-sete-um,NOUN,1,1289460,um-sete-um,needs_review
+urgente,ADJ,1,3138180,urgente,needs_review
+uzzi,PROPN,1,5384284,uzzi,needs_review
+ué,PROPN,1,1636460,ué,needs_review
+ué,VERB,1,1380260,ué,needs_review
+vacilacão,NOUN,1,3181980,vacilacão,needs_review
+vacilar,NOUN,1,1490100,vacilar,needs_review
+vacilar,VERB,1,5204604,vacilando,needs_review
+vacilo,NOUN,1,6355684,vacilo,needs_review
+vacilr,VERB,1,6385924,vacila,needs_review
+vagabundo,VERB,1,1377260,vagabundo,needs_review
+valor,NOUN,1,3663220,valor,needs_review
+vazio,ADJ,1,6345084,vazias,needs_review
+veadinho,VERB,1,5211644,veadinho,needs_review
+veado,NOUN,1,6636324,veados,needs_review
+veio,VERB,1,2115980,veio,needs_review
+vendedor,NOUN,1,5281684,vendedor,needs_review
+venha,NOUN,1,5404804,venha,needs_review
+vermelha,PROPN,1,7086924,vermelha,needs_review
+viatura,NOUN,1,917260,viatura,needs_review
+viciado,ADJ,1,2948540,viciado,needs_review
+vidro,NOUN,1,647900,vidro,needs_review
+vier,VERB,1,7089964,vier,needs_review
+vietname,PROPN,1,5522964,vietname,needs_review
+vim,PROPN,1,3290540,vim,needs_review
+vim,VERB,1,2117540,vim,needs_review
+vimos,VERB,1,6905644,vimos,needs_review
+vinte,PROPN,1,2928300,vinte,needs_review
+violência,NOUN,1,4094004,violência,needs_review
+vira,NOUN,1,2248020,vira,needs_review
+virei,PROPN,1,3133540,virei,needs_review
+virgem,ADJ,1,3616620,virgem,needs_review
+virou,VERB,1,5437204,virou,needs_review
+visitar,VERB,1,5516884,visitar,needs_review
+vista,NOUN,1,1266620,vista,needs_review
+viu,PROPN,1,385420,viu,needs_review
+viu,VERB,1,1428820,viu,needs_review
+viver,VERB,1,5522964,viver,needs_review
+vizinho,ADJ,1,1732100,vizinha,needs_review
+voar,NOUN,1,1550740,voar,needs_review
+voe,NOUN,1,1088020,voe,needs_review
+vosso,DET,1,5404804,vosso,needs_review
+vá,NOUN,1,6352444,vá,needs_review
+vários,DET,1,1398740,vários,needs_review
+vós,NOUN,1,2602420,vós,needs_review
+wilson,PROPN,1,7131324,wilson,needs_review
+xereca,NOUN,1,1546860,xereca,needs_review
+xingar,VERB,1,538380,xingando,needs_review
+zona,NOUN,1,3036180,zona,needs_review
+zé-ruela,NOUN,1,2493140,zé-ruela,needs_review
+á,ADJ,1,1266620,á,needs_review
+á,CCONJ,1,6161884,á,needs_review
+áquela,NOUN,1,2080420,áquela,needs_review
+é,VERB,1,2032140,é,needs_review
+égua,NOUN,1,1575380,égua,needs_review
+época,NOUN,1,1109140,época,needs_review
+êxu-diabo,NOUN,1,2557260,êxu-diabo,needs_review
+óptimo,PROPN,1,2009140,óptimo,needs_review
+ô,PROPN,1,156300,ô,needs_review
+ô,SCONJ,1,4439084,ô,needs_review

@@ -1,0 +1,746 @@
+{
+  "source_id": "sub-6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "input_sha256": "2ab5dff4d1eceeb0ed46b53d76544493e70ce37ad29c1aab47efbf2eeb03bc18",
+  "groups": [
+    {
+      "proposed_lemmas": [
+        "guerra"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 7,
+      "resolved": 7,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-guerra-conflict": 7
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "peixeiro"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 7,
+      "resolved": 7,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-peixeiro-seller": 3,
+        "cdd-br-peixeiro-address": 4
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "voltar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 7,
+      "resolved": 7,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-voltar-return": 7
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "bóra"
+      ],
+      "proposed_pos": [
+        "PROPN"
+      ],
+      "starting_occurrences": 6,
+      "resolved": 6,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-bora-urge": 6
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "conta"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 6,
+      "resolved": 6,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-conta-care": 3,
+        "cdd-br-conta-calculation": 2,
+        "cdd-br-conta-debt": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "contar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 6,
+      "resolved": 5,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-contar-tell": 5
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "correr"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 6,
+      "resolved": 6,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-correr-run": 5,
+        "cdd-br-correr-hurry": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "desculpa"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 6,
+      "resolved": 6,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-desculpa-apology": 4,
+        "cdd-br-desculpa-excuse": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "dono"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 6,
+      "resolved": 6,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-dono-owner": 6
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "embora"
+      ],
+      "proposed_pos": [
+        "SCONJ"
+      ],
+      "starting_occurrences": 6,
+      "resolved": 6,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-embora-away": 6
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "espera"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 6,
+      "resolved": 6,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-esperar-wait": 6
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "mais"
+      ],
+      "proposed_pos": [
+        "DET"
+      ],
+      "starting_occurrences": 6,
+      "resolved": 6,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-mais-additional": 5,
+        "cdd-br-mais-no-longer": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "segura"
+      ],
+      "proposed_pos": [
+        "PROPN"
+      ],
+      "starting_occurrences": 6,
+      "resolved": 6,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-segurar-wait": 2,
+        "cdd-br-segurar-hold": 4
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "tira"
+      ],
+      "proposed_pos": [
+        "PROPN"
+      ],
+      "starting_occurrences": 6,
+      "resolved": 6,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-tirar-remove": 5,
+        "cdd-br-tirar-photo": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "três"
+      ],
+      "proposed_pos": [
+        "NUM"
+      ],
+      "starting_occurrences": 6,
+      "resolved": 6,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-tres-number": 6
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "tuba"
+      ],
+      "proposed_pos": [
+        "PROPN"
+      ],
+      "starting_occurrences": 6,
+      "resolved": 6,
+      "deferred": 0,
+      "by_sense": {
+        "@proper_name": 6
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "antes"
+      ],
+      "proposed_pos": [
+        "ADV"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-antes-before": 5
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "bola"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-bola-ball": 4,
+        "cdd-br-bola-target": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "branquelo"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-branquelo-address": 5
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "cabeção"
+      ],
+      "proposed_pos": [
+        "PROPN"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "@proper_name": 5
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "cocota"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 4,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-cocota-youth": 2,
+        "cdd-br-cocota-girl": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "comer"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-comer-eat": 5
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "crescer"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-crescer-grow": 3,
+        "cdd-br-crescer-status": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "câmara"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-maquina-camera": 5
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "dançar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-dancar-dance": 5
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "entregar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-entregar-hand-over": 3,
+        "cdd-br-entregar-betray": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "escolhe"
+      ],
+      "proposed_pos": [
+        "PROPN"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-escolher-choose": 5
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "escutar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-escutar-listen": 1,
+        "cdd-br-escutar-tag": 4
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "eu"
+      ],
+      "proposed_pos": [
+        "PRON"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-mim-infinitive": 3,
+        "cdd-br-me-direct": 1,
+        "cdd-br-me-indirect": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "faz"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-fazer-do": 3,
+        "cdd-br-fazer-cause": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "filho"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-filho-son": 3,
+        "cdd-br-filho-address": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "fodir"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-fodido-trouble": 4,
+        "cdd-br-fodido-injured": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "inteiro"
+      ],
+      "proposed_pos": [
+        "ADJ"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-inteiro-whole": 5
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "ir"
+      ],
+      "proposed_pos": [
+        "AUX"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-ir-movement": 1,
+        "cdd-br-ir-directive": 1,
+        "cdd-br-ir-future": 1,
+        "cdd-br-ir-rhetorical": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "lugar"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-lugar-instead": 1,
+        "cdd-br-lugar-place": 4
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "lá"
+      ],
+      "proposed_pos": [
+        "ADV"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-la-urge": 3,
+        "cdd-br-la-place": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "mexer"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-mexer-deal": 2,
+        "cdd-br-mexer-bother": 1,
+        "cdd-br-mexer-move": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "mole"
+      ],
+      "proposed_pos": [
+        "ADJ"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-mole-easy": 4,
+        "cdd-br-mole-soft": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "negão"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-negao-address": 5
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "o"
+      ],
+      "proposed_pos": [
+        "DET"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 4,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-o-question": 3,
+        "cdd-br-o-relative": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "onde"
+      ],
+      "proposed_pos": [
+        "PRON"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-onde-question": 3,
+        "cdd-br-onde-position": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "pagar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-pagar-pay": 5
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "paraíba"
+      ],
+      "proposed_pos": [
+        "PROPN"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "@proper_name": 5
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "qualquer"
+      ],
+      "proposed_pos": [
+        "DET"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-qualquer-any": 5
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "saber"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-saber-know": 4,
+        "cdd-br-saber-tag": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "seguro"
+      ],
+      "proposed_pos": [
+        "ADJ"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-segurar-hold": 4,
+        "cdd-br-segurar-wait": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "ternura"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "@proper_name": 5
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "toma"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-tomar-dismiss": 2,
+        "cdd-br-tomar-hand-over": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "tua"
+      ],
+      "proposed_pos": [
+        "ADP"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-teu": 4,
+        "cdd-br-teu-independent": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "á"
+      ],
+      "proposed_pos": [
+        "ADP"
+      ],
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-a-aimless + cdd-br-definite": 3,
+        "cdd-br-a-result + cdd-br-definite": 1,
+        "cdd-br-a-time + cdd-br-definite": 1
+      }
+    }
+  ],
+  "resolved": 266,
+  "mapped": 245,
+  "proper_names": 21,
+  "deferred": 3,
+  "batches": 11,
+  "applied": true
+}

@@ -1,0 +1,56 @@
+{
+  "source_id": "sub-6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "dispositions": {
+    "eligible": 11684,
+    "other_excluded": 1,
+    "proper_name": 690,
+    "punctuation": 4333
+  },
+  "unresolved": 0,
+  "cues_verified": 1492,
+  "token_offsets_verified": 16708,
+  "database_integrity": "ok",
+  "invalid_expression_spans": 0,
+  "eligible_mapping_reconciliation": "pass",
+  "held_out_lemma_benchmark": {
+    "correct": 114,
+    "reviewed": 120,
+    "accuracy": 0.95
+  },
+  "closing_context_spot_check": {
+    "reviewed_by_category": {
+      "ambiguous": 10,
+      "contractions": 10,
+      "function words": 10,
+      "long-tail and colloquial": 10,
+      "names": 10,
+      "verbs": 10
+    },
+    "reviewed": 60,
+    "sample_sha256": "5cdb58d516ffa634ae6da685ad4b39a3cf438bae66328b231472d664a1daca4c",
+    "method": "Stable hash sampling within six non-overlapping categories. Single contextual reviewer.",
+    "notes": [
+      "One temporal component is easier to interpret through its approved expression, de vez em quando.",
+      "The spelling dancar was verified against its normalized verb dançar."
+    ]
+  },
+  "expression_review": {
+    "recurring_ngram_candidates_screened": 253,
+    "catalog_definitions": 48,
+    "with_accepted_matches": 46,
+    "accepted": 428,
+    "rejected": 99,
+    "needs_review": 0
+  },
+  "corrections": [
+    {
+      "cue_ordinal": 342,
+      "review": "The expression is a probing follow-up and both components now share that sense."
+    }
+  ],
+  "limitations": [
+    "Matching video edition and audio sync are unverified.",
+    "Some rare or damaged transcript readings are provisional until checked against audio.",
+    "Expression inventory covers the catalog and reviewed candidate patterns. It is not a claim of exhaustive idiom detection."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "model": "Systran/faster-whisper-base",
+  "model_revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+  "language": "pt",
+  "model_input": "local MP3 evaluation clips; no reference text supplied to recognizer",
+  "counts": {
+    "samples": 3,
+    "exact_word_matches": 0,
+    "expected_words": 21,
+    "word_errors": 12
+  },
+  "samples": [
+    {
+      "sample_id": "joana-autocarro-word",
+      "locale": "pt-PT",
+      "text": "autocarro",
+      "asr_output": "auto-calru",
+      "audio_sha256": "a5cbef7d7f6482e6adc08a6739ed70f602a074c5cee1ee0904ad0d4298b0a1ef",
+      "expected_words": 1,
+      "word_errors": 2,
+      "result": "needs_listening"
+    },
+    {
+      "sample_id": "joana-autocarro-test",
+      "locale": "pt-PT",
+      "text": "Apanhei o autocarro para o centro antes das oito.",
+      "asr_output": "Apanhar o autocarro para os centroentos de 18.",
+      "audio_sha256": "58b9d023869304c6f37c5b45864a90bb93e1debf6c59b60dc066a9890d8afd23",
+      "expected_words": 9,
+      "word_errors": 6,
+      "result": "needs_listening"
+    },
+    {
+      "sample_id": "joana-folha-de-calculo",
+      "locale": "pt-PT",
+      "text": "Já guardei a folha de cálculo, mas ainda não a enviei.",
+      "asr_output": "Já guarda a folha do cálculo, mas ainda não enviarê.",
+      "audio_sha256": "e2bf2e11f708c0e0614086c2be093db9a4251573a89086addc5346692909ddba",
+      "expected_words": 11,
+      "word_errors": 4,
+      "result": "needs_listening"
+    }
+  ],
+  "pronunciation_review": "pending"
+}

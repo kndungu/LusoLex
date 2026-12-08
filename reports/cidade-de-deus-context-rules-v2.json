@@ -1,0 +1,26 @@
+{
+  "matched_tokens": 816,
+  "batches": 33,
+  "counts": {
+    "a": 179,
+    "amanhã": 2,
+    "ano": 2,
+    "anos": 4,
+    "as": 17,
+    "dinheiro": 31,
+    "ela": 14,
+    "ele": 78,
+    "eles": 26,
+    "favela": 21,
+    "fotógrafo": 9,
+    "hoje": 13,
+    "hospital": 2,
+    "o": 181,
+    "os": 36,
+    "polícia": 30,
+    "praia": 6,
+    "sem": 7,
+    "um": 103,
+    "uma": 55
+  }
+}

@@ -1,0 +1,11 @@
+# Keep hash-verified icon files in their supplied byte representation.
+reference/lusolex-icon-library-v1.0.0/** -text
+app/public/icons/** -text
+app/public/favicon.* -text
+app/public/safari-pinned-tab.svg -text
+
+# Preserve CSV record endings and tab-delimited empty final fields.
+*.csv whitespace=cr-at-eol
+*.tsv whitespace=-blank-at-eol
+licenses/** whitespace=-blank-at-eof
+reports/*.log whitespace=-blank-at-eof

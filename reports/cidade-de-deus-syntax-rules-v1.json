@@ -1,0 +1,16 @@
+{
+  "matched_tokens": 432,
+  "batches": 18,
+  "counts": {
+    "de-complement": 9,
+    "de-verb-complement": 4,
+    "definite": 130,
+    "e-addition": 55,
+    "indefinite": 10,
+    "me-indirect": 26,
+    "pra": 6,
+    "que-complement": 50,
+    "se-conditional": 18,
+    "ser-description": 124
+  }
+}

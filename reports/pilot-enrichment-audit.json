@@ -1,0 +1,33 @@
+{
+  "source_sha256": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "existing_draft_ids_verified": true,
+  "batch_sizes": [
+    25,
+    15
+  ],
+  "batch_revision": 2,
+  "grammar_and_definition_reviewed": 40,
+  "original_pt_br_examples": 40,
+  "original_pt_pt_comparison_examples": 13,
+  "irregular_form_recognition_examples": 12,
+  "pronunciation_by_locale": {
+    "pt-BR": {
+      "source_checked": 36,
+      "component_reviewed": 4
+    },
+    "pt-PT": {
+      "source_checked": 36,
+      "not_applicable": 2,
+      "component_reviewed": 2
+    }
+  },
+  "unresolved_pilot_pronunciation_records": 0,
+  "private_registry_backup_validated": true,
+  "pilot_linguistic_gate": "passed",
+  "pilot_release_status": "media_review_pending",
+  "limitations": [
+    "Six phrase transcriptions use checked component forms. They describe citation forms and leave connected-speech and voice judgments for listening review.",
+    "Matching video edition and audio alignment are unverified.",
+    "The full collection still needs enrichment in later production batches."
+  ]
+}

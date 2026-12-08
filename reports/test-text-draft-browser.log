@@ -1,0 +1,4 @@
+$ node tests/draft-browser.mjs
+PASS 40-entry film draft import, expression search, offline study and resume, idempotent reimport with progress
+$ node tests/browser.mjs
+PASS desktop study, dialect comparison, interrupted offline session, review accuracy, export/merge, mobile layout

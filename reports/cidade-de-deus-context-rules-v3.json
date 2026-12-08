@@ -1,0 +1,18 @@
+{
+  "matched_tokens": 569,
+  "batches": 23,
+  "counts": {
+    "esse": 74,
+    "estar-progressive": 74,
+    "foto": 36,
+    "ir-future": 78,
+    "la-place": 11,
+    "mas": 57,
+    "meu": 70,
+    "nada": 19,
+    "ou": 19,
+    "quem": 30,
+    "ser-description": 86,
+    "teu": 15
+  }
+}

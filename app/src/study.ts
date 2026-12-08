@@ -1,0 +1,163 @@
+import { createEmptyCard, fsrs, Rating, State } from 'ts-fsrs';
+import type { Card, Grade } from 'ts-fsrs';
+import type { Entry, Locale, Pack } from './pack';
+
+export const skills = ['meaning', 'listening', 'context', 'production'] as const;
+export type Skill = typeof skills[number];
+export type Result = 'correct' | 'near_miss' | 'incorrect';
+export type Settings = { dailyNew: number; retention: number; timezone: string; spoilers: boolean };
+export type Progress = {
+  id: string; entryId: string; skill: Skill; algorithm: 'ts-fsrs/5.4.2'; card: Card;
+  delayedRecall: boolean;
+};
+export type Introduction = { entryId: string; introducedAt: string };
+export type Review = {
+  id: string; entryId: string; skill: Skill; at: string; sessionId: string;
+  answer: string; result: Result; rating: Grade; retention: number;
+};
+export type Prompt = {
+  entryId: string; skill: Skill | 'introduce'; locale: Locale;
+  cue: string; supporting?: string; answers: string[]; choices?: string[]; audio?: string;
+};
+export type Session = {
+  id: string; sessionId: string; packKey: string; type: 'learn' | 'review'; prompts: Prompt[]; cursor: number;
+  draft: string; feedback?: Review; createdAt: string;
+};
+
+const DAY = 24 * 60 * 60 * 1000;
+const fallbackZone = new Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+export const defaultSettings: Settings = { dailyNew: 40, retention: 0.9, timezone: fallbackZone, spoilers: false };
+export const cardId = (entryId: string, skill: Skill) => `${entryId}:${skill}`;
+
+export const skillLabels: Record<Skill | 'introduce', string> = {
+  meaning: 'Meaning', listening: 'Listening', context: 'Context', production: 'PT-PT production', introduce: 'New word',
+};
+
+export function dayKey(date: Date, zone: string): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
+}
+
+function normalize(answer: string) {
+  return answer.normalize('NFC').trim().toLocaleLowerCase('pt').replace(/[.!?…]+$/u, '').trimEnd().replace(/\s+/gu, ' ');
+}
+const withoutMarks = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '');
+
+export function gradeAnswer(input: string, accepted: string[]): Result {
+  const normalized = normalize(input);
+  if (accepted.some((variant) => normalize(variant) === normalized)) return 'correct';
+  if (accepted.some((variant) => withoutMarks(normalize(variant)) === withoutMarks(normalized))) return 'near_miss';
+  return 'incorrect';
+}
+
+export function previewRating(result: Result): Grade {
+  if (result === 'correct') return Rating.Good;
+  if (result === 'near_miss') return Rating.Hard;
+  return Rating.Again;
+}
+
+function scheduler(retention: number) {
+  return fsrs({ request_retention: retention, enable_fuzz: false });
+}
+
+export function schedule(entryId: string, skill: Skill, old: Progress | undefined, result: Result, rating: Grade, now: Date, retention: number): Progress {
+  const card = old?.card ?? createEmptyCard<Card>(now);
+  if (card.last_review && now < card.last_review) throw new Error('Review time predates the last review');
+  const delayed = card.last_review !== undefined && now.getTime() - card.last_review.getTime() >= DAY;
+  return {
+    id: cardId(entryId, skill), entryId, skill, algorithm: 'ts-fsrs/5.4.2',
+    card: scheduler(retention).next(card, now, rating).card,
+    delayedRecall: result !== 'incorrect' && rating !== Rating.Again
+      && (old?.delayedRecall === true || (delayed && result === 'correct')),
+  };
+}
+
+export function coverage(pack: Pack, states: Progress[], now: Date) {
+  const retention = scheduler(0.9);
+  const mastered = new Set(states.filter((state) => state.skill === 'meaning'
+    && state.delayedRecall && state.card.state === State.Review
+    && retention.get_retrievability(state.card, now, false) >= 0.9).map((state) => state.entryId));
+  const segments = new Map<number, { total: number; mastered: number }>();
+  let total = 0;
+  let familiar = 0;
+  for (const group of pack.coverage) {
+    const count = group.entry_ids.length && group.entry_ids.every((id) => mastered.has(id)) ? group.count : 0;
+    total += group.count;
+    familiar += count;
+    const segment = segments.get(group.segment_ms) ?? { total: 0, mastered: 0 };
+    segment.total += group.count;
+    segment.mastered += count;
+    segments.set(group.segment_ms, segment);
+  }
+  return { total, familiar, mastered, fraction: total ? familiar / total : null, segments };
+}
+
+export function dailyPlan(pack: Pack, introductions: Introduction[], progress: Progress[], settings: Settings, now: Date, practiceAudio = false) {
+  const today = dayKey(now, settings.timezone);
+  const introduced = new Map(introductions.map(({ entryId, introducedAt }) => [entryId, new Date(introducedAt)]));
+  const learnedToday = introductions.filter(({ introducedAt }) => dayKey(new Date(introducedAt), settings.timezone) === today).length;
+  const allowance = Math.max(0, settings.dailyNew - learnedToday);
+  const states = new Map(progress.map((state) => [state.id, state]));
+  const entries = [...pack.entries];
+  if (pack.kind !== 'practice') {
+    entries.sort((a, b) => (b.frequency ?? 0) - (a.frequency ?? 0) || a.id.localeCompare(b.id));
+  }
+  const due = entries.filter((entry) => introduced.has(entry.id)).flatMap((entry) => (
+    availableSkills(entry, pack.kind === 'practice' && practiceAudio).flatMap((skill) => {
+      const state = states.get(cardId(entry.id, skill));
+      const due = state?.card.due ?? introduced.get(entry.id)!;
+      return due <= now ? [{ entry, skill, due }] : [];
+    })
+  )).sort((a, b) => a.due.getTime() - b.due.getTime()
+    || a.entry.id.localeCompare(b.entry.id) || skills.indexOf(a.skill) - skills.indexOf(b.skill));
+  return { allowance, learnedToday, due, next: entries.filter((entry) => !introduced.has(entry.id)).slice(0, allowance) };
+}
+
+export function availableSkills(entry: Entry, practiceAudio: boolean): Skill[] {
+  return skills.filter((skill) => {
+    if (skill === 'listening') return Boolean(practiceAudio || entry.media.word_audio);
+    if (skill === 'production') return entry.comparison?.production === true;
+    return true;
+  });
+}
+
+function choices(entry: Entry, pack: Pack) {
+  const answers = [entry.gloss, ...(entry.gloss_variants ?? [])].map(normalize);
+  const variants = (entry.distractors ?? []).flatMap((id) => {
+    const other = pack.entries.find((candidate) => candidate.id === id);
+    if (!other || other.id === entry.id || other.pos !== entry.pos || other.lemma === entry.lemma) return [];
+    return [other.gloss, ...(other.gloss_variants ?? [])].some((gloss) => answers.includes(normalize(gloss)))
+      ? [] : [other.gloss];
+  });
+  const result = Array.from(new Map([entry.gloss, ...variants].map((gloss) => [normalize(gloss), gloss])).values());
+  return result.length > 1 ? result.sort((a, b) => a.localeCompare(b, 'en')) : undefined;
+}
+
+export function makePrompt(entry: Entry, skill: Prompt['skill'], pack: Pack): Prompt {
+  const { id: entryId, locale, example } = entry;
+  switch (skill) {
+    case 'introduce':
+      return { entryId, skill, locale, cue: entry.lemma, answers: [entry.gloss] };
+    case 'meaning':
+      return { entryId, skill, locale, cue: entry.lemma, answers: [entry.gloss, ...(entry.gloss_variants ?? [])], choices: choices(entry, pack) };
+    case 'listening':
+      return { entryId, skill, locale, cue: entry.lemma, answers: [...new Set([entry.lemma, ...entry.accepted])], audio: entry.media.word_audio };
+    case 'production':
+      return { entryId, skill, locale: 'pt-PT', cue: entry.gloss, answers: [entry.comparison!.lemma, ...entry.comparison!.accepted] };
+    case 'context': {
+      const pattern = example.answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const cloze = example.sentence.replace(new RegExp(`(?<![\\p{L}\\p{M}])${pattern}(?![\\p{L}\\p{M}])`, 'iu'), '______');
+      return { entryId, skill, locale, cue: cloze, supporting: example.translation, answers: [example.answer] };
+    }
+  }
+}
+
+export function queueReviews(due: ReturnType<typeof dailyPlan>['due'], limit: number) {
+  const remaining = [...due];
+  const result: typeof remaining = [];
+  while (remaining.length && result.length < limit) {
+    const previous = result.at(-1)?.entry.id;
+    const next = remaining.findIndex((item) => item.entry.id !== previous);
+    result.push(remaining.splice(next < 0 ? 0 : next, 1)[0]);
+  }
+  return result;
+}

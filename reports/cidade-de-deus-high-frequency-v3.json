@@ -1,0 +1,537 @@
+{
+  "source_id": "sub-6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "input_sha256": "a77fcc521ce3df6fb4827913bb5232d408f4a66a89918da18d28a4135ff449a7",
+  "groups": [
+    {
+      "proposed_lemmas": [
+        "só"
+      ],
+      "proposed_pos": [
+        "ADV"
+      ],
+      "starting_occurrences": 50,
+      "resolved": 50,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-so-attention": 9,
+        "cdd-br-so-only": 37,
+        "cdd-br-so-inference": 3,
+        "cdd-br-so-single": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "em",
+        "o"
+      ],
+      "proposed_pos": [
+        "ADP"
+      ],
+      "starting_occurrences": 46,
+      "resolved": 37,
+      "deferred": 9,
+      "by_sense": {
+        "cdd-br-em-place + cdd-br-definite": 3,
+        "cdd-br-em-mental + cdd-br-definite": 3,
+        "cdd-br-em-state + cdd-br-definite": 12,
+        "cdd-br-em-control + cdd-br-definite": 7,
+        "cdd-br-em-domain + cdd-br-definite": 6,
+        "cdd-br-em-time + cdd-br-definite": 4,
+        "cdd-br-em-situation + cdd-br-definite": 1,
+        "cdd-br-em-regard + cdd-br-definite": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "poder"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 42,
+      "resolved": 42,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-poder-possible": 18,
+        "cdd-br-poder-permission": 10,
+        "cdd-br-poder-inference": 3,
+        "cdd-br-poder-agree": 2,
+        "cdd-br-poder-obligation": 3,
+        "cdd-br-poder-assurance": 2,
+        "cdd-br-poder-ability": 4
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "já"
+      ],
+      "proposed_pos": [
+        "ADV"
+      ],
+      "starting_occurrences": 41,
+      "resolved": 41,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-ja-ever": 17,
+        "cdd-br-ja-already": 14,
+        "cdd-br-ja-imminent": 5,
+        "cdd-br-ja-finished": 2,
+        "cdd-br-ja-duration": 1,
+        "cdd-br-ja-good-riddance": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "seu"
+      ],
+      "proposed_pos": [
+        "DET"
+      ],
+      "starting_occurrences": 37,
+      "resolved": 37,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-seu-address": 16,
+        "cdd-br-seu-your": 16,
+        "cdd-br-seu-their": 2,
+        "cdd-br-seu-independent": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "de"
+      ],
+      "proposed_pos": [
+        "ADP"
+      ],
+      "starting_occurrences": 35,
+      "resolved": 26,
+      "deferred": 9,
+      "by_sense": {
+        "cdd-br-de-state": 5,
+        "@proper_name": 3,
+        "cdd-br-de-affiliation": 6,
+        "cdd-br-de-role": 1,
+        "cdd-br-de-verb-complement": 2,
+        "cdd-br-de-complement": 4,
+        "cdd-br-de-quality": 3,
+        "cdd-br-de-intensity": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "boca"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 34,
+      "resolved": 34,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-boca-mouth": 3,
+        "cdd-br-boca-dealing": 31
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "ver"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 34,
+      "resolved": 34,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-ver-sight": 11,
+        "cdd-br-ver-relation": 1,
+        "cdd-br-ver-find-out": 9,
+        "cdd-br-ver-meet": 3,
+        "cdd-br-ver-look": 8,
+        "cdd-br-ver-request": 1,
+        "cdd-br-ver-tag": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "achar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 32,
+      "resolved": 31,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-achar-think": 25,
+        "cdd-br-achar-find": 5,
+        "cdd-br-achar-self": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "eu"
+      ],
+      "proposed_pos": [
+        "PRON"
+      ],
+      "starting_occurrences": 32,
+      "resolved": 27,
+      "deferred": 5,
+      "by_sense": {
+        "cdd-br-me-direct": 18,
+        "cdd-br-me-reflexive": 8,
+        "cdd-br-me-indirect": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "chegar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 31,
+      "resolved": 28,
+      "deferred": 3,
+      "by_sense": {
+        "cdd-br-chegar": 13,
+        "cdd-br-chegar-approach": 13,
+        "cdd-br-chegar-time": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "bom"
+      ],
+      "proposed_pos": [
+        "ADJ"
+      ],
+      "starting_occurrences": 30,
+      "resolved": 27,
+      "deferred": 3,
+      "by_sense": {
+        "cdd-br-bom-quality": 4,
+        "cdd-br-bom-better": 5,
+        "cdd-br-bom-wellbeing": 10,
+        "cdd-br-bom-amount": 1,
+        "cdd-br-bom-skill": 6,
+        "cdd-br-bom-turn": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "pegar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 29,
+      "resolved": 27,
+      "deferred": 2,
+      "by_sense": {
+        "cdd-br-pegar-catch": 15,
+        "cdd-br-pegar-touch": 1,
+        "cdd-br-pegar-take": 6,
+        "cdd-br-pegar-start": 1,
+        "cdd-br-pegar-trouble": 3,
+        "cdd-br-pegar-intense": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "porra"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 29,
+      "resolved": 28,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-porra-thing": 14,
+        "cdd-br-porra-emphasis": 7,
+        "cdd-br-porra-nothing": 3,
+        "cdd-br-porra-exclamation": 3,
+        "cdd-br-porra-insult": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "se"
+      ],
+      "proposed_pos": [
+        "PRON"
+      ],
+      "starting_occurrences": 28,
+      "resolved": 28,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-se-conditional": 3,
+        "cdd-br-se-pronominal": 20,
+        "cdd-br-se-reflexive": 3,
+        "cdd-br-se-reciprocal": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "aí"
+      ],
+      "proposed_pos": [
+        "ADV"
+      ],
+      "starting_occurrences": 27,
+      "resolved": 23,
+      "deferred": 4,
+      "by_sense": {
+        "cdd-br-ai-place": 7,
+        "cdd-br-ai-softener": 10,
+        "cdd-br-ai-intro": 3,
+        "cdd-br-ai-unspecified": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "isso"
+      ],
+      "proposed_pos": [
+        "PRON"
+      ],
+      "starting_occurrences": 27,
+      "resolved": 25,
+      "deferred": 2,
+      "by_sense": {
+        "cdd-br-isso": 19,
+        "cdd-br-isso-agreement": 4,
+        "cdd-br-isso-reason": 1,
+        "cdd-br-isso-meanwhile": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "te"
+      ],
+      "proposed_pos": [
+        "PRON"
+      ],
+      "starting_occurrences": 27,
+      "resolved": 26,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-te-direct": 11,
+        "cdd-br-te-indirect": 15
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "pequeno"
+      ],
+      "proposed_pos": [
+        "PROPN"
+      ],
+      "starting_occurrences": 25,
+      "resolved": 25,
+      "deferred": 0,
+      "by_sense": {
+        "@proper_name": 25
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "esse"
+      ],
+      "proposed_pos": [
+        "DET"
+      ],
+      "starting_occurrences": 24,
+      "resolved": 24,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-esse-pronoun": 19,
+        "cdd-br-esse": 5
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "estar"
+      ],
+      "proposed_pos": [
+        "PROPN"
+      ],
+      "starting_occurrences": 24,
+      "resolved": 23,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-estar-condition": 15,
+        "cdd-br-estar-location": 3,
+        "cdd-br-estar-imminent": 1,
+        "cdd-br-estar-agree": 1,
+        "cdd-br-estar-progressive": 1,
+        "cdd-br-estar-time": 2
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "passar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 24,
+      "resolved": 19,
+      "deferred": 5,
+      "by_sense": {
+        "cdd-br-passar-transfer": 2,
+        "cdd-br-passar-limit": 1,
+        "cdd-br-passar-time": 1,
+        "cdd-br-passar-motion": 5,
+        "cdd-br-passar-kill": 7,
+        "cdd-br-passar-status": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "por"
+      ],
+      "proposed_pos": [
+        "ADP"
+      ],
+      "starting_occurrences": 24,
+      "resolved": 22,
+      "deferred": 2,
+      "by_sense": {
+        "cdd-br-por-start": 1,
+        "cdd-br-por-almost": 1,
+        "cdd-br-por-position": 4,
+        "cdd-br-por-object": 2,
+        "cdd-br-por-exchange": 4,
+        "cdd-br-por-duration": 1,
+        "cdd-br-por-general-cause": 6,
+        "cdd-br-por-question": 2,
+        "cdd-br-por-rate": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "rapaz"
+      ],
+      "proposed_pos": [
+        "ADJ"
+      ],
+      "starting_occurrences": 24,
+      "resolved": 24,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-rapaz-address": 24
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "se"
+      ],
+      "proposed_pos": [
+        "SCONJ"
+      ],
+      "starting_occurrences": 24,
+      "resolved": 24,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-se-conditional": 15,
+        "cdd-br-se-pronominal": 3,
+        "cdd-br-se-whether": 4,
+        "cdd-br-se-reflexive": 1,
+        "cdd-br-se-reciprocal": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "tudo"
+      ],
+      "proposed_pos": [
+        "PRON"
+      ],
+      "starting_occurrences": 24,
+      "resolved": 24,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-tudo-all": 13,
+        "cdd-br-tudo-people": 2,
+        "cdd-br-tudo-greeting": 6,
+        "cdd-br-tudo-reply": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "estar"
+      ],
+      "proposed_pos": [
+        "VERB"
+      ],
+      "starting_occurrences": 23,
+      "resolved": 22,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-estar-condition": 13,
+        "cdd-br-estar-location": 5,
+        "cdd-br-estar-time": 1,
+        "cdd-br-estar-progressive": 3
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "mané"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 23,
+      "resolved": 23,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-mane-fool": 1,
+        "cdd-br-mane": 22
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "mão"
+      ],
+      "proposed_pos": [
+        "NOUN"
+      ],
+      "starting_occurrences": 23,
+      "resolved": 23,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-mao-hand": 11,
+        "cdd-br-mao-grab": 4,
+        "cdd-br-mao-control": 7,
+        "cdd-br-mao-empty": 1
+      }
+    },
+    {
+      "proposed_lemmas": [
+        "todo"
+      ],
+      "proposed_pos": [
+        "DET"
+      ],
+      "starting_occurrences": 23,
+      "resolved": 23,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-todo-every": 6,
+        "cdd-br-todo-entirely": 1,
+        "cdd-br-todo-everyone": 11,
+        "cdd-br-todo-all": 5
+      }
+    }
+  ],
+  "resolved": 847,
+  "mapped": 819,
+  "proper_names": 28,
+  "deferred": 49,
+  "batches": 34,
+  "applied": true
+}

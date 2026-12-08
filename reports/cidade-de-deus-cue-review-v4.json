@@ -1,0 +1,479 @@
+{
+  "source_id": "sub-6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "input_sha256": "1bc8afdcae8b2895bba65d3bd674ef77422760927389694f00f9829eb69b0817",
+  "groups": [
+    {
+      "cue_number": 577,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-chato-boring": 1,
+        "cdd-br-quanto-comparison": 1,
+        "cdd-br-apertar-tighten": 1,
+        "cdd-br-parafuso-screw": 1
+      }
+    },
+    {
+      "cue_number": 578,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-maconha-cannabis": 1,
+        "cdd-br-embalar-wrap": 1,
+        "cdd-br-pacotinho-packet": 1,
+        "cdd-br-dolar-film": 1
+      }
+    },
+    {
+      "cue_number": 580,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-trouxinha-bundle": 1,
+        "cdd-br-dez-number": 1,
+        "cdd-br-pacotinho-packet": 1,
+        "cdd-br-cem-number": 1
+      }
+    },
+    {
+      "cue_number": 583,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-receber-receive": 1,
+        "cdd-br-grana-money": 1,
+        "cdd-br-trazer-bring": 1,
+        "cdd-br-refrigerante-soda": 1
+      }
+    },
+    {
+      "cue_number": 587,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-olheiro-lookout": 1,
+        "cdd-br-vapor-dealer": 1,
+        "cdd-br-vender-sell": 1,
+        "cdd-br-droga-narcotic": 1
+      }
+    },
+    {
+      "cue_number": 589,
+      "starting_occurrences": 4,
+      "resolved": 3,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-soldado-soldier": 1,
+        "cdd-br-cargo-role": 1,
+        "cdd-br-responsa-responsibility": 1
+      }
+    },
+    {
+      "cue_number": 591,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-gerente-manager": 1,
+        "cdd-br-braco-deputy": 1,
+        "cdd-br-direito-right": 1,
+        "cdd-br-patrao-boss": 1
+      }
+    },
+    {
+      "cue_number": 592,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-parte-share": 1,
+        "cdd-br-receber-receive": 1,
+        "cdd-br-de-affiliation + cdd-br-ela": 1,
+        "cdd-br-perturbar-bother": 1
+      }
+    },
+    {
+      "cue_number": 599,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-escolher-choose": 1,
+        "cdd-br-relogio-watch": 1,
+        "cdd-br-poder-ability": 1,
+        "cdd-br-tarde-later": 1
+      }
+    },
+    {
+      "cue_number": 629,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-tomar-hand-over": 1,
+        "cdd-br-vinte-cardinal": 2,
+        "cdd-br-cruzeiro-currency": 1
+      }
+    },
+    {
+      "cue_number": 637,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-dois-cardinal": 1,
+        "cdd-br-po-cocaine": 2,
+        "cdd-br-dez-number": 1
+      }
+    },
+    {
+      "cue_number": 643,
+      "starting_occurrences": 4,
+      "resolved": 3,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-emprestar-lend": 1,
+        "cdd-br-magrela-bicycle": 1,
+        "cdd-br-banda-ride": 1
+      }
+    },
+    {
+      "cue_number": 651,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-camisa-shirt": 2,
+        "cdd-br-zona-area": 1,
+        "cdd-br-sul-south": 1
+      }
+    },
+    {
+      "cue_number": 658,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-calcar-shoes": 1,
+        "cdd-br-quanto-amount": 1,
+        "cdd-br-trinta-nove-number": 1,
+        "cdd-br-quarenta-number": 1
+      }
+    },
+    {
+      "cue_number": 681,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-parceiro-address": 2,
+        "cdd-br-desenrolar-resolve": 1,
+        "cdd-br-maluco-person": 1
+      }
+    },
+    {
+      "cue_number": 683,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-distribuir-distribute": 1,
+        "cdd-br-maconha-cannabis": 1,
+        "cdd-br-pagar-pay": 1,
+        "cdd-br-cerveja-beer": 1
+      }
+    },
+    {
+      "cue_number": 688,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "@proper_name": 2,
+        "cdd-br-assaltar-rob": 1,
+        "cdd-br-dentro-inside": 1
+      }
+    },
+    {
+      "cue_number": 705,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-vir-come": 1,
+        "cdd-br-te-indirect": 1,
+        "cdd-br-papo-talk": 1,
+        "cdd-br-formar-join": 1
+      }
+    },
+    {
+      "cue_number": 709,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-tirar-remove": 1,
+        "cdd-br-de-source + cdd-br-ai-place": 1,
+        "cdd-br-crianca-child": 1,
+        "cdd-br-seguranca-security": 1
+      }
+    },
+    {
+      "cue_number": 711,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-o-following": 1,
+        "cdd-br-pedir-request": 1,
+        "cdd-br-pra-recipient + cdd-br-definite": 1,
+        "cdd-br-moleque-boy": 1
+      }
+    },
+    {
+      "cue_number": 720,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-bando-group": 1,
+        "cdd-br-menino-boy": 1,
+        "cdd-br-respeitar-respect": 1,
+        "cdd-br-lei-law": 1
+      }
+    },
+    {
+      "cue_number": 740,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-assaltar-rob": 1,
+        "cdd-br-padaria-bakery": 1,
+        "cdd-br-banco-bank": 1,
+        "cdd-br-supermercado-supermarket": 1
+      }
+    },
+    {
+      "cue_number": 745,
+      "starting_occurrences": 4,
+      "resolved": 3,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-ate-limit": 1,
+        "cdd-br-contexto-status": 1,
+        "cdd-br-demorar-take-time": 1
+      }
+    },
+    {
+      "cue_number": 748,
+      "starting_occurrences": 4,
+      "resolved": 2,
+      "deferred": 2,
+      "by_sense": {
+        "cdd-br-igual-like": 1,
+        "cdd-br-passar-kill": 1
+      }
+    },
+    {
+      "cue_number": 752,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-fuga-escape": 1,
+        "cdd-br-pois-yes": 1,
+        "cdd-br-ser-affirmative": 1,
+        "cdd-br-sobrar-fall-to": 1
+      }
+    },
+    {
+      "cue_number": 756,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-pagar-consequence": 1,
+        "cdd-br-por-general-cause + cdd-br-definite": 1,
+        "cdd-br-fugir-escape": 1,
+        "cdd-br-molecada-group": 1
+      }
+    },
+    {
+      "cue_number": 765,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-escolher-choose": 1,
+        "cdd-br-sentar-press": 1,
+        "cdd-br-dedo-finger": 1,
+        "cdd-br-velho-address": 1
+      }
+    },
+    {
+      "cue_number": 776,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-ai-intro": 1,
+        "cdd-br-pra-direction + cdd-br-definite": 1,
+        "cdd-br-conceito-esteem": 1,
+        "cdd-br-galera-group": 1
+      }
+    },
+    {
+      "cue_number": 781,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-mancar-limp": 1,
+        "cdd-br-avisar-inform": 1,
+        "cdd-br-teu": 1,
+        "cdd-br-coleguinha-peer": 1
+      }
+    },
+    {
+      "cue_number": 785,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-enquanto-time": 1,
+        "cdd-br-ganhar-gain": 1,
+        "cdd-br-respeito-respect": 1,
+        "cdd-br-morador-resident": 1
+      }
+    },
+    {
+      "cue_number": 790,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-trabalhar-work": 1,
+        "cdd-br-tempao-long": 1,
+        "cdd-br-ganhar-earn": 1,
+        "cdd-br-mixaria-small": 1
+      }
+    },
+    {
+      "cue_number": 802,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-fundo-fund": 2,
+        "cdd-br-garantia-guarantee": 2
+      }
+    },
+    {
+      "cue_number": 803,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-gerente-manager": 1,
+        "cdd-br-formar-join": 1,
+        "@proper_name": 2
+      }
+    },
+    {
+      "cue_number": 805,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-rua-unemployed": 1,
+        "cdd-br-fundo-fund": 1,
+        "cdd-br-garantia-guarantee": 1,
+        "cdd-br-indenizacao-compensation": 1
+      }
+    },
+    {
+      "cue_number": 813,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-dever-inference": 1,
+        "cdd-br-avo-grandfather": 1,
+        "cdd-br-trabalhador-worker": 1,
+        "cdd-br-ferrar-harm": 1
+      }
+    },
+    {
+      "cue_number": 814,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-apertado-cramped": 1,
+        "cdd-br-boa-greeting": 1,
+        "cdd-br-tarde-afternoon": 1,
+        "cdd-br-senhora-address": 1
+      }
+    },
+    {
+      "cue_number": 843,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-mina-girl": 1,
+        "cdd-br-caixa-checkout": 1,
+        "cdd-br-gostoso-attractive": 1,
+        "cdd-br-mole-flirt": 1
+      }
+    },
+    {
+      "cue_number": 848,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-forca-help": 1,
+        "cdd-br-estar-condition": 1,
+        "cdd-br-perdidissimo-lost": 1,
+        "@proper_name": 1
+      }
+    },
+    {
+      "cue_number": 849,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-em-time + cdd-br-aquele-det": 1,
+        "cdd-br-momento-moment": 1,
+        "cdd-br-paulista-resident": 1,
+        "cdd-br-dancar-fail": 1
+      }
+    },
+    {
+      "cue_number": 860,
+      "starting_occurrences": 4,
+      "resolved": 4,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-abrir-open": 1,
+        "cdd-br-maluco-person": 1,
+        "cdd-br-sacar-understand": 1,
+        "cdd-br-ter-possess": 1
+      }
+    }
+  ],
+  "resolved": 155,
+  "mapped": 150,
+  "proper_names": 5,
+  "deferred": 5,
+  "batches": 7,
+  "applied": true
+}

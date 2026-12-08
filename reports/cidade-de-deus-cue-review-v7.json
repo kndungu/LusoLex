@@ -1,0 +1,259 @@
+{
+  "source_id": "sub-6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "input_sha256": "d13487fd4efb32079158726992d6c6999d88e1fa2f0d019695395a977727d208",
+  "groups": [
+    {
+      "cue_number": 97,
+      "starting_occurrences": 3,
+      "resolved": 0,
+      "deferred": 3,
+      "by_sense": {}
+    },
+    {
+      "cue_number": 273,
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-meter-rob": 1,
+        "cdd-br-definite": 1,
+        "cdd-br-boa-break": 1
+      }
+    },
+    {
+      "cue_number": 1405,
+      "starting_occurrences": 3,
+      "resolved": 0,
+      "deferred": 3,
+      "by_sense": {}
+    },
+    {
+      "cue_number": 1437,
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-encher-fill": 1,
+        "cdd-br-dever-owe": 1,
+        "cdd-br-resto-remainder": 1
+      }
+    },
+    {
+      "cue_number": 1458,
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-jornalista-journalist": 1,
+        "cdd-br-trepar-sex": 1,
+        "cdd-br-pior-regret": 1
+      }
+    },
+    {
+      "cue_number": 1459,
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "@proper_name": 2,
+        "cdd-br-caxanga-house": 1
+      }
+    },
+    {
+      "cue_number": 1470,
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-botar-include": 1,
+        "cdd-br-de-affiliation + cdd-br-aquele-det": 1,
+        "@proper_name": 1
+      }
+    },
+    {
+      "cue_number": 1472,
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "@proper_name": 2,
+        "cdd-br-folgado-presumptuous": 1
+      }
+    },
+    {
+      "cue_number": 1479,
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-desde-since": 1,
+        "cdd-br-balear-shoot": 1,
+        "cdd-br-turma-group": 1
+      }
+    },
+    {
+      "cue_number": 1482,
+      "starting_occurrences": 3,
+      "resolved": 2,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-pegar-catch": 1,
+        "cdd-br-assim-manner": 1
+      }
+    },
+    {
+      "cue_number": 1491,
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-delegado-chief": 1,
+        "@proper_name": 2
+      }
+    },
+    {
+      "cue_number": 1492,
+      "starting_occurrences": 3,
+      "resolved": 3,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-prometer-promise": 1,
+        "cdd-br-prender-arrest": 1,
+        "cdd-br-quadrilha-gang": 1
+      }
+    },
+    {
+      "cue_number": 17,
+      "starting_occurrences": 2,
+      "resolved": 2,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-fotografia-photo": 1,
+        "cdd-br-mudar-change": 1
+      }
+    },
+    {
+      "cue_number": 20,
+      "starting_occurrences": 2,
+      "resolved": 2,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-desde-since": 1,
+        "cdd-br-crianca-child": 1
+      }
+    },
+    {
+      "cue_number": 24,
+      "starting_occurrences": 2,
+      "resolved": 2,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-querer": 1,
+        "cdd-br-bobo-fool": 1
+      }
+    },
+    {
+      "cue_number": 26,
+      "starting_occurrences": 2,
+      "resolved": 2,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-esquecer-forget": 1,
+        "cdd-br-apresentar-introduce": 1
+      }
+    },
+    {
+      "cue_number": 37,
+      "starting_occurrences": 2,
+      "resolved": 2,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-famoso-famous": 1,
+        "@proper_name": 1
+      }
+    },
+    {
+      "cue_number": 53,
+      "starting_occurrences": 2,
+      "resolved": 2,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-ver-sight": 1,
+        "cdd-br-uzao-insult": 1
+      }
+    },
+    {
+      "cue_number": 60,
+      "starting_occurrences": 2,
+      "resolved": 2,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-bando-group": 1,
+        "cdd-br-pe-de-chinelo-smalltime": 1
+      }
+    },
+    {
+      "cue_number": 72,
+      "starting_occurrences": 2,
+      "resolved": 2,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-onde-question": 1,
+        "cdd-br-mandar-order": 1
+      }
+    },
+    {
+      "cue_number": 77,
+      "starting_occurrences": 2,
+      "resolved": 2,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-salva-vidas-lifeguard": 1,
+        "cdd-br-quando-time": 1
+      }
+    },
+    {
+      "cue_number": 92,
+      "starting_occurrences": 2,
+      "resolved": 2,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-caxanga-house": 1,
+        "cdd-br-bacana-rich": 1
+      }
+    },
+    {
+      "cue_number": 93,
+      "starting_occurrences": 2,
+      "resolved": 2,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-acertar-hit": 1,
+        "cdd-br-boa-break": 1
+      }
+    },
+    {
+      "cue_number": 94,
+      "starting_occurrences": 2,
+      "resolved": 2,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-acertar-hit": 1,
+        "cdd-br-bolar-devise": 1
+      }
+    },
+    {
+      "cue_number": 95,
+      "starting_occurrences": 2,
+      "resolved": 0,
+      "deferred": 2,
+      "by_sense": {}
+    }
+  ],
+  "resolved": 53,
+  "mapped": 45,
+  "proper_names": 8,
+  "deferred": 9,
+  "batches": 3,
+  "applied": true
+}

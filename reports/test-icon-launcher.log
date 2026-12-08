@@ -1,0 +1,35 @@
+Chrome persistent profile installability passed.
+Chrome installed LusoLex.
+Chrome launch targets: [
+  {
+    targetId: 'BC42F77AB37789745F6294A053A7C8AF',
+    type: 'service_worker',
+    url: 'http://127.0.0.1:4173/sw.js'
+  },
+  {
+    targetId: '9CA285CFC5879F1B56FA54232867E36E',
+    type: 'page',
+    url: 'http://127.0.0.1:4173/'
+  },
+  {
+    targetId: 'F4CBAC9D9181D1CA1339F699B0FD2360',
+    type: 'page',
+    url: 'http://127.0.0.1:4173/'
+  }
+]
+Chrome opened the installed PWA in standalone mode and rendered Today.
+Observed favicon fetches: [ 'http://127.0.0.1:4173/favicon.svg' ]
+Install icon and shortcut files: [
+  'test-user/Applications/Chrome Apps.localized/LusoLex.app',
+  'test-user/Applications/Chrome Apps.localized/LusoLex.app/Contents',
+  'test-user/Applications/Chrome Apps.localized/LusoLex.app/Contents/Info.plist',
+  'test-user/Applications/Chrome Apps.localized/LusoLex.app/Contents/MacOS',
+  'test-user/Applications/Chrome Apps.localized/LusoLex.app/Contents/PkgInfo',
+  'test-user/Applications/Chrome Apps.localized/LusoLex.app/Contents/Resources',
+  'test-user/Applications/Chrome Apps.localized/LusoLex.app/Contents/_CodeSignature',
+  'test-user/Applications/Chrome Apps.localized/LusoLex.app/Contents/_CodeSignature/CodeResources',
+  'test-user/Applications/Chrome Apps.localized/LusoLex.app/Contents/Resources/app.icns',
+  'test-user/Applications/Chrome Apps.localized/LusoLex.app/Contents/Resources/en-PT.lproj',
+  'test-user/Applications/Chrome Apps.localized/LusoLex.app/Contents/Resources/en-PT.lproj/InfoPlist.strings',
+  'test-user/Applications/Chrome Apps.localized/LusoLex.app/Contents/MacOS/app_mode_loader'
+]

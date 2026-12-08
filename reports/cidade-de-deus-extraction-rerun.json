@@ -1,0 +1,17 @@
+{
+  "adjacent_overlaps": 0,
+  "applied": true,
+  "backward_cue_starts": 0,
+  "bytes": 122120,
+  "cues": 1492,
+  "encoding": "utf-8-sig",
+  "first_start_ms": 106500,
+  "format": "srt",
+  "inserted": false,
+  "last_end_ms": 7203597,
+  "lexical_candidates": 12375,
+  "repeated_exact_cues": 0,
+  "sha256": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "source_id": "sub-6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "tokens_including_dispositions": 16708
+}

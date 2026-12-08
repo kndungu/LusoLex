@@ -1,0 +1,224 @@
+import Dexie, { type EntityTable } from 'dexie';
+import { createEmptyCard, Rating, type Grade } from 'ts-fsrs';
+import type { Asset, Pack } from './pack';
+import { practice } from './practice';
+import {
+  availableSkills, cardId, dailyPlan, defaultSettings, gradeAnswer, makePrompt, previewRating,
+  queueReviews, schedule, type Introduction, type Progress, type Review, type Session, type Settings,
+} from './study';
+
+type Setting = { key: 'settings'; value: Settings };
+type Collection = { id: string; packKey: string };
+
+export class StudyDatabase extends Dexie {
+  packs!: EntityTable<Pack, 'key'>;
+  collections!: EntityTable<Collection, 'id'>;
+  assets!: EntityTable<Asset, 'id'>;
+  progress!: EntityTable<Progress, 'id'>;
+  reviews!: EntityTable<Review, 'id'>;
+  introductions!: EntityTable<Introduction, 'entryId'>;
+  sessions!: EntityTable<Session, 'id'>;
+  settings!: EntityTable<Setting, 'key'>;
+
+  constructor(name = 'lusolex') {
+    super(name);
+    this.version(1).stores({
+      packs: 'key, id',
+      collections: 'id',
+      assets: 'id',
+      progress: 'id, entryId',
+      reviews: 'id, entryId, at',
+      introductions: 'entryId, introducedAt',
+      sessions: 'id',
+      settings: 'key',
+    });
+  }
+}
+
+export const db = new StudyDatabase();
+const activeId = 'active';
+
+export async function initialize(database = db) {
+  await database.transaction('rw', database.packs, database.collections, database.settings, async () => {
+    if (!(await database.packs.get(practice.key))) await database.packs.add(practice);
+    if (!(await database.collections.get(practice.id))) await database.collections.add({ id: practice.id, packKey: practice.key });
+    if (!(await database.settings.get('settings'))) await database.settings.add({ key: 'settings', value: defaultSettings });
+  });
+}
+
+export async function readStudy(database = db) {
+  return database.transaction('r', [
+    database.packs, database.collections, database.settings, database.progress,
+    database.introductions, database.sessions, database.reviews,
+  ], async () => {
+    const [active, releases, config, progress, introductions, session, reviews] = await Promise.all([
+      database.collections.toArray(), database.packs.toArray(), database.settings.get('settings'),
+      database.progress.toArray(), database.introductions.toArray(), database.sessions.get(activeId),
+      database.reviews.toArray(),
+    ]);
+    const activeKeys = new Set(active.map((record) => record.packKey));
+    return {
+      packs: releases.filter((pack) => activeKeys.has(pack.key)),
+      releases, config: config?.value ?? defaultSettings, progress, introductions, session, reviews,
+    };
+  });
+}
+export type StudySnapshot = Awaited<ReturnType<typeof readStudy>>;
+
+export async function updateSettings(value: Settings, database = db) {
+  await database.settings.put({ key: 'settings', value });
+}
+
+function compareVersions(first: string, second: string) {
+  const values = second.split('.').map(Number);
+  const difference = first.split('.').map((part, index) => Number(part) - values[index]);
+  return difference.find((item) => item !== 0) ?? 0;
+}
+
+export async function installPack(pack: Pack, assets: Asset[], database = db) {
+  return database.transaction('rw', database.packs, database.assets, database.collections, async () => {
+    for (const asset of assets) {
+      const current = await database.assets.get(asset.id);
+      if (current && current.mime !== asset.mime) throw new Error('An existing checksum has conflicting media types');
+    }
+    const stored = await database.packs.get(pack.key);
+    if (stored) {
+      if (stored.manifestHash !== pack.manifestHash) throw new Error('That pack version already has different contents');
+      return false;
+    }
+    const installed = await database.packs.toArray();
+    const locales = new Map(installed.flatMap((release) => release.entries.map((entry) => [entry.id, entry.locale] as const)));
+    if (pack.entries.some((entry) => locales.has(entry.id) && locales.get(entry.id) !== entry.locale)) {
+      throw new Error('A stable entry ID refers to a different locale');
+    }
+    if (assets.length) await database.assets.bulkPut(assets);
+    await database.packs.add(pack);
+    const active = await database.collections.get(pack.id);
+    const current = active && await database.packs.get(active.packKey);
+    const stage = { practice: 0, draft: 1, pilot: 2, complete: 3 };
+    if (!current || stage[pack.kind] > stage[current.kind]
+      || (stage[pack.kind] === stage[current.kind] && compareVersions(pack.version, current.version) > 0)) {
+      await database.collections.put({ id: pack.id, packKey: pack.key });
+    }
+    return true;
+  });
+}
+
+export async function activatePack(key: string, database = db) {
+  await database.transaction('rw', database.packs, database.collections, async () => {
+    const pack = await database.packs.get(key);
+    if (!pack) throw new Error('This release is unavailable');
+    await database.collections.put({ id: pack.id, packKey: pack.key });
+  });
+}
+
+export async function startSession(packKey: string, intent: 'learn' | 'review', practiceAudio: boolean, now = new Date(), database = db) {
+  return database.transaction('rw', [
+    database.packs, database.settings, database.introductions, database.progress, database.sessions,
+  ], async () => {
+    if (await database.sessions.get(activeId)) throw new Error('Resume or end your current session first');
+    const pack = await database.packs.get(packKey);
+    if (!pack) throw new Error('This collection is unavailable');
+    const settings = (await database.settings.get('settings'))?.value ?? defaultSettings;
+    const plan = dailyPlan(pack, await database.introductions.toArray(), await database.progress.toArray(), settings, now, practiceAudio);
+    const type = plan.due.length ? 'review' : intent;
+    const prompts = type === 'review'
+      ? queueReviews(plan.due, 20).map(({ entry, skill }) => makePrompt(entry, skill, pack))
+      : plan.next.slice(0, 10).flatMap((entry) => {
+        const intro = [makePrompt(entry, 'introduce', pack), makePrompt(entry, 'meaning', pack)];
+        if (availableSkills(entry, pack.kind === 'practice' && practiceAudio).includes('listening')) {
+          intro.push(makePrompt(entry, 'listening', pack));
+        }
+        return intro;
+      });
+    if (!prompts.length) return false;
+    await database.sessions.put({
+      id: activeId, sessionId: crypto.randomUUID(), packKey, type,
+      prompts, cursor: 0, draft: '', createdAt: now.toISOString(),
+    });
+    return true;
+  });
+}
+
+export async function saveDraft(sessionId: string, index: number, draft: string, database = db) {
+  await database.transaction('rw', database.sessions, async () => {
+    const session = await database.sessions.get(activeId);
+    if (session?.sessionId === sessionId && session.cursor === index && !session.feedback) {
+      await database.sessions.put({ ...session, draft });
+    }
+  });
+}
+
+export async function submitAnswer(sessionId: string, index: number, answer: string, now = new Date(), database = db) {
+  return database.transaction('rw', database.sessions, database.settings, async () => {
+    const session = await database.sessions.get(activeId);
+    if (!session || session.sessionId !== sessionId || session.cursor !== index || session.feedback) return false;
+    const prompt = session.prompts[index];
+    if (prompt.skill === 'introduce' || !answer.trim() || answer.length > 500) return false;
+    const result = gradeAnswer(answer, prompt.answers);
+    const config = (await database.settings.get('settings'))?.value ?? defaultSettings;
+    const feedback: Review = {
+      id: `${session.sessionId}:${index}`, entryId: prompt.entryId, skill: prompt.skill,
+      at: now.toISOString(), sessionId: session.sessionId, answer, result, rating: previewRating(result),
+      retention: config.retention,
+    };
+    await database.sessions.put({ ...session, feedback, draft: answer });
+    return true;
+  });
+}
+
+export async function advanceSession(
+  sessionId: string, index: number, options: { rating?: Grade; skipListening?: boolean; practiceAudio?: boolean },
+  now = new Date(), database = db,
+) {
+  return database.transaction('rw', [
+    database.sessions, database.packs, database.progress, database.reviews, database.introductions,
+  ], async () => {
+    const session = await database.sessions.get(activeId);
+    if (!session || session.sessionId !== sessionId || session.cursor !== index) return false;
+    const prompt = session.prompts[index];
+    const skipListening = options.skipListening && prompt.skill === 'listening';
+    if (prompt.skill !== 'introduce' && !session.feedback && !skipListening) return false;
+    if (session.feedback) {
+      const review = session.feedback;
+      const desired = options.rating ?? review.rating;
+      const rating = review.result === 'incorrect' ? Rating.Again
+        : review.result === 'near_miss' ? Math.min(Rating.Hard, desired) as Grade : desired;
+      const old = await database.progress.get(cardId(review.entryId, review.skill));
+      await database.reviews.add({ ...review, rating });
+      await database.progress.put(schedule(review.entryId, review.skill, old, review.result, rating,
+        new Date(review.at), review.retention));
+    }
+    const next = index + 1;
+    if (session.type === 'learn' && session.prompts[next]?.entryId !== prompt.entryId
+      && !(await database.introductions.get(prompt.entryId))) {
+      const pack = await database.packs.get(session.packKey);
+      const entry = pack?.entries.find((item) => item.id === prompt.entryId);
+      if (!entry || !pack) throw new Error('The active entry is unavailable');
+      const enabled = availableSkills(entry, pack.kind === 'practice' && Boolean(options.practiceAudio));
+      for (const skill of enabled) {
+        const id = cardId(entry.id, skill);
+        if (!(await database.progress.get(id))) {
+          await database.progress.add({
+            id, entryId: entry.id, skill, algorithm: 'ts-fsrs/5.4.2',
+            card: createEmptyCard(now), delayedRecall: false,
+          });
+        }
+      }
+      await database.introductions.add({ entryId: entry.id, introducedAt: now.toISOString() });
+    }
+    if (next === session.prompts.length) {
+      await database.sessions.delete(activeId);
+      return 'finished';
+    }
+    await database.sessions.put({ ...session, cursor: next, draft: '', feedback: undefined });
+    return 'advanced';
+  });
+}
+
+export async function endSession(sessionId: string, database = db) {
+  await database.transaction('rw', database.sessions, async () => {
+    const session = await database.sessions.get(activeId);
+    if (session?.sessionId === sessionId) await database.sessions.delete(activeId);
+  });
+}

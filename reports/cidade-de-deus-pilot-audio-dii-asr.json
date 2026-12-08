@@ -1,0 +1,65 @@
+{
+  "model": "Systran/faster-whisper-base",
+  "model_revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+  "language": "pt",
+  "model_input": "local MP3 evaluation clips; no reference text supplied to recognizer",
+  "counts": {
+    "samples": 5,
+    "exact_word_matches": 0,
+    "expected_words": 47,
+    "word_errors": 20
+  },
+  "samples": [
+    {
+      "sample_id": "expr-por-causa-de-pt-example-dii",
+      "locale": "pt-PT",
+      "text": "O encontro foi adiado por causa de uma avaria no comboio.",
+      "asr_output": "O encontro foi o dia-ad por causa de maveria no comboio.",
+      "audio_sha256": "d92098464ff83e3a33992ba963e6e9eb3da116f1b176a8fef77a70ebce241d79",
+      "expected_words": 11,
+      "word_errors": 5,
+      "result": "needs_listening"
+    },
+    {
+      "sample_id": "expr-ter-que-pt-example-dii",
+      "locale": "pt-PT",
+      "text": "Temos de deixar os casacos no bengaleiro.",
+      "asr_output": "Temos de deixar os casacos no bundaleiro.",
+      "audio_sha256": "1659f59404fac8a8d3ac255cf3b2d10b39c248a9219b6f2272092e22a67fb551",
+      "expected_words": 7,
+      "word_errors": 1,
+      "result": "needs_listening"
+    },
+    {
+      "sample_id": "expr-de-olho-pt-example-dii",
+      "locale": "pt-PT",
+      "text": "A porteira vigia o portão enquanto vou buscar as chaves.",
+      "asr_output": "Aputar a digiou o putão enquanto vou buscar a saves.",
+      "audio_sha256": "a1614f4a06c4536e90af616eb36a01e85010a1f32a73da6998c2f1739a3f5f8d",
+      "expected_words": 10,
+      "word_errors": 6,
+      "result": "needs_listening"
+    },
+    {
+      "sample_id": "expr-dar-um-jeito-pt-example-dii",
+      "locale": "pt-PT",
+      "text": "Ainda consigo dar um jeito à cadeira antes do jantar.",
+      "asr_output": "ainda consigo dar um jeito a quedar antes do jantar.",
+      "audio_sha256": "f8f0b82238c4b391bc45a83a3cc6f4230ebe3483c56108890e9050c1870784f9",
+      "expected_words": 10,
+      "word_errors": 2,
+      "result": "needs_listening"
+    },
+    {
+      "sample_id": "pt-autocarro-dii",
+      "locale": "pt-PT",
+      "text": "Apanhei o autocarro para o centro antes das oito.",
+      "asr_output": "A penei o autocarro para o cinto wench 18.",
+      "audio_sha256": "4450cac330e2e96539ad17d49c1fe57da271fa9389e0bda6921c5f277609de19",
+      "expected_words": 9,
+      "word_errors": 6,
+      "result": "needs_listening"
+    }
+  ],
+  "pronunciation_review": "pending"
+}

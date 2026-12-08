@@ -1,0 +1,74 @@
+[
+  {
+    "id": "br-nao",
+    "locale": "pt-BR",
+    "voice": "pt_BR-cadu-medium",
+    "role": "word",
+    "text": "não"
+  },
+  {
+    "id": "br-fotografo",
+    "locale": "pt-BR",
+    "voice": "pt_BR-cadu-medium",
+    "role": "word",
+    "text": "fotógrafo"
+  },
+  {
+    "id": "br-voce",
+    "locale": "pt-BR",
+    "voice": "pt_BR-cadu-medium",
+    "role": "word",
+    "text": "você"
+  },
+  {
+    "id": "br-vambora",
+    "locale": "pt-BR",
+    "voice": "pt_BR-cadu-medium",
+    "role": "expression",
+    "text": "Vam'bora!"
+  },
+  {
+    "id": "br-a-gente",
+    "locale": "pt-BR",
+    "voice": "pt_BR-cadu-medium",
+    "role": "original example",
+    "text": "A gente decidiu consertar a bicicleta em vez de comprar outra."
+  },
+  {
+    "id": "br-planilha",
+    "locale": "pt-BR",
+    "voice": "pt_BR-cadu-medium",
+    "role": "original example",
+    "text": "Acabei de salvar a planilha, mas ainda não enviei."
+  },
+  {
+    "id": "pt-autocarro",
+    "locale": "pt-PT",
+    "voice": "pt_PT-tugão-medium",
+    "role": "word",
+    "text": "autocarro"
+  },
+  {
+    "id": "pt-folha-de-calculo",
+    "locale": "pt-PT",
+    "voice": "pt_PT-tugão-medium",
+    "role": "original example",
+    "text": "Já guardei a folha de cálculo, mas ainda não a enviei."
+  },
+  {
+    "id": "br-vambora-reference",
+    "locale": "pt-BR",
+    "voice": "pt_BR-cadu-medium",
+    "role": "expression, reference-target variant",
+    "text": "Vam'bora!",
+    "phonemes": "vɐ̃bˈɔɾɐ!"
+  },
+  {
+    "id": "pt-autocarro-reference",
+    "locale": "pt-PT",
+    "voice": "pt_PT-tugão-medium",
+    "role": "word, reference-target variant",
+    "text": "autocarro",
+    "phonemes": "ˌaʊtɔkˈaʁʊ"
+  }
+]

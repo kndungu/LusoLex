@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "token_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cue_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "start_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "end_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "surface": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entry_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "disposition": {
+      "enum": [
+        "eligible",
+        "unresolved",
+        "proper_name",
+        "non_speech",
+        "punctuation",
+        "other_excluded"
+      ]
+    }
+  },
+  "required": [
+    "token_id",
+    "source_id",
+    "cue_id",
+    "start_ms",
+    "end_ms",
+    "surface",
+    "entry_ids",
+    "disposition"
+  ]
+}

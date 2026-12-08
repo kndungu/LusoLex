@@ -1,0 +1,12 @@
+test_adjudicate_and_private_coverage (test_author.RegistryTests.test_adjudicate_and_private_coverage) ... ok
+test_import_idempotence_and_reconcile (test_author.RegistryTests.test_import_idempotence_and_reconcile) ... ok
+test_legacy_and_backup_roundtrip (test_author.RegistryTests.test_legacy_and_backup_roundtrip) ... ok
+test_upgrade_v1_preserves_records (test_author.RegistryTests.test_upgrade_v1_preserves_records) ... ok
+test_malformed_and_empty_cues (test_author.SubtitleTests.test_malformed_and_empty_cues) ... ok
+test_srt_bom_overlap_duplicates_and_surface_spans (test_author.SubtitleTests.test_srt_bom_overlap_duplicates_and_surface_spans) ... ok
+test_vtt_header_labels_markup_entity_and_overlap (test_author.SubtitleTests.test_vtt_header_labels_markup_entity_and_overlap) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.026s
+
+OK

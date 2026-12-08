@@ -1,0 +1,329 @@
+{
+  "source_id": "sub-6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "input_sha256": "214df825171b46bdff84d74b66da992fd218a0e7d5cd2cf72d7c0d28cd3f9293",
+  "groups": [
+    {
+      "cue_number": 258,
+      "starting_occurrences": 7,
+      "resolved": 7,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-alguem-person": 3,
+        "cdd-br-apanhar-hit": 1,
+        "cdd-br-ir-result-state": 1,
+        "cdd-br-preso-detained": 1,
+        "cdd-br-mal-badly": 1
+      }
+    },
+    {
+      "cue_number": 204,
+      "starting_occurrences": 6,
+      "resolved": 6,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-temer-fear": 1,
+        "cdd-br-espanto-fright": 1,
+        "cdd-br-noturno-night": 1,
+        "cdd-br-nem-neither": 1,
+        "cdd-br-seta-arrow": 1,
+        "cdd-br-voar-fly": 1
+      }
+    },
+    {
+      "cue_number": 211,
+      "starting_occurrences": 6,
+      "resolved": 6,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-motel-venue": 1,
+        "cdd-br-historia-history": 1,
+        "cdd-br-mais-degree": 1,
+        "cdd-br-sangrento-bloody": 1,
+        "cdd-br-de-time + cdd-br-aquele-det": 1,
+        "cdd-br-epoca-period": 1
+      }
+    },
+    {
+      "cue_number": 272,
+      "starting_occurrences": 6,
+      "resolved": 4,
+      "deferred": 2,
+      "by_sense": {
+        "cdd-br-conversa-talk": 1,
+        "cdd-br-o-question": 1,
+        "cdd-br-amiga-address": 1,
+        "cdd-br-hotel-venue": 1
+      }
+    },
+    {
+      "cue_number": 302,
+      "starting_occurrences": 6,
+      "resolved": 4,
+      "deferred": 2,
+      "by_sense": {
+        "cdd-br-querido-affection": 1,
+        "cdd-br-antes-before": 1,
+        "cdd-br-meter-involve": 1,
+        "cdd-br-lingua-tongue": 1
+      }
+    },
+    {
+      "cue_number": 433,
+      "starting_occurrences": 6,
+      "resolved": 6,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-usar-use": 1,
+        "cdd-br-apartamento-home": 1,
+        "cdd-br-vender-sell": 1,
+        "cdd-br-droga-narcotic": 1,
+        "cdd-br-dona-title": 1,
+        "@proper_name": 1
+      }
+    },
+    {
+      "cue_number": 537,
+      "starting_occurrences": 6,
+      "resolved": 6,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-voce": 2,
+        "cdd-br-certo-right": 1,
+        "cdd-br-menino-boy": 1,
+        "cdd-br-deixar-allow": 1,
+        "cdd-br-poder-power": 1
+      }
+    },
+    {
+      "cue_number": 596,
+      "starting_occurrences": 6,
+      "resolved": 6,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-playboyzada-wealthy": 1,
+        "cdd-br-sentir-realize": 1,
+        "cdd-br-seguro-safe": 1,
+        "cdd-br-buscar-fetch": 1,
+        "cdd-br-droga-narcotic": 1,
+        "cdd-br-dentro-inside": 1
+      }
+    },
+    {
+      "cue_number": 671,
+      "starting_occurrences": 6,
+      "resolved": 5,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-botar-lay": 1,
+        "cdd-br-ovo-egg": 1,
+        "cdd-br-balancar-sway": 1,
+        "cdd-br-bundinha-body": 1,
+        "cdd-br-baile-dance": 1
+      }
+    },
+    {
+      "cue_number": 1011,
+      "starting_occurrences": 6,
+      "resolved": 6,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-sair-leave": 1,
+        "cdd-br-la-place": 1,
+        "cdd-br-me-direct": 2,
+        "cdd-br-soltar-release": 1,
+        "cdd-br-largar-release": 1
+      }
+    },
+    {
+      "cue_number": 1071,
+      "starting_occurrences": 6,
+      "resolved": 6,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-andar-walk": 1,
+        "cdd-br-maniaco-noun": 1,
+        "cdd-br-cima-up": 1,
+        "cdd-br-baixo-down": 1,
+        "cdd-br-montao-amount": 1,
+        "cdd-br-armado-armed": 1
+      }
+    },
+    {
+      "cue_number": 1352,
+      "starting_occurrences": 6,
+      "resolved": 6,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-lembrar-remember": 1,
+        "cdd-br-de-verb-complement + cdd-br-aquele-det": 1,
+        "cdd-br-cano-gun": 1,
+        "cdd-br-duplo-double": 1,
+        "@proper_name": 2
+      }
+    },
+    {
+      "cue_number": 1360,
+      "starting_occurrences": 6,
+      "resolved": 6,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-ter-possess": 1,
+        "cdd-br-visao-sight": 1,
+        "cdd-br-noturno-night": 1,
+        "cdd-br-soltar-discharge": 1,
+        "cdd-br-number-400": 1,
+        "cdd-br-minuto-unit": 1
+      }
+    },
+    {
+      "cue_number": 1362,
+      "starting_occurrences": 6,
+      "resolved": 6,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-relativo-relative": 1,
+        "@proper_name": 4,
+        "cdd-br-estar-condition": 1
+      }
+    },
+    {
+      "cue_number": 95,
+      "starting_occurrences": 5,
+      "resolved": 3,
+      "deferred": 2,
+      "by_sense": {
+        "cdd-br-pronto-ready": 1,
+        "cdd-br-sair-leave": 1,
+        "cdd-br-macumba-practice": 1
+      }
+    },
+    {
+      "cue_number": 97,
+      "starting_occurrences": 5,
+      "resolved": 2,
+      "deferred": 3,
+      "by_sense": {
+        "cdd-br-chapado-intoxicated": 1,
+        "cdd-br-moleque-boy": 1
+      }
+    },
+    {
+      "cue_number": 115,
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-bolar-devise": 1,
+        "cdd-br-plano-plan": 1,
+        "cdd-br-todinho-entire": 1,
+        "cdd-br-dar-transfer": 1,
+        "cdd-br-presente-gift": 1
+      }
+    },
+    {
+      "cue_number": 151,
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-levar-carry": 1,
+        "cdd-br-pra-direction + cdd-br-definite": 1,
+        "cdd-br-matagal-vegetation": 1,
+        "cdd-br-despistar-mislead": 1,
+        "cdd-br-samango-police": 1
+      }
+    },
+    {
+      "cue_number": 175,
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-invocado-angry": 1,
+        "cdd-br-desde-since": 1,
+        "cdd-br-preto-person": 1,
+        "cdd-br-ladrao-thief": 1,
+        "cdd-br-crime-offense": 1
+      }
+    },
+    {
+      "cue_number": 178,
+      "starting_occurrences": 5,
+      "resolved": 4,
+      "deferred": 1,
+      "by_sense": {
+        "cdd-br-pra-direction": 1,
+        "cdd-br-nos-object": 1,
+        "cdd-br-mole-easy": 2
+      }
+    },
+    {
+      "cue_number": 189,
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-pensar-think": 1,
+        "cdd-br-samango-police": 1,
+        "cdd-br-noite-night": 1,
+        "cdd-br-todinho-entire": 1,
+        "cdd-br-debaixo-under": 1
+      }
+    },
+    {
+      "cue_number": 238,
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-vender-sell": 1,
+        "cdd-br-muito-quantity": 1,
+        "cdd-br-peixe-fish": 1,
+        "cdd-br-pra-recipient + cdd-br-definite": 1,
+        "cdd-br-rir-laugh": 1
+      }
+    },
+    {
+      "cue_number": 269,
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-cuidar-care": 1,
+        "cdd-br-filho-son": 1,
+        "cdd-br-sitio-farm": 1,
+        "cdd-br-criar-raise": 1,
+        "cdd-br-galinha-bird": 1
+      }
+    },
+    {
+      "cue_number": 273,
+      "starting_occurrences": 5,
+      "resolved": 2,
+      "deferred": 3,
+      "by_sense": {
+        "cdd-br-pouco-near-miss": 1,
+        "cdd-br-rico-wealthy": 1
+      }
+    },
+    {
+      "cue_number": 305,
+      "starting_occurrences": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "by_sense": {
+        "cdd-br-ave-maria-appeal": 1,
+        "@proper_name": 1,
+        "cdd-br-dever-inference": 1,
+        "cdd-br-ate-even": 1,
+        "cdd-br-doer-hurt": 1
+      }
+    }
+  ],
+  "resolved": 126,
+  "mapped": 118,
+  "proper_names": 8,
+  "deferred": 14,
+  "batches": 6,
+  "applied": true
+}

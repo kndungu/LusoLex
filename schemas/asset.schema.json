@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "asset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entry_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role": {
+      "enum": [
+        "image",
+        "word_audio",
+        "example_audio",
+        "form_audio"
+      ]
+    },
+    "locale": {
+      "enum": [
+        "pt-BR",
+        "pt-PT",
+        null
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "queued",
+        "generating",
+        "generated",
+        "needs_review",
+        "approved",
+        "rejected",
+        "published",
+        "failed",
+        "blocked"
+      ]
+    },
+    "path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "review": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "asset_id",
+    "entry_id",
+    "role",
+    "locale",
+    "version",
+    "status",
+    "path",
+    "sha256",
+    "provenance",
+    "review"
+  ]
+}

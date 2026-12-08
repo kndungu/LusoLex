@@ -1,0 +1,60 @@
+{
+  "disagreements": 22,
+  "groups": {
+    "ambiguous forms": {
+      "model_accuracy": 0.8,
+      "model_correct": 16,
+      "surface_baseline_accuracy": 0.45,
+      "surface_baseline_correct": 9,
+      "total": 20
+    },
+    "colloquial forms": {
+      "model_accuracy": 0.45,
+      "model_correct": 9,
+      "surface_baseline_accuracy": 0.4,
+      "surface_baseline_correct": 8,
+      "total": 20
+    },
+    "contractions": {
+      "model_accuracy": 0.8,
+      "model_correct": 16,
+      "surface_baseline_accuracy": 0.05,
+      "surface_baseline_correct": 1,
+      "total": 20
+    },
+    "function words": {
+      "model_accuracy": 1.0,
+      "model_correct": 20,
+      "surface_baseline_accuracy": 0.9,
+      "surface_baseline_correct": 18,
+      "total": 20
+    },
+    "inflected verbs": {
+      "model_accuracy": 0.85,
+      "model_correct": 17,
+      "surface_baseline_accuracy": 0.0,
+      "surface_baseline_correct": 0,
+      "total": 20
+    },
+    "overall": {
+      "model_accuracy": 0.8167,
+      "model_correct": 98,
+      "surface_baseline_accuracy": 0.4667,
+      "surface_baseline_correct": 56,
+      "total": 120
+    },
+    "proper names": {
+      "model_accuracy": 1.0,
+      "model_correct": 20,
+      "surface_baseline_accuracy": 1.0,
+      "surface_baseline_correct": 20,
+      "total": 20
+    }
+  },
+  "model": "pt_core_news_sm@3.8.0",
+  "normalization": "component-split",
+  "passes_target": false,
+  "reference_reviewer": "Codex contextual annotation, single reviewer",
+  "source_id": "sub-6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "target_accuracy": 0.95
+}

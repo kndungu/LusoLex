@@ -1,0 +1,12 @@
+{
+  "model": "pt_core_news_sm@3.8.0",
+  "normalization": "pt-BR-v1",
+  "proposed_lemma_pos_groups": 1877,
+  "repeated_2_3_word_sequences_minimum_five": 253,
+  "source_id": "sub-6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "spacy": "3.8.11",
+  "status": "needs_review",
+  "syntax": true,
+  "token_proposals": 12375,
+  "unaligned": 0
+}

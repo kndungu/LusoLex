@@ -1,0 +1,115 @@
+{
+  "model": "Systran/faster-whisper-base",
+  "model_revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+  "language": "pt",
+  "model_input": "local MP3 evaluation clips; no reference text supplied to recognizer",
+  "counts": {
+    "samples": 10,
+    "exact_word_matches": 5,
+    "expected_words": 38,
+    "word_errors": 10
+  },
+  "samples": [
+    {
+      "sample_id": "br-nao",
+      "locale": "pt-BR",
+      "text": "não",
+      "asr_output": "NÃO!",
+      "audio_sha256": "ab655b87e7e4e1f3e1d48e631c5c498d15e9ad16d07b5ef34f1e92f0bb903091",
+      "expected_words": 1,
+      "word_errors": 0,
+      "result": "exact_word_match"
+    },
+    {
+      "sample_id": "br-fotografo",
+      "locale": "pt-BR",
+      "text": "fotógrafo",
+      "asr_output": "Fotógrafo.",
+      "audio_sha256": "8275dd9149d1ee66abec615c65878bc0279bc7b99037cee3ae38372dd5e2595d",
+      "expected_words": 1,
+      "word_errors": 0,
+      "result": "exact_word_match"
+    },
+    {
+      "sample_id": "br-voce",
+      "locale": "pt-BR",
+      "text": "você",
+      "asr_output": "Você!",
+      "audio_sha256": "6f439b5e4e786eecc3b4ada1375a15ab807413a5b4ea9b60c36128dc4537b21a",
+      "expected_words": 1,
+      "word_errors": 0,
+      "result": "exact_word_match"
+    },
+    {
+      "sample_id": "br-vambora",
+      "locale": "pt-BR",
+      "text": "Vam'bora!",
+      "asr_output": "Vamos embora!",
+      "audio_sha256": "ea0dad2c7c4802a61bfaaf312b306f2cd1fd75b8a44e055032ae8d7a7762beb4",
+      "expected_words": 1,
+      "word_errors": 2,
+      "result": "needs_listening"
+    },
+    {
+      "sample_id": "br-a-gente",
+      "locale": "pt-BR",
+      "text": "A gente decidiu consertar a bicicleta em vez de comprar outra.",
+      "asr_output": "A gente decidiu consertar a bicicleta em vez de comprar outra.",
+      "audio_sha256": "0858d72ae4367f5fcae3b9401fafb4922e48822793c54c71b11eed27f5a50f1f",
+      "expected_words": 11,
+      "word_errors": 0,
+      "result": "exact_word_match"
+    },
+    {
+      "sample_id": "br-planilha",
+      "locale": "pt-BR",
+      "text": "Acabei de salvar a planilha, mas ainda não enviei.",
+      "asr_output": "Acabei de salvar a planilha, mas ainda não enviei.",
+      "audio_sha256": "cd24a297d450b8fe90dda6efce19e008ed54f95e10d1595a886b9f46d6548f68",
+      "expected_words": 9,
+      "word_errors": 0,
+      "result": "exact_word_match"
+    },
+    {
+      "sample_id": "pt-autocarro",
+      "locale": "pt-PT",
+      "text": "autocarro",
+      "asr_output": "Porto caro.",
+      "audio_sha256": "f893b7117feefa0c19b88351ff363090b675b7ef513182f8ab52adfc95596bb2",
+      "expected_words": 1,
+      "word_errors": 2,
+      "result": "needs_listening"
+    },
+    {
+      "sample_id": "pt-folha-de-calculo",
+      "locale": "pt-PT",
+      "text": "Já guardei a folha de cálculo, mas ainda não a enviei.",
+      "asr_output": "Já guardei a folha de cálculo, mas ainda não é vio.",
+      "audio_sha256": "4143b8602c06f36eafdb973e9aa763d6ea701602f4ad0ad566d6ddd2861acfcf",
+      "expected_words": 11,
+      "word_errors": 2,
+      "result": "needs_listening"
+    },
+    {
+      "sample_id": "br-vambora-reference",
+      "locale": "pt-BR",
+      "text": "Vam'bora!",
+      "asr_output": "Fua boa, é!",
+      "audio_sha256": "27ad433b137b7d1876205e56c08dbd0b47664b156742132a2fde209776b6dde8",
+      "expected_words": 1,
+      "word_errors": 3,
+      "result": "needs_listening"
+    },
+    {
+      "sample_id": "pt-autocarro-reference",
+      "locale": "pt-PT",
+      "text": "autocarro",
+      "asr_output": "Apocalder.",
+      "audio_sha256": "7542bb03c8ab88c30ef6ffa8c9836b48d9cb9780e525272bdf5e7b139f8684c7",
+      "expected_words": 1,
+      "word_errors": 1,
+      "result": "needs_listening"
+    }
+  ],
+  "pronunciation_review": "pending"
+}

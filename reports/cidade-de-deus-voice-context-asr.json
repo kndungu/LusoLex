@@ -1,0 +1,55 @@
+{
+  "model": "Systran/faster-whisper-base",
+  "model_revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+  "language": "pt",
+  "model_input": "local MP3 evaluation clips; no reference text supplied to recognizer",
+  "counts": {
+    "samples": 4,
+    "exact_word_matches": 1,
+    "expected_words": 36,
+    "word_errors": 13
+  },
+  "samples": [
+    {
+      "sample_id": "pt-autocarro-sentence",
+      "locale": "pt-PT",
+      "text": "Apanhei o autocarro para o centro antes das oito.",
+      "asr_output": "Apanhei o aplicar para o 100 do antes de 18.",
+      "audio_sha256": "81e3605c247c4e70f00aa994fc2677f53bc442f09b9f9a645b07ee0a0524115c",
+      "expected_words": 9,
+      "word_errors": 5,
+      "result": "needs_listening"
+    },
+    {
+      "sample_id": "pt-autocarro-sentence-reference",
+      "locale": "pt-PT",
+      "text": "Apanhei o autocarro para o centro antes das oito.",
+      "asr_output": "Apamei o ópio carro para o centro antes de 18.",
+      "audio_sha256": "8fb42d9dd49eadbbf5580d8d1835956482df0326a952bec6b856a49489954e8e",
+      "expected_words": 9,
+      "word_errors": 5,
+      "result": "needs_listening"
+    },
+    {
+      "sample_id": "br-vambora-sentence",
+      "locale": "pt-BR",
+      "text": "Vam'bora preparar o café antes que os convidados cheguem.",
+      "asr_output": "Vambora preparar o café antes que os convidados cheguem.",
+      "audio_sha256": "4fb7ce9786fdee2d7c29352c7699e1466829ede285c89e52e8c7ae6d67d6e28a",
+      "expected_words": 9,
+      "word_errors": 0,
+      "result": "exact_word_match"
+    },
+    {
+      "sample_id": "br-vambora-sentence-reference",
+      "locale": "pt-BR",
+      "text": "Vam'bora preparar o café antes que os convidados cheguem.",
+      "asr_output": "Vou agora preparar o café antes que os convidados cheieem.",
+      "audio_sha256": "acd76c85c99684b8e644bed5280274272b58c2b2b38b7f3fec4dacb9e3fa7e3f",
+      "expected_words": 9,
+      "word_errors": 3,
+      "result": "needs_listening"
+    }
+  ],
+  "pronunciation_review": "pending"
+}

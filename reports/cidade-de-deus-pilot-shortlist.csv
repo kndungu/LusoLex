@@ -1,0 +1,61 @@
+kind,rank_within_kind,entry_id,target,draft_english,draft_register,reviewed_occurrences_only,first_reviewed_occurrence_ms,in_40_entry_text_draft
+word sense,1,cdd-br-definite,o,the,Neutral,1085,106500,yes
+word sense,2,cdd-br-ser-description,ser,to be,Neutral,331,224220,yes
+word sense,3,cdd-br-nao,não,not; no,Colloquial form in source,276,156300,yes
+word sense,4,cdd-br-de-affiliation,de,of; belonging or related to,Neutral,211,236300,no
+word sense,5,cdd-br-indefinite,um,a; an,Neutral,193,214460,yes
+word sense,6,cdd-br-eu,eu,I,Neutral,192,156300,yes
+word sense,7,cdd-br-ir-future,ir,to be going to,Neutral,161,135940,no
+word sense,8,cdd-br-tu,tu,"you (singular, familiar)",Informal in this collection,134,138940,yes
+word sense,9,cdd-br-voce,você,you (singular),Regional forms in source,129,106500,yes
+word sense,10,cdd-br-em-place,em,in; at a place,Neutral,121,135940,no
+word sense,11,cdd-br-e-addition,e,and,Neutral,116,220660,no
+word sense,12,cdd-br-esse,esse,that; referring to something near the listener or already mentioned,Neutral,113,135940,no
+word sense,13,cdd-br-cara-person,cara,guy; dude,Informal,108,135940,yes
+word sense,14,cdd-br-que-complement,que,that,Neutral,101,146100,no
+word sense,15,cdd-br-ele,ele,he; him,Neutral,99,181980,yes
+word sense,16,cdd-br-meu,meu,my,Neutral,91,214460,no
+word sense,17,cdd-br-estar-progressive,estar,to be (doing something),Neutral,90,141380,no
+word sense,18,cdd-br-estar-condition,estar,to be (in a state),Neutral,89,359540,no
+word sense,19,cdd-br-aqui,aqui,here,Neutral,81,204740,yes
+word sense,20,cdd-br-querer,querer,to want,Neutral,81,181980,no
+word sense,35,cdd-br-ir-movement,ir,to go,Neutral,49,314620,yes
+word sense,43,cdd-br-boca-dealing,boca,drug-selling spot,Slang,44,2064220,yes
+word sense,60,cdd-br-dinheiro,dinheiro,money,Neutral,31,365020,yes
+word sense,66,cdd-br-policia,polícia,police (collectively),Neutral,30,202900,yes
+word sense,73,cdd-br-eles,eles,they; them,Neutral,27,441940,yes
+word sense,75,cdd-br-favela,favela,favela; a type of urban community in Brazil,Neutral,27,487940,yes
+word sense,82,cdd-br-mane,mané,dude; fool,Slang,25,269860,yes
+word sense,90,cdd-br-ninguem,ninguém,nobody,Neutral,23,837740,yes
+word sense,99,cdd-br-ela,ela,she; her,Neutral,20,750500,yes
+word sense,100,cdd-br-falar,falar,to say; to speak,Neutral,20,583420,yes
+word sense,102,cdd-br-voces,vocês,you (plural),Neutral,20,598340,yes
+word sense,139,cdd-br-sem,sem,without,Neutral,15,483420,yes
+word sense,157,cdd-br-hoje,hoje,today,Neutral,13,573500,yes
+word sense,160,cdd-br-nunca,nunca,never,Neutral,13,321540,yes
+word sense,163,cdd-br-sempre,sempre,always,Neutral,13,224220,yes
+word sense,181,cdd-br-boca-mouth,boca,mouth,Neutral,11,695420,yes
+word sense,203,cdd-br-nos-subject,nós,we,Neutral,10,959900,yes
+word sense,221,cdd-br-fotografo,fotógrafo,photographer,Neutral,9,1990700,yes
+word sense,299,cdd-br-ano,ano,year,Neutral,6,1950620,yes
+word sense,343,cdd-br-praia,praia,beach,Neutral,6,1920940,yes
+word sense,934,cdd-br-valeu,valer,thanks; okay,Informal,2,2677140,yes
+word sense,941,cdd-br-voltar,voltar,to return; to come back,Neutral,2,3001060,yes
+expression,1,cdd-expr-vambora,vam'bora,let's go; come on,Colloquial Brazilian spelling,46,333100,yes
+expression,2,cdd-expr-a-gente,a gente,we,Conversational,44,359540,yes
+expression,3,cdd-expr-filho-da-puta,filho da puta,son of a bitch,Vulgar insult; recognition only,44,146100,no
+expression,4,cdd-expr-meu-irmao-address,meu irmão,"man; bro, as a form of address",Conversational,43,106500,no
+expression,5,cdd-expr-ter-que,ter que,to have to,Common in Brazilian Portuguese,40,138940,yes
+expression,6,cdd-expr-e-ai,e aí?,hey; how's it going?,Informal Brazilian Portuguese,20,900740,yes
+expression,7,cdd-expr-qual-e-greeting,qual é?,hey; what's up?,Informal Brazilian Portuguese,16,698700,no
+expression,8,cdd-expr-espera-ai,espera aí,hold on; wait a second,Conversational,15,811260,no
+expression,9,cdd-expr-como-e-que,como é que,how?; emphatic how question,Conversational,13,258380,no
+expression,10,cdd-expr-todo-mundo,todo mundo,everyone,Neutral,11,837740,no
+expression,11,cdd-expr-por-causa-de,por causa de,because of,Neutral,10,141380,yes
+expression,12,cdd-expr-cala-a-boca,cala a boca,shut up,Rude; recognition only,8,695420,no
+expression,13,cdd-expr-calma-ai,calma aí,hold on; take it easy,Conversational,8,598340,no
+expression,14,cdd-expr-olha-so,olha só,look; listen to this,Conversational,8,461660,no
+expression,15,cdd-expr-chega-ai,chega aí,come over here,Conversational,7,335740,no
+expression,21,cdd-expr-ir-embora,ir embora,to leave; go away,Neutral,6,2343700,yes
+expression,31,cdd-expr-dar-um-jeito,dar um jeito,to sort it out; find a way,Conversational,2,6283564,yes
+expression,42,cdd-expr-de-olho,estar de olho,to keep watch,Conversational,1,3381620,yes

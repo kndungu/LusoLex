@@ -1,0 +1,1514 @@
+{
+  "revision": 2,
+  "source_sha256": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "draft_spec_sha256": "6733fbbb0cf0fb487b79b9332fd89a73d665f8f91f0e3e7567d060f40ceaec65",
+  "entry_ids": [
+    "cdd-br-definite",
+    "cdd-br-nao",
+    "cdd-br-eu",
+    "cdd-br-indefinite",
+    "cdd-br-voce",
+    "cdd-br-ele",
+    "cdd-br-aqui",
+    "cdd-br-dinheiro",
+    "cdd-br-policia",
+    "cdd-br-eles",
+    "cdd-br-ninguem",
+    "cdd-br-favela",
+    "cdd-br-tu",
+    "cdd-br-ela",
+    "cdd-br-hoje",
+    "cdd-br-nunca",
+    "cdd-br-sempre",
+    "cdd-br-voces",
+    "cdd-br-nos-subject",
+    "cdd-br-fotografo",
+    "cdd-br-sem",
+    "cdd-br-ser-description",
+    "cdd-br-ano",
+    "cdd-br-praia",
+    "cdd-br-cara-person"
+  ],
+  "status": "linguistic_pilot_review_complete",
+  "entries": [
+    {
+      "id": "cdd-br-definite",
+      "revision": 2,
+      "target": "O",
+      "english": "the",
+      "pos": "determiner",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Definite article. Match noun gender and number with o, a, os or as. It also appears inside contractions.",
+      "observed_forms": [
+        "a",
+        "ao",
+        "as",
+        "da",
+        "das",
+        "do",
+        "dos",
+        "na",
+        "nas",
+        "no",
+        "nos",
+        "o",
+        "os",
+        "pela",
+        "pelo",
+        "pelos",
+        "pro",
+        "pros",
+        "às",
+        "á"
+      ],
+      "source_evidence": {
+        "occurrence_count": 1085,
+        "first_ms": 106500,
+        "references_sha256": "9d1ec70c74882367dfeaa5102f8a0998fdbe850d008c909cade18b3408642067"
+      },
+      "definition_source": "https://dicionario.priberam.org/o",
+      "example_pt_br": {
+        "text": "O bilhete verde ficou na gaveta do escritório.",
+        "translation": "The green ticket was left in the office drawer.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/u/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "o",
+          "source": "https://en.wiktionary.org/wiki/o#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/u/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "o",
+          "source": "https://en.wiktionary.org/wiki/o#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-nao",
+      "revision": 2,
+      "target": "não",
+      "english": "not; no",
+      "pos": "adverb",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Adverb of negation. Usually precedes the finite verb. Some dialogue represents a reduced pronunciation as num.",
+      "observed_forms": [
+        "num",
+        "não",
+        "nãoé"
+      ],
+      "source_evidence": {
+        "occurrence_count": 276,
+        "first_ms": 156300,
+        "references_sha256": "9f98803f739c82564b9c44845779fc6f80cf51f284916d96f8b75007fea5d6b2"
+      },
+      "definition_source": "https://dicionario.priberam.org/n%C3%A3o",
+      "example_pt_br": {
+        "text": "Eu não salvei a planilha de ontem.",
+        "translation": "I didn't save yesterday's spreadsheet.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/ˈnɐ̃w̃/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "não",
+          "source": "https://en.wiktionary.org/wiki/n%C3%A3o#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified.",
+          "observed_variant": {
+            "form": "num",
+            "ipa": "/nũ/",
+            "note": "Unstressed colloquial negative adverb."
+          }
+        },
+        "pt-PT": {
+          "ipa": "/ˈnɐ̃w̃/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "não",
+          "source": "https://en.wiktionary.org/wiki/n%C3%A3o#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-eu",
+      "revision": 2,
+      "target": "eu",
+      "english": "I",
+      "pos": "pronoun",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "First-person singular subject pronoun. The nominative form is invariant.",
+      "observed_forms": [
+        "eu"
+      ],
+      "source_evidence": {
+        "occurrence_count": 192,
+        "first_ms": 156300,
+        "references_sha256": "5a0231cc3df8575ba4a41f4c0b8d787db5dd01fd98185c817af07f843059913c"
+      },
+      "definition_source": "https://dicionario.priberam.org/eu",
+      "example_pt_br": {
+        "text": "Se chover, eu levo o guarda-chuva azul.",
+        "translation": "If it rains, I'll take the blue umbrella.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/ˈew/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "eu",
+          "source": "https://en.wiktionary.org/wiki/eu#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/ˈew/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "eu",
+          "source": "https://en.wiktionary.org/wiki/eu#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-indefinite",
+      "revision": 2,
+      "target": "um",
+      "english": "a; an",
+      "pos": "determiner",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Indefinite article. Forms um, uma, uns and umas agree with the noun. The separately reviewed cardinal sense means one.",
+      "observed_forms": [
+        "dum",
+        "num",
+        "numa",
+        "um",
+        "uma",
+        "umas",
+        "uns"
+      ],
+      "source_evidence": {
+        "occurrence_count": 193,
+        "first_ms": 214460,
+        "references_sha256": "ccbcf46f3d613c8327368cb4ae65e79e068973daf506ab9bcebed2bca50bc7b3"
+      },
+      "definition_source": "https://dicionario.priberam.org/um",
+      "example_pt_br": {
+        "text": "Comprei um caderno de capa azul para a aula de sábado.",
+        "translation": "I bought a blue notebook for Saturday's class.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/ũ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "um",
+          "source": "https://en.wiktionary.org/wiki/um#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/ũ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "um",
+          "source": "https://en.wiktionary.org/wiki/um#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-voce",
+      "revision": 2,
+      "target": "você",
+      "english": "you (singular)",
+      "pos": "pronoun",
+      "register": "Common in Brazilian Portuguese",
+      "dialect": "pt-BR",
+      "grammar": "Second-person address with third-person singular verb agreement. The corpus also has reduced and regional forms.",
+      "observed_forms": [
+        "suncê",
+        "você"
+      ],
+      "source_evidence": {
+        "occurrence_count": 129,
+        "first_ms": 106500,
+        "references_sha256": "54f907f85572ccdab6dc0f11266e1902d6970c4846bc31bb495ec2ca1ffb31de"
+      },
+      "definition_source": "https://dicionario.priberam.org/voc%C3%AA",
+      "example_pt_br": {
+        "text": "Você prefere receber a encomenda pela manhã?",
+        "translation": "Would you rather receive the delivery in the morning?",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": "With friends, European Portuguese often uses tu or omits the subject. Explicit você can sound marked depending on the relationship.",
+      "pt_pt_equivalent": {
+        "target": "tu",
+        "relation": "contextual European Portuguese equivalent"
+      },
+      "pt_pt_example": {
+        "target": "tu",
+        "text": "Tu preferes levantar a encomenda de manhã?",
+        "translation": "Would you rather pick up the parcel in the morning?"
+      },
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/voˈse/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "você",
+          "source": "https://en.wiktionary.org/wiki/voc%C3%AA#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/ˈtu/",
+          "variants": [],
+          "form": "tu",
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "source": "https://en.wiktionary.org/wiki/tu#Portuguese",
+          "reviewer_note": "IPA applies to the PT-PT comparison form. Recording was not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-ele",
+      "revision": 2,
+      "target": "ele",
+      "english": "he; him",
+      "pos": "pronoun",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Masculine singular third-person pronoun. It also appears after prepositions and as a conversational Brazilian object.",
+      "observed_forms": [
+        "dele",
+        "ele",
+        "nele"
+      ],
+      "source_evidence": {
+        "occurrence_count": 99,
+        "first_ms": 181980,
+        "references_sha256": "78cbde3dfb4ae5fb4cecd11d5200c804a4f2ca14785f8b06f4d1de7613a4777d"
+      },
+      "definition_source": "https://dicionario.priberam.org/ele",
+      "example_pt_br": {
+        "text": "Ele separou as chaves antes de fechar a loja.",
+        "translation": "He set the keys aside before closing the shop.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/ˈɛ.li/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "ele",
+          "source": "https://en.wiktionary.org/wiki/ele#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/ˈɛ.lɨ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "ele",
+          "source": "https://en.wiktionary.org/wiki/ele#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-aqui",
+      "revision": 2,
+      "target": "aqui",
+      "english": "here",
+      "pos": "adverb",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Invariable place adverb referring to a location near the speaker or the current point in a narrative.",
+      "observed_forms": [
+        "aqui",
+        "daqui"
+      ],
+      "source_evidence": {
+        "occurrence_count": 81,
+        "first_ms": 204740,
+        "references_sha256": "62afbbe577a8079547b9fa4f3d8ca90c5dbd742461385cde97d9eb0e06b97a11"
+      },
+      "definition_source": "https://dicionario.priberam.org/aqui",
+      "example_pt_br": {
+        "text": "Pode deixar seu casaco aqui, perto da estante.",
+        "translation": "You can leave your coat here, near the bookcase.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/aˈki/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "aqui",
+          "source": "https://en.wiktionary.org/wiki/aqui#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/ɐˈki/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "aqui",
+          "source": "https://en.wiktionary.org/wiki/aqui#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-dinheiro",
+      "revision": 2,
+      "target": "dinheiro",
+      "english": "money",
+      "pos": "noun",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Masculine noun, often used as a singular mass noun when discussing money generally.",
+      "observed_forms": [
+        "dinheiro"
+      ],
+      "source_evidence": {
+        "occurrence_count": 31,
+        "first_ms": 365020,
+        "references_sha256": "39286b7ff66c6eac24eeeaf7db3527543108ee943377ca7edafc3b38efbdb5da"
+      },
+      "definition_source": "https://dicionario.priberam.org/dinheiro",
+      "example_pt_br": {
+        "text": "Guardei o dinheiro da passagem no bolso da frente.",
+        "translation": "I put the money for the fare in my front pocket.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/d͡ʒĩˈɲe(j).ɾu/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "dinheiro",
+          "source": "https://en.wiktionary.org/wiki/dinheiro#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/diˈɲɐj.ɾu/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "dinheiro",
+          "source": "https://en.wiktionary.org/wiki/dinheiro#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-policia",
+      "revision": 2,
+      "target": "polícia",
+      "english": "police (collectively)",
+      "pos": "noun",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Feminine noun. With the definite article it can designate the police as an institution or group.",
+      "observed_forms": [
+        "polícia"
+      ],
+      "source_evidence": {
+        "occurrence_count": 30,
+        "first_ms": 202900,
+        "references_sha256": "e43f3c24adcd32c1804b80e05ddaa4cc68bdcea535ec15911a701bb5a4957959"
+      },
+      "definition_source": "https://dicionario.priberam.org/pol%C3%ADcia",
+      "example_pt_br": {
+        "text": "Depois do concerto, a polícia orientou o trânsito.",
+        "translation": "After the concert, the police directed traffic.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/puˈli.sjɐ/",
+          "variants": [
+            "/poˈli.sjɐ/"
+          ],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "polícia",
+          "source": "https://en.wiktionary.org/wiki/pol%C3%ADcia#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/puˈli.sjɐ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "polícia",
+          "source": "https://en.wiktionary.org/wiki/pol%C3%ADcia#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-eles",
+      "revision": 2,
+      "target": "eles",
+      "english": "they; them",
+      "pos": "pronoun",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Third-person masculine or mixed-gender plural pronoun. Usually subject or prepositional complement in formal usage.",
+      "observed_forms": [
+        "deles",
+        "eles"
+      ],
+      "source_evidence": {
+        "occurrence_count": 27,
+        "first_ms": 441940,
+        "references_sha256": "2d6b24cd1f8599a337f79a055e3c85b3da7785ba3e15cfb926a0f2a7ebef3e52"
+      },
+      "definition_source": "https://dicionario.priberam.org/ele",
+      "example_pt_br": {
+        "text": "Eles chegaram cedo para montar a exposição.",
+        "translation": "They arrived early to set up the exhibition.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/ˈe.lis/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "eles",
+          "source": "https://en.wiktionary.org/wiki/eles#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified.",
+          "regional_variant": {
+            "region": "Rio de Janeiro",
+            "ipa": "/ˈe.liʃ/"
+          }
+        },
+        "pt-PT": {
+          "ipa": "/ˈe.lɨʃ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "eles",
+          "source": "https://en.wiktionary.org/wiki/eles#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-ninguem",
+      "revision": 2,
+      "target": "Ninguém",
+      "english": "nobody; no one",
+      "pos": "pronoun",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Invariable indefinite pronoun. Use it alone before the verb for negation or after the verb with não.",
+      "observed_forms": [
+        "ninguém"
+      ],
+      "source_evidence": {
+        "occurrence_count": 23,
+        "first_ms": 837740,
+        "references_sha256": "beba0c570ba54c626cd93a96d8ef65bdccf2f6e04c493208d516a869f9514231"
+      },
+      "definition_source": "https://dicionario.priberam.org/ningu%C3%A9m",
+      "example_pt_br": {
+        "text": "Ninguém avisou que a reunião mudou de sala.",
+        "translation": "Nobody said the meeting had moved to a different room.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/nĩˈɡẽj̃/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "ninguém",
+          "source": "https://en.wiktionary.org/wiki/ningu%C3%A9m#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/nĩˈɡɐ̃j̃/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "ninguém",
+          "source": "https://en.wiktionary.org/wiki/ningu%C3%A9m#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-favela",
+      "revision": 2,
+      "target": "favela",
+      "english": "favela; a type of urban community in Brazil",
+      "pos": "noun",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Feminine count noun relating to a particular Brazilian urban and social context. Keep the term for that context.",
+      "observed_forms": [
+        "favela",
+        "favelas"
+      ],
+      "source_evidence": {
+        "occurrence_count": 27,
+        "first_ms": 487940,
+        "references_sha256": "8b4b807ee8c3382f668c10ad2db787b3a167489896b86249d42c8bd4633257a7"
+      },
+      "definition_source": "https://dicionario.priberam.org/favela",
+      "example_pt_br": {
+        "text": "O projeto nasceu numa favela com uma associação de moradores ativa.",
+        "translation": "The project began in a favela with an active residents' association.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": "Keep favela when talking about the Brazilian social context.",
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/faˈvɛ.lɐ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "favela",
+          "source": "https://en.wiktionary.org/wiki/favela#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/fɐˈvɛ.lɐ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "favela",
+          "source": "https://en.wiktionary.org/wiki/favela#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-tu",
+      "revision": 2,
+      "target": "Tu",
+      "english": "you (singular, familiar)",
+      "pos": "pronoun",
+      "register": "Informal",
+      "dialect": "pt-BR",
+      "grammar": "Familiar second-person singular subject pronoun. Some conversational Brazilian varieties use third-person forms with tu. Standard European Portuguese uses second-person agreement.",
+      "observed_forms": [
+        "tu"
+      ],
+      "source_evidence": {
+        "occurrence_count": 134,
+        "first_ms": 138940,
+        "references_sha256": "5d0b955dd6f0aa0500570444f90150d573c39a309190ef870241225f8e004a4f"
+      },
+      "definition_source": "https://dicionario.priberam.org/tu",
+      "example_pt_br": {
+        "text": "Tu já escolheste a cor da bicicleta?",
+        "translation": "Have you picked the color of the bike yet?",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": "Standard agreement with tu is familiar in Portugal. The film also uses Brazilian conversational forms such as tu with third-person agreement.",
+      "pt_pt_equivalent": {
+        "target": "tu",
+        "relation": "contextual European Portuguese equivalent"
+      },
+      "pt_pt_example": {
+        "target": "tu",
+        "text": "Tu sabes a que horas abre a papelaria?",
+        "translation": "Do you know what time the stationery shop opens?"
+      },
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/ˈtu/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "tu",
+          "source": "https://en.wiktionary.org/wiki/tu#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/ˈtu/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "tu",
+          "source": "https://en.wiktionary.org/wiki/tu#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-ela",
+      "revision": 2,
+      "target": "ela",
+      "english": "she; her",
+      "pos": "pronoun",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Feminine singular third-person pronoun. It also appears after prepositions and as a conversational Brazilian object.",
+      "observed_forms": [
+        "dela",
+        "ela"
+      ],
+      "source_evidence": {
+        "occurrence_count": 20,
+        "first_ms": 750500,
+        "references_sha256": "b8306511256673e882bf4087d82f2e373929c518a767af1e0fbcd46ecb6578bf"
+      },
+      "definition_source": "https://dicionario.priberam.org/ela",
+      "example_pt_br": {
+        "text": "Deixei uma mensagem porque ela não estava no escritório.",
+        "translation": "I left a message because she wasn't at the office.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/ˈɛ.lɐ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "ela",
+          "source": "https://en.wiktionary.org/wiki/ela#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/ˈɛ.lɐ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "ela",
+          "source": "https://en.wiktionary.org/wiki/ela#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-hoje",
+      "revision": 2,
+      "target": "hoje",
+      "english": "today",
+      "pos": "adverb",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Invariable temporal adverb for the present day.",
+      "observed_forms": [
+        "hoje"
+      ],
+      "source_evidence": {
+        "occurrence_count": 13,
+        "first_ms": 573500,
+        "references_sha256": "59ddb38b3eb5b5eb130745213afea3df844249016cc057ac2f69527a06c95edb"
+      },
+      "definition_source": "https://dicionario.priberam.org/hoje",
+      "example_pt_br": {
+        "text": "A biblioteca fecha mais cedo hoje por causa da manutenção.",
+        "translation": "The library closes earlier today because of maintenance.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/ˈo.ʒi/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "hoje",
+          "source": "https://en.wiktionary.org/wiki/hoje#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/ˈo.ʒɨ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "hoje",
+          "source": "https://en.wiktionary.org/wiki/hoje#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-nunca",
+      "revision": 2,
+      "target": "nunca",
+      "english": "never",
+      "pos": "adverb",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Invariable temporal adverb with negative force. It can stand before the verb or follow a preceding negative marker.",
+      "observed_forms": [
+        "nunca"
+      ],
+      "source_evidence": {
+        "occurrence_count": 13,
+        "first_ms": 321540,
+        "references_sha256": "7c7500b0b650818b4460c14766751d58b2bbf61e578397c439c4778306d30877"
+      },
+      "definition_source": "https://dicionario.priberam.org/nunca",
+      "example_pt_br": {
+        "text": "Meu avô nunca aprendeu a andar de bicicleta.",
+        "translation": "My grandfather never learned to ride a bike.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/ˈnũ.kɐ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "nunca",
+          "source": "https://en.wiktionary.org/wiki/nunca#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/ˈnũ.kɐ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "nunca",
+          "source": "https://en.wiktionary.org/wiki/nunca#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-sempre",
+      "revision": 2,
+      "target": "sempre",
+      "english": "always",
+      "pos": "adverb",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Invariable adverb of habitual or continuous time.",
+      "observed_forms": [
+        "sempre"
+      ],
+      "source_evidence": {
+        "occurrence_count": 13,
+        "first_ms": 224220,
+        "references_sha256": "7f157c7d3d59c3499184835490c9e61e184ce85fc7053dbe1392a318661f0c94"
+      },
+      "definition_source": "https://dicionario.priberam.org/sempre",
+      "example_pt_br": {
+        "text": "Minha vizinha sempre rega as plantas antes do café.",
+        "translation": "My neighbor always waters her plants before breakfast.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/ˈsẽ.pɾi/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "sempre",
+          "source": "https://en.wiktionary.org/wiki/sempre#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/ˈsẽ.pɾɨ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "sempre",
+          "source": "https://en.wiktionary.org/wiki/sempre#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-voces",
+      "revision": 2,
+      "target": "vocês",
+      "english": "you (plural)",
+      "pos": "pronoun",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Plural second-person address with third-person plural verb agreement.",
+      "observed_forms": [
+        "vocês"
+      ],
+      "source_evidence": {
+        "occurrence_count": 20,
+        "first_ms": 598340,
+        "references_sha256": "8e4d092c5414eb653960519b3da425086f2de862053e2122753379eb82189aa9"
+      },
+      "definition_source": "https://dicionario.priberam.org/voc%C3%AA",
+      "example_pt_br": {
+        "text": "Se vocês chegarem primeiro, peçam uma mesa perto da janela.",
+        "translation": "If you get there first, ask for a table by the window.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/voˈse(j)s/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "vocês",
+          "source": "https://en.wiktionary.org/wiki/voc%C3%AAs#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified.",
+          "regional_variant": {
+            "region": "Rio de Janeiro",
+            "ipa": "/voˈse(j)ʃ/"
+          }
+        },
+        "pt-PT": {
+          "ipa": "/vɔˈseʃ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "vocês",
+          "source": "https://en.wiktionary.org/wiki/voc%C3%AAs#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-nos-subject",
+      "revision": 2,
+      "target": "Nós",
+      "english": "we",
+      "pos": "pronoun",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "First-person plural stressed pronoun. As a subject, it takes first-person plural verb agreement in standard usage.",
+      "observed_forms": [
+        "nós"
+      ],
+      "source_evidence": {
+        "occurrence_count": 10,
+        "first_ms": 959900,
+        "references_sha256": "0dccba8418c0e385810f06f3c86e5bb0441fb6cfd2bc40e8516fc150226121b1"
+      },
+      "definition_source": "https://dicionario.priberam.org/n%C3%B3s",
+      "example_pt_br": {
+        "text": "Nós combinamos de devolver os livros na segunda-feira.",
+        "translation": "We agreed to return the books on Monday.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/ˈnɔ(j)s/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "nós",
+          "source": "https://en.wiktionary.org/wiki/n%C3%B3s#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified.",
+          "regional_variant": {
+            "region": "Rio de Janeiro",
+            "ipa": "/ˈnɔ(j)ʃ/"
+          }
+        },
+        "pt-PT": {
+          "ipa": "/ˈnɔʃ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "nós",
+          "source": "https://en.wiktionary.org/wiki/n%C3%B3s#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-fotografo",
+      "revision": 2,
+      "target": "fotógrafo",
+      "english": "photographer",
+      "pos": "noun",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Count noun. Fotógrafo and fotógrafa are the masculine and feminine singular forms.",
+      "observed_forms": [
+        "fotógrafo"
+      ],
+      "source_evidence": {
+        "occurrence_count": 9,
+        "first_ms": 1990700,
+        "references_sha256": "d16eddfc440df69642221d30a0674f90c09e8f5b9c65d4836e2de80fcbd0fd18"
+      },
+      "definition_source": "https://dicionario.priberam.org/fot%C3%B3grafo",
+      "example_pt_br": {
+        "text": "O fotógrafo pediu que a turma se aproximasse da janela.",
+        "translation": "The photographer asked the class to move closer to the window.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/foˈtɔ.ɡɾa.fu/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "fotógrafo",
+          "source": "https://en.wiktionary.org/wiki/fot%C3%B3grafo#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/fuˈtɔ.ɡɾɐ.fu/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "fotógrafo",
+          "source": "https://en.wiktionary.org/wiki/fot%C3%B3grafo#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-sem",
+      "revision": 2,
+      "target": "sem",
+      "english": "without",
+      "pos": "preposition",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Invariable preposition marking absence or lack. It can introduce a noun or an infinitive.",
+      "observed_forms": [
+        "sem"
+      ],
+      "source_evidence": {
+        "occurrence_count": 15,
+        "first_ms": 483420,
+        "references_sha256": "4851b39cf20134d1e367991d46865b0c5888a64dcaf2fba7565bea70c07e5e77"
+      },
+      "definition_source": "https://dicionario.priberam.org/sem",
+      "example_pt_br": {
+        "text": "Saí de casa sem os óculos e voltei para buscá-los.",
+        "translation": "I left home without my glasses and went back to get them.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/ˈsẽj̃/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "sem",
+          "source": "https://en.wiktionary.org/wiki/sem#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/ˈsɐ̃j̃/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "sem",
+          "source": "https://en.wiktionary.org/wiki/sem#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-ser-description",
+      "revision": 2,
+      "target": "é",
+      "english": "is (to be, for identity or description)",
+      "pos": "verb",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Irregular verb. The pilot target é is third-person singular present indicative with an identifying or descriptive complement.",
+      "observed_forms": [
+        "e",
+        "era",
+        "eram",
+        "foi",
+        "for",
+        "fosse",
+        "fui",
+        "seja",
+        "ser",
+        "seria",
+        "será",
+        "sido",
+        "sou",
+        "são",
+        "é"
+      ],
+      "source_evidence": {
+        "occurrence_count": 331,
+        "first_ms": 224220,
+        "references_sha256": "049e11fd5c385cac4aa562db8d6f1cbe12b25d4e8099b60e46c4ccb838e9b644"
+      },
+      "definition_source": "https://dicionario.priberam.org/ser",
+      "example_pt_br": {
+        "text": "Aquela moça é a nova bibliotecária do bairro.",
+        "translation": "That young woman is the neighborhood's new librarian.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/ˈɛ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "é",
+          "source": "https://en.wiktionary.org/wiki/%C3%A9#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/ˈɛ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "é",
+          "source": "https://en.wiktionary.org/wiki/%C3%A9#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [
+        {
+          "form": "sou",
+          "ipa": "/ˈso(w)/",
+          "grammar": "first-person singular present",
+          "example": "Sou a responsável pela biblioteca aos sábados.",
+          "translation": "I'm the person in charge of the library on Saturdays.",
+          "locale": "pt-BR",
+          "source": "https://en.wiktionary.org/wiki/sou#Portuguese",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region"
+        },
+        {
+          "form": "são",
+          "ipa": "/ˈsɐ̃w̃/",
+          "grammar": "third-person plural present",
+          "example": "As duas chaves são de metal reciclado.",
+          "translation": "Both keys are made of recycled metal.",
+          "locale": "pt-BR",
+          "source": "https://en.wiktionary.org/wiki/s%C3%A3o#Portuguese",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region"
+        },
+        {
+          "form": "era",
+          "ipa": "/ˈɛ.ɾɐ/",
+          "grammar": "first- or third-person singular imperfect",
+          "example": "O moinho era uma oficina de cerâmica.",
+          "translation": "The mill used to be a ceramics workshop.",
+          "locale": "pt-BR",
+          "source": "https://en.wiktionary.org/wiki/era#Portuguese",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region"
+        },
+        {
+          "form": "foi",
+          "ipa": "/ˈfoj/",
+          "grammar": "third-person singular preterite",
+          "example": "A entrevista foi um sucesso.",
+          "translation": "The interview was a success.",
+          "locale": "pt-BR",
+          "source": "https://en.wiktionary.org/wiki/foi#Portuguese",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region"
+        },
+        {
+          "form": "fui",
+          "ipa": "/ˈfuj/",
+          "grammar": "first-person singular preterite",
+          "example": "Fui a primeira pessoa a chegar à feira.",
+          "translation": "I was the first person to arrive at the fair.",
+          "locale": "pt-BR",
+          "source": "https://en.wiktionary.org/wiki/fui#Portuguese",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region"
+        }
+      ],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-ano",
+      "revision": 2,
+      "target": "ano",
+      "english": "year",
+      "pos": "noun",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Masculine count noun. Its regular plural is anos.",
+      "observed_forms": [
+        "ano",
+        "anos"
+      ],
+      "source_evidence": {
+        "occurrence_count": 6,
+        "first_ms": 1950620,
+        "references_sha256": "b06def74a5b1849e58b6882b3b6d64314b4fe867f3a6507b54a2c8ae6ad370f2"
+      },
+      "definition_source": "https://dicionario.priberam.org/ano",
+      "example_pt_br": {
+        "text": "Passei um ano juntando dinheiro para fazer o curso.",
+        "translation": "I spent a year saving money to take the course.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": null,
+      "pt_pt_example": null,
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/ˈɐ̃.nu/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "ano",
+          "source": "https://en.wiktionary.org/wiki/ano#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/ˈɐ.nu/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "ano",
+          "source": "https://en.wiktionary.org/wiki/ano#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-praia",
+      "revision": 2,
+      "target": "praia",
+      "english": "beach",
+      "pos": "noun",
+      "register": "Neutral",
+      "dialect": "pt-BR",
+      "grammar": "Feminine count noun. Its regular plural is praias. The matching PT-PT beach sense keeps its existing legacy ID.",
+      "observed_forms": [
+        "praia"
+      ],
+      "source_evidence": {
+        "occurrence_count": 6,
+        "first_ms": 1920940,
+        "references_sha256": "c934f0314f7fa58f4a4728d7ce7d55ad2697667ba0ffdd2c09fad7359c94ef19"
+      },
+      "definition_source": "https://dicionario.priberam.org/praia",
+      "example_pt_br": {
+        "text": "Deixei a mochila no carro antes de caminhar pela praia.",
+        "translation": "I left the backpack in the car before walking along the beach.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": null,
+      "pt_pt_equivalent": {
+        "target": "praia",
+        "relation": "shared beach sense",
+        "id": "ptpt-0019"
+      },
+      "pt_pt_example": {
+        "target": "praia",
+        "text": "Deixámos as toalhas no carro e fomos passear pela praia.",
+        "translation": "We left the towels in the car and went for a walk along the beach."
+      },
+      "proficiency_note": null,
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/ˈpɾaj.ɐ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "praia",
+          "source": "https://en.wiktionary.org/wiki/praia#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/ˈpɾaj.ɐ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "form": "praia",
+          "source": "https://en.wiktionary.org/wiki/praia#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    },
+    {
+      "id": "cdd-br-cara-person",
+      "revision": 2,
+      "target": "cara",
+      "english": "guy; dude",
+      "pos": "noun",
+      "register": "Informal",
+      "dialect": "pt-BR",
+      "grammar": "Masculine count noun in this Brazilian colloquial sense. O cara means the guy. A direct vocative can address someone as dude.",
+      "observed_forms": [
+        "cara",
+        "caras"
+      ],
+      "source_evidence": {
+        "occurrence_count": 108,
+        "first_ms": 135940,
+        "references_sha256": "871843daa31fe64b4a2b33b1fc8129f6f542932ed578f3a669e9e1f2e8391812"
+      },
+      "definition_source": "https://dicionario.priberam.org/cara",
+      "example_pt_br": {
+        "text": "Aquele cara da padaria lembrou do meu nome.",
+        "translation": "That guy at the bakery remembered my name.",
+        "status": "originality_checked"
+      },
+      "pt_pt_usage_note": "Often a guy is um tipo in colloquial European Portuguese. The appropriate vocative varies by context.",
+      "pt_pt_equivalent": {
+        "target": "tipo",
+        "relation": "contextual European Portuguese equivalent"
+      },
+      "pt_pt_example": {
+        "target": "tipo",
+        "text": "Um tipo da oficina deixou aqui as chaves.",
+        "translation": "A guy from the repair shop left the keys here."
+      },
+      "proficiency_note": "Colloquial Brazilian usage.",
+      "pronunciation": {
+        "pt-BR": {
+          "ipa": "/ˈka.ɾɐ/",
+          "variants": [],
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Brazil, unspecified region",
+          "form": "cara",
+          "source": "https://en.wiktionary.org/wiki/cara#Portuguese",
+          "reviewer_note": "Checked against the reference for this form. Recording and film audio were not verified."
+        },
+        "pt-PT": {
+          "ipa": "/ˈti.pu/",
+          "variants": [],
+          "form": "tipo",
+          "status": "source_checked",
+          "convention": "Broad phonemic transcription, as given by source",
+          "region": "Portugal, unspecified region",
+          "source": "https://en.wiktionary.org/wiki/tipo#Portuguese",
+          "reviewer_note": "IPA applies to the PT-PT comparison form. Recording was not verified."
+        }
+      },
+      "inflection_recognition": [],
+      "text_status": "grammar_and_definition_reviewed",
+      "release_status": "media_review_pending"
+    }
+  ]
+}

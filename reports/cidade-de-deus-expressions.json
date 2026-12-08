@@ -1,0 +1,485 @@
+{
+  "source_id": "sub-6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "expressions": [
+    {
+      "id": "cdd-expr-a-fim-de",
+      "expression": "estar a fim de",
+      "english": "to feel like; be in the mood for",
+      "register": "Conversational",
+      "evidence": "https://dicionario.priberam.org/a%20fim%20de",
+      "accepted": 2,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-a-gente",
+      "expression": "a gente",
+      "english": "we",
+      "register": "Conversational",
+      "evidence": "https://www.dicio.com.br/a-gente/",
+      "accepted": 44,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-assim-que",
+      "expression": "assim que",
+      "english": "as soon as",
+      "register": "Neutral",
+      "evidence": "Contextual review against the pinned Brazilian Portuguese subtitle revision.",
+      "accepted": 1,
+      "rejected": 4,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-atras-de",
+      "expression": "atrás de",
+      "english": "looking for; going after",
+      "register": "Neutral",
+      "evidence": "Contextual review against the pinned Brazilian Portuguese subtitle revision.",
+      "accepted": 6,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-cala-a-boca",
+      "expression": "cala a boca",
+      "english": "shut up",
+      "register": "Rude; recognition only",
+      "evidence": "https://www.whz.de/fileadmin/fakultaeten/spr/docs/Online-Reihe_der_Fakultaet__Johnen_/ZwIKSprache_6-E.pdf#page=18",
+      "accepted": 8,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-calma-ai",
+      "expression": "calma aí",
+      "english": "hold on; take it easy",
+      "register": "Conversational",
+      "evidence": "Contextual review against the pinned Brazilian Portuguese subtitle revision.",
+      "accepted": 8,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-cara-a-cara",
+      "expression": "cara a cara",
+      "english": "face to face",
+      "register": "Neutral",
+      "evidence": "https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/cara",
+      "accepted": 1,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-chega-ai",
+      "expression": "chega aí",
+      "english": "come over here",
+      "register": "Conversational",
+      "evidence": "Contextual review against the pinned Brazilian Portuguese subtitle revision.",
+      "accepted": 7,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-com-certeza",
+      "expression": "com certeza",
+      "english": "certainly; definitely",
+      "register": "Neutral",
+      "evidence": "https://dicionario.priberam.org/com%20certeza",
+      "accepted": 2,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-como-e-que",
+      "expression": "como é que",
+      "english": "how?; emphatic how question",
+      "register": "Conversational",
+      "evidence": "Contextual review against the pinned Brazilian Portuguese subtitle revision.",
+      "accepted": 13,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-dar-um-jeito",
+      "expression": "dar um jeito",
+      "english": "to sort it out; find a way",
+      "register": "Conversational",
+      "evidence": "https://dicionario.priberam.org/dar%2Bjeito",
+      "accepted": 2,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-de-maior",
+      "expression": "ser de maior",
+      "english": "to be of legal age",
+      "register": "Colloquial Brazilian Portuguese",
+      "evidence": "Reviewed as a reference to adulthood in the user-supplied Brazilian Portuguese source.",
+      "accepted": 1,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-de-novo",
+      "expression": "de novo",
+      "english": "again",
+      "register": "Neutral",
+      "evidence": "https://dicionario.priberam.org/de%20novo",
+      "accepted": 3,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-de-olho",
+      "expression": "estar de olho",
+      "english": "to keep watch",
+      "register": "Conversational",
+      "evidence": "https://www.aulete.com.br/olho",
+      "accepted": 1,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-de-repente",
+      "expression": "de repente",
+      "english": "suddenly",
+      "register": "Neutral",
+      "evidence": "https://dicionario.priberam.org/de%20repente",
+      "accepted": 1,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-de-verdade",
+      "expression": "de verdade",
+      "english": "real; genuine",
+      "register": "Conversational",
+      "evidence": "https://www.aulete.com.br/verdade",
+      "accepted": 2,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-de-vez-em-quando",
+      "expression": "de vez em quando",
+      "english": "every now and then",
+      "register": "Neutral",
+      "evidence": "https://dicionario.priberam.org/%C3%A0s%2Bvezes",
+      "accepted": 1,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-do-nada",
+      "expression": "do nada",
+      "english": "out of nowhere",
+      "register": "Conversational",
+      "evidence": "Reviewed as a sudden or unexplained occurrence in the user-supplied Brazilian Portuguese source.",
+      "accepted": 2,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-e-ai",
+      "expression": "e aí?",
+      "english": "hey; how's it going?",
+      "register": "Informal Brazilian Portuguese",
+      "evidence": "https://idiomas.ifsul.edu.br/conteudo/portugues/modulo_02/pdf/cadernos/caderno_1/POR_M2_C1_imp_estudante.pdf#page=78",
+      "accepted": 20,
+      "rejected": 6,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-e-ai-prompt",
+      "expression": "e aí?",
+      "english": "so?; what now?",
+      "register": "Conversational",
+      "evidence": "https://idiomas.ifsul.edu.br/conteudo/portugues/modulo_02/pdf/cadernos/caderno_1/POR_M2_C1_imp_estudante.pdf#page=78",
+      "accepted": 6,
+      "rejected": 20,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-em-vez-de",
+      "expression": "em vez de",
+      "english": "instead of",
+      "register": "Neutral",
+      "evidence": "https://dicionario.priberam.org/em%20vez%20de",
+      "accepted": 3,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-espera-ai",
+      "expression": "espera aí",
+      "english": "hold on; wait a second",
+      "register": "Conversational",
+      "evidence": "https://repositorio.unb.br/bitstream/10482/49651/1/CaioMartinsLopes_DISSERT.pdf#page=172",
+      "accepted": 15,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-ficar-com-romance",
+      "expression": "ficar com",
+      "english": "to hook up with someone",
+      "register": "Brazilian colloquial",
+      "evidence": "Contextual review against the pinned Brazilian Portuguese subtitle revision.",
+      "accepted": 0,
+      "rejected": 7,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-filho-da-puta",
+      "expression": "filho da puta",
+      "english": "son of a bitch",
+      "register": "Vulgar insult; recognition only",
+      "evidence": "https://dicionario.priberam.org/filho%20da%20puta",
+      "accepted": 44,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-ir-embora",
+      "expression": "ir embora",
+      "english": "to leave; go away",
+      "register": "Neutral",
+      "evidence": "https://www.dicionario.priberam.org/embora",
+      "accepted": 6,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-meu-irmao-address",
+      "expression": "meu irmão",
+      "english": "man; bro, as a form of address",
+      "register": "Conversational",
+      "evidence": "Contextual review against the pinned Brazilian Portuguese subtitle revision.",
+      "accepted": 43,
+      "rejected": 8,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-na-cara-obvious",
+      "expression": "estar na cara",
+      "english": "to be obvious",
+      "register": "Informal",
+      "evidence": "https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/cara",
+      "accepted": 1,
+      "rejected": 3,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-na-moral",
+      "expression": "na moral",
+      "english": "seriously; I'm being straight with you",
+      "register": "Informal Brazilian Portuguese",
+      "evidence": "Reviewed as a sincerity or appeal marker in the user-supplied Brazilian Portuguese source.",
+      "accepted": 2,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-nunca-mais",
+      "expression": "nunca mais",
+      "english": "never again",
+      "register": "Neutral",
+      "evidence": "Contextual review against the pinned Brazilian Portuguese subtitle revision.",
+      "accepted": 6,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-olha-so",
+      "expression": "olha só",
+      "english": "look; listen to this",
+      "register": "Conversational",
+      "evidence": "https://www.dbd.puc-rio.br/pergamum/tesesabertas/9924899_04_cap_03.pdf#page=19",
+      "accepted": 8,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-pode-ser",
+      "expression": "pode ser",
+      "english": "okay; that works",
+      "register": "Conversational",
+      "evidence": "Contextual review against the pinned Brazilian Portuguese subtitle revision.",
+      "accepted": 3,
+      "rejected": 4,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-por-causa-de",
+      "expression": "por causa de",
+      "english": "because of",
+      "register": "Neutral",
+      "evidence": "https://dicionario.priberam.org/por%20causa%20de",
+      "accepted": 10,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-por-favor",
+      "expression": "por favor",
+      "english": "please",
+      "register": "Neutral",
+      "evidence": "https://dicionario.priberam.org/por%20favor",
+      "accepted": 3,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-pra-caralho",
+      "expression": "pra caralho",
+      "english": "fucking; a hell of a lot",
+      "register": "Vulgar",
+      "evidence": "https://revistas.usp.br/flp/pt_BR/article/download/163977/163209#page=13",
+      "accepted": 7,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-pra-caramba",
+      "expression": "pra caramba",
+      "english": "very; a lot",
+      "register": "Informal",
+      "evidence": "https://dicionario.priberam.org/caramba",
+      "accepted": 7,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-qual-e-challenge",
+      "expression": "qual é?",
+      "english": "come on; what's the matter?",
+      "register": "Informal Brazilian Portuguese",
+      "evidence": "Reviewed as a challenge in the user-supplied Brazilian Portuguese source.",
+      "accepted": 7,
+      "rejected": 24,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-qual-e-greeting",
+      "expression": "qual é?",
+      "english": "hey; what's up?",
+      "register": "Informal Brazilian Portuguese",
+      "evidence": "Reviewed as a greeting in the user-supplied Brazilian Portuguese source.",
+      "accepted": 16,
+      "rejected": 15,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-se-liga",
+      "expression": "se liga",
+      "english": "pay attention; listen up",
+      "register": "Informal Brazilian Portuguese",
+      "evidence": "Reviewed as an attention-getter in the user-supplied Brazilian Portuguese source.",
+      "accepted": 2,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-sei-la",
+      "expression": "sei lá",
+      "english": "I don't know; I guess",
+      "register": "Informal",
+      "evidence": "Reviewed as uncertainty or approximation in the user-supplied Brazilian Portuguese source.",
+      "accepted": 2,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-so-que",
+      "expression": "só que",
+      "english": "but; except that",
+      "register": "Conversational",
+      "evidence": "https://dicionario.priberam.org/s%C3%B3%20que",
+      "accepted": 2,
+      "rejected": 1,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-ta-bom",
+      "expression": "tá bom?",
+      "english": "okay?; agreed?",
+      "register": "Conversational",
+      "evidence": "Reviewed as a confirmation marker in the user-supplied Brazilian Portuguese source.",
+      "accepted": 1,
+      "rejected": 1,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-ter-que",
+      "expression": "ter que",
+      "english": "to have to",
+      "register": "Common in Brazilian Portuguese",
+      "evidence": "https://www.dicio.com.br/ter-de-ou-ter-que/",
+      "accepted": 40,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-todo-mundo",
+      "expression": "todo mundo",
+      "english": "everyone",
+      "register": "Neutral",
+      "evidence": "Contextual review against the pinned Brazilian Portuguese subtitle revision.",
+      "accepted": 11,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-tudo-bem",
+      "expression": "tudo bem?",
+      "english": "how are you?",
+      "register": "Conversational",
+      "evidence": "Reviewed as a greeting or check-in in the user-supplied Brazilian Portuguese source.",
+      "accepted": 2,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-tudo-bom",
+      "expression": "tudo bom?",
+      "english": "how are you?",
+      "register": "Conversational",
+      "evidence": "Contextual review against the pinned Brazilian Portuguese subtitle revision.",
+      "accepted": 5,
+      "rejected": 1,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-vai-ver",
+      "expression": "vai ver",
+      "english": "maybe; it could be that",
+      "register": "Conversational",
+      "evidence": "Contextual review against the pinned Brazilian Portuguese subtitle revision.",
+      "accepted": 0,
+      "rejected": 5,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-vambora",
+      "expression": "vam'bora",
+      "english": "let's go; come on",
+      "register": "Colloquial Brazilian spelling",
+      "evidence": "https://www.dicionario.priberam.org/embora",
+      "accepted": 46,
+      "rejected": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "cdd-expr-vem-ca",
+      "expression": "vem cá",
+      "english": "come here; listen",
+      "register": "Conversational",
+      "evidence": "https://repositorio.unb.br/bitstream/10482/49651/1/CaioMartinsLopes_DISSERT.pdf#page=172",
+      "accepted": 5,
+      "rejected": 0,
+      "needs_review": 0
+    }
+  ]
+}

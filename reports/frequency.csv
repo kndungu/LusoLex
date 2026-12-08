@@ -1,0 +1,4778 @@
+scope,rank,display,entry_id,occurrences
+normalized surface,1,o,,408
+normalized surface,2,que,,373
+normalized surface,3,é,,347
+normalized surface,4,a,,298
+normalized surface,5,não,,285
+normalized surface,6,aí,,247
+normalized surface,7,de,,216
+normalized surface,8,eu,,192
+normalized surface,9,e,,186
+normalized surface,10,pra,,174
+normalized surface,11,do,,148
+normalized surface,12,tu,,134
+normalized surface,13,tá,,131
+normalized surface,14,um,,126
+normalized surface,15,vai,,122
+normalized surface,16,você,,117
+normalized surface,17,meu,,114
+normalized surface,18,cara,,106
+normalized surface,19,da,,103
+normalized surface,20,na,,100
+normalized surface,21,porra,,81
+normalized surface,22,com,,79
+normalized surface,23,ele,,78
+normalized surface,24,aqui,,74
+normalized surface,25,lá,,74
+normalized surface,26,irmão,,72
+normalized surface,27,se,,72
+normalized surface,28,tem,,72
+normalized surface,29,uma,,71
+normalized surface,30,vou,,69
+normalized surface,31,mais,,65
+normalized surface,32,gente,,62
+normalized surface,33,me,,61
+normalized surface,34,isso,,60
+normalized surface,35,mas,,57
+normalized surface,36,esse,,55
+normalized surface,37,no,,54
+normalized surface,38,boca,,52
+normalized surface,39,só,,52
+normalized surface,40,moleque,,47
+normalized surface,41,essa,,46
+normalized surface,42,vam'bora,,46
+normalized surface,43,puta,,45
+normalized surface,44,dá,,44
+normalized surface,45,tou,,44
+normalized surface,46,nada,,43
+normalized surface,47,como,,42
+normalized surface,48,era,,42
+normalized surface,49,filho,,42
+normalized surface,50,os,,42
+normalized surface,51,já,,41
+normalized surface,52,por,,39
+normalized surface,53,foi,,38
+normalized surface,54,minha,,38
+normalized surface,55,quer,,37
+normalized surface,56,rapaz,,37
+normalized surface,57,ser,,35
+normalized surface,58,ficar,,34
+normalized surface,59,vamos,,34
+normalized surface,60,caralho,,33
+normalized surface,61,mim,,33
+normalized surface,62,qual,,33
+normalized surface,63,te,,33
+normalized surface,64,dinheiro,,31
+normalized surface,65,agora,,30
+normalized surface,66,polícia,,30
+normalized surface,67,quem,,30
+normalized surface,68,mesmo,,29
+normalized surface,69,olha,,29
+normalized surface,70,teu,,28
+normalized surface,71,dar,,27
+normalized surface,72,tinha,,27
+normalized surface,73,tudo,,27
+normalized surface,74,eles,,26
+normalized surface,75,favela,,26
+normalized surface,76,mané,,26
+normalized surface,77,muito,,25
+normalized surface,78,as,,24
+normalized surface,79,pode,,24
+normalized surface,80,sabe,,24
+normalized surface,81,sou,,24
+normalized surface,82,tua,,24
+normalized surface,83,valeu,,24
+normalized surface,84,em,,23
+normalized surface,85,ninguém,,23
+normalized surface,86,quero,,23
+normalized surface,87,sai,,23
+normalized surface,88,seu,,23
+normalized surface,89,assim,,22
+normalized surface,90,bandido,,22
+normalized surface,91,calma,,22
+normalized surface,92,fica,,21
+normalized surface,93,fotos,,21
+normalized surface,94,maluco,,21
+normalized surface,95,matar,,21
+normalized surface,96,ou,,21
+normalized surface,97,porque,,21
+normalized surface,98,pro,,21
+normalized surface,99,vida,,21
+normalized surface,100,chega,,20
+normalized surface,101,faz,,20
+normalized surface,102,fazer,,20
+normalized surface,103,todo,,20
+normalized surface,104,vocês,,20
+normalized surface,105,dia,,19
+normalized surface,106,dos,,19
+normalized surface,107,mano,,19
+normalized surface,108,tomar,,19
+normalized surface,109,ver,,19
+normalized surface,110,amigo,,18
+normalized surface,111,cumpadre,,18
+normalized surface,112,fala,,18
+normalized surface,113,mão,,18
+normalized surface,114,nessa,,18
+normalized surface,115,pai,,18
+normalized surface,116,sem,,18
+normalized surface,117,também,,18
+normalized surface,118,bom,,17
+normalized surface,119,dele,,17
+normalized surface,120,fora,,17
+normalized surface,121,ia,,17
+normalized surface,122,logo,,17
+normalized surface,123,nem,,17
+normalized surface,124,sei,,17
+normalized surface,125,ter,,17
+normalized surface,126,comigo,,16
+normalized surface,127,foto,,16
+normalized surface,128,merda,,16
+normalized surface,129,nome,,16
+normalized surface,130,né,,16
+normalized surface,131,tava,,16
+normalized surface,132,tão,,16
+normalized surface,133,ali,,15
+normalized surface,134,aquele,,15
+normalized surface,135,até,,15
+normalized surface,136,depois,,15
+normalized surface,137,então,,15
+normalized surface,138,espera,,15
+normalized surface,139,maior,,15
+normalized surface,140,pegar,,15
+normalized surface,141,quando,,15
+normalized surface,142,causa,,14
+normalized surface,143,deixa,,14
+normalized surface,144,ela,,14
+normalized surface,145,galinha,,14
+normalized surface,146,malandro,,14
+normalized surface,147,negócio,,14
+normalized surface,148,pega,,14
+normalized surface,149,tira,,14
+normalized surface,150,tiro,,14
+normalized surface,151,coisa,,13
+normalized surface,152,embora,,13
+normalized surface,153,falar,,13
+normalized surface,154,hoje,,13
+normalized surface,155,nunca,,13
+normalized surface,156,onde,,13
+normalized surface,157,quê,,13
+normalized surface,158,sempre,,13
+normalized surface,159,tenho,,13
+normalized surface,160,trabalhar,,13
+normalized surface,161,vem,,13
+normalized surface,162,acha,,12
+normalized surface,163,ainda,,12
+normalized surface,164,dessa,,12
+normalized surface,165,entrar,,12
+normalized surface,166,ficou,,12
+normalized surface,167,morrer,,12
+normalized surface,168,mundo,,12
+normalized surface,169,outro,,12
+normalized surface,170,problema,,12
+normalized surface,171,segura,,12
+normalized surface,172,sua,,12
+normalized surface,173,suncê,,12
+normalized surface,174,assalto,,11
+normalized surface,175,atrás,,11
+normalized surface,176,bem,,11
+normalized surface,177,bicho,,11
+normalized surface,178,caras,,11
+normalized surface,179,cá,,11
+normalized surface,180,falou,,11
+normalized surface,181,jeito,,11
+normalized surface,182,legal,,11
+normalized surface,183,mulher,,11
+normalized surface,184,máquina,,11
+normalized surface,185,numa,,11
+normalized surface,186,nós,,11
+normalized surface,187,otário,,11
+normalized surface,188,passar,,11
+normalized surface,189,pelo,,11
+normalized surface,190,amor,,10
+normalized surface,191,boa,,10
+normalized surface,192,deu,,10
+normalized surface,193,fui,,10
+normalized surface,194,ir,,10
+normalized surface,195,moleques,,10
+normalized surface,196,parceiro,,10
+normalized surface,197,passa,,10
+normalized surface,198,podia,,10
+normalized surface,199,sair,,10
+normalized surface,200,tranquilo,,10
+normalized surface,201,vez,,10
+normalized surface,202,á,,10
+normalized surface,203,arma,,9
+normalized surface,204,bota,,9
+normalized surface,205,cu,,9
+normalized surface,206,falando,,9
+normalized surface,207,ficando,,9
+normalized surface,208,fodido,,9
+normalized surface,209,fotógrafo,,9
+normalized surface,210,história,,9
+normalized surface,211,jornal,,9
+normalized surface,212,matou,,9
+normalized surface,213,pára,,9
+normalized surface,214,roupa,,9
+normalized surface,215,tempo,,9
+normalized surface,216,viu,,9
+normalized surface,217,acho,,8
+normalized surface,218,baixo,,8
+normalized surface,219,cala,,8
+normalized surface,220,carro,,8
+normalized surface,221,casa,,8
+normalized surface,222,daqui,,8
+normalized surface,223,desculpa,,8
+normalized surface,224,diz,,8
+normalized surface,225,escolhe,,8
+normalized surface,226,homem,,8
+normalized surface,227,hora,,8
+normalized surface,228,menos,,8
+normalized surface,229,meter,,8
+normalized surface,230,mole,,8
+normalized surface,231,morou,,8
+normalized surface,232,parada,,8
+normalized surface,233,pé,,8
+normalized surface,234,quase,,8
+normalized surface,235,solta,,8
+normalized surface,236,ah,,7
+normalized surface,237,ao,,7
+normalized surface,238,caramba,,7
+normalized surface,239,chama,,7
+normalized surface,240,criança,,7
+normalized surface,241,entendeu,,7
+normalized surface,242,filhos,,7
+normalized surface,243,fumar,,7
+normalized surface,244,grana,,7
+normalized surface,245,guerra,,7
+normalized surface,246,maconha,,7
+normalized surface,247,mata,,7
+normalized surface,248,melhor,,7
+normalized surface,249,morreu,,7
+normalized surface,250,nenhum,,7
+normalized surface,251,peixeiro,,7
+normalized surface,252,pior,,7
+normalized surface,253,primeiro,,7
+normalized surface,254,pó,,7
+normalized surface,255,qualquer,,7
+normalized surface,256,queria,,7
+normalized surface,257,seguinte,,7
+normalized surface,258,tarde,,7
+normalized surface,259,toma,,7
+normalized surface,260,três,,7
+normalized surface,261,vão,,7
+normalized surface,262,antes,,6
+normalized surface,263,bagulho,,6
+normalized surface,264,baseado,,6
+normalized surface,265,botar,,6
+normalized surface,266,bóra,,6
+normalized surface,267,cadê,,6
+normalized surface,268,chegou,,6
+normalized surface,269,comprar,,6
+normalized surface,270,contigo,,6
+normalized surface,271,câmara,,6
+normalized surface,272,dela,,6
+normalized surface,273,dentro,,6
+normalized surface,274,dizer,,6
+normalized surface,275,dois,,6
+normalized surface,276,entra,,6
+normalized surface,277,essas,,6
+normalized surface,278,falei,,6
+normalized surface,279,fazendo,,6
+normalized surface,280,fez,,6
+normalized surface,281,gosto,,6
+normalized surface,282,indo,,6
+normalized surface,283,inocente,,6
+normalized surface,284,inteiro,,6
+normalized surface,285,lugar,,6
+normalized surface,286,menino,,6
+normalized surface,287,mãos,,6
+normalized surface,288,negão,,6
+normalized surface,289,num,,6
+normalized surface,290,para,,6
+normalized surface,291,patrão,,6
+normalized surface,292,piranha,,6
+normalized surface,293,praia,,6
+normalized surface,294,quanto,,6
+normalized surface,295,saber,,6
+normalized surface,296,sabia,,6
+normalized surface,297,são,,6
+normalized surface,298,vira,,6
+normalized surface,299,área,,6
+normalized surface,300,bermuda,,5
+normalized surface,301,bola,,5
+normalized surface,302,branquelo,,5
+normalized surface,303,buscar,,5
+normalized surface,304,cada,,5
+normalized surface,305,cair,,5
+normalized surface,306,camisa,,5
+normalized surface,307,certo,,5
+normalized surface,308,cheio,,5
+normalized surface,309,comer,,5
+normalized surface,310,começar,,5
+normalized surface,311,conceito,,5
+normalized surface,312,conta,,5
+normalized surface,313,contar,,5
+normalized surface,314,corno,,5
+normalized surface,315,dançar,,5
+normalized surface,316,daquele,,5
+normalized surface,317,das,,5
+normalized surface,318,dava,,5
+normalized surface,319,daí,,5
+normalized surface,320,desde,,5
+normalized surface,321,dez,,5
+normalized surface,322,dono,,5
+normalized surface,323,droga,,5
+normalized surface,324,emprego,,5
+normalized surface,325,escutando,,5
+normalized surface,326,esses,,5
+normalized surface,327,estudar,,5
+normalized surface,328,favor,,5
+normalized surface,329,filha,,5
+normalized surface,330,fim,,5
+normalized surface,331,fodeu,,5
+normalized surface,332,fundo,,5
+normalized surface,333,geral,,5
+normalized surface,334,gosta,,5
+normalized surface,335,gás,,5
+normalized surface,336,ideia,,5
+normalized surface,337,imprensa,,5
+normalized surface,338,levar,,5
+normalized surface,339,mal,,5
+normalized surface,340,manda,,5
+normalized surface,341,matando,,5
+normalized surface,342,matei,,5
+normalized surface,343,mato,,5
+normalized surface,344,mina,,5
+normalized surface,345,molecada,,5
+normalized surface,346,motel,,5
+normalized surface,347,nas,,5
+normalized surface,348,noite,,5
+normalized surface,349,nossa,,5
+normalized surface,350,ouviu,,5
+normalized surface,351,peixe,,5
+normalized surface,352,pensei,,5
+normalized surface,353,pessoal,,5
+normalized surface,354,poder,,5
+normalized surface,355,posso,,5
+normalized surface,356,precisar,,5
+normalized surface,357,primeira,,5
+normalized surface,358,querer,,5
+normalized surface,359,quiser,,5
+normalized surface,360,regra,,5
+normalized surface,361,responsa,,5
+normalized surface,362,roubou,,5
+normalized surface,363,senhora,,5
+normalized surface,364,teve,,5
+normalized surface,365,tirar,,5
+normalized surface,366,tráfico,,5
+normalized surface,367,vapor,,5
+normalized surface,368,vender,,5
+normalized surface,369,vezes,,5
+normalized surface,370,virar,,5
+normalized surface,371,virou,,5
+normalized surface,372,voltar,,5
+normalized surface,373,alguém,,4
+normalized surface,374,anos,,4
+normalized surface,375,arrumar,,4
+normalized surface,376,assaltar,,4
+normalized surface,377,aviãozinho,,4
+normalized surface,378,bandidos,,4
+normalized surface,379,bundinha,,4
+normalized surface,380,cabeça,,4
+normalized surface,381,capa,,4
+normalized surface,382,chamo,,4
+normalized surface,383,cima,,4
+normalized surface,384,cocota,,4
+normalized surface,385,conseguiu,,4
+normalized surface,386,continua,,4
+normalized surface,387,culpa,,4
+normalized surface,388,dedo,,4
+normalized surface,389,deixar,,4
+normalized surface,390,desce,,4
+normalized surface,391,desse,,4
+normalized surface,392,destino,,4
+normalized surface,393,dormir,,4
+normalized surface,394,dou,,4
+normalized surface,395,embaixo,,4
+normalized surface,396,entrou,,4
+normalized surface,397,frente,,4
+normalized surface,398,fumo,,4
+normalized surface,399,garantia,,4
+normalized surface,400,gerente,,4
+normalized surface,401,iam,,4
+normalized surface,402,igreja,,4
+normalized surface,403,junto,,4
+normalized surface,404,larga,,4
+normalized surface,405,ler,,4
+normalized surface,406,leva,,4
+normalized surface,407,longe,,4
+normalized surface,408,marido,,4
+normalized surface,409,medo,,4
+normalized surface,410,meus,,4
+normalized surface,411,minhas,,4
+normalized surface,412,morte,,4
+normalized surface,413,morto,,4
+normalized surface,414,mãe,,4
+normalized surface,415,nele,,4
+normalized surface,416,nenhuma,,4
+normalized surface,417,nos,,4
+normalized surface,418,nosso,,4
+normalized surface,419,outra,,4
+normalized surface,420,padaria,,4
+normalized surface,421,papo,,4
+normalized surface,422,paz,,4
+normalized surface,423,pede,,4
+normalized surface,424,perder,,4
+normalized surface,425,pouquinho,,4
+normalized surface,426,presente,,4
+normalized surface,427,revelar,,4
+normalized surface,428,sabendo,,4
+normalized surface,429,saiu,,4
+normalized surface,430,samango,,4
+normalized surface,431,senta,,4
+normalized surface,432,senão,,4
+normalized surface,433,solto,,4
+normalized surface,434,sozinho,,4
+normalized surface,435,sítio,,4
+normalized surface,436,tomou,,4
+normalized surface,437,trabalho,,4
+normalized surface,438,trouxe,,4
+normalized surface,439,turma,,4
+normalized surface,440,tóxico,,4
+normalized surface,441,uns,,4
+normalized surface,442,veado,,4
+normalized surface,443,veio,,4
+normalized surface,444,volta,,4
+normalized surface,445,vê,,4
+normalized surface,446,acabou,,3
+normalized surface,447,achar,,3
+normalized surface,448,achou,,3
+normalized surface,449,ai,,3
+normalized surface,450,alguma,,3
+normalized surface,451,amiga,,3
+normalized surface,452,amigos,,3
+normalized surface,453,anda,,3
+normalized surface,454,aonde,,3
+normalized surface,455,assassino,,3
+normalized surface,456,atirar,,3
+normalized surface,457,avô,,3
+normalized surface,458,banana,,3
+normalized surface,459,baza,,3
+normalized surface,460,black,,3
+normalized surface,461,bocas,,3
+normalized surface,462,braço,,3
+normalized surface,463,briga,,3
+normalized surface,464,caixa,,3
+normalized surface,465,caminhão,,3
+normalized surface,466,cerveja,,3
+normalized surface,467,chamado,,3
+normalized surface,468,chance,,3
+normalized surface,469,chato,,3
+normalized surface,470,chegando,,3
+normalized surface,471,chegar,,3
+normalized surface,472,chão,,3
+normalized surface,473,cocaína,,3
+normalized surface,474,conhece,,3
+normalized surface,475,conhecido,,3
+normalized surface,476,conseguir,,3
+normalized surface,477,consigo,,3
+normalized surface,478,contexto,,3
+normalized surface,479,continuar,,3
+normalized surface,480,coragem,,3
+normalized surface,481,coração,,3
+normalized surface,482,corre,,3
+normalized surface,483,crescer,,3
+normalized surface,484,crime,,3
+normalized surface,485,cuidado,,3
+normalized surface,486,céu,,3
+normalized surface,487,dando,,3
+normalized surface,488,dessas,,3
+normalized surface,489,deve,,3
+normalized surface,490,direito,,3
+normalized surface,491,disse,,3
+normalized surface,492,doendo,,3
+normalized surface,493,duas,,3
+normalized surface,494,enche,,3
+normalized surface,495,enquanto,,3
+normalized surface,496,entrega,,3
+normalized surface,497,esquece,,3
+normalized surface,498,estava,,3
+normalized surface,499,excepção,,3
+normalized surface,500,famoso,,3
+normalized surface,501,família,,3
+normalized surface,502,ferro,,3
+normalized surface,503,festa,,3
+normalized surface,504,fico,,3
+normalized surface,505,filme,,3
+normalized surface,506,fiz,,3
+normalized surface,507,foda,,3
+normalized surface,508,foda-se,,3
+normalized surface,509,fode,,3
+normalized surface,510,fotográfica,,3
+normalized surface,511,galera,,3
+normalized surface,512,gostosa,,3
+normalized surface,513,hospital,,3
+normalized surface,514,hotel,,3
+normalized surface,515,inimigo,,3
+normalized surface,516,jogar,,3
+normalized surface,517,jornalista,,3
+normalized surface,518,laboratório,,3
+normalized surface,519,lado,,3
+normalized surface,520,levanta,,3
+normalized surface,521,liga,,3
+normalized surface,522,linda,,3
+normalized surface,523,lingua,,3
+normalized surface,524,luz,,3
+normalized surface,525,menor,,3
+normalized surface,526,meteu,,3
+normalized surface,527,mexe,,3
+normalized surface,528,molequinho,,3
+normalized surface,529,movimento,,3
+normalized surface,530,muita,,3
+normalized surface,531,naquele,,3
+normalized surface,532,negar,,3
+normalized surface,533,nossas,,3
+normalized surface,534,novo,,3
+normalized surface,535,ouro,,3
+normalized surface,536,outros,,3
+normalized surface,537,parar,,3
+normalized surface,538,parece,,3
+normalized surface,539,passou,,3
+normalized surface,540,paulista,,3
+normalized surface,541,pedi,,3
+normalized surface,542,pegam,,3
+normalized surface,543,pena,,3
+normalized surface,544,pensando,,3
+normalized surface,545,perto,,3
+normalized surface,546,pistola,,3
+normalized surface,547,pois,,3
+normalized surface,548,porquê,,3
+normalized surface,549,precisa,,3
+normalized surface,550,prender,,3
+normalized surface,551,preso,,3
+normalized surface,552,promete,,3
+normalized surface,553,quadra,,3
+normalized surface,554,quadrilhas,,3
+normalized surface,555,quente,,3
+normalized surface,556,querendo,,3
+normalized surface,557,rapaziada,,3
+normalized surface,558,rapidinho,,3
+normalized surface,559,respeito,,3
+normalized surface,560,rolando,,3
+normalized surface,561,rouba,,3
+normalized surface,562,roubar,,3
+normalized surface,563,roubei,,3
+normalized surface,564,seja,,3
+normalized surface,565,suas,,3
+normalized surface,566,sério,,3
+normalized surface,567,tirou,,3
+normalized surface,568,tive,,3
+normalized surface,569,toa,,3
+normalized surface,570,toca,,3
+normalized surface,571,toda,,3
+normalized surface,572,trabalhador,,3
+normalized surface,573,tranquila,,3
+normalized surface,574,umas,,3
+normalized surface,575,vagabundo,,3
+normalized surface,576,velho,,3
+normalized surface,577,venha,,3
+normalized surface,578,vingar,,3
+normalized surface,579,vinte,,3
+normalized surface,580,vir,,3
+normalized surface,581,vontade,,3
+normalized surface,582,zé-ruela,,3
+normalized surface,583,ônibus,,3
+normalized surface,584,18,,2
+normalized surface,585,9,,2
+normalized surface,586,abandonaram,,2
+normalized surface,587,acaba,,2
+normalized surface,588,acabar,,2
+normalized surface,589,acerta,,2
+normalized surface,590,achando,,2
+normalized surface,591,achei,,2
+normalized surface,592,acredito,,2
+normalized surface,593,algum,,2
+normalized surface,594,além,,2
+normalized surface,595,ama,,2
+normalized surface,596,amanhecer,,2
+normalized surface,597,amanhã,,2
+normalized surface,598,ampliação,,2
+normalized surface,599,ano,,2
+normalized surface,600,apertar,,2
+normalized surface,601,apostar,,2
+normalized surface,602,aquela,,2
+normalized surface,603,aqueles,,2
+normalized surface,604,armas,,2
+normalized surface,605,arrengação,,2
+normalized surface,606,arrumei,,2
+normalized surface,607,avisa,,2
+normalized surface,608,avião,,2
+normalized surface,609,baile,,2
+normalized surface,610,baleado,,2
+normalized surface,611,bandidagem,,2
+normalized surface,612,bando,,2
+normalized surface,613,beijinho,,2
+normalized surface,614,beleza,,2
+normalized surface,615,benzinha,,2
+normalized surface,616,bobo,,2
+normalized surface,617,bobó,,2
+normalized surface,618,bonitão,,2
+normalized surface,619,bora,,2
+normalized surface,620,botou,,2
+normalized surface,621,brigando,,2
+normalized surface,622,cafofo,,2
+normalized surface,623,caguetando,,2
+normalized surface,624,cama,,2
+normalized surface,625,camarada,,2
+normalized surface,626,cano,,2
+normalized surface,627,capaz,,2
+normalized surface,628,carreira,,2
+normalized surface,629,caso,,2
+normalized surface,630,caxanga,,2
+normalized surface,631,certeza,,2
+normalized surface,632,chamar,,2
+normalized surface,633,cheia,,2
+normalized surface,634,cheira,,2
+normalized surface,635,cocotas,,2
+normalized surface,636,coisas,,2
+normalized surface,637,comecei,,2
+normalized surface,638,comeu,,2
+normalized surface,639,compra,,2
+normalized surface,640,comprei,,2
+normalized surface,641,comunidade,,2
+normalized surface,642,condenado,,2
+normalized surface,643,conheço,,2
+normalized surface,644,consideração,,2
+normalized surface,645,conversa,,2
+normalized surface,646,corredor,,2
+normalized surface,647,correr,,2
+normalized surface,648,cresceu,,2
+normalized surface,649,criar,,2
+normalized surface,650,daquela,,2
+normalized surface,651,delegado,,2
+normalized surface,652,demais,,2
+normalized surface,653,demorou,,2
+normalized surface,654,der,,2
+normalized surface,655,descansará,,2
+normalized surface,656,desses,,2
+normalized surface,657,devendo,,2
+normalized surface,658,digamos,,2
+normalized surface,659,dinheirinho,,2
+normalized surface,660,directo,,2
+normalized surface,661,doidão,,2
+normalized surface,662,duro,,2
+normalized surface,663,dólar,,2
+normalized surface,664,embalada,,2
+normalized surface,665,empresta,,2
+normalized surface,666,empurra,,2
+normalized surface,667,encontrar,,2
+normalized surface,668,endolacão,,2
+normalized surface,669,enfia,,2
+normalized surface,670,engraçado,,2
+normalized surface,671,entendendo,,2
+normalized surface,672,entocado,,2
+normalized surface,673,entre,,2
+normalized surface,674,entregar,,2
+normalized surface,675,eram,,2
+normalized surface,676,escolha,,2
+normalized surface,677,escolhendo,,2
+normalized surface,678,esconderijo,,2
+normalized surface,679,especial,,2
+normalized surface,680,esperando,,2
+normalized surface,681,esperar,,2
+normalized surface,682,esqueci,,2
+normalized surface,683,esquema,,2
+normalized surface,684,esquenta,,2
+normalized surface,685,está,,2
+normalized surface,686,estão,,2
+normalized surface,687,existe,,2
+normalized surface,688,faço,,2
+normalized surface,689,feio,,2
+normalized surface,690,feioso,,2
+normalized surface,691,feita,,2
+normalized surface,692,feliz,,2
+normalized surface,693,fina,,2
+normalized surface,694,fodendo,,2
+normalized surface,695,fogo,,2
+normalized surface,696,fome,,2
+normalized surface,697,formado,,2
+normalized surface,698,formar,,2
+normalized surface,699,fornecedor,,2
+normalized surface,700,força,,2
+normalized surface,701,fosse,,2
+normalized surface,702,frio,,2
+normalized surface,703,fugiu,,2
+normalized surface,704,funciona,,2
+normalized surface,705,fácil,,2
+normalized surface,706,fã,,2
+normalized surface,707,ganhando,,2
+normalized surface,708,ganhou,,2
+normalized surface,709,garoto,,2
+normalized surface,710,gato,,2
+normalized surface,711,gostoso,,2
+normalized surface,712,gostou,,2
+normalized surface,713,governo,,2
+normalized surface,714,guiar,,2
+normalized surface,715,habita,,2
+normalized surface,716,homens,,2
+normalized surface,717,igual,,2
+normalized surface,718,interessa,,2
+normalized surface,719,irmã,,2
+normalized surface,720,junta,,2
+normalized surface,721,lembra,,2
+normalized surface,722,leve,,2
+normalized surface,723,levou,,2
+normalized surface,724,linha,,2
+normalized surface,725,loja,,2
+normalized surface,726,louco,,2
+normalized surface,727,macho,,2
+normalized surface,728,mancar,,2
+normalized surface,729,mandei,,2
+normalized surface,730,maneira,,2
+normalized surface,731,maneiro,,2
+normalized surface,732,mede,,2
+normalized surface,733,meia,,2
+normalized surface,734,mesma,,2
+normalized surface,735,mete,,2
+normalized surface,736,metendo,,2
+normalized surface,737,mexendo,,2
+normalized surface,738,milagre,,2
+normalized surface,739,minuto,,2
+normalized surface,740,mixaria,,2
+normalized surface,741,montão,,2
+normalized surface,742,mora,,2
+normalized surface,743,morador,,2
+normalized surface,744,moradores,,2
+normalized surface,745,moral,,2
+normalized surface,746,morar,,2
+normalized surface,747,morria,,2
+normalized surface,748,morrido,,2
+normalized surface,749,mortes,,2
+normalized surface,750,mostrar,,2
+normalized surface,751,mudar,,2
+normalized surface,752,namorada,,2
+normalized surface,753,namorado,,2
+normalized surface,754,naquela,,2
+normalized surface,755,neguinho,,2
+normalized surface,756,nesse,,2
+normalized surface,757,nesses,,2
+normalized surface,758,obrigada,,2
+normalized surface,759,oi,,2
+normalized surface,760,ok,,2
+normalized surface,761,olhada,,2
+normalized surface,762,olheiro,,2
+normalized surface,763,onda,,2
+normalized surface,764,oportunidade,,2
+normalized surface,765,paga,,2
+normalized surface,766,pagar,,2
+normalized surface,767,parado,,2
+normalized surface,768,parecia,,2
+normalized surface,769,parou,,2
+normalized surface,770,pegamos,,2
+normalized surface,771,peito,,2
+normalized surface,772,pela,,2
+normalized surface,773,pensava,,2
+normalized surface,774,pensou,,2
+normalized surface,775,peteca,,2
+normalized surface,776,pisa,,2
+normalized surface,777,plano,,2
+normalized surface,778,pobre,,2
+normalized surface,779,policial,,2
+normalized surface,780,pouco,,2
+normalized surface,781,presta,,2
+normalized surface,782,preto,,2
+normalized surface,783,pronto,,2
+normalized surface,784,pros,,2
+normalized surface,785,quantas,,2
+normalized surface,786,quartel,,2
+normalized surface,787,quarto,,2
+normalized surface,788,quatro,,2
+normalized surface,789,quis,,2
+normalized surface,790,ralar,,2
+normalized surface,791,recado,,2
+normalized surface,792,relativo,,2
+normalized surface,793,relaxa,,2
+normalized surface,794,relógio,,2
+normalized surface,795,repórter,,2
+normalized surface,796,resolver,,2
+normalized surface,797,resolveu,,2
+normalized surface,798,respeitado,,2
+normalized surface,799,resto,,2
+normalized surface,800,reunir,,2
+normalized surface,801,rua,,2
+normalized surface,802,sabiam,,2
+normalized surface,803,saindo,,2
+normalized surface,804,salva-vida,,2
+normalized surface,805,salva-vidas,,2
+normalized surface,806,salvar,,2
+normalized surface,807,salvou,,2
+normalized surface,808,seguro,,2
+normalized surface,809,senhor,,2
+normalized surface,810,sentiu,,2
+normalized surface,811,sexta-feira,,2
+normalized surface,812,sido,,2
+normalized surface,813,sim,,2
+normalized surface,814,sobrou,,2
+normalized surface,815,soldado,,2
+normalized surface,816,sombra,,2
+normalized surface,817,sorte,,2
+normalized surface,818,sujeito,,2
+normalized surface,819,sumiu,,2
+normalized surface,820,tamanho,,2
+normalized surface,821,tamos,,2
+normalized surface,822,tapa,,2
+normalized surface,823,telefone,,2
+normalized surface,824,teleguiado,,2
+normalized surface,825,temerás,,2
+normalized surface,826,temos,,2
+normalized surface,827,teus,,2
+normalized surface,828,tiver,,2
+normalized surface,829,todas,,2
+normalized surface,830,trabalhando,,2
+normalized surface,831,trabalhava,,2
+normalized surface,832,trabalhei,,2
+normalized surface,833,traficante,,2
+normalized surface,834,trazer,,2
+normalized surface,835,trocar,,2
+normalized surface,836,trás,,2
+normalized surface,837,tuas,,2
+normalized surface,838,têm,,2
+normalized surface,839,ué,,2
+normalized surface,840,vacilão,,2
+normalized surface,841,vagabunda,,2
+normalized surface,842,valia,,2
+normalized surface,843,vendo,,2
+normalized surface,844,verdade,,2
+normalized surface,845,viciado,,2
+normalized surface,846,vim,,2
+normalized surface,847,vindo,,2
+normalized surface,848,vingança,,2
+normalized surface,849,virgindade,,2
+normalized surface,850,visão,,2
+normalized surface,851,vivo,,2
+normalized surface,852,vá,,2
+normalized surface,853,água,,2
+normalized surface,854,ô,,2
+normalized surface,855,única,,2
+normalized surface,856,12,,1
+normalized surface,857,22,,1
+normalized surface,858,30,,1
+normalized surface,859,30-06,,1
+normalized surface,860,39,,1
+normalized surface,861,40,,1
+normalized surface,862,400,,1
+normalized surface,863,abandonar,,1
+normalized surface,864,abençoe,,1
+normalized surface,865,abra,,1
+normalized surface,866,abraco,,1
+normalized surface,867,abre,,1
+normalized surface,868,abrindo,,1
+normalized surface,869,acabei,,1
+normalized surface,870,academia,,1
+normalized surface,871,acertar,,1
+normalized surface,872,achamos,,1
+normalized surface,873,acharam,,1
+normalized surface,874,achava,,1
+normalized surface,875,acompanhada,,1
+normalized surface,876,acontecendo,,1
+normalized surface,877,acontecer,,1
+normalized surface,878,aconteceram,,1
+normalized surface,879,acontecia,,1
+normalized surface,880,acordou,,1
+normalized surface,881,acostumou,,1
+normalized surface,882,adianta,,1
+normalized surface,883,adoidado,,1
+normalized surface,884,adoro,,1
+normalized surface,885,adrenalina,,1
+normalized surface,886,afoito,,1
+normalized surface,887,agradar,,1
+normalized surface,888,aguarda,,1
+normalized surface,889,aguentar,,1
+normalized surface,890,ajuda,,1
+normalized surface,891,aleluia,,1
+normalized surface,892,algumas,,1
+normalized surface,893,alguns,,1
+normalized surface,894,alivia,,1
+normalized surface,895,almoçar,,1
+normalized surface,896,almoço,,1
+normalized surface,897,alta,,1
+normalized surface,898,altas,,1
+normalized surface,899,alto,,1
+normalized surface,900,amador,,1
+normalized surface,901,amanhece,,1
+normalized surface,902,amarrar,,1
+normalized surface,903,ambulância,,1
+normalized surface,904,amen,,1
+normalized surface,905,ampliar,,1
+normalized surface,906,andamento,,1
+normalized surface,907,andando,,1
+normalized surface,908,andar,,1
+normalized surface,909,ande,,1
+normalized surface,910,anel,,1
+normalized surface,911,animal,,1
+normalized surface,912,aniversário,,1
+normalized surface,913,apaixonado,,1
+normalized surface,914,apanha,,1
+normalized surface,915,apanhar,,1
+normalized surface,916,apanhava,,1
+normalized surface,917,aparece,,1
+normalized surface,918,aparecia,,1
+normalized surface,919,apartamento,,1
+normalized surface,920,apertada,,1
+normalized surface,921,apontando,,1
+normalized surface,922,aposto,,1
+normalized surface,923,apresentar,,1
+normalized surface,924,aproveita,,1
+normalized surface,925,aproveitar,,1
+normalized surface,926,após,,1
+normalized surface,927,areia,,1
+normalized surface,928,armado,,1
+normalized surface,929,arranca,,1
+normalized surface,930,arrebentar,,1
+normalized surface,931,arriscado,,1
+normalized surface,932,arriscando,,1
+normalized surface,933,arriscar,,1
+normalized surface,934,arrombado,,1
+normalized surface,935,arrumando,,1
+normalized surface,936,arrumou,,1
+normalized surface,937,arsenal,,1
+normalized surface,938,arte,,1
+normalized surface,939,asfalto,,1
+normalized surface,940,assaltam,,1
+normalized surface,941,assaltando,,1
+normalized surface,942,assaltantes,,1
+normalized surface,943,assaltos,,1
+normalized surface,944,assino,,1
+normalized surface,945,assole,,1
+normalized surface,946,assumir,,1
+normalized surface,947,ataca,,1
+normalized surface,948,atacado,,1
+normalized surface,949,atenção,,1
+normalized surface,950,atirador,,1
+normalized surface,951,atirador-combatente,,1
+normalized surface,952,atirando,,1
+normalized surface,953,atitude,,1
+normalized surface,954,atrapalha,,1
+normalized surface,955,atravessaram,,1
+normalized surface,956,auxilia,,1
+normalized surface,957,avé,,1
+normalized surface,958,aágua,,1
+normalized surface,959,bacana,,1
+normalized surface,960,bala,,1
+normalized surface,961,balança,,1
+normalized surface,962,banco,,1
+normalized surface,963,banda,,1
+normalized surface,964,bandos,,1
+normalized surface,965,banho,,1
+normalized surface,966,baptizei,,1
+normalized surface,967,barato,,1
+normalized surface,968,barrigudo,,1
+normalized surface,969,basta,,1
+normalized surface,970,batalhão,,1
+normalized surface,971,beber,,1
+normalized surface,972,beijo,,1
+normalized surface,973,bela,,1
+normalized surface,974,berro,,1
+normalized surface,975,bicha,,1
+normalized surface,976,biquíni,,1
+normalized surface,977,birosca,,1
+normalized surface,978,boas,,1
+normalized surface,979,bobagem,,1
+normalized surface,980,bobeira,,1
+normalized surface,981,bocetão,,1
+normalized surface,982,bolando,,1
+normalized surface,983,bolo,,1
+normalized surface,984,bolso,,1
+normalized surface,985,bondade,,1
+normalized surface,986,bons,,1
+normalized surface,987,bonzinho,,1
+normalized surface,988,botando,,1
+normalized surface,989,brigadão,,1
+normalized surface,990,brincadeira,,1
+normalized surface,991,brincar,,1
+normalized surface,992,brincava,,1
+normalized surface,993,bronca,,1
+normalized surface,994,bucha,,1
+normalized surface,995,burro,,1
+normalized surface,996,bêisi,,1
+normalized surface,997,cabaço,,1
+normalized surface,998,cabeca,,1
+normalized surface,999,cachorro,,1
+normalized surface,1000,caguetou,,1
+normalized surface,1001,cai,,1
+normalized surface,1002,caiu,,1
+normalized surface,1003,caladinho,,1
+normalized surface,1004,calca,,1
+normalized surface,1005,calibre,,1
+normalized surface,1006,calça,,1
+normalized surface,1007,caminho,,1
+normalized surface,1008,cana,,1
+normalized surface,1009,capo,,1
+normalized surface,1010,cara-a-cara,,1
+normalized surface,1011,carga,,1
+normalized surface,1012,cargo,,1
+normalized surface,1013,carioca,,1
+normalized surface,1014,carteira,,1
+normalized surface,1015,cartão-postal,,1
+normalized surface,1016,castigo,,1
+normalized surface,1017,castigou,,1
+normalized surface,1018,caí,,1
+normalized surface,1019,cedo,,1
+normalized surface,1020,cela,,1
+normalized surface,1021,cem,,1
+normalized surface,1022,cena,,1
+normalized surface,1023,certa,,1
+normalized surface,1024,certinho,,1
+normalized surface,1025,cervejinha,,1
+normalized surface,1026,chaleira,,1
+normalized surface,1027,chamada,,1
+normalized surface,1028,chamava,,1
+normalized surface,1029,chamou,,1
+normalized surface,1030,chapadão,,1
+normalized surface,1031,charuto,,1
+normalized surface,1032,chata,,1
+normalized surface,1033,chefe,,1
+normalized surface,1034,chefia,,1
+normalized surface,1035,cheirada,,1
+normalized surface,1036,cheirar,,1
+normalized surface,1037,cheiro,,1
+normalized surface,1038,chinfrudos,,1
+normalized surface,1039,chovia,,1
+normalized surface,1040,chuchuzinho,,1
+normalized surface,1041,chupa,,1
+normalized surface,1042,chuto,,1
+normalized surface,1043,chuveiro,,1
+normalized surface,1044,cidade,,1
+normalized surface,1045,cinco,,1
+normalized surface,1046,ciumento,,1
+normalized surface,1047,claro,,1
+normalized surface,1048,classificado,,1
+normalized surface,1049,clique,,1
+normalized surface,1050,cobra,,1
+normalized surface,1051,cobrar,,1
+normalized surface,1052,colegial,,1
+normalized surface,1053,coleguinhas,,1
+normalized surface,1054,combinou,,1
+normalized surface,1055,come,,1
+normalized surface,1056,comecando,,1
+normalized surface,1057,comecar,,1
+normalized surface,1058,comecou,,1
+normalized surface,1059,começa,,1
+normalized surface,1060,começado,,1
+normalized surface,1061,começam,,1
+normalized surface,1062,começando,,1
+normalized surface,1063,começo,,1
+normalized surface,1064,começou,,1
+normalized surface,1065,comi,,1
+normalized surface,1066,comida,,1
+normalized surface,1067,compensa,,1
+normalized surface,1068,competência,,1
+normalized surface,1069,complicado,,1
+normalized surface,1070,comprou,,1
+normalized surface,1071,comédia,,1
+normalized surface,1072,concordo,,1
+normalized surface,1073,condenada,,1
+normalized surface,1074,confiarei,,1
+normalized surface,1075,confiava,,1
+normalized surface,1076,confusão,,1
+normalized surface,1077,conhecendo,,1
+normalized surface,1078,conquistamos,,1
+normalized surface,1079,conquistando,,1
+normalized surface,1080,conquistava,,1
+normalized surface,1081,consegue,,1
+normalized surface,1082,consegui,,1
+normalized surface,1083,conseguia,,1
+normalized surface,1084,conselho,,1
+normalized surface,1085,contas,,1
+normalized surface,1086,contava,,1
+normalized surface,1087,contencão,,1
+normalized surface,1088,continuava,,1
+normalized surface,1089,continuem,,1
+normalized surface,1090,contra-ataque,,1
+normalized surface,1091,contradicão,,1
+normalized surface,1092,contrário,,1
+normalized surface,1093,convencendo,,1
+normalized surface,1094,conversar,,1
+normalized surface,1095,coracão,,1
+normalized surface,1096,cordãozão,,1
+normalized surface,1097,coroa,,1
+normalized surface,1098,corpo,,1
+normalized surface,1099,correndo,,1
+normalized surface,1100,corrida,,1
+normalized surface,1101,cortesia,,1
+normalized surface,1102,corvina,,1
+normalized surface,1103,coça,,1
+normalized surface,1104,crente,,1
+normalized surface,1105,cresci,,1
+normalized surface,1106,cria,,1
+normalized surface,1107,crianca,,1
+normalized surface,1108,criminosos,,1
+normalized surface,1109,cruzeiros,,1
+normalized surface,1110,cuida,,1
+normalized surface,1111,cuidar,,1
+normalized surface,1112,cuido,,1
+normalized surface,1113,cuzão,,1
+normalized surface,1114,cão,,1
+normalized surface,1115,cópia,,1
+normalized surface,1116,dado,,1
+normalized surface,1117,dancado,,1
+normalized surface,1118,dancar,,1
+normalized surface,1119,dançando,,1
+normalized surface,1120,debaixo,,1
+normalized surface,1121,decidi,,1
+normalized surface,1122,deitado,,1
+normalized surface,1123,deixando,,1
+normalized surface,1124,deixava,,1
+normalized surface,1125,deixeis,,1
+normalized surface,1126,deixou,,1
+normalized surface,1127,deles,,1
+normalized surface,1128,demora,,1
+normalized surface,1129,demorando,,1
+normalized surface,1130,depende,,1
+normalized surface,1131,derruba,,1
+normalized surface,1132,derrubar,,1
+normalized surface,1133,desalinhada,,1
+normalized surface,1134,desapareceu,,1
+normalized surface,1135,descobriu,,1
+normalized surface,1136,descolar,,1
+normalized surface,1137,descolei,,1
+normalized surface,1138,descontinho,,1
+normalized surface,1139,desejo,,1
+normalized surface,1140,desempregado,,1
+normalized surface,1141,desenrola,,1
+normalized surface,1142,deserta,,1
+normalized surface,1143,desgraçado,,1
+normalized surface,1144,deslocando,,1
+normalized surface,1145,despedida,,1
+normalized surface,1146,despistar,,1
+normalized surface,1147,detalhes,,1
+normalized surface,1148,devagar,,1
+normalized surface,1149,devia,,1
+normalized surface,1150,deviam,,1
+normalized surface,1151,dezasseis,,1
+normalized surface,1152,dias,,1
+normalized surface,1153,diferente,,1
+normalized surface,1154,direi,,1
+normalized surface,1155,disparo,,1
+normalized surface,1156,dispensou,,1
+normalized surface,1157,disposição,,1
+normalized surface,1158,distribuía,,1
+normalized surface,1159,divertem,,1
+normalized surface,1160,dividida,,1
+normalized surface,1161,doer,,1
+normalized surface,1162,dona,,1
+normalized surface,1163,donde,,1
+normalized surface,1164,dondoca,,1
+normalized surface,1165,dondocas,,1
+normalized surface,1166,donos,,1
+normalized surface,1167,doutor,,1
+normalized surface,1168,doze,,1
+normalized surface,1169,drogas,,1
+normalized surface,1170,dum,,1
+normalized surface,1171,duplo,,1
+normalized surface,1172,durar,,1
+normalized surface,1173,dá-se,,1
+normalized surface,1174,dão,,1
+normalized surface,1175,dívida,,1
+normalized surface,1176,dói,,1
+normalized surface,1177,empresa,,1
+normalized surface,1178,empurrar,,1
+normalized surface,1179,enchentes,,1
+normalized surface,1180,encher,,1
+normalized surface,1181,encontrado,,1
+normalized surface,1182,encostar,,1
+normalized surface,1183,encruziada,,1
+normalized surface,1184,enfermeira,,1
+normalized surface,1185,enfim,,1
+normalized surface,1186,enfrentar,,1
+normalized surface,1187,entendi,,1
+normalized surface,1188,enterra,,1
+normalized surface,1189,entocados,,1
+normalized surface,1190,entocar,,1
+normalized surface,1191,entram,,1
+normalized surface,1192,entravam,,1
+normalized surface,1193,entregou,,1
+normalized surface,1194,enxerga,,1
+normalized surface,1195,enxergam,,1
+normalized surface,1196,enxergo,,1
+normalized surface,1197,equipamento,,1
+normalized surface,1198,escapar,,1
+normalized surface,1199,escola,,1
+normalized surface,1200,escolhedor,,1
+normalized surface,1201,escolheu,,1
+normalized surface,1202,escolta,,1
+normalized surface,1203,esconde,,1
+normalized surface,1204,escrever,,1
+normalized surface,1205,escroto,,1
+normalized surface,1206,escurecer,,1
+normalized surface,1207,escuridão,,1
+normalized surface,1208,escutar,,1
+normalized surface,1209,espanto,,1
+normalized surface,1210,esperança,,1
+normalized surface,1211,esperto,,1
+normalized surface,1212,espécie,,1
+normalized surface,1213,esquerda,,1
+normalized surface,1214,estais,,1
+normalized surface,1215,estavam,,1
+normalized surface,1216,este,,1
+normalized surface,1217,estrada,,1
+normalized surface,1218,estreia,,1
+normalized surface,1219,estrupa,,1
+normalized surface,1220,estrupou,,1
+normalized surface,1221,estudo,,1
+normalized surface,1222,estudou,,1
+normalized surface,1223,estuprou,,1
+normalized surface,1224,estágio,,1
+normalized surface,1225,esvaziando,,1
+normalized surface,1226,evaporar,,1
+normalized surface,1227,ex-colega,,1
+normalized surface,1228,exemplo,,1
+normalized surface,1229,experimentar,,1
+normalized surface,1230,experiência,,1
+normalized surface,1231,explode,,1
+normalized surface,1232,expulsou,,1
+normalized surface,1233,fabricacão,,1
+normalized surface,1234,facada,,1
+normalized surface,1235,falam,,1
+normalized surface,1236,falecido,,1
+normalized surface,1237,falo,,1
+normalized surface,1238,falta,,1
+normalized surface,1239,faltando,,1
+normalized surface,1240,faltou,,1
+normalized surface,1241,famílias,,1
+normalized surface,1242,favelas,,1
+normalized surface,1243,favorito,,1
+normalized surface,1244,favorzinho,,1
+normalized surface,1245,fechado,,1
+normalized surface,1246,fechar,,1
+normalized surface,1247,feche,,1
+normalized surface,1248,fede,,1
+normalized surface,1249,feito,,1
+normalized surface,1250,ferra,,1
+normalized surface,1251,ficado,,1
+normalized surface,1252,figuras,,1
+normalized surface,1253,filhas,,1
+normalized surface,1254,filé,,1
+normalized surface,1255,finalmente,,1
+normalized surface,1256,firma,,1
+normalized surface,1257,fiscal,,1
+normalized surface,1258,fizer,,1
+normalized surface,1259,fizeram,,1
+normalized surface,1260,foco,,1
+normalized surface,1261,fodam,,1
+normalized surface,1262,foder,,1
+normalized surface,1263,foderem,,1
+normalized surface,1264,fodi,,1
+normalized surface,1265,fodo,,1
+normalized surface,1266,foge,,1
+normalized surface,1267,foice,,1
+normalized surface,1268,folgado,,1
+normalized surface,1269,for,,1
+normalized surface,1270,forca,,1
+normalized surface,1271,forem,,1
+normalized surface,1272,formando,,1
+normalized surface,1273,formigas,,1
+normalized surface,1274,fortaleza,,1
+normalized surface,1275,fotografia,,1
+normalized surface,1276,fotometrar,,1
+normalized surface,1277,fraldas,,1
+normalized surface,1278,frango,,1
+normalized surface,1279,frangueiro,,1
+normalized surface,1280,freguesa,,1
+normalized surface,1281,fria,,1
+normalized surface,1282,fritas,,1
+normalized surface,1283,fuga,,1
+normalized surface,1284,fugiram,,1
+normalized surface,1285,fuma,,1
+normalized surface,1286,fumando,,1
+normalized surface,1287,fumava,,1
+normalized surface,1288,fumou,,1
+normalized surface,1289,funcionar,,1
+normalized surface,1290,funcão,,1
+normalized surface,1291,furada,,1
+normalized surface,1292,furunfar,,1
+normalized surface,1293,fé,,1
+normalized surface,1294,galhão,,1
+normalized surface,1295,ganhar,,1
+normalized surface,1296,ganhava,,1
+normalized surface,1297,garota,,1
+normalized surface,1298,garotos,,1
+normalized surface,1299,gastar,,1
+normalized surface,1300,golinho,,1
+normalized surface,1301,gordo,,1
+normalized surface,1302,gorducho,,1
+normalized surface,1303,gostam,,1
+normalized surface,1304,gostava,,1
+normalized surface,1305,grande,,1
+normalized surface,1306,grandão,,1
+normalized surface,1307,guia,,1
+normalized surface,1308,habilidade,,1
+normalized surface,1309,herói,,1
+normalized surface,1310,hippie,,1
+normalized surface,1311,honestamente,,1
+normalized surface,1312,honestidade,,1
+normalized surface,1313,honesto,,1
+normalized surface,1314,honra,,1
+normalized surface,1315,horas,,1
+normalized surface,1316,há,,1
+normalized surface,1317,importante,,1
+normalized surface,1318,importava,,1
+normalized surface,1319,impressão,,1
+normalized surface,1320,imprestável,,1
+normalized surface,1321,incerta,,1
+normalized surface,1322,incompetente,,1
+normalized surface,1323,incêndios,,1
+normalized surface,1324,indemnizacão,,1
+normalized surface,1325,indigesto,,1
+normalized surface,1326,infeliz,,1
+normalized surface,1327,infelizmente,,1
+normalized surface,1328,inferno,,1
+normalized surface,1329,inteligente,,1
+normalized surface,1330,invade,,1
+normalized surface,1331,invadiram,,1
+normalized surface,1332,investigar,,1
+normalized surface,1333,investir,,1
+normalized surface,1334,investiu,,1
+normalized surface,1335,invocado,,1
+normalized surface,1336,irmandade,,1
+normalized surface,1337,israelita,,1
+normalized surface,1338,italiano,,1
+normalized surface,1339,italianos,,1
+normalized surface,1340,iô,,1
+normalized surface,1341,jantar,,1
+normalized surface,1342,joga,,1
+normalized surface,1343,judeu,,1
+normalized surface,1344,jurou,,1
+normalized surface,1345,justa,,1
+normalized surface,1346,justamente,,1
+normalized surface,1347,justo,,1
+normalized surface,1348,karaté,,1
+normalized surface,1349,la,,1
+normalized surface,1350,lados,,1
+normalized surface,1351,ladrão,,1
+normalized surface,1352,lance,,1
+normalized surface,1353,largado,,1
+normalized surface,1354,laru-exu,,1
+normalized surface,1355,lavada,,1
+normalized surface,1356,lavação,,1
+normalized surface,1357,lei,,1
+normalized surface,1358,leis,,1
+normalized surface,1359,leitinho,,1
+normalized surface,1360,lembrava,,1
+normalized surface,1361,lembro,,1
+normalized surface,1362,lente,,1
+normalized surface,1363,letra,,1
+normalized surface,1364,levantar,,1
+normalized surface,1365,libera,,1
+normalized surface,1366,liberam,,1
+normalized surface,1367,ligar,,1
+normalized surface,1368,lindas,,1
+normalized surface,1369,lista,,1
+normalized surface,1370,livrai-nos,,1
+normalized surface,1371,lnclusive,,1
+normalized surface,1372,localizada,,1
+normalized surface,1373,logrou,,1
+normalized surface,1374,lutar,,1
+normalized surface,1375,machuca,,1
+normalized surface,1376,machucar,,1
+normalized surface,1377,macumba,,1
+normalized surface,1378,magrela,,1
+normalized surface,1379,maldade,,1
+normalized surface,1380,maldito,,1
+normalized surface,1381,manchete,,1
+normalized surface,1382,mandando,,1
+normalized surface,1383,mandar,,1
+normalized surface,1384,mandaram,,1
+normalized surface,1385,mando,,1
+normalized surface,1386,mandou,,1
+normalized surface,1387,mangos,,1
+normalized surface,1388,maníaco,,1
+normalized surface,1389,marca,,1
+normalized surface,1390,marrom,,1
+normalized surface,1391,matagal,,1
+normalized surface,1392,mataram,,1
+normalized surface,1393,matava,,1
+normalized surface,1394,matuto,,1
+normalized surface,1395,medir,,1
+normalized surface,1396,meio,,1
+normalized surface,1397,meio-dia,,1
+normalized surface,1398,meninos,,1
+normalized surface,1399,menores,,1
+normalized surface,1400,mensagem,,1
+normalized surface,1401,merecem,,1
+normalized surface,1402,meretriz,,1
+normalized surface,1403,merreca,,1
+normalized surface,1404,merréca,,1
+normalized surface,1405,mestre,,1
+normalized surface,1406,meti,,1
+normalized surface,1407,metiam,,1
+normalized surface,1408,meto,,1
+normalized surface,1409,metralhou,,1
+normalized surface,1410,mexer,,1
+normalized surface,1411,mil,,1
+normalized surface,1412,milímetro,,1
+normalized surface,1413,milímetros,,1
+normalized surface,1414,miolo,,1
+normalized surface,1415,mira,,1
+normalized surface,1416,mm,,1
+normalized surface,1417,moca,,1
+normalized surface,1418,moleza,,1
+normalized surface,1419,molinho,,1
+normalized surface,1420,momento,,1
+normalized surface,1421,montagem,,1
+normalized surface,1422,monte,,1
+normalized surface,1423,morava,,1
+normalized surface,1424,morena,,1
+normalized surface,1425,moro,,1
+normalized surface,1426,morra,,1
+normalized surface,1427,morrendo,,1
+normalized surface,1428,mortandade,,1
+normalized surface,1429,mostro,,1
+normalized surface,1430,mpb,,1
+normalized surface,1431,mulheres,,1
+normalized surface,1432,mágico,,1
+normalized surface,1433,mãozinha,,1
+normalized surface,1434,namoro,,1
+normalized surface,1435,necessitado,,1
+normalized surface,1436,nega,,1
+normalized surface,1437,negativos,,1
+normalized surface,1438,nego,,1
+normalized surface,1439,negociações,,1
+normalized surface,1440,negra,,1
+normalized surface,1441,nervosa,,1
+normalized surface,1442,nervoso,,1
+normalized surface,1443,nessas,,1
+normalized surface,1444,ninho,,1
+normalized surface,1445,nocturna,,1
+normalized surface,1446,nocturno,,1
+normalized surface,1447,nossos,,1
+normalized surface,1448,notícia,,1
+normalized surface,1449,nove,,1
+normalized surface,1450,nãoé,,1
+normalized surface,1451,objectivo,,1
+normalized surface,1452,obrigado,,1
+normalized surface,1453,ocupado,,1
+normalized surface,1454,ofendido,,1
+normalized surface,1455,ofensas,,1
+normalized surface,1456,oficial,,1
+normalized surface,1457,oito,,1
+normalized surface,1458,olhar,,1
+normalized surface,1459,olhe,,1
+normalized surface,1460,olhei,,1
+normalized surface,1461,olho,,1
+normalized surface,1462,omnipresente,,1
+normalized surface,1463,onze,,1
+normalized surface,1464,oração,,1
+normalized surface,1465,otários,,1
+normalized surface,1466,ovo,,1
+normalized surface,1467,pacotinho,,1
+normalized surface,1468,pacotinhos,,1
+normalized surface,1469,pagando,,1
+normalized surface,1470,pagava,,1
+normalized surface,1471,pagou,,1
+normalized surface,1472,pai-nosso,,1
+normalized surface,1473,palmo,,1
+normalized surface,1474,pamparra,,1
+normalized surface,1475,papelote,,1
+normalized surface,1476,papelotes,,1
+normalized surface,1477,parabéns,,1
+normalized surface,1478,paradão,,1
+normalized surface,1479,parafusos,,1
+normalized surface,1480,paraíso,,1
+normalized surface,1481,parecem,,1
+normalized surface,1482,parente,,1
+normalized surface,1483,parte,,1
+normalized surface,1484,partir,,1
+normalized surface,1485,partiu,,1
+normalized surface,1486,passado,,1
+normalized surface,1487,passam,,1
+normalized surface,1488,passando,,1
+normalized surface,1489,passavam,,1
+normalized surface,1490,passo,,1
+normalized surface,1491,paulada,,1
+normalized surface,1492,pedindo,,1
+normalized surface,1493,pedrada,,1
+normalized surface,1494,pegando,,1
+normalized surface,1495,pegaram,,1
+normalized surface,1496,pegasse,,1
+normalized surface,1497,pego,,1
+normalized surface,1498,peguei,,1
+normalized surface,1499,pelado,,1
+normalized surface,1500,pelancudo,,1
+normalized surface,1501,pelos,,1
+normalized surface,1502,pensa,,1
+normalized surface,1503,pensar,,1
+normalized surface,1504,perde,,1
+normalized surface,1505,perdeu,,1
+normalized surface,1506,perdidão,,1
+normalized surface,1507,perdoai,,1
+normalized surface,1508,perdoamos,,1
+normalized surface,1509,perdoar,,1
+normalized surface,1510,perfeito,,1
+normalized surface,1511,perigosos,,1
+normalized surface,1512,perna-de-pau,,1
+normalized surface,1513,pertence,,1
+normalized surface,1514,perturba,,1
+normalized surface,1515,perícia,,1
+normalized surface,1516,pesado,,1
+normalized surface,1517,peso,,1
+normalized surface,1518,pessoas,,1
+normalized surface,1519,peste,,1
+normalized surface,1520,peças,,1
+normalized surface,1521,picado,,1
+normalized surface,1522,pilha,,1
+normalized surface,1523,pingava,,1
+normalized surface,1524,pinguim,,1
+normalized surface,1525,pinguinho,,1
+normalized surface,1526,pintoso,,1
+normalized surface,1527,pintou,,1
+normalized surface,1528,pipa,,1
+normalized surface,1529,planos,,1
+normalized surface,1530,plantar,,1
+normalized surface,1531,plantão,,1
+normalized surface,1532,playboy,,1
+normalized surface,1533,playboyzada,,1
+normalized surface,1534,poblema,,1
+normalized surface,1535,podiam,,1
+normalized surface,1536,porta,,1
+normalized surface,1537,português,,1
+normalized surface,1538,portátil,,1
+normalized surface,1539,possível,,1
+normalized surface,1540,poste,,1
+normalized surface,1541,posto,,1
+normalized surface,1542,poucos,,1
+normalized surface,1543,pozinho,,1
+normalized surface,1544,prazer,,1
+normalized surface,1545,precisando,,1
+normalized surface,1546,precisava,,1
+normalized surface,1547,preciso,,1
+normalized surface,1548,precisou,,1
+normalized surface,1549,preparar,,1
+normalized surface,1550,presentinho,,1
+normalized surface,1551,presunto,,1
+normalized surface,1552,preço,,1
+normalized surface,1553,primeiras,,1
+normalized surface,1554,principalmente,,1
+normalized surface,1555,procurados,,1
+normalized surface,1556,procurando,,1
+normalized surface,1557,profissional,,1
+normalized surface,1558,promessa,,1
+normalized surface,1559,propondo,,1
+normalized surface,1560,protector,,1
+normalized surface,1561,proteger,,1
+normalized surface,1562,prá,,1
+normalized surface,1563,próxima,,1
+normalized surface,1564,publicadas,,1
+normalized surface,1565,publiquei,,1
+normalized surface,1566,pudesse,,1
+normalized surface,1567,pulinhos,,1
+normalized surface,1568,punheteira,,1
+normalized surface,1569,purgatório,,1
+normalized surface,1570,putaria,,1
+normalized surface,1571,página,,1
+normalized surface,1572,pão-nosso,,1
+normalized surface,1573,pé-de-chinelo,,1
+normalized surface,1574,pôr-do-sol,,1
+normalized surface,1575,põe,,1
+normalized surface,1576,quadrilha,,1
+normalized surface,1577,quarta,,1
+normalized surface,1578,quebrar,,1
+normalized surface,1579,quebraram,,1
+normalized surface,1580,quebrou,,1
+normalized surface,1581,queimado,,1
+normalized surface,1582,querida,,1
+normalized surface,1583,queridos,,1
+normalized surface,1584,quietinho,,1
+normalized surface,1585,quieto,,1
+normalized surface,1586,quinta,,1
+normalized surface,1587,quisesse,,1
+normalized surface,1588,rabo,,1
+normalized surface,1589,rapa,,1
+normalized surface,1590,rasgadas,,1
+normalized surface,1591,ratos,,1
+normalized surface,1592,rebolando,,1
+normalized surface,1593,recebe,,1
+normalized surface,1594,recebem,,1
+normalized surface,1595,receber,,1
+normalized surface,1596,recebeu,,1
+normalized surface,1597,reconhecer,,1
+normalized surface,1598,refrigerante,,1
+normalized surface,1599,refúgio,,1
+normalized surface,1600,reino,,1
+normalized surface,1601,relógios,,1
+normalized surface,1602,render,,1
+normalized surface,1603,repente,,1
+normalized surface,1604,repetitivo,,1
+normalized surface,1605,resolvi,,1
+normalized surface,1606,respeitava,,1
+normalized surface,1607,revela,,1
+normalized surface,1608,revista,,1
+normalized surface,1609,revolução,,1
+normalized surface,1610,rico,,1
+normalized surface,1611,ricos,,1
+normalized surface,1612,rindo,,1
+normalized surface,1613,riu,,1
+normalized surface,1614,rodo,,1
+normalized surface,1615,rolar,,1
+normalized surface,1616,rolo,,1
+normalized surface,1617,rolé,,1
+normalized surface,1618,roubada,,1
+normalized surface,1619,roubaram,,1
+normalized surface,1620,roupas,,1
+normalized surface,1621,roupão,,1
+normalized surface,1622,ruim,,1
+normalized surface,1623,rápida,,1
+normalized surface,1624,saca,,1
+normalized surface,1625,sacanagem,,1
+normalized surface,1626,sacanagens,,1
+normalized surface,1627,saco,,1
+normalized surface,1628,sala,,1
+normalized surface,1629,salgada,,1
+normalized surface,1630,samangos,,1
+normalized surface,1631,samba,,1
+normalized surface,1632,sangrento,,1
+normalized surface,1633,sangue-bom,,1
+normalized surface,1634,santificado,,1
+normalized surface,1635,sargento,,1
+normalized surface,1636,saí,,1
+normalized surface,1637,saída,,1
+normalized surface,1638,secura,,1
+normalized surface,1639,seda,,1
+normalized surface,1640,seguir,,1
+normalized surface,1641,segunda,,1
+normalized surface,1642,segundo,,1
+normalized surface,1643,segurança,,1
+normalized surface,1644,segurar,,1
+normalized surface,1645,semana,,1
+normalized surface,1646,sente,,1
+normalized surface,1647,separando,,1
+normalized surface,1648,seria,,1
+normalized surface,1649,servi,,1
+normalized surface,1650,serviço,,1
+normalized surface,1651,será,,1
+normalized surface,1652,seta,,1
+normalized surface,1653,sete,,1
+normalized surface,1654,seus,,1
+normalized surface,1655,sexo,,1
+normalized surface,1656,sexta,,1
+normalized surface,1657,sexual,,1
+normalized surface,1658,short,,1
+normalized surface,1659,simples,,1
+normalized surface,1660,sinónimo,,1
+normalized surface,1661,sobe,,1
+normalized surface,1662,sobra,,1
+normalized surface,1663,sobrando,,1
+normalized surface,1664,sociedade,,1
+normalized surface,1665,sol,,1
+normalized surface,1666,sonho,,1
+normalized surface,1667,sozinhos,,1
+normalized surface,1668,subindo,,1
+normalized surface,1669,subir,,1
+normalized surface,1670,sujeira,,1
+normalized surface,1671,sul,,1
+normalized surface,1672,supermercado,,1
+normalized surface,1673,sócio,,1
+normalized surface,1674,tacada,,1
+normalized surface,1675,tainha,,1
+normalized surface,1676,tal,,1
+normalized surface,1677,tamanduá,,1
+normalized surface,1678,tanque,,1
+normalized surface,1679,tanta,,1
+normalized surface,1680,tar,,1
+normalized surface,1681,teimoso,,1
+normalized surface,1682,tele-135,,1
+normalized surface,1683,tempos,,1
+normalized surface,1684,tempão,,1
+normalized surface,1685,tenha,,1
+normalized surface,1686,tentação,,1
+normalized surface,1687,terceiro,,1
+normalized surface,1688,teria,,1
+normalized surface,1689,terminei,,1
+normalized surface,1690,terra,,1
+normalized surface,1691,terça,,1
+normalized surface,1692,teste,,1
+normalized surface,1693,tinham,,1
+normalized surface,1694,tio,,1
+normalized surface,1695,tipo,,1
+normalized surface,1696,tirando,,1
+normalized surface,1697,tiros,,1
+normalized surface,1698,tiroteio,,1
+normalized surface,1699,tivesse,,1
+normalized surface,1700,tocar,,1
+normalized surface,1701,tocaram,,1
+normalized surface,1702,todinha,,1
+normalized surface,1703,todinho,,1
+normalized surface,1704,todos,,1
+normalized surface,1705,tomei,,1
+normalized surface,1706,tomem,,1
+normalized surface,1707,topa,,1
+normalized surface,1708,topo,,1
+normalized surface,1709,torcendo,,1
+normalized surface,1710,trabalhou,,1
+normalized surface,1711,traficantezinho,,1
+normalized surface,1712,traidor,,1
+normalized surface,1713,tranquilidade,,1
+normalized surface,1714,tranquilão,,1
+normalized surface,1715,transava,,1
+normalized surface,1716,transformou,,1
+normalized surface,1717,traz,,1
+normalized surface,1718,trepar,,1
+normalized surface,1719,troca,,1
+normalized surface,1720,trocando,,1
+normalized surface,1721,troco,,1
+normalized surface,1722,trouxer,,1
+normalized surface,1723,trouxinhas,,1
+normalized surface,1724,ténis,,1
+normalized surface,1725,tóchico,,1
+normalized surface,1726,um-sete-um,,1
+normalized surface,1727,urgente,,1
+normalized surface,1728,usa,,1
+normalized surface,1729,usando,,1
+normalized surface,1730,usar,,1
+normalized surface,1731,usava,,1
+normalized surface,1732,vacila,,1
+normalized surface,1733,vacilacão,,1
+normalized surface,1734,vacilando,,1
+normalized surface,1735,vacilar,,1
+normalized surface,1736,vacilo,,1
+normalized surface,1737,vale,,1
+normalized surface,1738,valendo,,1
+normalized surface,1739,valor,,1
+normalized surface,1740,vazias,,1
+normalized surface,1741,veadinho,,1
+normalized surface,1742,veados,,1
+normalized surface,1743,velhos,,1
+normalized surface,1744,vendedor,,1
+normalized surface,1745,vendendo,,1
+normalized surface,1746,vi,,1
+normalized surface,1747,via,,1
+normalized surface,1748,viatura,,1
+normalized surface,1749,viciam,,1
+normalized surface,1750,vidro,,1
+normalized surface,1751,vier,,1
+normalized surface,1752,vimos,,1
+normalized surface,1753,violência,,1
+normalized surface,1754,virei,,1
+normalized surface,1755,virgem,,1
+normalized surface,1756,visitar,,1
+normalized surface,1757,vista,,1
+normalized surface,1758,viva,,1
+normalized surface,1759,viver,,1
+normalized surface,1760,vizinha,,1
+normalized surface,1761,voar,,1
+normalized surface,1762,voe,,1
+normalized surface,1763,voltava,,1
+normalized surface,1764,volto,,1
+normalized surface,1765,vosso,,1
+normalized surface,1766,vários,,1
+normalized surface,1767,vós,,1
+normalized surface,1768,xereca,,1
+normalized surface,1769,xingando,,1
+normalized surface,1770,zona,,1
+normalized surface,1771,às,,1
+normalized surface,1772,áquela,,1
+normalized surface,1773,égua,,1
+normalized surface,1774,época,,1
+normalized surface,1775,óptimo,,1
+normalized surface,1776,único,,1
+lemma,1,o,,1151
+lemma,2,de,,497
+lemma,3,ser,,497
+lemma,4,que,,387
+lemma,5,não,,288
+lemma,6,ir,,283
+lemma,7,aí,,244
+lemma,8,em,,227
+lemma,9,um,,220
+lemma,10,estar,,216
+lemma,11,para,,204
+lemma,12,eu,,192
+lemma,13,e,,166
+lemma,14,meu,,160
+lemma,15,esse,,156
+lemma,16,ter,,145
+lemma,17,tu,,134
+lemma,18,você,,129
+lemma,19,cara,,116
+lemma,20,ele,,99
+lemma,21,dar,,96
+lemma,22,querer,,83
+lemma,23,aqui,,81
+lemma,24,porra,,81
+lemma,25,ficar,,80
+lemma,26,com,,77
+lemma,27,irmão,,72
+lemma,28,lá,,72
+lemma,29,se,,70
+lemma,30,mais,,65
+lemma,31,fazer,,62
+lemma,32,me,,61
+lemma,33,isso,,60
+lemma,34,falar,,59
+lemma,35,mas,,57
+lemma,36,moleque,,57
+lemma,37,saber,,57
+lemma,38,teu,,56
+lemma,39,boca,,55
+lemma,40,matar,,52
+lemma,41,por,,50
+lemma,42,só,,50
+lemma,43,poder,,46
+lemma,44,como,,42
+lemma,45,já,,41
+lemma,46,nada,,41
+lemma,47,sair,,40
+lemma,48,pegar,,39
+lemma,49,seu,,39
+lemma,50,foto,,37
+lemma,51,rapaz,,37
+lemma,52,ver,,37
+lemma,53,achar,,33
+lemma,54,mim,,33
+lemma,55,te,,33
+lemma,56,a,,32
+lemma,57,aquele,,32
+lemma,58,chegar,,32
+lemma,59,olhar,,32
+lemma,60,tomar,,32
+lemma,61,dinheiro,,31
+lemma,62,mesmo,,31
+lemma,63,agora,,30
+lemma,64,bom,,30
+lemma,65,polícia,,30
+lemma,66,quem,,30
+lemma,67,passar,,29
+lemma,68,muito,,28
+lemma,69,valer,,28
+lemma,70,vir,,28
+lemma,71,eles,,27
+lemma,72,favela,,27
+lemma,73,bandido,,26
+lemma,74,caralho,,26
+lemma,75,mané,,26
+lemma,76,todo,,26
+lemma,77,morrer,,25
+lemma,78,tudo,,25
+lemma,79,entrar,,24
+lemma,80,mão,,24
+lemma,81,ninguém,,23
+lemma,82,tirar,,23
+lemma,83,assim,,22
+lemma,84,calma,,22
+lemma,85,deixar,,22
+lemma,86,amigo,,21
+lemma,87,maluco,,21
+lemma,88,ou,,21
+lemma,89,vida,,21
+lemma,90,dia,,20
+lemma,91,dizer,,20
+lemma,92,ela,,20
+lemma,93,trabalhar,,20
+lemma,94,vocês,,20
+lemma,95,botar,,19
+lemma,96,chamar,,19
+lemma,97,esperar,,19
+lemma,98,mano,,19
+lemma,99,outro,,19
+lemma,100,compadre,,18
+lemma,101,foder,,18
+lemma,102,meter,,18
+lemma,103,pai,,18
+lemma,104,sem,,18
+lemma,105,também,,18
+lemma,106,fora,,17
+lemma,107,logo,,17
+lemma,108,máquina,,17
+lemma,109,virar,,17
+lemma,110,começar,,16
+lemma,111,comigo,,16
+lemma,112,merda,,16
+lemma,113,nem,,16
+lemma,114,nome,,16
+lemma,115,né,,16
+lemma,116,ali,,15
+lemma,117,até,,15
+lemma,118,coisa,,15
+lemma,119,depois,,15
+lemma,120,então,,15
+lemma,121,grande,,15
+lemma,122,porque,,15
+lemma,123,quando,,15
+lemma,124,roubar,,15
+lemma,125,tiro,,15
+lemma,126,vez,,15
+lemma,127,causa,,14
+lemma,128,galinha,,14
+lemma,129,gente,,14
+lemma,130,malandro,,14
+lemma,131,morar,,14
+lemma,132,negócio,,14
+lemma,133,parar,,14
+lemma,134,pensar,,14
+lemma,135,conseguir,,13
+lemma,136,embora,,13
+lemma,137,gostar,,13
+lemma,138,hoje,,13
+lemma,139,nosso,,13
+lemma,140,nunca,,13
+lemma,141,onde,,13
+lemma,142,primeiro,,13
+lemma,143,problema,,13
+lemma,144,segurar,,13
+lemma,145,sempre,,13
+lemma,146,tranquilo,,13
+lemma,147,ainda,,12
+lemma,148,assalto,,12
+lemma,149,fumar,,12
+lemma,150,mandar,,12
+lemma,151,mulher,,12
+lemma,152,mundo,,12
+lemma,153,otário,,12
+lemma,154,precisar,,12
+lemma,155,arma,,11
+lemma,156,atrás,,11
+lemma,157,bicho,,11
+lemma,158,comprar,,11
+lemma,159,cá,,11
+lemma,160,escolher,,11
+lemma,161,legal,,11
+lemma,162,levar,,11
+lemma,163,nenhum,,11
+lemma,164,nós,,11
+lemma,165,amor,,10
+lemma,166,entender,,10
+lemma,167,homem,,10
+lemma,168,parceiro,,10
+lemma,169,qual,,10
+lemma,170,roupa,,10
+lemma,171,tempo,,10
+lemma,172,voltar,,10
+lemma,173,bem,,9
+lemma,174,comer,,9
+lemma,175,continuar,,9
+lemma,176,cu,,9
+lemma,177,dois,,9
+lemma,178,fodido,,9
+lemma,179,fotógrafo,,9
+lemma,180,história,,9
+lemma,181,hora,,9
+lemma,182,jeito,,9
+lemma,183,jornal,,9
+lemma,184,por que,,9
+lemma,185,soltar,,9
+lemma,186,acabar,,8
+lemma,187,arrumar,,8
+lemma,188,baixo,,8
+lemma,189,bora,,8
+lemma,190,cair,,8
+lemma,191,calar,,8
+lemma,192,carro,,8
+lemma,193,casa,,8
+lemma,194,criança,,8
+lemma,195,dançar,,8
+lemma,196,desculpa,,8
+lemma,197,filho,,8
+lemma,198,menos,,8
+lemma,199,mole,,8
+lemma,200,parada,,8
+lemma,201,pedir,,8
+lemma,202,pé,,8
+lemma,203,quanto,,8
+lemma,204,quase,,8
+lemma,205,trazer,,8
+lemma,206,ah,,7
+lemma,207,algum,,7
+lemma,208,baseado,,7
+lemma,209,cheio,,7
+lemma,210,dever,,7
+lemma,211,estudar,,7
+lemma,212,grana,,7
+lemma,213,guerra,,7
+lemma,214,maconha,,7
+lemma,215,menino,,7
+lemma,216,pagar,,7
+lemma,217,peixeiro,,7
+lemma,218,pior,,7
+lemma,219,pó,,7
+lemma,220,qualquer,,7
+lemma,221,seguinte,,7
+lemma,222,tarde,,7
+lemma,223,três,,7
+lemma,224,andar,,6
+lemma,225,ano,,6
+lemma,226,antes,,6
+lemma,227,assaltar,,6
+lemma,228,bagulho,,6
+lemma,229,cadê,,6
+lemma,230,certo,,6
+lemma,231,cocota,,6
+lemma,232,conhecer,,6
+lemma,233,conta,,6
+lemma,234,contar,,6
+lemma,235,contigo,,6
+lemma,236,correr,,6
+lemma,237,crescer,,6
+lemma,238,dentro,,6
+lemma,239,dono,,6
+lemma,240,droga,,6
+lemma,241,entregar,,6
+lemma,242,escutar,,6
+lemma,243,ganhar,,6
+lemma,244,inocente,,6
+lemma,245,inteiro,,6
+lemma,246,lugar,,6
+lemma,247,mexer,,6
+lemma,248,morte,,6
+lemma,249,negão,,6
+lemma,250,parecer,,6
+lemma,251,patrão,,6
+lemma,252,perder,,6
+lemma,253,piranha,,6
+lemma,254,praia,,6
+lemma,255,resolver,,6
+lemma,256,samango,,6
+lemma,257,vender,,6
+lemma,258,área,,6
+lemma,259,bermuda,,5
+lemma,260,bola,,5
+lemma,261,branquelo,,5
+lemma,262,buscar,,5
+lemma,263,cabeça,,5
+lemma,264,cada,,5
+lemma,265,camisa,,5
+lemma,266,conceito,,5
+lemma,267,corno,,5
+lemma,268,desde,,5
+lemma,269,dez,,5
+lemma,270,doer,,5
+lemma,271,emprego,,5
+lemma,272,esquecer,,5
+lemma,273,formar,,5
+lemma,274,fundo,,5
+lemma,275,geral,,5
+lemma,276,gostoso,,5
+lemma,277,gás,,5
+lemma,278,ideia,,5
+lemma,279,imprensa,,5
+lemma,280,largar,,5
+lemma,281,mal,,5
+lemma,282,mina,,5
+lemma,283,molecada,,5
+lemma,284,motel,,5
+lemma,285,noite,,5
+lemma,286,ouvir,,5
+lemma,287,peixe,,5
+lemma,288,pessoal,,5
+lemma,289,pouquinho,,5
+lemma,290,regra,,5
+lemma,291,responsa,,5
+lemma,292,revelar,,5
+lemma,293,senhora,,5
+lemma,294,tocar,,5
+lemma,295,tráfico,,5
+lemma,296,tóxico,,5
+lemma,297,vagabundo,,5
+lemma,298,vapor,,5
+lemma,299,veado,,5
+lemma,300,acontecer,,4
+lemma,301,alguém,,4
+lemma,302,atirar,,4
+lemma,303,aviãozinho,,4
+lemma,304,bundinha,,4
+lemma,305,capa,,4
+lemma,306,chato,,4
+lemma,307,cheirar,,4
+lemma,308,cima,,4
+lemma,309,coração,,4
+lemma,310,culpa,,4
+lemma,311,dedo,,4
+lemma,312,demorar,,4
+lemma,313,descer,,4
+lemma,314,destino,,4
+lemma,315,dormir,,4
+lemma,316,embaixo,,4
+lemma,317,encher,,4
+lemma,318,família,,4
+lemma,319,frente,,4
+lemma,320,fugir,,4
+lemma,321,garantia,,4
+lemma,322,gerente,,4
+lemma,323,igreja,,4
+lemma,324,jogar,,4
+lemma,325,junto,,4
+lemma,326,lado,,4
+lemma,327,lembrar,,4
+lemma,328,ler,,4
+lemma,329,levantar,,4
+lemma,330,lindo,,4
+lemma,331,longe,,4
+lemma,332,maneiro,,4
+lemma,333,marido,,4
+lemma,334,medo,,4
+lemma,335,menor,,4
+lemma,336,morador,,4
+lemma,337,mãe,,4
+lemma,338,padaria,,4
+lemma,339,papo,,4
+lemma,340,paz,,4
+lemma,341,prender,,4
+lemma,342,quadrilha,,4
+lemma,343,receber,,4
+lemma,344,rolar,,4
+lemma,345,salva-vidas,,4
+lemma,346,salvar,,4
+lemma,347,sentar,,4
+lemma,348,senão,,4
+lemma,349,sobrar,,4
+lemma,350,sozinho,,4
+lemma,351,sítio,,4
+lemma,352,trabalho,,4
+lemma,353,trocar,,4
+lemma,354,turma,,4
+lemma,355,tão,,4
+lemma,356,usar,,4
+lemma,357,velho,,4
+lemma,358,abandonar,,3
+lemma,359,abrir,,3
+lemma,360,acertar,,3
+lemma,361,ai,,3
+lemma,362,amanhecer,,3
+lemma,363,amiga,,3
+lemma,364,aonde,,3
+lemma,365,apanhar,,3
+lemma,366,apostar,,3
+lemma,367,assassino,,3
+lemma,368,avô,,3
+lemma,369,banana,,3
+lemma,370,bando,,3
+lemma,371,bazar,,3
+lemma,372,black,,3
+lemma,373,boa,,3
+lemma,374,braço,,3
+lemma,375,briga,,3
+lemma,376,caguetar,,3
+lemma,377,caixa,,3
+lemma,378,caminhão,,3
+lemma,379,cerveja,,3
+lemma,380,chance,,3
+lemma,381,chão,,3
+lemma,382,cocaína,,3
+lemma,383,conhecido,,3
+lemma,384,conquistar,,3
+lemma,385,contexto,,3
+lemma,386,coragem,,3
+lemma,387,criar,,3
+lemma,388,crime,,3
+lemma,389,cuidado,,3
+lemma,390,cuidar,,3
+lemma,391,céu,,3
+lemma,392,daí,,3
+lemma,393,direito,,3
+lemma,394,empurrar,,3
+lemma,395,encontrar,,3
+lemma,396,enquanto,,3
+lemma,397,entocado,,3
+lemma,398,enxergar,,3
+lemma,399,estuprar,,3
+lemma,400,exceção,,3
+lemma,401,famoso,,3
+lemma,402,ferro,,3
+lemma,403,festa,,3
+lemma,404,filha,,3
+lemma,405,filme,,3
+lemma,406,fim,,3
+lemma,407,foda,,3
+lemma,408,força,,3
+lemma,409,fotográfico,,3
+lemma,410,fumo,,3
+lemma,411,funcionar,,3
+lemma,412,galera,,3
+lemma,413,garoto,,3
+lemma,414,hospital,,3
+lemma,415,hotel,,3
+lemma,416,inimigo,,3
+lemma,417,jornalista,,3
+lemma,418,laboratório,,3
+lemma,419,luz,,3
+lemma,420,língua,,3
+lemma,421,mato,,3
+lemma,422,medir,,3
+lemma,423,meio,,3
+lemma,424,milímetro,,3
+lemma,425,molequinho,,3
+lemma,426,morto,,3
+lemma,427,mostrar,,3
+lemma,428,movimento,,3
+lemma,429,negar,,3
+lemma,430,neguinho,,3
+lemma,431,nos,,3
+lemma,432,nove,,3
+lemma,433,obrigado,,3
+lemma,434,ouro,,3
+lemma,435,parado,,3
+lemma,436,paulista,,3
+lemma,437,pena,,3
+lemma,438,perdoar,,3
+lemma,439,perto,,3
+lemma,440,pistola,,3
+lemma,441,plano,,3
+lemma,442,pois,,3
+lemma,443,presente,,3
+lemma,444,prometer,,3
+lemma,445,quadra,,3
+lemma,446,quebrar,,3
+lemma,447,quente,,3
+lemma,448,rapaziada,,3
+lemma,449,rapidinho,,3
+lemma,450,relógio,,3
+lemma,451,respeito,,3
+lemma,452,sentir,,3
+lemma,453,sexta-feira,,3
+lemma,454,solto,,3
+lemma,455,subir,,3
+lemma,456,sério,,3
+lemma,457,toa,,3
+lemma,458,trabalhador,,3
+lemma,459,traficante,,3
+lemma,460,vacilar,,3
+lemma,461,vingar,,3
+lemma,462,vinte,,3
+lemma,463,vivo,,3
+lemma,464,vontade,,3
+lemma,465,zé-ruela,,3
+lemma,466,água,,3
+lemma,467,ônibus,,3
+lemma,468,único,,3
+lemma,469,acreditar,,2
+lemma,470,alto,,2
+lemma,471,além,,2
+lemma,472,amanhã,,2
+lemma,473,amar,,2
+lemma,474,ampliação,,2
+lemma,475,aparecer,,2
+lemma,476,apertar,,2
+lemma,477,aproveitar,,2
+lemma,478,arrengação,,2
+lemma,479,arriscar,,2
+lemma,480,atacar,,2
+lemma,481,atirador,,2
+lemma,482,avisar,,2
+lemma,483,avião,,2
+lemma,484,baile,,2
+lemma,485,balear,,2
+lemma,486,bandidagem,,2
+lemma,487,beijinho,,2
+lemma,488,beleza,,2
+lemma,489,benzinho,,2
+lemma,490,bobo,,2
+lemma,491,bobó,,2
+lemma,492,bolar,,2
+lemma,493,bonitão,,2
+lemma,494,brigar,,2
+lemma,495,brincar,,2
+lemma,496,cafofo,,2
+lemma,497,cama,,2
+lemma,498,camarada,,2
+lemma,499,cano,,2
+lemma,500,capaz,,2
+lemma,501,carreira,,2
+lemma,502,caso,,2
+lemma,503,caxanga,,2
+lemma,504,comunidade,,2
+lemma,505,condenar,,2
+lemma,506,confiar,,2
+lemma,507,consideração,,2
+lemma,508,conversa,,2
+lemma,509,corredor,,2
+lemma,510,delegado,,2
+lemma,511,demais,,2
+lemma,512,derrubar,,2
+lemma,513,descansar,,2
+lemma,514,descolar,,2
+lemma,515,dezoito,,2
+lemma,516,dinheirinho,,2
+lemma,517,direto,,2
+lemma,518,doidão,,2
+lemma,519,dondoca,,2
+lemma,520,doze,,2
+lemma,521,duro,,2
+lemma,522,dólar,,2
+lemma,523,embalar,,2
+lemma,524,emprestar,,2
+lemma,525,endolação,,2
+lemma,526,enfiar,,2
+lemma,527,engraçado,,2
+lemma,528,entre,,2
+lemma,529,escolha,,2
+lemma,530,esconderijo,,2
+lemma,531,especial,,2
+lemma,532,esquema,,2
+lemma,533,esquentar,,2
+lemma,534,existir,,2
+lemma,535,faltar,,2
+lemma,536,favor,,2
+lemma,537,fechar,,2
+lemma,538,feio,,2
+lemma,539,feioso,,2
+lemma,540,feliz,,2
+lemma,541,fino,,2
+lemma,542,fogo,,2
+lemma,543,fome,,2
+lemma,544,fornecedor,,2
+lemma,545,frio,,2
+lemma,546,fácil,,2
+lemma,547,fã,,2
+lemma,548,gato,,2
+lemma,549,gosto,,2
+lemma,550,governo,,2
+lemma,551,guiar,,2
+lemma,552,habitar,,2
+lemma,553,igual,,2
+lemma,554,interessar,,2
+lemma,555,invadir,,2
+lemma,556,investir,,2
+lemma,557,irmã,,2
+lemma,558,italiano,,2
+lemma,559,juntar,,2
+lemma,560,justo,,2
+lemma,561,lei,,2
+lemma,562,leve,,2
+lemma,563,liberar,,2
+lemma,564,ligar,,2
+lemma,565,linha,,2
+lemma,566,loja,,2
+lemma,567,louco,,2
+lemma,568,macho,,2
+lemma,569,machucar,,2
+lemma,570,mancar,,2
+lemma,571,melhor,,2
+lemma,572,merreca,,2
+lemma,573,milagre,,2
+lemma,574,minuto,,2
+lemma,575,mixaria,,2
+lemma,576,montão,,2
+lemma,577,mudar,,2
+lemma,578,namorada,,2
+lemma,579,namorado,,2
+lemma,580,nervoso,,2
+lemma,581,noturno,,2
+lemma,582,oi,,2
+lemma,583,ok,,2
+lemma,584,olhada,,2
+lemma,585,olheiro,,2
+lemma,586,onda,,2
+lemma,587,onipresente,,2
+lemma,588,oportunidade,,2
+lemma,589,pacotinho,,2
+lemma,590,papelote,,2
+lemma,591,partir,,2
+lemma,592,peito,,2
+lemma,593,peteca,,2
+lemma,594,pisar,,2
+lemma,595,pobre,,2
+lemma,596,policial,,2
+lemma,597,pouco,,2
+lemma,598,preso,,2
+lemma,599,prestar,,2
+lemma,600,preto,,2
+lemma,601,pronto,,2
+lemma,602,publicar,,2
+lemma,603,quartel,,2
+lemma,604,quarto,,2
+lemma,605,quatro,,2
+lemma,606,querido,,2
+lemma,607,ralar,,2
+lemma,608,recado,,2
+lemma,609,relativo,,2
+lemma,610,relaxar,,2
+lemma,611,repórter,,2
+lemma,612,respeitado,,2
+lemma,613,resto,,2
+lemma,614,reunir,,2
+lemma,615,rico,,2
+lemma,616,rir,,2
+lemma,617,roubada,,2
+lemma,618,rua,,2
+lemma,619,sacanagem,,2
+lemma,620,seguro,,2
+lemma,621,sim,,2
+lemma,622,soldado,,2
+lemma,623,sombra,,2
+lemma,624,sorte,,2
+lemma,625,sujeito,,2
+lemma,626,sumir,,2
+lemma,627,tamanho,,2
+lemma,628,tapa,,2
+lemma,629,telefone,,2
+lemma,630,teleguiado,,2
+lemma,631,temer,,2
+lemma,632,todinho,,2
+lemma,633,topar,,2
+lemma,634,trás,,2
+lemma,635,ué,,2
+lemma,636,vacilão,,2
+lemma,637,viciado,,2
+lemma,638,vingança,,2
+lemma,639,virgindade,,2
+lemma,640,visão,,2
+lemma,641,voar,,2
+lemma,642,ô,,2
+lemma,643,Senhor,,1
+lemma,644,abençoar,,1
+lemma,645,abraço,,1
+lemma,646,academia,,1
+lemma,647,acompanhado,,1
+lemma,648,acordar,,1
+lemma,649,acostumar,,1
+lemma,650,adiantar,,1
+lemma,651,adoidado,,1
+lemma,652,adorar,,1
+lemma,653,adrenalina,,1
+lemma,654,afoito,,1
+lemma,655,agradar,,1
+lemma,656,aguardar,,1
+lemma,657,aguentar,,1
+lemma,658,ajuda,,1
+lemma,659,aleluia,,1
+lemma,660,aliviar,,1
+lemma,661,almoçar,,1
+lemma,662,almoço,,1
+lemma,663,alta,,1
+lemma,664,amador,,1
+lemma,665,amarrar,,1
+lemma,666,ambulância,,1
+lemma,667,ampliar,,1
+lemma,668,amém,,1
+lemma,669,andamento,,1
+lemma,670,anel,,1
+lemma,671,animal,,1
+lemma,672,aniversário,,1
+lemma,673,apaixonado,,1
+lemma,674,apartamento,,1
+lemma,675,apertado,,1
+lemma,676,apontar,,1
+lemma,677,apresentar,,1
+lemma,678,após,,1
+lemma,679,areia,,1
+lemma,680,armado,,1
+lemma,681,arrancar,,1
+lemma,682,arrebentar,,1
+lemma,683,arriscado,,1
+lemma,684,arrombado,,1
+lemma,685,arsenal,,1
+lemma,686,arte,,1
+lemma,687,asfalto,,1
+lemma,688,assaltante,,1
+lemma,689,assinar,,1
+lemma,690,assolar,,1
+lemma,691,assumir,,1
+lemma,692,atenção,,1
+lemma,693,atitude,,1
+lemma,694,atrapalhar,,1
+lemma,695,atravessar,,1
+lemma,696,auxiliar,,1
+lemma,697,ave,,1
+lemma,698,bacana,,1
+lemma,699,bala,,1
+lemma,700,balançar,,1
+lemma,701,banco,,1
+lemma,702,banda,,1
+lemma,703,banho,,1
+lemma,704,barato,,1
+lemma,705,barrigudo,,1
+lemma,706,bastar,,1
+lemma,707,batalhão,,1
+lemma,708,batizar,,1
+lemma,709,beber,,1
+lemma,710,beijo,,1
+lemma,711,belo,,1
+lemma,712,berro,,1
+lemma,713,bicha,,1
+lemma,714,biquíni,,1
+lemma,715,birosca,,1
+lemma,716,bobagem,,1
+lemma,717,bobeira,,1
+lemma,718,bocetão,,1
+lemma,719,bolso,,1
+lemma,720,bondade,,1
+lemma,721,bonzinho,,1
+lemma,722,brincadeira,,1
+lemma,723,bronca,,1
+lemma,724,bucha,,1
+lemma,725,burro,,1
+lemma,726,cabaço,,1
+lemma,727,cachorro,,1
+lemma,728,caladinho,,1
+lemma,729,calibre,,1
+lemma,730,calça,,1
+lemma,731,calçar,,1
+lemma,732,caminho,,1
+lemma,733,cana,,1
+lemma,734,capar,,1
+lemma,735,caratê,,1
+lemma,736,carga,,1
+lemma,737,cargo,,1
+lemma,738,carioca,,1
+lemma,739,carteira,,1
+lemma,740,cartão-postal,,1
+lemma,741,castigar,,1
+lemma,742,castigo,,1
+lemma,743,cedo,,1
+lemma,744,cela,,1
+lemma,745,cem,,1
+lemma,746,cena,,1
+lemma,747,certinho,,1
+lemma,748,cervejinha,,1
+lemma,749,chaleira,,1
+lemma,750,chapado,,1
+lemma,751,charuto,,1
+lemma,752,chefe,,1
+lemma,753,chefia,,1
+lemma,754,cheirada,,1
+lemma,755,chinfrudo,,1
+lemma,756,chover,,1
+lemma,757,chuchuzinho,,1
+lemma,758,chupar,,1
+lemma,759,chute,,1
+lemma,760,chuveiro,,1
+lemma,761,cidade,,1
+lemma,762,cinco,,1
+lemma,763,ciumento,,1
+lemma,764,claro,,1
+lemma,765,classificado,,1
+lemma,766,clique,,1
+lemma,767,cobra,,1
+lemma,768,cobrar,,1
+lemma,769,colegial,,1
+lemma,770,coleguinha,,1
+lemma,771,combinar,,1
+lemma,772,comida,,1
+lemma,773,compensar,,1
+lemma,774,competência,,1
+lemma,775,complicado,,1
+lemma,776,comédia,,1
+lemma,777,concordar,,1
+lemma,778,condenado,,1
+lemma,779,confusão,,1
+lemma,780,conselho,,1
+lemma,781,contenção,,1
+lemma,782,contra-ataque,,1
+lemma,783,contradição,,1
+lemma,784,contrário,,1
+lemma,785,convencer,,1
+lemma,786,conversar,,1
+lemma,787,cordãozão,,1
+lemma,788,coroa,,1
+lemma,789,corpo,,1
+lemma,790,corrida,,1
+lemma,791,cortesia,,1
+lemma,792,corvina,,1
+lemma,793,coça,,1
+lemma,794,crente,,1
+lemma,795,criminoso,,1
+lemma,796,cruzeiro,,1
+lemma,797,cuzão,,1
+lemma,798,cão,,1
+lemma,799,cópia,,1
+lemma,800,daqui,,1
+lemma,801,debaixo,,1
+lemma,802,deitar,,1
+lemma,803,depender,,1
+lemma,804,desalinhado,,1
+lemma,805,desaparecer,,1
+lemma,806,descobrir,,1
+lemma,807,descontinho,,1
+lemma,808,desejo,,1
+lemma,809,desempregado,,1
+lemma,810,desenrolar,,1
+lemma,811,deserto,,1
+lemma,812,desgraçado,,1
+lemma,813,deslocar,,1
+lemma,814,despedida,,1
+lemma,815,despistar,,1
+lemma,816,detalhe,,1
+lemma,817,devagar,,1
+lemma,818,dezesseis,,1
+lemma,819,diferente,,1
+lemma,820,disparo,,1
+lemma,821,dispensar,,1
+lemma,822,disposição,,1
+lemma,823,distribuir,,1
+lemma,824,divertir,,1
+lemma,825,dividido,,1
+lemma,826,dona,,1
+lemma,827,donde,,1
+lemma,828,doutor,,1
+lemma,829,duplo,,1
+lemma,830,durar,,1
+lemma,831,dívida,,1
+lemma,832,empresa,,1
+lemma,833,enchente,,1
+lemma,834,encostar,,1
+lemma,835,encruzilhada,,1
+lemma,836,enfermeira,,1
+lemma,837,enfim,,1
+lemma,838,enfrentar,,1
+lemma,839,enterrar,,1
+lemma,840,entocar,,1
+lemma,841,equipamento,,1
+lemma,842,escapar,,1
+lemma,843,escola,,1
+lemma,844,escolhedor,,1
+lemma,845,escolta,,1
+lemma,846,esconder,,1
+lemma,847,escrever,,1
+lemma,848,escroto,,1
+lemma,849,escurecer,,1
+lemma,850,escuridão,,1
+lemma,851,espanto,,1
+lemma,852,esperança,,1
+lemma,853,esperto,,1
+lemma,854,espécie,,1
+lemma,855,esquerda,,1
+lemma,856,este,,1
+lemma,857,estrada,,1
+lemma,858,estreia,,1
+lemma,859,estágio,,1
+lemma,860,esvaziar,,1
+lemma,861,evaporar,,1
+lemma,862,ex-colega,,1
+lemma,863,exemplo,,1
+lemma,864,experimentar,,1
+lemma,865,experiência,,1
+lemma,866,explodir,,1
+lemma,867,expulsar,,1
+lemma,868,fabricação,,1
+lemma,869,facada,,1
+lemma,870,falecido,,1
+lemma,871,falta,,1
+lemma,872,favorito,,1
+lemma,873,favorzinho,,1
+lemma,874,fechado,,1
+lemma,875,feder,,1
+lemma,876,ferrar,,1
+lemma,877,figura,,1
+lemma,878,filé,,1
+lemma,879,finalmente,,1
+lemma,880,firma,,1
+lemma,881,fiscal,,1
+lemma,882,foco,,1
+lemma,883,foice,,1
+lemma,884,folgado,,1
+lemma,885,formiga,,1
+lemma,886,fortaleza,,1
+lemma,887,fotografia,,1
+lemma,888,fotometrar,,1
+lemma,889,fralda,,1
+lemma,890,frango,,1
+lemma,891,frangueiro,,1
+lemma,892,freguês,,1
+lemma,893,fria,,1
+lemma,894,frita,,1
+lemma,895,fuga,,1
+lemma,896,função,,1
+lemma,897,furunfar,,1
+lemma,898,fé,,1
+lemma,899,galhão,,1
+lemma,900,garota,,1
+lemma,901,gastar,,1
+lemma,902,golinho,,1
+lemma,903,gordo,,1
+lemma,904,gorducho,,1
+lemma,905,grandão,,1
+lemma,906,guia,,1
+lemma,907,habilidade,,1
+lemma,908,haver,,1
+lemma,909,herói,,1
+lemma,910,hippie,,1
+lemma,911,honestamente,,1
+lemma,912,honestidade,,1
+lemma,913,honesto,,1
+lemma,914,honra,,1
+lemma,915,importante,,1
+lemma,916,importar,,1
+lemma,917,impressão,,1
+lemma,918,imprestável,,1
+lemma,919,incerta,,1
+lemma,920,inclusive,,1
+lemma,921,incompetente,,1
+lemma,922,incêndio,,1
+lemma,923,indenização,,1
+lemma,924,indigesto,,1
+lemma,925,infeliz,,1
+lemma,926,infelizmente,,1
+lemma,927,inferno,,1
+lemma,928,inteligente,,1
+lemma,929,investigar,,1
+lemma,930,invocado,,1
+lemma,931,irmandade,,1
+lemma,932,israelita,,1
+lemma,933,iô,,1
+lemma,934,jantar,,1
+lemma,935,judeu,,1
+lemma,936,jurar,,1
+lemma,937,justamente,,1
+lemma,938,ladrão,,1
+lemma,939,lance,,1
+lemma,940,laroiê exu,,1
+lemma,941,lavado,,1
+lemma,942,lavação,,1
+lemma,943,leitinho,,1
+lemma,944,lente,,1
+lemma,945,letra,,1
+lemma,946,lista,,1
+lemma,947,livrar,,1
+lemma,948,localizado,,1
+lemma,949,lograr,,1
+lemma,950,lutar,,1
+lemma,951,macumba,,1
+lemma,952,magrela,,1
+lemma,953,maldade,,1
+lemma,954,maldito,,1
+lemma,955,manchete,,1
+lemma,956,maníaco,,1
+lemma,957,marca,,1
+lemma,958,marrom,,1
+lemma,959,matagal,,1
+lemma,960,matuto,,1
+lemma,961,meio-dia,,1
+lemma,962,mensagem,,1
+lemma,963,merecer,,1
+lemma,964,meretriz,,1
+lemma,965,mestre,,1
+lemma,966,metralhar,,1
+lemma,967,mil,,1
+lemma,968,miolo,,1
+lemma,969,mira,,1
+lemma,970,moca,,1
+lemma,971,moleza,,1
+lemma,972,molinho,,1
+lemma,973,momento,,1
+lemma,974,montagem,,1
+lemma,975,monte,,1
+lemma,976,morena,,1
+lemma,977,mortandade,,1
+lemma,978,mpb,,1
+lemma,979,mágico,,1
+lemma,980,mãozinha,,1
+lemma,981,namoro,,1
+lemma,982,necessitado,,1
+lemma,983,nega,,1
+lemma,984,negativo,,1
+lemma,985,negociação,,1
+lemma,986,negro,,1
+lemma,987,ninho,,1
+lemma,988,notícia,,1
+lemma,989,objetivo,,1
+lemma,990,obrigadão,,1
+lemma,991,ocupado,,1
+lemma,992,ofender,,1
+lemma,993,ofensa,,1
+lemma,994,oficial,,1
+lemma,995,oito,,1
+lemma,996,onze,,1
+lemma,997,oração,,1
+lemma,998,ovo,,1
+lemma,999,pai-nosso,,1
+lemma,1000,palmo,,1
+lemma,1001,pamparra,,1
+lemma,1002,parabéns,,1
+lemma,1003,parafuso,,1
+lemma,1004,paraíso,,1
+lemma,1005,parente,,1
+lemma,1006,parte,,1
+lemma,1007,paulada,,1
+lemma,1008,pedrada,,1
+lemma,1009,pelado,,1
+lemma,1010,pelancudo,,1
+lemma,1011,perdidão,,1
+lemma,1012,perfeito,,1
+lemma,1013,perigoso,,1
+lemma,1014,perna-de-pau,,1
+lemma,1015,pertencer,,1
+lemma,1016,perturbar,,1
+lemma,1017,perícia,,1
+lemma,1018,pesado,,1
+lemma,1019,peso,,1
+lemma,1020,pessoa,,1
+lemma,1021,peste,,1
+lemma,1022,peça,,1
+lemma,1023,picar,,1
+lemma,1024,pilha,,1
+lemma,1025,pingar,,1
+lemma,1026,pinguim,,1
+lemma,1027,pinguinho,,1
+lemma,1028,pintar,,1
+lemma,1029,pintoso,,1
+lemma,1030,pipa,,1
+lemma,1031,plantar,,1
+lemma,1032,plantão,,1
+lemma,1033,playboy,,1
+lemma,1034,playboyzada,,1
+lemma,1035,porta,,1
+lemma,1036,português,,1
+lemma,1037,portátil,,1
+lemma,1038,possível,,1
+lemma,1039,poste,,1
+lemma,1040,posto,,1
+lemma,1041,pozinho,,1
+lemma,1042,prazer,,1
+lemma,1043,preparar,,1
+lemma,1044,presentinho,,1
+lemma,1045,presunto,,1
+lemma,1046,preço,,1
+lemma,1047,principalmente,,1
+lemma,1048,procurado,,1
+lemma,1049,procurar,,1
+lemma,1050,profissional,,1
+lemma,1051,promessa,,1
+lemma,1052,propor,,1
+lemma,1053,proteger,,1
+lemma,1054,protetor,,1
+lemma,1055,próximo,,1
+lemma,1056,pulinho,,1
+lemma,1057,punheteira,,1
+lemma,1058,purgatório,,1
+lemma,1059,puta,,1
+lemma,1060,putaria,,1
+lemma,1061,página,,1
+lemma,1062,pão-nosso,,1
+lemma,1063,pé-de-chinelo,,1
+lemma,1064,pôr-do-sol,,1
+lemma,1065,quarenta,,1
+lemma,1066,quarta-feira,,1
+lemma,1067,quatrocentos,,1
+lemma,1068,queimar,,1
+lemma,1069,quietinho,,1
+lemma,1070,quieto,,1
+lemma,1071,quinta-feira,,1
+lemma,1072,rabo,,1
+lemma,1073,rapar,,1
+lemma,1074,rasgada,,1
+lemma,1075,rato,,1
+lemma,1076,rebolar,,1
+lemma,1077,reconhecer,,1
+lemma,1078,refrigerante,,1
+lemma,1079,refúgio,,1
+lemma,1080,reino,,1
+lemma,1081,render,,1
+lemma,1082,repetitivo,,1
+lemma,1083,respeitar,,1
+lemma,1084,revista,,1
+lemma,1085,revolução,,1
+lemma,1086,rodo,,1
+lemma,1087,rolo,,1
+lemma,1088,rolé,,1
+lemma,1089,roupão,,1
+lemma,1090,ruim,,1
+lemma,1091,rápido,,1
+lemma,1092,sacar,,1
+lemma,1093,saco,,1
+lemma,1094,sala,,1
+lemma,1095,salgado,,1
+lemma,1096,samba,,1
+lemma,1097,sangrento,,1
+lemma,1098,sangue-bom,,1
+lemma,1099,santificar,,1
+lemma,1100,sargento,,1
+lemma,1101,saída,,1
+lemma,1102,secura,,1
+lemma,1103,seda,,1
+lemma,1104,seguir,,1
+lemma,1105,segunda-feira,,1
+lemma,1106,segundo,,1
+lemma,1107,segurança,,1
+lemma,1108,semana,,1
+lemma,1109,senhor,,1
+lemma,1110,separar,,1
+lemma,1111,servir,,1
+lemma,1112,serviço,,1
+lemma,1113,seta,,1
+lemma,1114,sete,,1
+lemma,1115,sexo,,1
+lemma,1116,sexual,,1
+lemma,1117,short,,1
+lemma,1118,simples,,1
+lemma,1119,sinônimo,,1
+lemma,1120,sociedade,,1
+lemma,1121,sol,,1
+lemma,1122,sonho,,1
+lemma,1123,sozinhos,,1
+lemma,1124,sujeira,,1
+lemma,1125,sul,,1
+lemma,1126,supermercado,,1
+lemma,1127,sócio,,1
+lemma,1128,tacada,,1
+lemma,1129,tainha,,1
+lemma,1130,tal,,1
+lemma,1131,tamanduá,,1
+lemma,1132,tanque,,1
+lemma,1133,tanto,,1
+lemma,1134,teimoso,,1
+lemma,1135,teleobjetiva,,1
+lemma,1136,tempão,,1
+lemma,1137,tentação,,1
+lemma,1138,terceiro,,1
+lemma,1139,terminar,,1
+lemma,1140,terra,,1
+lemma,1141,terça-feira,,1
+lemma,1142,teste,,1
+lemma,1143,tio,,1
+lemma,1144,tipo,,1
+lemma,1145,tiroteio,,1
+lemma,1146,torcer,,1
+lemma,1147,traidor,,1
+lemma,1148,tranquilidade,,1
+lemma,1149,tranquilão,,1
+lemma,1150,transar,,1
+lemma,1151,transformar,,1
+lemma,1152,trepar,,1
+lemma,1153,trinta,,1
+lemma,1154,trinta e nove,,1
+lemma,1155,trinta-zero-seis,,1
+lemma,1156,troca,,1
+lemma,1157,trouxinha,,1
+lemma,1158,tênis,,1
+lemma,1159,um-sete-um,,1
+lemma,1160,urgente,,1
+lemma,1161,vacilação,,1
+lemma,1162,vacilo,,1
+lemma,1163,valor,,1
+lemma,1164,vazio,,1
+lemma,1165,veadinho,,1
+lemma,1166,vendedor,,1
+lemma,1167,viatura,,1
+lemma,1168,viciar,,1
+lemma,1169,vidro,,1
+lemma,1170,vinte-e-dois,,1
+lemma,1171,violência,,1
+lemma,1172,virgem,,1
+lemma,1173,visitar,,1
+lemma,1174,vista,,1
+lemma,1175,viver,,1
+lemma,1176,vizinha,,1
+lemma,1177,volta,,1
+lemma,1178,vosso,,1
+lemma,1179,vários,,1
+lemma,1180,vós,,1
+lemma,1181,xereca,,1
+lemma,1182,xingar,,1
+lemma,1183,zona,,1
+lemma,1184,égua,,1
+lemma,1185,época,,1
+lemma,1186,ótimo,,1
+sense,1,o,cdd-br-definite,1085
+sense,2,ser,cdd-br-ser-description,331
+sense,3,não,cdd-br-nao,276
+sense,4,de,cdd-br-de-affiliation,211
+sense,5,um,cdd-br-indefinite,193
+sense,6,eu,cdd-br-eu,192
+sense,7,ir,cdd-br-ir-future,161
+sense,8,tu,cdd-br-tu,134
+sense,9,você,cdd-br-voce,129
+sense,10,em,cdd-br-em-place,121
+sense,11,e,cdd-br-e-addition,116
+sense,12,esse,cdd-br-esse,113
+sense,13,cara,cdd-br-cara-person,108
+sense,14,que,cdd-br-que-complement,101
+sense,15,ele,cdd-br-ele,99
+sense,16,meu,cdd-br-meu,91
+sense,17,estar,cdd-br-estar-progressive,90
+sense,18,estar,cdd-br-estar-condition,89
+sense,19,aqui,cdd-br-aqui,81
+sense,20,querer,cdd-br-querer,81
+sense,21,aí,cdd-br-ai-intro,80
+sense,22,aí,cdd-br-ai-place,79
+sense,23,aí,cdd-br-ai-softener,73
+sense,24,de,cdd-br-de-complement,71
+sense,25,para,cdd-br-pra-recipient,65
+sense,26,meu,cdd-br-meu-address,61
+sense,27,que,cdd-br-que-focus,61
+sense,28,mas,cdd-br-mas,57
+sense,29,que,cdd-br-que-interrogative,57
+sense,30,isso,cdd-br-isso,54
+sense,31,para,cdd-br-pra,54
+sense,32,porra,cdd-br-porra-exclamation,53
+sense,33,ir,cdd-br-ir-directive,51
+sense,34,lá,cdd-br-la-place,51
+sense,35,ir,cdd-br-ir-movement,49
+sense,36,irmão,cdd-br-irmao-vocative,49
+sense,37,matar,cdd-br-matar-kill,49
+sense,38,para,cdd-br-pra-direction,49
+sense,39,que,cdd-br-que-relative,49
+sense,40,ser,cdd-br-ser-focus,48
+sense,41,de,cdd-br-de-verb-complement,46
+sense,42,fazer,cdd-br-fazer-do,45
+sense,43,boca,cdd-br-boca-dealing,44
+sense,44,de,cdd-br-de-source,43
+sense,45,esse,cdd-br-esse-pronoun,43
+sense,46,o,cdd-br-o-question,42
+sense,47,teu,cdd-br-teu,42
+sense,48,que,cdd-br-que-ter,41
+sense,49,ter,cdd-br-ter-obligation,41
+sense,50,ter,cdd-br-ter-possess,41
+sense,51,com,cdd-br-com-complement,37
+sense,52,rapaz,cdd-br-rapaz-address,37
+sense,53,só,cdd-br-so-only,37
+sense,54,foto,cdd-br-foto,36
+sense,55,se,cdd-br-se-conditional,36
+sense,56,ter,cdd-br-ter-existential,35
+sense,57,dar,cdd-br-dar-transfer,34
+sense,58,nada,cdd-br-nada,33
+sense,59,sair,cdd-br-sair-leave,32
+sense,60,dinheiro,cdd-br-dinheiro,31
+sense,61,ficar,cdd-br-ficar-remain,31
+sense,62,agora,cdd-br-agora-now,30
+sense,63,me,cdd-br-me-indirect,30
+sense,64,mim,cdd-br-mim,30
+sense,65,moleque,cdd-br-moleque-address,30
+sense,66,polícia,cdd-br-policia,30
+sense,67,quem,cdd-br-quem,30
+sense,68,saber,cdd-br-saber-know,30
+sense,69,aquele,cdd-br-aquele-det,29
+sense,70,e,cdd-br-e-follow-up,29
+sense,71,falar,cdd-br-falar-report,29
+sense,72,de,cdd-br-de-reference,28
+sense,73,eles,cdd-br-eles,27
+sense,74,estar,cdd-br-estar-location,27
+sense,75,favela,cdd-br-favela,27
+sense,76,bandido,cdd-br-bandido-criminal,26
+sense,77,um,cdd-br-um-count,26
+sense,78,vir,cdd-br-vir-come,26
+sense,79,achar,cdd-br-achar-think,25
+sense,80,em,cdd-br-em-object,25
+sense,81,em,cdd-br-em-state,25
+sense,82,mané,cdd-br-mane,25
+sense,83,moleque,cdd-br-moleque-boy,25
+sense,84,mais,cdd-br-mais-degree,24
+sense,85,que,cdd-br-que-causal,24
+sense,86,ser,cdd-br-ser-possessive,24
+sense,87,de,cdd-br-de-content,23
+sense,88,ficar,cdd-br-ficar-become,23
+sense,89,morrer,cdd-br-morrer,23
+sense,90,ninguém,cdd-br-ninguem,23
+sense,91,se,cdd-br-se-pronominal,23
+sense,92,calma,cdd-br-calma-call,22
+sense,93,me,cdd-br-me-direct,22
+sense,94,pegar,cdd-br-pegar-catch,22
+sense,95,olhar,cdd-br-olhar-look,21
+sense,96,ou,cdd-br-ou,21
+sense,97,dizer,cdd-br-dizer-say,20
+sense,98,e,cdd-br-e-greeting,20
+sense,99,ela,cdd-br-ela,20
+sense,100,falar,cdd-br-falar,20
+sense,101,trabalhar,cdd-br-trabalhar-work,20
+sense,102,vocês,cdd-br-voces,20
+sense,103,assim,cdd-br-assim-manner,19
+sense,104,como,cdd-br-como-how,19
+sense,105,esperar,cdd-br-esperar-wait,19
+sense,106,irmão,cdd-br-irmao-sibling,19
+sense,107,mano,cdd-br-mano-address,19
+sense,108,te,cdd-br-te-indirect,19
+sense,109,compadre,cdd-br-compadre,18
+sense,110,lá,cdd-br-la-urge,18
+sense,111,muito,cdd-br-muito-degree,18
+sense,112,pai,cdd-br-pai-father,18
+sense,113,poder,cdd-br-poder-possible,18
+sense,114,saber,cdd-br-saber,18
+sense,115,também,cdd-br-tambem,18
+sense,116,já,cdd-br-ja-ever,17
+sense,117,mais,cdd-br-mais-additional,17
+sense,118,máquina,cdd-br-maquina-camera,17
+sense,119,ser,cdd-br-ser-affirmative,17
+sense,120,seu,cdd-br-seu-your,17
+sense,121,começar,cdd-br-comecar-start,16
+sense,122,comigo,cdd-br-comigo,16
+sense,123,mais,cdd-br-mais-no-longer,16
+sense,124,mesmo,cdd-br-mesmo-really,16
+sense,125,nome,cdd-br-nome-name,16
+sense,126,né,cdd-br-ne-tag,16
+sense,127,seu,cdd-br-seu-address,16
+sense,128,ter,cdd-br-ter-perfect,16
+sense,129,ali,cdd-br-ali-location,15
+sense,130,caralho,cdd-br-caralho-exclamation,15
+sense,131,chegar,cdd-br-chegar,15
+sense,132,chegar,cdd-br-chegar-approach,15
+sense,133,coisa,cdd-br-coisa-thing,15
+sense,134,em,cdd-br-em-domain,15
+sense,135,entrar,cdd-br-entrar-place,15
+sense,136,logo,cdd-br-logo-soon,15
+sense,137,porque,cdd-br-porque-reason,15
+sense,138,roubar,cdd-br-roubar-steal,15
+sense,139,sem,cdd-br-sem,15
+sense,140,tirar,cdd-br-tirar-remove,15
+sense,141,tiro,cdd-br-tiro,15
+sense,142,valer,cdd-br-valeu-acknowledge,15
+sense,143,causa,cdd-br-causa-reason,14
+sense,144,com,cdd-br-com-accompaniment,14
+sense,145,de,cdd-br-de-time,14
+sense,146,galinha,cdd-br-galinha-bird,14
+sense,147,já,cdd-br-ja-already,14
+sense,148,para,cdd-br-pra-intensity,14
+sense,149,parar,cdd-br-parar-stop,14
+sense,150,porra,cdd-br-porra-thing,14
+sense,151,te,cdd-br-te-direct,14
+sense,152,teu,cdd-br-teu-independent,14
+sense,153,deixar,cdd-br-deixar-allow,13
+sense,154,em,cdd-br-em-time,13
+sense,155,embora,cdd-br-embora-away,13
+sense,156,gostar,cdd-br-gostar-like,13
+sense,157,hoje,cdd-br-hoje,13
+sense,158,malandro,cdd-br-malandro-streetwise,13
+sense,159,maluco,cdd-br-maluco-adjective,13
+sense,160,nunca,cdd-br-nunca,13
+sense,161,o,cdd-br-o-nominalizer,13
+sense,162,problema,cdd-br-problema-issue,13
+sense,163,sempre,cdd-br-sempre,13
+sense,164,ser,cdd-br-ser-event,13
+sense,165,tudo,cdd-br-tudo-all,13
+sense,166,ver,cdd-br-ver-sight,13
+sense,167,assalto,cdd-br-assalto-robbery,12
+sense,168,chamar,cdd-br-chamar-named,12
+sense,169,ficar,cdd-br-ficar-keep,12
+sense,170,fumar,cdd-br-fumar-smoke,12
+sense,171,grande,cdd-br-grande-intense,12
+sense,172,mão,cdd-br-mao-hand,12
+sense,173,otário,cdd-br-otario-fool,12
+sense,174,por,cdd-br-por-general-cause,12
+sense,175,precisar,cdd-br-precisar-need,12
+sense,176,quando,cdd-br-quando-time,12
+sense,177,ser,cdd-br-ser-passive,12
+sense,178,todo,cdd-br-todo-everyone,12
+sense,179,amigo,cdd-br-amigo-friend,11
+sense,180,arma,cdd-br-arma-weapon,11
+sense,181,boca,cdd-br-boca-mouth,11
+sense,182,caralho,cdd-br-caralho-reject,11
+sense,183,comprar,cdd-br-comprar-buy,11
+sense,184,cá,cdd-br-ca-here,11
+sense,185,escolher,cdd-br-escolher-choose,11
+sense,186,ir,cdd-br-vai-embora,11
+sense,187,mundo,cdd-br-mundo-everyone,11
+sense,188,nenhum,cdd-br-nenhum-none,11
+sense,189,o,cdd-br-o-relative,11
+sense,190,olhar,cdd-br-olhar-alert,11
+sense,191,passar,cdd-br-passar-kill,11
+sense,192,pensar,cdd-br-pensar-think,11
+sense,193,poder,cdd-br-poder-permission,11
+sense,194,ter,cdd-br-ter-state,11
+sense,195,virar,cdd-br-virar-become,11
+sense,196,amigo,cdd-br-amigo-address,10
+sense,197,bom,cdd-br-bom-wellbeing,10
+sense,198,dar,cdd-br-dar-possible,10
+sense,199,de,cdd-br-de-cause,10
+sense,200,ficar,cdd-br-ficar-repeated,10
+sense,201,gente,cdd-br-gente-people,10
+sense,202,legal,cdd-br-legal-cool,10
+sense,203,nós,cdd-br-nos-subject,10
+sense,204,onde,cdd-br-onde-question,10
+sense,205,outro,cdd-br-outro-pron,10
+sense,206,por,cdd-br-por-causal,10
+sense,207,porra,cdd-br-porra-emphasis,10
+sense,208,que,cdd-br-que-interrogative-det,10
+sense,209,roupa,cdd-br-roupa-clothes,10
+sense,210,segurar,cdd-br-segurar-hold,10
+sense,211,ser,cdd-br-ser-tag,10
+sense,212,tomar,cdd-br-tomar-seize,10
+sense,213,ver,cdd-br-ver-find-out,10
+sense,214,a,cdd-br-a-recipient,9
+sense,215,com,cdd-br-com-state,9
+sense,216,continuar,cdd-br-continuar-continue,9
+sense,217,de,cdd-br-de-partitive,9
+sense,218,depois,cdd-br-depois-later,9
+sense,219,dois,cdd-br-dois-cardinal,9
+sense,220,então,cdd-br-entao-result,9
+sense,221,fotógrafo,cdd-br-fotografo,9
+sense,222,me,cdd-br-me-reflexive,9
+sense,223,nem,cdd-br-nem-even,9
+sense,224,nosso,cdd-br-nosso-possess,9
+sense,225,outro,cdd-br-outro-det,9
+sense,226,parceiro,cdd-br-parceiro-address,9
+sense,227,pegar,cdd-br-pegar-take,9
+sense,228,por que,cdd-br-porque-question,9
+sense,229,primeiro,cdd-br-primeiro-ordinal,9
+sense,230,que,cdd-br-que-exclamative,9
+sense,231,só,cdd-br-so-attention,9
+sense,232,vida,cdd-br-vida-lifestyle,9
+sense,233,atrás,cdd-br-atras-pursuit,8
+sense,234,bora,cdd-br-bora-urge,8
+sense,235,botar,cdd-br-botar-put,8
+sense,236,calar,cdd-br-calar-silence,8
+sense,237,cara,cdd-br-cara-face,8
+sense,238,carro,cdd-br-carro-car,8
+sense,239,com,cdd-br-com-possession,8
+sense,240,comer,cdd-br-comer-eat,8
+sense,241,como,cdd-br-como-comparison,8
+sense,242,como,cdd-br-como-state,8
+sense,243,conseguir,cdd-br-conseguir-manage,8
+sense,244,criança,cdd-br-crianca-child,8
+sense,245,dia,cdd-br-dia-calendar,8
+sense,246,fora,cdd-br-fora-departure,8
+sense,247,levar,cdd-br-levar-carry,8
+sense,248,meter,cdd-br-meter-rob,8
+sense,249,meu,cdd-br-meu-predicate,8
+sense,250,morar,cdd-br-morou-tag,8
+sense,251,muito,cdd-br-muito-quantity,8
+sense,252,parada,cdd-br-parada-matter,8
+sense,253,pedir,cdd-br-pedir-request,8
+sense,254,quase,cdd-br-quase-almost,8
+sense,255,que,cdd-br-que-comparison,8
+sense,256,ser,cdd-br-ser-reject,8
+sense,257,soltar,cdd-br-soltar-release,8
+sense,258,valer,cdd-br-valeu-confirm,8
+sense,259,ver,cdd-br-ver-look,8
+sense,260,vez,cdd-br-vez-occasion,8
+sense,261,voltar,cdd-br-voltar-return,8
+sense,262,ah,cdd-br-ah-exclamation,7
+sense,263,ainda,cdd-br-ainda-still,7
+sense,264,algum,cdd-br-algum-some,7
+sense,265,arrumar,cdd-br-arrumar-obtain,7
+sense,266,até,cdd-br-ate-even,7
+sense,267,até,cdd-br-ate-limit,7
+sense,268,baseado,cdd-br-baseado-joint,7
+sense,269,bom,cdd-br-bom-skill,7
+sense,270,casa,cdd-br-casa-home,7
+sense,271,chamar,cdd-br-chamar-summon,7
+sense,272,dançar,cdd-br-dancar-dance,7
+sense,273,dia,cdd-br-dia-duration,7
+sense,274,em,cdd-br-em-control,7
+sense,275,estudar,cdd-br-estudar-study,7
+sense,276,fodido,cdd-br-fodido-trouble,7
+sense,277,grana,cdd-br-grana-money,7
+sense,278,guerra,cdd-br-guerra-conflict,7
+sense,279,maconha,cdd-br-maconha-cannabis,7
+sense,280,menino,cdd-br-menino-boy,7
+sense,281,mão,cdd-br-mao-control,7
+sense,282,negócio,cdd-br-negocio-matter,7
+sense,283,nem,cdd-br-nem-neither,7
+sense,284,não,cdd-br-nao-emphasis,7
+sense,285,pé,cdd-br-pe-foot,7
+sense,286,pó,cdd-br-po-cocaine,7
+sense,287,qualquer,cdd-br-qualquer-any,7
+sense,288,que,cdd-br-que-temporal-other,7
+sense,289,ser,cdd-br-ser-intended,7
+sense,290,tirar,cdd-br-tirar-photo,7
+sense,291,todo,cdd-br-todo-every,7
+sense,292,tranquilo,cdd-br-tranquilo-calm,7
+sense,293,trazer,cdd-br-trazer-bring,7
+sense,294,três,cdd-br-tres-number,7
+sense,295,vida,cdd-br-vida-experience,7
+sense,296,a,cdd-br-a-infinitive,6
+sense,297,achar,cdd-br-achar-find,6
+sense,298,ano,cdd-br-ano,6
+sense,299,antes,cdd-br-antes-before,6
+sense,300,assaltar,cdd-br-assaltar-rob,6
+sense,301,aí,cdd-br-ai-sequence,6
+sense,302,bagulho,cdd-br-bagulho-thing,6
+sense,303,cadê,cdd-br-cade-where,6
+sense,304,cheio,cdd-br-cheio-full,6
+sense,305,contigo,cdd-br-contigo,6
+sense,306,dar,cdd-br-dar-abstract,6
+sense,307,dar,cdd-br-dar-shoot,6
+sense,308,de,cdd-br-de-attire,6
+sense,309,de,cdd-br-de-role,6
+sense,310,de,cdd-br-de-state,6
+sense,311,dentro,cdd-br-dentro-inside,6
+sense,312,depois,cdd-br-depois-after,6
+sense,313,desculpa,cdd-br-desculpa-apology,6
+sense,314,dono,cdd-br-dono-owner,6
+sense,315,droga,cdd-br-droga-narcotic,6
+sense,316,entender,cdd-br-entender-tag,6
+sense,317,então,cdd-br-entao-turn,6
+sense,318,fazer,cdd-br-fazer-create,6
+sense,319,foder,cdd-br-foder-ruined,6
+sense,320,história,cdd-br-historia-story,6
+sense,321,inocente,cdd-br-inocente-innocent,6
+sense,322,inteiro,cdd-br-inteiro-whole,6
+sense,323,jornal,cdd-br-jornal-newsroom,6
+sense,324,maluco,cdd-br-maluco-person,6
+sense,325,mesmo,cdd-br-mesmo-exact,6
+sense,326,mole,cdd-br-mole-easy,6
+sense,327,morar,cdd-br-morar-reside,6
+sense,328,morte,cdd-br-morte-death,6
+sense,329,mulher,cdd-br-mulher-partner,6
+sense,330,mulher,cdd-br-mulher-woman,6
+sense,331,nada,cdd-br-nada-dismissal,6
+sense,332,negão,cdd-br-negao-address,6
+sense,333,pagar,cdd-br-pagar-pay,6
+sense,334,para,cdd-br-pra-possibility,6
+sense,335,para,cdd-br-pra-viewpoint,6
+sense,336,parecer,cdd-br-parecer-seem,6
+sense,337,passar,cdd-br-passar-transfer,6
+sense,338,patrão,cdd-br-patrao-boss,6
+sense,339,perder,cdd-br-perder-lose,6
+sense,340,piranha,cdd-br-piranha-insult,6
+sense,341,praia,cdd-br-praia,6
+sense,342,qual,cdd-br-qual-which,6
+sense,343,quanto,cdd-br-quanto-amount,6
+sense,344,que,cdd-br-que-dismiss,6
+sense,345,samango,cdd-br-samango-police,6
+sense,346,seguinte,cdd-br-o-following,6
+sense,347,todo,cdd-br-todo-all,6
+sense,348,tranquilo,cdd-br-tranquilo-fine,6
+sense,349,tudo,cdd-br-tudo-greeting,6
+sense,350,vender,cdd-br-vender-sell,6
+sense,351,área,cdd-br-area-territory,6
+sense,352,a,cdd-br-a-time,5
+sense,353,amor,cdd-br-amor-feeling,5
+sense,354,andar,cdd-br-andar-walk,5
+sense,355,bermuda,cdd-br-bermuda-shorts,5
+sense,356,bicho,cdd-br-bicho-address,5
+sense,357,bom,cdd-br-bom-better,5
+sense,358,bom,cdd-br-bom-quality,5
+sense,359,botar,cdd-br-botar-include,5
+sense,360,branquelo,cdd-br-branquelo-address,5
+sense,361,buscar,cdd-br-buscar-fetch,5
+sense,362,cabeça,cdd-br-cabeca-head,5
+sense,363,cada,cdd-br-cada-each,5
+sense,364,camisa,cdd-br-camisa-shirt,5
+sense,365,certo,cdd-br-certo-right,5
+sense,366,com,cdd-br-com-instrument,5
+sense,367,conceito,cdd-br-conceito-esteem,5
+sense,368,conhecer,cdd-br-conhecer-familiar,5
+sense,369,conseguir,cdd-br-conseguir-get,5
+sense,370,contar,cdd-br-contar-tell,5
+sense,371,corno,cdd-br-corno-insult,5
+sense,372,correr,cdd-br-correr-run,5
+sense,373,dar,cdd-br-dar-attack,5
+sense,374,desde,cdd-br-desde-since,5
+sense,375,dez,cdd-br-dez-number,5
+sense,376,doer,cdd-br-doer-hurt,5
+sense,377,emprego,cdd-br-emprego-job,5
+sense,378,esquecer,cdd-br-esquecer-forget,5
+sense,379,estar,cdd-br-estar-tag,5
+sense,380,filho,cdd-br-filho-son,5
+sense,381,foder,cdd-br-foder-harm,5
+sense,382,formar,cdd-br-formar-join,5
+sense,383,geral,cdd-br-geral-everyone,5
+sense,384,gás,cdd-br-gas-fuel,5
+sense,385,hora,cdd-br-hora-moment,5
+sense,386,imprensa,cdd-br-imprensa-press,5
+sense,387,ir,cdd-br-ir-leave,5
+sense,388,jeito,cdd-br-jeito-way,5
+sense,389,já,cdd-br-ja-imminent,5
+sense,390,lugar,cdd-br-lugar-place,5
+sense,391,mandar,cdd-br-mandar-order,5
+sense,392,mesmo,cdd-br-mesmo-same,5
+sense,393,mina,cdd-br-mina-girl,5
+sense,394,molecada,cdd-br-molecada-group,5
+sense,395,motel,cdd-br-motel-venue,5
+sense,396,negócio,cdd-br-negocio-plan,5
+sense,397,noite,cdd-br-noite-night,5
+sense,398,não,cdd-br-nao-reply,5
+sense,399,ouvir,cdd-br-ouvir-hear,5
+sense,400,passar,cdd-br-passar-motion,5
+sense,401,peixe,cdd-br-peixe-fish,5
+sense,402,pior,cdd-br-pior-regret,5
+sense,403,poder,cdd-br-poder-ability,5
+sense,404,pouquinho,cdd-br-pouco-small,5
+sense,405,regra,cdd-br-regra-rule,5
+sense,406,revelar,cdd-br-revelar-develop,5
+sense,407,saber,cdd-br-saber-tag,5
+sense,408,senhora,cdd-br-senhora-address,5
+sense,409,tomar,cdd-br-tomar-hand-over,5
+sense,410,tomar,cdd-br-tomar-hit,5
+sense,411,tráfico,cdd-br-trafico-drug,5
+sense,412,tóxico,cdd-br-toxico-drug,5
+sense,413,vapor,cdd-br-vapor-dealer,5
+sense,414,veado,cdd-br-veado-insult,5
+sense,415,acabar,cdd-br-acabar-result,4
+sense,416,acontecer,cdd-br-acontecer-happen,4
+sense,417,alguém,cdd-br-alguem-person,4
+sense,418,amor,cdd-br-amor-appeal,4
+sense,419,atirar,cdd-br-atirar-shoot,4
+sense,420,aviãozinho,cdd-br-aviaozinho-runner,4
+sense,421,bola,cdd-br-bola-ball,4
+sense,422,bundinha,cdd-br-bundinha-body,4
+sense,423,capa,cdd-br-capa-cover,4
+sense,424,chato,cdd-br-chato-boring,4
+sense,425,cheirar,cdd-br-cheirar-snort,4
+sense,426,cima,cdd-br-cima-up,4
+sense,427,coração,cdd-br-coracao-heart,4
+sense,428,crescer,cdd-br-crescer-grow,4
+sense,429,cu,cdd-br-cu-anatomy,4
+sense,430,cu,cdd-br-cu-dismissal,4
+sense,431,culpa,cdd-br-culpa-fault,4
+sense,432,dar,cdd-br-dar-break,4
+sense,433,de,cdd-br-de-intensity,4
+sense,434,de,cdd-br-de-manner-other,4
+sense,435,dedo,cdd-br-dedo-finger,4
+sense,436,deixar,cdd-br-deixar-leave,4
+sense,437,descer,cdd-br-descer-descend,4
+sense,438,destino,cdd-br-destino-fate,4
+sense,439,dever,cdd-br-dever-inference,4
+sense,440,dormir,cdd-br-dormir-sleep,4
+sense,441,em,cdd-br-em-insult,4
+sense,442,entender,cdd-br-entender-understand,4
+sense,443,entrar,cdd-br-entrar-join,4
+sense,444,escutar,cdd-br-escutar-tag,4
+sense,445,falar,cdd-br-falar-greeting,4
+sense,446,família,cdd-br-familia-family,4
+sense,447,frente,cdd-br-frente-front,4
+sense,448,fugir,cdd-br-fugir-escape,4
+sense,449,fundo,cdd-br-fundo-fund,4
+sense,450,ganhar,cdd-br-ganhar-gain,4
+sense,451,garantia,cdd-br-garantia-guarantee,4
+sense,452,gerente,cdd-br-gerente-manager,4
+sense,453,gostoso,cdd-br-gostoso-attractive,4
+sense,454,homem,cdd-br-homem-man,4
+sense,455,ideia,cdd-br-ideia-idea,4
+sense,456,igreja,cdd-br-igreja-church,4
+sense,457,irmão,cdd-br-irmao-figurative,4
+sense,458,isso,cdd-br-isso-agreement,4
+sense,459,lado,cdd-br-lado-side,4
+sense,460,lembrar,cdd-br-lembrar-remember,4
+sense,461,lindo,cdd-br-lindo-beautiful,4
+sense,462,longe,cdd-br-longe-far,4
+sense,463,mais,cdd-br-mais-roughly,4
+sense,464,maneiro,cdd-br-tail-maneiro-d2ba4be442,4
+sense,465,marido,cdd-br-marido-husband,4
+sense,466,medo,cdd-br-medo-fear,4
+sense,467,menos,cdd-br-menos-less,4
+sense,468,menos,cdd-br-menos-lower,4
+sense,469,merda,cdd-br-merda-emphasis,4
+sense,470,morador,cdd-br-morador-resident,4
+sense,471,mãe,cdd-br-mae-mother,4
+sense,472,mão,cdd-br-mao-grab,4
+sense,473,nosso,cdd-br-nosso-independent,4
+sense,474,padaria,cdd-br-padaria-bakery,4
+sense,475,papo,cdd-br-papo-talk,4
+sense,476,para,cdd-br-pra-adjective-complement,4
+sense,477,paz,cdd-br-paz-peace,4
+sense,478,peixeiro,cdd-br-peixeiro-address,4
+sense,479,por,cdd-br-por-appeal,4
+sense,480,por,cdd-br-por-at-least,4
+sense,481,por,cdd-br-por-exchange,4
+sense,482,por,cdd-br-por-position,4
+sense,483,prender,cdd-br-prender-arrest,4
+sense,484,primeiro,cdd-br-primeiro-before,4
+sense,485,quadrilha,cdd-br-quadrilha-gang,4
+sense,486,qual,cdd-br-qual-challenge,4
+sense,487,que,cdd-br-que-regret,4
+sense,488,receber,cdd-br-receber-receive,4
+sense,489,rolar,cdd-br-rolar-happen,4
+sense,490,saber,cdd-br-saber-informed,4
+sense,491,salva-vidas,cdd-br-salva-vidas-lifeguard,4
+sense,492,salvar,cdd-br-salvar-save,4
+sense,493,se,cdd-br-se-reflexive,4
+sense,494,se,cdd-br-se-whether,4
+sense,495,senão,cdd-br-senao-otherwise,4
+sense,496,ser,cdd-br-ser-explanatory,4
+sense,497,ser,cdd-br-ser-manner,4
+sense,498,seu,cdd-br-seu-independent,4
+sense,499,sozinho,cdd-br-sozinho-alone,4
+sense,500,sítio,cdd-br-sitio-farm,4
+sense,501,tempo,cdd-br-tempo-pause,4
+sense,502,tempo,cdd-br-tempo-period,4
+sense,503,tomar,cdd-br-tomar-care,4
+sense,504,tomar,cdd-br-tomar-dismiss,4
+sense,505,trabalho,cdd-br-trabalho-work,4
+sense,506,trocar,cdd-br-trocar-change,4
+sense,507,turma,cdd-br-turma-group,4
+sense,508,tão,cdd-br-tao-degree,4
+sense,509,usar,cdd-br-usar-use,4
+sense,510,vagabundo,cdd-br-vagabundo-insult,4
+sense,511,vida,cdd-br-vida-survival,4
+sense,512,virar,cdd-br-virar-turn,4
+sense,513,a,cdd-br-a-aimless,3
+sense,514,a,cdd-br-a-position,3
+sense,515,abandonar,cdd-br-tail-abandonar-796942e226,3
+sense,516,abrir,cdd-br-abrir-open,3
+sense,517,acabar,cdd-br-acabar-end,3
+sense,518,ai,cdd-br-ai-exclamation,3
+sense,519,ainda,cdd-br-ainda-also,3
+sense,520,amanhecer,cdd-br-amanhecer-wakeup,3
+sense,521,aonde,cdd-br-aonde-direction,3
+sense,522,apostar,cdd-br-apostar-bet,3
+sense,523,aquele,cdd-br-aquele-pron,3
+sense,524,assassino,cdd-br-assassino-killer,3
+sense,525,atrás,cdd-br-atras-position,3
+sense,526,avô,cdd-br-avo-grandfather,3
+sense,527,aí,cdd-br-ai-unspecified,3
+sense,528,baixo,cdd-br-baixo-low,3
+sense,529,baixo,cdd-br-baixo-quiet,3
+sense,530,banana,cdd-br-banana-fruit,3
+sense,531,bando,cdd-br-bando-group,3
+sense,532,bazar,cdd-br-bazar-leave,3
+sense,533,bicho,cdd-br-bicho-outlaw,3
+sense,534,black,cdd-br-black-music,3
+sense,535,boa,cdd-br-boa-break,3
+sense,536,briga,cdd-br-briga-fight,3
+sense,537,caguetar,cdd-br-caguetar-inform,3
+sense,538,caixa,cdd-br-caixa-checkout,3
+sense,539,caminhão,cdd-br-caminhao-truck,3
+sense,540,cerveja,cdd-br-cerveja-beer,3
+sense,541,chance,cdd-br-chance-opportunity,3
+sense,542,chão,cdd-br-chao-floor,3
+sense,543,cocaína,cdd-br-cocaina-drug,3
+sense,544,cocota,cdd-br-cocota-girl,3
+sense,545,conhecido,cdd-br-conhecido-acquaintance,3
+sense,546,conquistar,cdd-br-conquistar-win,3
+sense,547,conta,cdd-br-conta-care,3
+sense,548,contexto,cdd-br-contexto-status,3
+sense,549,coragem,cdd-br-coragem-courage,3
+sense,550,criar,cdd-br-criar-raise,3
+sense,551,crime,cdd-br-crime-offense,3
+sense,552,cuidado,cdd-br-cuidado-caution,3
+sense,553,cuidar,cdd-br-cuidar-care,3
+sense,554,dar,cdd-br-dar-outcome,3
+sense,555,dar,cdd-br-dar-result,3
+sense,556,dar,cdd-br-dar-walk,3
+sense,557,de,cdd-br-de-quality,3
+sense,558,de,cdd-br-de-replacement,3
+sense,559,de,cdd-br-do-comparison,3
+sense,560,demorar,cdd-br-demorar-take-time,3
+sense,561,dia,cdd-br-dia-daylight,3
+sense,562,em,cdd-br-em-mental,3
+sense,563,em,cdd-br-em-packaging,3
+sense,564,em,cdd-br-em-replacement,3
+sense,565,em,cdd-br-em-situation,3
+sense,566,embaixo,cdd-br-embaixo-below,3
+sense,567,empurrar,cdd-br-tail-empurrar-1308ad8495,3
+sense,568,encher,cdd-br-encher-fill,3
+sense,569,encontrar,cdd-br-encontrar-find,3
+sense,570,enquanto,cdd-br-enquanto-time,3
+sense,571,entocado,cdd-br-entocado-hidden,3
+sense,572,entrar,cdd-br-entrar-involve,3
+sense,573,entregar,cdd-br-entregar-betray,3
+sense,574,entregar,cdd-br-entregar-hand-over,3
+sense,575,estar,cdd-br-estar-time,3
+sense,576,estuprar,cdd-br-estuprar-rape,3
+sense,577,exceção,cdd-br-excecao-exception,3
+sense,578,famoso,cdd-br-famoso-famous,3
+sense,579,fazer,cdd-br-fazer-procedure,3
+sense,580,ferro,cdd-br-ferro-gun,3
+sense,581,festa,cdd-br-festa-party,3
+sense,582,filho,cdd-br-filho-address,3
+sense,583,filme,cdd-br-filme-film,3
+sense,584,foder,cdd-br-foder-dismiss,3
+sense,585,foder,cdd-br-foder-protest,3
+sense,586,fora,cdd-br-fora-refusal,3
+sense,587,fora,cdd-br-fora-space,3
+sense,588,fotográfico,cdd-br-fotografico-photo,3
+sense,589,fumo,cdd-br-fumo-drug,3
+sense,590,funcionar,cdd-br-funcionar-work,3
+sense,591,galera,cdd-br-galera-group,3
+sense,592,garoto,cdd-br-garoto-boy,3
+sense,593,história,cdd-br-historia-history,3
+sense,594,homem,cdd-br-homem-police,3
+sense,595,hospital,cdd-br-hospital,3
+sense,596,hotel,cdd-br-hotel-venue,3
+sense,597,inimigo,cdd-br-inimigo-enemy,3
+sense,598,jeito,cdd-br-jeito-solution,3
+sense,599,jogar,cdd-br-jogar-throw,3
+sense,600,jornal,cdd-br-jornal-newspaper,3
+sense,601,jornalista,cdd-br-jornalista-journalist,3
+sense,602,laboratório,cdd-br-laboratorio-lab,3
+sense,603,largar,cdd-br-largar-release,3
+sense,604,ler,cdd-br-ler-read,3
+sense,605,levantar,cdd-br-tail-levantar-454444618e,3
+sense,606,língua,cdd-br-lingua-tongue,3
+sense,607,mais,cdd-br-mais-later,3
+sense,608,mal,cdd-br-mal-evil,3
+sense,609,mandar,cdd-br-mandar-control,3
+sense,610,mato,cdd-br-mato-bush,3
+sense,611,medir,cdd-br-medir-measure,3
+sense,612,merda,cdd-br-merda-frustration,3
+sense,613,merda,cdd-br-merda-talk,3
+sense,614,merda,cdd-br-merda-thing,3
+sense,615,meter,cdd-br-meter-involve,3
+sense,616,meter,cdd-br-meter-touch,3
+sense,617,milímetro,cdd-br-milimetro-unit,3
+sense,618,mim,cdd-br-mim-infinitive,3
+sense,619,molequinho,cdd-br-molequinho-kid,3
+sense,620,morto,cdd-br-matar-dead,3
+sense,621,mostrar,cdd-br-tail-mostrar-1341436cb2,3
+sense,622,neguinho,cdd-br-neguinho-person,3
+sense,623,nove,cdd-br-nove-number,3
+sense,624,obrigado,cdd-br-tail-obrigado-3766ce007d,3
+sense,625,onde,cdd-br-onde-position,3
+sense,626,ouro,cdd-br-ouro-metal,3
+sense,627,para,cdd-br-pra-expectation,3
+sense,628,parado,cdd-br-parado-idle,3
+sense,629,passar,cdd-br-passar-status,3
+sense,630,paulista,cdd-br-paulista-resident,3
+sense,631,pegar,cdd-br-pegar-trouble,3
+sense,632,peixeiro,cdd-br-peixeiro-seller,3
+sense,633,pensar,cdd-br-pensar-consider,3
+sense,634,perdoar,cdd-br-perdoar-forgive,3
+sense,635,perto,cdd-br-perto-near,3
+sense,636,pessoal,cdd-br-pessoal-group,3
+sense,637,pistola,cdd-br-tail-pistola-3e799de2f2,3
+sense,638,plano,cdd-br-plano-plan,3
+sense,639,poder,cdd-br-poder-inference,3
+sense,640,poder,cdd-br-poder-obligation,3
+sense,641,porra,cdd-br-porra-nothing,3
+sense,642,presente,cdd-br-presente-gift,3
+sense,643,prometer,cdd-br-prometer-promise,3
+sense,644,quadra,cdd-br-tail-quadra-e992c3572c,3
+sense,645,que,cdd-br-que-temporal,3
+sense,646,quente,cdd-br-quente-hot,3
+sense,647,rapaziada,cdd-br-rapaziada-group,3
+sense,648,rapidinho,cdd-br-rapidinho-quickly,3
+sense,649,relógio,cdd-br-relogio-watch,3
+sense,650,resolver,cdd-br-resolver-decide,3
+sense,651,resolver,cdd-br-resolver-solve,3
+sense,652,respeito,cdd-br-respeito-respect,3
+sense,653,responsa,cdd-br-responsa-impressive,3
+sense,654,sair,cdd-br-sair-quit,3
+sense,655,se,cdd-br-se-reciprocal,3
+sense,656,segurar,cdd-br-segurar-wait,3
+sense,657,ser,cdd-br-ser-reason,3
+sense,658,ser,cdd-br-ser-relate,3
+sense,659,sexta-feira,cdd-br-sexta-weekday,3
+sense,660,sobrar,cdd-br-sobrar-fall-to,3
+sense,661,solto,cdd-br-solto-free,3
+sense,662,subir,cdd-br-subir-rise,3
+sense,663,sério,cdd-br-serio-serious,3
+sense,664,só,cdd-br-so-inference,3
+sense,665,tarde,cdd-br-tarde-later,3
+sense,666,toa,cdd-br-toa-aimless,3
+sense,667,tocar,cdd-br-tail-tocar-92ad575a82,3
+sense,668,trabalhador,cdd-br-trabalhador-worker,3
+sense,669,traficante,cdd-br-traficante-dealer,3
+sense,670,tudo,cdd-br-tudo-people,3
+sense,671,tudo,cdd-br-tudo-reply,3
+sense,672,vacilar,cdd-br-vacilar-slip,3
+sense,673,valer,cdd-br-valer-worth,3
+sense,674,ver,cdd-br-ver-meet,3
+sense,675,vez,cdd-br-vez-instead,3
+sense,676,vingar,cdd-br-vingar-avenge,3
+sense,677,vinte,cdd-br-vinte-cardinal,3
+sense,678,vivo,cdd-br-tail-vivo-e082b265f3,3
+sense,679,zé-ruela,cdd-br-tail-ze-ruela-97a8790880,3
+sense,680,água,cdd-br-agua-water,3
+sense,681,ônibus,cdd-br-onibus-bus,3
+sense,682,único,cdd-br-unico-only,3
+sense,683,acertar,cdd-br-acertar-hit,2
+sense,684,acreditar,cdd-br-acreditar-believe,2
+sense,685,ainda,cdd-br-ainda-yet,2
+sense,686,além,cdd-br-alem-addition,2
+sense,687,amanhã,cdd-br-amanha,2
+sense,688,amar,cdd-br-amar-love,2
+sense,689,amiga,cdd-br-amiga-address,2
+sense,690,ampliação,cdd-br-tail-ampliacao-c90e086d0e,2
+sense,691,apanhar,cdd-br-apanhar-hit,2
+sense,692,aparecer,cdd-br-aparecer-appear,2
+sense,693,aproveitar,cdd-br-aproveitar-use,2
+sense,694,arrengação,cdd-br-tail-arrengacao-a18da3f923,2
+sense,695,arriscar,cdd-br-arriscar-risk,2
+sense,696,assim,cdd-br-assim-comparison,2
+sense,697,atacar,cdd-br-atacar-attack,2
+sense,698,atirador,cdd-br-atirador-shooter,2
+sense,699,avisar,cdd-br-avisar-inform,2
+sense,700,avião,cdd-br-aviao-aircraft,2
+sense,701,aí,cdd-br-ai-agree,2
+sense,702,baile,cdd-br-baile-dance,2
+sense,703,baixo,cdd-br-baixo-down,2
+sense,704,balear,cdd-br-balear-shoot,2
+sense,705,bandidagem,cdd-br-bandidagem-group,2
+sense,706,beijinho,cdd-br-beijinho-kiss,2
+sense,707,bem,cdd-br-bem-intensity,2
+sense,708,bem,cdd-br-bem-success,2
+sense,709,bem,cdd-br-bem-well,2
+sense,710,benzinho,cdd-br-benzinho-endearment,2
+sense,711,bicho,cdd-br-bicho-animal,2
+sense,712,bobó,cdd-br-bobo-idle,2
+sense,713,bolar,cdd-br-bolar-devise,2
+sense,714,bonitão,cdd-br-bonitao-good-looking,2
+sense,715,botar,cdd-br-botar-catch,2
+sense,716,braço,cdd-br-braco-arm,2
+sense,717,brigar,cdd-br-brigar-fight,2
+sense,718,cafofo,cdd-br-tail-cafofo-abe9eb03e0,2
+sense,719,cair,cdd-br-cair-doomed,2
+sense,720,cair,cdd-br-cair-eager,2
+sense,721,cama,cdd-br-tail-cama-cbe4d2b011,2
+sense,722,camarada,cdd-br-tail-camarada-55975274fb,2
+sense,723,cano,cdd-br-cano-gun,2
+sense,724,capaz,cdd-br-capaz-capable,2
+sense,725,carreira,cdd-br-carreira-career,2
+sense,726,caso,cdd-br-caso-case,2
+sense,727,caxanga,cdd-br-caxanga-house,2
+sense,728,chegar,cdd-br-chegar-time,2
+sense,729,cocota,cdd-br-cocota-youth,2
+sense,730,como,cdd-br-como-role,2
+sense,731,comunidade,cdd-br-comunidade-community,2
+sense,732,condenar,cdd-br-condenar-sentence,2
+sense,733,confiar,cdd-br-confiar-trust,2
+sense,734,consideração,cdd-br-consideracao-esteem,2
+sense,735,conta,cdd-br-conta-calculation,2
+sense,736,conversa,cdd-br-conversa-talk,2
+sense,737,corredor,cdd-br-tail-corredor-d7996c27ee,2
+sense,738,crescer,cdd-br-crescer-status,2
+sense,739,céu,cdd-br-ceu-heaven,2
+sense,740,dar,cdd-br-dar-kiss,2
+sense,741,dar,cdd-br-dar-look,2
+sense,742,dar,cdd-br-dar-talk,2
+sense,743,dar,cdd-br-dar-work-out,2
+sense,744,daí,cdd-br-dai-dismissal,2
+sense,745,de,cdd-br-de-addition,2
+sense,746,deixar,cdd-br-deixar-assurance,2
+sense,747,delegado,cdd-br-delegado-chief,2
+sense,748,demais,cdd-br-demais-too,2
+sense,749,derrubar,cdd-br-derrubar-bring-down,2
+sense,750,descansar,cdd-br-descansar-rest,2
+sense,751,descolar,cdd-br-tail-descolar-34438c3bc2,2
+sense,752,desculpa,cdd-br-desculpa-excuse,2
+sense,753,dever,cdd-br-dever-owe,2
+sense,754,dezoito,cdd-br-dezoito-number,2
+sense,755,dia,cdd-br-dia-unspecified,2
+sense,756,dinheirinho,cdd-br-dinheirinho-small-money,2
+sense,757,direito,cdd-br-tail-direito-8d80c0679f,2
+sense,758,dondoca,cdd-br-tail-dondoca-730628d3dc,2
+sense,759,doze,cdd-br-doze-number,2
+sense,760,dólar,cdd-br-dolar-film,2
+sense,761,em,cdd-br-em-position,2
+sense,762,embalar,cdd-br-embalar-wrap,2
+sense,763,emprestar,cdd-br-emprestar-lend,2
+sense,764,endolação,cdd-br-endolacao-packing,2
+sense,765,enfiar,cdd-br-tail-enfiar-03a1058b88,2
+sense,766,engraçado,cdd-br-tail-engracado-6b4ee200e0,2
+sense,767,entre,cdd-br-entre-between,2
+sense,768,enxergar,cdd-br-tail-enxergar-d23b8725a3,2
+sense,769,escolha,cdd-br-escolha-choice,2
+sense,770,esconderijo,cdd-br-esconderijo-hideout,2
+sense,771,escutar,cdd-br-escutar-listen,2
+sense,772,especial,cdd-br-especial-special,2
+sense,773,esquema,cdd-br-esquema-plan,2
+sense,774,esquentar,cdd-br-esquentar-heat,2
+sense,775,existir,cdd-br-existir-exist,2
+sense,776,falar,cdd-br-falar-hear-of,2
+sense,777,falar,cdd-br-falou-tag,2
+sense,778,favor,cdd-br-favor-help,2
+sense,779,fazer,cdd-br-fazer-age,2
+sense,780,fazer,cdd-br-fazer-cause,2
+sense,781,feio,cdd-br-feio-ugly,2
+sense,782,feioso,cdd-br-feioso-ugly,2
+sense,783,feliz,cdd-br-feliz-happy,2
+sense,784,filha,cdd-br-filha-address,2
+sense,785,fino,cdd-br-fina-gente,2
+sense,786,foda,cdd-br-foda-difficult,2
+sense,787,fodido,cdd-br-fodido-injured,2
+sense,788,fogo,cdd-br-fogo-fire,2
+sense,789,fome,cdd-br-fome-hunger,2
+sense,790,fora,cdd-br-fora-discard,2
+sense,791,fornecedor,cdd-br-fornecedor-supplier,2
+sense,792,frio,cdd-br-frio-calm,2
+sense,793,fácil,cdd-br-tail-facil-41e51d4875,2
+sense,794,fã,cdd-br-tail-fa-6a1a215db3,2
+sense,795,ganhar,cdd-br-ganhar-earn,2
+sense,796,gente,cdd-br-gente-address,2
+sense,797,gente,cdd-br-gente-nice,2
+sense,798,gosto,cdd-br-gosto-judgment,2
+sense,799,governo,cdd-br-governo-government,2
+sense,800,grande,cdd-br-grande-comparative,2
+sense,801,guiar,cdd-br-tail-guiar-440cacaae0,2
+sense,802,habitar,cdd-br-habitar-inhabit,2
+sense,803,homem,cdd-br-homem-adult,2
+sense,804,hora,cdd-br-hora-hour,2
+sense,805,hora,cdd-br-hora-repeated,2
+sense,806,igual,cdd-br-igual-like,2
+sense,807,interessar,cdd-br-interessar-interest,2
+sense,808,invadir,cdd-br-invadir-enter,2
+sense,809,investir,cdd-br-investir-invest,2
+sense,810,ir,cdd-br-ir-rhetorical,2
+sense,811,irmã,cdd-br-tail-irma-d059487e6f,2
+sense,812,italiano,cdd-br-italiano-origin,2
+sense,813,juntar,cdd-br-juntar-gather,2
+sense,814,junto,cdd-br-junto-approach,2
+sense,815,junto,cdd-br-junto-together,2
+sense,816,já,cdd-br-ja-finished,2
+sense,817,já,cdd-br-ja-good-riddance,2
+sense,818,largar,cdd-br-largar-quit,2
+sense,819,lei,cdd-br-lei-law,2
+sense,820,logo,cdd-br-logo-precisely,2
+sense,821,loja,cdd-br-loja-store,2
+sense,822,luz,cdd-br-luz-electricity,2
+sense,823,lá,cdd-br-la-softener,2
+sense,824,machucar,cdd-br-tail-machucar-6e1e54e979,2
+sense,825,maluco,cdd-br-maluco-address,2
+sense,826,mancar,cdd-br-mancar-limp,2
+sense,827,mandar,cdd-br-mandar-leave,2
+sense,828,mandar,cdd-br-mandar-say,2
+sense,829,matar,cdd-br-matar-eager,2
+sense,830,meio,cdd-br-meia-half,2
+sense,831,melhor,cdd-br-melhor-adverb,2
+sense,832,menor,cdd-br-menor-young,2
+sense,833,merreca,cdd-br-merreca-small,2
+sense,834,mesmo,cdd-br-mesmo-concessive,2
+sense,835,mesmo,cdd-br-mesmo-self,2
+sense,836,meter,cdd-br-meter-place,2
+sense,837,mexer,cdd-br-mexer-deal,2
+sense,838,mexer,cdd-br-mexer-move,2
+sense,839,milagre,cdd-br-tail-milagre-0e16e87818,2
+sense,840,minuto,cdd-br-minuto-unit,2
+sense,841,mixaria,cdd-br-mixaria-small,2
+sense,842,moleque,cdd-br-moleque-immature,2
+sense,843,montão,cdd-br-montao-amount,2
+sense,844,morrer,cdd-br-morrer-fear,2
+sense,845,movimento,cdd-br-movimento-activity,2
+sense,846,mudar,cdd-br-mudar-change,2
+sense,847,muito,cdd-br-muito-duration,2
+sense,848,nada,cdd-br-nada-no-action,2
+sense,849,namorada,cdd-br-namorada-girlfriend,2
+sense,850,namorado,cdd-br-namorado-boyfriend,2
+sense,851,negar,cdd-br-negar-refuse,2
+sense,852,negócio,cdd-br-negocio-business,2
+sense,853,nervoso,cdd-br-tail-nervoso-75e6eb8808,2
+sense,854,nos,cdd-br-clitic-nos,2
+sense,855,noturno,cdd-br-noturno-night,2
+sense,856,oi,cdd-br-tail-oi-32ee67ad35,2
+sense,857,ok,cdd-br-ok-tag,2
+sense,858,olhada,cdd-br-olhada-look,2
+sense,859,olheiro,cdd-br-olheiro-lookout,2
+sense,860,onipresente,cdd-br-omnipresente-title,2
+sense,861,oportunidade,cdd-br-tail-oportunidade-b7502bcb22,2
+sense,862,pacotinho,cdd-br-pacotinho-packet,2
+sense,863,papelote,cdd-br-papelote-packet,2
+sense,864,para,cdd-br-pra-degree,2
+sense,865,peito,cdd-br-tail-peito-a0bcc7c47c,2
+sense,866,pena,cdd-br-pena-pity,2
+sense,867,pessoal,cdd-br-pessoal-personal,2
+sense,868,peteca,cdd-br-peteca-shuttlecock,2
+sense,869,pisar,cdd-br-tail-pisar-27659d108b,2
+sense,870,poder,cdd-br-poder-agree,2
+sense,871,poder,cdd-br-poder-assurance,2
+sense,872,poder,cdd-br-poder-power,2
+sense,873,pois,cdd-br-pois-explain,2
+sense,874,policial,cdd-br-policial-officer,2
+sense,875,por,cdd-br-por-agent,2
+sense,876,por,cdd-br-por-object,2
+sense,877,por,cdd-br-por-question,2
+sense,878,preso,cdd-br-preso-detained,2
+sense,879,publicar,cdd-br-publicar-publish,2
+sense,880,quando,cdd-br-quando-question,2
+sense,881,quanto,cdd-br-quanto-comparison,2
+sense,882,quartel,cdd-br-quartel-barracks,2
+sense,883,quarto,cdd-br-quarto-room,2
+sense,884,quatro,cdd-br-quatro-number,2
+sense,885,que,cdd-br-que-contrast,2
+sense,886,quebrar,cdd-br-quebrar-break,2
+sense,887,querer,cdd-br-querer-unintentional,2
+sense,888,querido,cdd-br-querido-affection,2
+sense,889,ralar,cdd-br-tail-ralar-38cbb2bc3b,2
+sense,890,recado,cdd-br-recado-message,2
+sense,891,relativo,cdd-br-relativo-relative,2
+sense,892,relaxar,cdd-br-tail-relaxar-8074be38b7,2
+sense,893,repórter,cdd-br-reporter-journalist,2
+sense,894,respeitado,cdd-br-respeitado-respected,2
+sense,895,responsa,cdd-br-responsa-responsibility,2
+sense,896,resto,cdd-br-resto-remainder,2
+sense,897,reunir,cdd-br-reunir-gather,2
+sense,898,rico,cdd-br-rico-wealthy,2
+sense,899,rir,cdd-br-rir-laugh,2
+sense,900,roubada,cdd-br-roubada-trap,2
+sense,901,sair,cdd-br-sair-outing,2
+sense,902,sair,cdd-br-sair-publication,2
+sense,903,seguro,cdd-br-seguro-safe,2
+sense,904,sem,cdd-br-sem-unintentional,2
+sense,905,sentar,cdd-br-sentar-press,2
+sense,906,sentar,cdd-br-sentar-sit,2
+sense,907,sentir,cdd-br-sentir-feel,2
+sense,908,ser,cdd-br-ser-accept,2
+sense,909,ser,cdd-br-ser-challenge,2
+sense,910,ser,cdd-br-ser-finished,2
+sense,911,ser,cdd-br-ser-origin,2
+sense,912,ser,cdd-br-ser-riddance,2
+sense,913,seu,cdd-br-seu-their,2
+sense,914,sim,cdd-br-sim-yes,2
+sense,915,soldado,cdd-br-soldado-soldier,2
+sense,916,sombra,cdd-br-sombra-shade,2
+sense,917,sorte,cdd-br-sorte-fortune,2
+sense,918,sujeito,cdd-br-tail-sujeito-2e0a91d652,2
+sense,919,sumir,cdd-br-sumir-disappear,2
+sense,920,tamanho,cdd-br-tail-tamanho-58d545ce04,2
+sense,921,tapa,cdd-br-tapa-slap,2
+sense,922,tarde,cdd-br-tarde-riddance,2
+sense,923,telefone,cdd-br-telefone-phone,2
+sense,924,teleguiado,cdd-br-tail-teleguiado-f5d41180cc,2
+sense,925,temer,cdd-br-temer-fear,2
+sense,926,tempo,cdd-br-tempo-era,2
+sense,927,todinho,cdd-br-todinho-entire,2
+sense,928,tomar,cdd-br-tomar-drink,2
+sense,929,topar,cdd-br-topar-accept,2
+sense,930,trás,cdd-br-tras-behind,2
+sense,931,ué,cdd-br-ue-surprise,2
+sense,932,vacilão,cdd-br-tail-vacilao-e3ae7fcf5b,2
+sense,933,valer,cdd-br-valeu,2
+sense,934,velho,cdd-br-velho-address,2
+sense,935,vez,cdd-br-vez-sometimes,2
+sense,936,vingança,cdd-br-vinganca-revenge,2
+sense,937,vir,cdd-br-vir-source,2
+sense,938,virgindade,cdd-br-virgindade-virginity,2
+sense,939,voar,cdd-br-voar-fly,2
+sense,940,voltar,cdd-br-voltar,2
+sense,941,vontade,cdd-br-vontade-desire,2
+sense,942,ô,cdd-br-o-attention,2
+sense,943,Senhor,cdd-br-senhor-title,1
+sense,944,a,cdd-br-a-aim,1
+sense,945,a,cdd-br-a-direction,1
+sense,946,a,cdd-br-a-from,1
+sense,947,a,cdd-br-a-relation,1
+sense,948,a,cdd-br-a-result,1
+sense,949,a,cdd-br-a-until,1
+sense,950,abençoar,cdd-br-tail-abencoar-00b828b5f3,1
+sense,951,abraço,cdd-br-tail-abraco-c83d14271d,1
+sense,952,acabar,cdd-br-acabar-end-other,1
+sense,953,academia,cdd-br-tail-academia-a1e8144555,1
+sense,954,acertar,cdd-br-tail-acertar-575fdde4db,1
+sense,955,achar,cdd-br-achar-self,1
+sense,956,achar,cdd-br-tail-achar-1b8aa70c57,1
+sense,957,acompanhado,cdd-br-tail-acompanhado-6d5c350050,1
+sense,958,acordar,cdd-br-acordar-wake,1
+sense,959,acostumar,cdd-br-acostumar-accustom,1
+sense,960,adiantar,cdd-br-tail-adiantar-6dd7b0295a,1
+sense,961,adoidado,cdd-br-adoidado-wildly,1
+sense,962,adorar,cdd-br-tail-adorar-79328ae197,1
+sense,963,adrenalina,cdd-br-adrenalina-adrenaline,1
+sense,964,afoito,cdd-br-afoito-hasty,1
+sense,965,agradar,cdd-br-agradar-please,1
+sense,966,aguardar,cdd-br-tail-aguardar-99e35a5b9d,1
+sense,967,aguentar,cdd-br-aguentar-bear,1
+sense,968,ajuda,cdd-br-ajuda-help,1
+sense,969,aleluia,cdd-br-aleluia-praise,1
+sense,970,aliviar,cdd-br-aliviar-ease,1
+sense,971,almoçar,cdd-br-tail-almocar-e6d65aafbd,1
+sense,972,almoço,cdd-br-almoco-lunch,1
+sense,973,alta,cdd-br-alta-discharge,1
+sense,974,alto,cdd-br-tail-alto-ade60c40e3,1
+sense,975,alto,cdd-br-tail-alto-da6df917cb,1
+sense,976,amador,cdd-br-amador-amateur,1
+sense,977,amarrar,cdd-br-tail-amarrar-446622fba8,1
+sense,978,ambulância,cdd-br-tail-ambulancia-1cf1cfe89c,1
+sense,979,amiga,cdd-br-tail-amiga-a84298dfbc,1
+sense,980,amor,cdd-br-amor,1
+sense,981,ampliar,cdd-br-tail-ampliar-437932e4da,1
+sense,982,amém,cdd-br-amen-prayer,1
+sense,983,andamento,cdd-br-andamento-progress,1
+sense,984,andar,cdd-br-andar-wear,1
+sense,985,anel,cdd-br-tail-anel-5fb95c930a,1
+sense,986,animal,cdd-br-tail-animal-2dc03e1adc,1
+sense,987,aniversário,cdd-br-tail-aniversario-90296f445f,1
+sense,988,apaixonado,cdd-br-tail-apaixonado-60f9f41917,1
+sense,989,apanhar,cdd-br-apanhar-pickup,1
+sense,990,apartamento,cdd-br-apartamento-home,1
+sense,991,apertado,cdd-br-apertado-cramped,1
+sense,992,apertar,cdd-br-apertar-roll,1
+sense,993,apertar,cdd-br-apertar-tighten,1
+sense,994,apontar,cdd-br-tail-apontar-ebb000087d,1
+sense,995,apresentar,cdd-br-apresentar-introduce,1
+sense,996,após,cdd-br-tail-apos-f0a04a1ea4,1
+sense,997,areia,cdd-br-areia-sand,1
+sense,998,armado,cdd-br-armado-armed,1
+sense,999,arrancar,cdd-br-tail-arrancar-52b7fb5c2e,1
+sense,1000,arrebentar,cdd-br-tail-arrebentar-1040da5b87,1
+sense,1001,arriscado,cdd-br-arriscado-risky,1
+sense,1002,arrombado,cdd-br-tail-arrombado-9208fa25e1,1
+sense,1003,arrumar,cdd-br-tail-arrumar-36278304b8,1
+sense,1004,arsenal,cdd-br-arsenal-stockpile,1
+sense,1005,arte,cdd-br-arte-craft,1
+sense,1006,asfalto,cdd-br-asfalto-pavement,1
+sense,1007,assaltante,cdd-br-assaltante-robber,1
+sense,1008,assim,cdd-br-assim-temporal,1
+sense,1009,assinar,cdd-br-assinar-agree,1
+sense,1010,assolar,cdd-br-assolar-ravage,1
+sense,1011,assumir,cdd-br-tail-assumir-5018ba0ded,1
+sense,1012,atenção,cdd-br-atencao-attention,1
+sense,1013,atitude,cdd-br-tail-atitude-e2d4321b35,1
+sense,1014,atrapalhar,cdd-br-atrapalhar-disrupt,1
+sense,1015,atravessar,cdd-br-atravessar-cross,1
+sense,1016,até,cdd-br-ate-finally,1
+sense,1017,auxiliar,cdd-br-auxiliar-help,1
+sense,1018,ave,cdd-br-ave-maria-appeal,1
+sense,1019,aí,cdd-br-ai-followup,1
+sense,1020,bacana,cdd-br-bacana-rich,1
+sense,1021,bala,cdd-br-bala-bullet,1
+sense,1022,balançar,cdd-br-balancar-sway,1
+sense,1023,banco,cdd-br-banco-bank,1
+sense,1024,banda,cdd-br-banda-ride,1
+sense,1025,banho,cdd-br-banho-bath,1
+sense,1026,barato,cdd-br-tail-barato-dc477edeef,1
+sense,1027,barrigudo,cdd-br-barrigudo-potbelly,1
+sense,1028,bastar,cdd-br-tail-bastar-219c4cfdad,1
+sense,1029,batalhão,cdd-br-batalhao-battalion,1
+sense,1030,batizar,cdd-br-tail-batizar-9805324548,1
+sense,1031,beber,cdd-br-tail-beber-43c4be86ed,1
+sense,1032,beijo,cdd-br-tail-beijo-918cf3e75a,1
+sense,1033,beleza,cdd-br-beleza-good,1
+sense,1034,beleza,cdd-br-tail-beleza-13be363976,1
+sense,1035,belo,cdd-br-belo-beautiful,1
+sense,1036,bem,cdd-br-bem-exact,1
+sense,1037,bem,cdd-br-bem-good,1
+sense,1038,bem,cdd-br-bem-riddance,1
+sense,1039,berro,cdd-br-tail-berro-a5c7ea490f,1
+sense,1040,bicha,cdd-br-tail-bicha-d55339f463,1
+sense,1041,bicho,cdd-br-bicho-intense,1
+sense,1042,biquíni,cdd-br-tail-biquini-c72783b7f6,1
+sense,1043,birosca,cdd-br-birosca-bar,1
+sense,1044,bobagem,cdd-br-tail-bobagem-14ba2d3d99,1
+sense,1045,bobeira,cdd-br-tail-bobeira-a65fc8c2f1,1
+sense,1046,bobo,cdd-br-bobo-astonished,1
+sense,1047,bobo,cdd-br-bobo-fool,1
+sense,1048,bocetão,cdd-br-tail-bocetao-0647c6c1f4,1
+sense,1049,bola,cdd-br-bola-target,1
+sense,1050,bolso,cdd-br-bolso-pocket,1
+sense,1051,bom,cdd-br-boa-greeting,1
+sense,1052,bom,cdd-br-bom-amount,1
+sense,1053,bom,cdd-br-bom-turn,1
+sense,1054,bondade,cdd-br-tail-bondade-3ea5544b31,1
+sense,1055,bonzinho,cdd-br-tail-bonzinho-58982dc9f3,1
+sense,1056,botar,cdd-br-botar-cause,1
+sense,1057,botar,cdd-br-botar-lay,1
+sense,1058,botar,cdd-br-botar-provocation,1
+sense,1059,botar,cdd-br-botar-remember,1
+sense,1060,braço,cdd-br-braco-deputy,1
+sense,1061,brincadeira,cdd-br-tail-brincadeira-c0d5534635,1
+sense,1062,brincar,cdd-br-brincar-play,1
+sense,1063,brincar,cdd-br-brincar-serious,1
+sense,1064,bronca,cdd-br-tail-bronca-db7bc319d0,1
+sense,1065,bucha,cdd-br-bucha-expendable,1
+sense,1066,burro,cdd-br-tail-burro-37c4300fd0,1
+sense,1067,cabaço,cdd-br-tail-cabaco-631a6c9c45,1
+sense,1068,cachorro,cdd-br-tail-cachorro-19fcfec93b,1
+sense,1069,cair,cdd-br-cair-blame,1
+sense,1070,cair,cdd-br-cair-leave,1
+sense,1071,cair,cdd-br-cair-succumb,1
+sense,1072,cair,cdd-br-tail-cair-b0e7bee234,1
+sense,1073,caladinho,cdd-br-tail-caladinho-db7ccb5b7b,1
+sense,1074,calibre,cdd-br-calibre-caliber,1
+sense,1075,calça,cdd-br-calca-trousers,1
+sense,1076,calçar,cdd-br-calcar-shoes,1
+sense,1077,caminho,cdd-br-caminho-path,1
+sense,1078,cana,cdd-br-cana-jail,1
+sense,1079,capar,cdd-br-tail-capar-ccc178a698,1
+sense,1080,caratê,cdd-br-tail-carate-01d20f6537,1
+sense,1081,carga,cdd-br-carga-load,1
+sense,1082,cargo,cdd-br-cargo-role,1
+sense,1083,carioca,cdd-br-tail-carioca-c13567005a,1
+sense,1084,carteira,cdd-br-tail-carteira-f30bdd95ab,1
+sense,1085,cartão-postal,cdd-br-cartao-postal,1
+sense,1086,casa,cdd-br-casa-establishment,1
+sense,1087,castigar,cdd-br-tail-castigar-8179d58bd9,1
+sense,1088,castigo,cdd-br-castigo-punishment,1
+sense,1089,cedo,cdd-br-cedo-early,1
+sense,1090,cela,cdd-br-tail-cela-0a329a8883,1
+sense,1091,cem,cdd-br-cem-number,1
+sense,1092,cena,cdd-br-cena-scene,1
+sense,1093,certinho,cdd-br-tail-certinho-0015039d77,1
+sense,1094,certo,cdd-br-certo-workout,1
+sense,1095,cervejinha,cdd-br-tail-cervejinha-0d49a1cfaf,1
+sense,1096,chaleira,cdd-br-chaleira-kettle,1
+sense,1097,chapado,cdd-br-chapado-intoxicated,1
+sense,1098,charuto,cdd-br-tail-charuto-de6bf6fd6b,1
+sense,1099,chefe,cdd-br-chefe-leader,1
+sense,1100,chefia,cdd-br-tail-chefia-d1a5404195,1
+sense,1101,cheio,cdd-br-tail-cheio-71c984db46,1
+sense,1102,cheirada,cdd-br-tail-cheirada-567886f427,1
+sense,1103,chinfrudo,cdd-br-tail-chinfrudo-ab6b22b8e3,1
+sense,1104,chover,cdd-br-chover-abound,1
+sense,1105,chuchuzinho,cdd-br-tail-chuchuzinho-3575ac23ad,1
+sense,1106,chupar,cdd-br-chupar-suck,1
+sense,1107,chute,cdd-br-tail-chute-0a2ff8dea5,1
+sense,1108,chuveiro,cdd-br-chuveiro-shower,1
+sense,1109,cidade,cdd-br-cidade-city,1
+sense,1110,cinco,cdd-br-cinco-cardinal,1
+sense,1111,ciumento,cdd-br-ciumento-jealous,1
+sense,1112,claro,cdd-br-claro-obvious,1
+sense,1113,classificado,cdd-br-tail-classificado-334de5cf1a,1
+sense,1114,clique,cdd-br-tail-clique-978c7bd76a,1
+sense,1115,cobra,cdd-br-cobra-snake,1
+sense,1116,cobrar,cdd-br-cobrar-collect,1
+sense,1117,cocota,cdd-br-tail-cocota-21b27476da,1
+sense,1118,colegial,cdd-br-colegial-secondary,1
+sense,1119,coleguinha,cdd-br-coleguinha-peer,1
+sense,1120,com,cdd-br-com-age,1
+sense,1121,com,cdd-br-com-means,1
+sense,1122,com,cdd-br-com-served,1
+sense,1123,com,cdd-br-tail-com-d9cca83c7b,1
+sense,1124,combinar,cdd-br-tail-combinar-fd5694a5c2,1
+sense,1125,comer,cdd-br-tail-comer-4fcfeed80e,1
+sense,1126,comida,cdd-br-comida-food,1
+sense,1127,como,cdd-br-como-cause,1
+sense,1128,como,cdd-br-como-degree,1
+sense,1129,como,cdd-br-como-echo,1
+sense,1130,como,cdd-br-como-means,1
+sense,1131,como,cdd-br-como-source,1
+sense,1132,compensar,cdd-br-tail-compensar-22baf17b24,1
+sense,1133,competência,cdd-br-competencia-competence,1
+sense,1134,complicado,cdd-br-complicado-complicated,1
+sense,1135,comédia,cdd-br-tail-comedia-b327198b39,1
+sense,1136,concordar,cdd-br-tail-concordar-676f1b5209,1
+sense,1137,condenado,cdd-br-tail-condenado-02a074cf16,1
+sense,1138,confusão,cdd-br-confusao-crowd,1
+sense,1139,conhecer,cdd-br-conhecer-meet,1
+sense,1140,conselho,cdd-br-tail-conselho-8142688bc7,1
+sense,1141,conta,cdd-br-conta-debt,1
+sense,1142,contar,cdd-br-contar-inform,1
+sense,1143,contenção,cdd-br-tail-contencao-cb78ec3ee0,1
+sense,1144,contra-ataque,cdd-br-contraataque-counter,1
+sense,1145,contradição,cdd-br-tail-contradicao-740352cf60,1
+sense,1146,contrário,cdd-br-tail-contrario-d1ca023317,1
+sense,1147,convencer,cdd-br-tail-convencer-5f8140e6db,1
+sense,1148,conversar,cdd-br-tail-conversar-245211f99c,1
+sense,1149,cordãozão,cdd-br-cordao-necklace,1
+sense,1150,coroa,cdd-br-coroa-older,1
+sense,1151,corpo,cdd-br-tail-corpo-c7f2a5edf7,1
+sense,1152,correr,cdd-br-correr-hurry,1
+sense,1153,corrida,cdd-br-corrida-race,1
+sense,1154,cortesia,cdd-br-tail-cortesia-1a67878408,1
+sense,1155,corvina,cdd-br-tail-corvina-91f016ade1,1
+sense,1156,coça,cdd-br-coca-beating,1
+sense,1157,crente,cdd-br-tail-crente-d9f1dd69b1,1
+sense,1158,criminoso,cdd-br-criminoso-criminal,1
+sense,1159,cruzeiro,cdd-br-cruzeiro-currency,1
+sense,1160,cu,cdd-br-cu-insult,1
+sense,1161,cuzão,cdd-br-uzao-insult,1
+sense,1162,cão,cdd-br-cao-dog,1
+sense,1163,céu,cdd-br-ceu-sky,1
+sense,1164,cópia,cdd-br-copia-copy,1
+sense,1165,dançar,cdd-br-dancar-fail,1
+sense,1166,daqui,cdd-br-daqui-soon,1
+sense,1167,dar,cdd-br-dar-flirt,1
+sense,1168,dar,cdd-br-dar-hard,1
+sense,1169,dar,cdd-br-dar-help,1
+sense,1170,dar,cdd-br-dar-impulse,1
+sense,1171,dar,cdd-br-dar-mistake,1
+sense,1172,dar,cdd-br-dar-pretend,1
+sense,1173,dar,cdd-br-dar-raid,1
+sense,1174,dar,cdd-br-dar-solution,1
+sense,1175,dar,cdd-br-dar-value,1
+sense,1176,dar,cdd-br-tail-dar-063d887b02,1
+sense,1177,dar,cdd-br-tail-dar-c399cd0cd7,1
+sense,1178,dar,cdd-br-tail-dar-c435f150c9,1
+sense,1179,dar,cdd-br-tail-dar-d703693433,1
+sense,1180,dar,cdd-br-tail-dar-f1338a1c5a,1
+sense,1181,daí,cdd-br-tail-dai-7182c6a07a,1
+sense,1182,de,cdd-br-de-manner,1
+sense,1183,de,cdd-br-de-material,1
+sense,1184,de,cdd-br-de-motive,1
+sense,1185,de,cdd-br-tail-de-2fc16d27a0,1
+sense,1186,de,cdd-br-tail-de-b39c2544a1,1
+sense,1187,debaixo,cdd-br-debaixo-under,1
+sense,1188,deitar,cdd-br-tail-deitar-1a7f1bd31b,1
+sense,1189,deixar,cdd-br-deixar-cause,1
+sense,1190,deixar,cdd-br-deixar-permission,1
+sense,1191,deixar,cdd-br-deixar-stop,1
+sense,1192,demorar,cdd-br-demorar-acknowledge,1
+sense,1193,depender,cdd-br-tail-depender-8eb4943b57,1
+sense,1194,desalinhado,cdd-br-desalinhado-misaligned,1
+sense,1195,desaparecer,cdd-br-desaparecer-vanish,1
+sense,1196,descobrir,cdd-br-descobrir-discover,1
+sense,1197,descontinho,cdd-br-tail-descontinho-00f563ff14,1
+sense,1198,desejo,cdd-br-desejo-desire,1
+sense,1199,desempregado,cdd-br-desempregado-jobless,1
+sense,1200,desenrolar,cdd-br-desenrolar-resolve,1
+sense,1201,deserto,cdd-br-tail-deserto-0aaff4f530,1
+sense,1202,desgraçado,cdd-br-desgracado-insult,1
+sense,1203,deslocar,cdd-br-tail-deslocar-53c4cf4fcb,1
+sense,1204,despedida,cdd-br-despedida-farewell,1
+sense,1205,despistar,cdd-br-despistar-mislead,1
+sense,1206,detalhe,cdd-br-detalhe-detail,1
+sense,1207,devagar,cdd-br-tail-devagar-09812750c6,1
+sense,1208,dever,cdd-br-dever-advice,1
+sense,1209,dezesseis,cdd-br-tail-dezesseis-a26c86ac73,1
+sense,1210,diferente,cdd-br-diferente-different,1
+sense,1211,direito,cdd-br-direito-right,1
+sense,1212,direto,cdd-br-tail-direto-232dd82d16,1
+sense,1213,direto,cdd-br-tail-direto-a84484a232,1
+sense,1214,disparo,cdd-br-disparo-shot,1
+sense,1215,dispensar,cdd-br-dispensar-dismiss,1
+sense,1216,disposição,cdd-br-tail-disposicao-012b2fc2f7,1
+sense,1217,distribuir,cdd-br-distribuir-distribute,1
+sense,1218,divertir,cdd-br-tail-divertir-66515c581c,1
+sense,1219,dividido,cdd-br-tail-dividido-9d138a976e,1
+sense,1220,doidão,cdd-br-doidao-high,1
+sense,1221,doidão,cdd-br-tail-doidao-09e7343f46,1
+sense,1222,dona,cdd-br-dona-title,1
+sense,1223,donde,cdd-br-donde-from-where,1
+sense,1224,doutor,cdd-br-doutor-address,1
+sense,1225,duplo,cdd-br-duplo-double,1
+sense,1226,durar,cdd-br-durar-last,1
+sense,1227,duro,cdd-br-duro-broke,1
+sense,1228,duro,cdd-br-duro-work,1
+sense,1229,dívida,cdd-br-divida-debt,1
+sense,1230,e,cdd-br-e-frequency,1
+sense,1231,em,cdd-br-em-exchange,1
+sense,1232,em,cdd-br-em-frequency,1
+sense,1233,em,cdd-br-em-regard,1
+sense,1234,embaixo,cdd-br-embaixo-agree,1
+sense,1235,empresa,cdd-br-empresa-company,1
+sense,1236,enchente,cdd-br-enchente-flood,1
+sense,1237,encher,cdd-br-tail-encher-aca1c77e9f,1
+sense,1238,encostar,cdd-br-tail-encostar-747837a72d,1
+sense,1239,encruzilhada,cdd-br-encruzilhada-crossroads,1
+sense,1240,enfermeira,cdd-br-enfermeira-nurse,1
+sense,1241,enfim,cdd-br-enfim-finally,1
+sense,1242,enfrentar,cdd-br-tail-enfrentar-bfceb7d138,1
+sense,1243,enterrar,cdd-br-tail-enterrar-fa8e2cf98b,1
+sense,1244,entocar,cdd-br-tail-entocar-f09482e6be,1
+sense,1245,entrar,cdd-br-entrar-discuss,1
+sense,1246,entrar,cdd-br-entrar-history,1
+sense,1247,enxergar,cdd-br-enxergar-self,1
+sense,1248,equipamento,cdd-br-equipamento-equipment,1
+sense,1249,escapar,cdd-br-escapar-escape,1
+sense,1250,escola,cdd-br-escola-school,1
+sense,1251,escolhedor,cdd-br-tail-escolhedor-2966b91c80,1
+sense,1252,escolta,cdd-br-tail-escolta-43d4073f78,1
+sense,1253,esconder,cdd-br-esconder-hide,1
+sense,1254,escrever,cdd-br-escrever-write,1
+sense,1255,escroto,cdd-br-tail-escroto-7456c8b49c,1
+sense,1256,escurecer,cdd-br-tail-escurecer-f7c80eb95d,1
+sense,1257,escuridão,cdd-br-escuridao-dark,1
+sense,1258,espanto,cdd-br-espanto-fright,1
+sense,1259,esperança,cdd-br-esperanca-hope,1
+sense,1260,esperto,cdd-br-esperto-clever,1
+sense,1261,espécie,cdd-br-especie-kind,1
+sense,1262,esquerda,cdd-br-esquerda-left,1
+sense,1263,estar,cdd-br-estar-agree,1
+sense,1264,estar,cdd-br-estar-imminent,1
+sense,1265,este,cdd-br-tail-este-d451160404,1
+sense,1266,estrada,cdd-br-tail-estrada-dfff52b92f,1
+sense,1267,estreia,cdd-br-estreia-debut,1
+sense,1268,estágio,cdd-br-tail-estagio-3805836cf6,1
+sense,1269,esvaziar,cdd-br-esvaziar-empty,1
+sense,1270,evaporar,cdd-br-evaporar-leave,1
+sense,1271,ex-colega,cdd-br-ex-colega-classmate,1
+sense,1272,exemplo,cdd-br-tail-exemplo-b3845c3759,1
+sense,1273,experimentar,cdd-br-tail-experimentar-6f523b306a,1
+sense,1274,experiência,cdd-br-experiencia-experience,1
+sense,1275,explodir,cdd-br-tail-explodir-417debcb4d,1
+sense,1276,expulsar,cdd-br-expulsar-expel,1
+sense,1277,fabricação,cdd-br-fabricacao-making,1
+sense,1278,facada,cdd-br-tail-facada-504e811782,1
+sense,1279,falar,cdd-br-falar-addition,1
+sense,1280,falar,cdd-br-falou,1
+sense,1281,falecido,cdd-br-tail-falecido-4fa66f8e1f,1
+sense,1282,falta,cdd-br-tail-falta-ebc976463b,1
+sense,1283,faltar,cdd-br-tail-faltar-4f117cceae,1
+sense,1284,faltar,cdd-br-tail-faltar-6de0f78924,1
+sense,1285,favorito,cdd-br-tail-favorito-bbec74eeb0,1
+sense,1286,favorzinho,cdd-br-favor-diminutive,1
+sense,1287,fazer,cdd-br-fazer-deserved,1
+sense,1288,fazer,cdd-br-fazer-history,1
+sense,1289,fazer,cdd-br-fazer-photo,1
+sense,1290,fazer,cdd-br-fazer-pretend,1
+sense,1291,fechado,cdd-br-tail-fechado-b08681881e,1
+sense,1292,fechar,cdd-br-fechar-close,1
+sense,1293,fechar,cdd-br-tail-fechar-a00cce083c,1
+sense,1294,feder,cdd-br-tail-feder-5e26d3af2a,1
+sense,1295,ferrar,cdd-br-ferrar-harm,1
+sense,1296,ficar,cdd-br-ficar-discover,1
+sense,1297,ficar,cdd-br-ficar-located,1
+sense,1298,ficar,cdd-br-ficar-missing,1
+sense,1299,ficar,cdd-br-ficar-romantic,1
+sense,1300,figura,cdd-br-tail-figura-eed7374398,1
+sense,1301,filha,cdd-br-filha-daughter,1
+sense,1302,filé,cdd-br-file,1
+sense,1303,fim,cdd-br-fim-desire,1
+sense,1304,fim,cdd-br-fim-end,1
+sense,1305,fim,cdd-br-fim-insult,1
+sense,1306,finalmente,cdd-br-tail-finalmente-7213ac3618,1
+sense,1307,firma,cdd-br-firma-company,1
+sense,1308,fiscal,cdd-br-fiscal-inspector,1
+sense,1309,foco,cdd-br-tail-foco-bbfb33b3dc,1
+sense,1310,foda,cdd-br-tail-foda-fa79aee477,1
+sense,1311,foder,cdd-br-foder-refusal,1
+sense,1312,foice,cdd-br-tail-foice-8d65102114,1
+sense,1313,folgado,cdd-br-folgado-presumptuous,1
+sense,1314,fora,cdd-br-fora-rejection,1
+sense,1315,formiga,cdd-br-tail-formiga-93476525cb,1
+sense,1316,fortaleza,cdd-br-fortaleza-fortress,1
+sense,1317,força,cdd-br-forca-effort,1
+sense,1318,força,cdd-br-forca-help,1
+sense,1319,força,cdd-br-tail-forca-ab361dba97,1
+sense,1320,foto,cdd-br-foto-photo,1
+sense,1321,fotografia,cdd-br-fotografia-photo,1
+sense,1322,fotometrar,cdd-br-tail-fotometrar-de31d68353,1
+sense,1323,fralda,cdd-br-tail-fralda-52a2de12a4,1
+sense,1324,frango,cdd-br-frango-chicken,1
+sense,1325,frangueiro,cdd-br-tail-frangueiro-ee8ad36301,1
+sense,1326,freguês,cdd-br-freguesa-customer,1
+sense,1327,fria,cdd-br-tail-fria-9e20619354,1
+sense,1328,frita,cdd-br-tail-frita-454866a187,1
+sense,1329,fuga,cdd-br-fuga-escape,1
+sense,1330,fundo,cdd-br-tail-fundo-226c6889a1,1
+sense,1331,função,cdd-br-tail-funcao-fcda739e16,1
+sense,1332,furunfar,cdd-br-furunfar-meddle,1
+sense,1333,fé,cdd-br-tail-fe-2d04120a8a,1
+sense,1334,galhão,cdd-br-galhao-favor,1
+sense,1335,garota,cdd-br-garota-girl,1
+sense,1336,gastar,cdd-br-gastar-expend,1
+sense,1337,gato,cdd-br-gato-cat,1
+sense,1338,gato,cdd-br-tail-gato-9de7d5964a,1
+sense,1339,golinho,cdd-br-tail-golinho-46cac8bb90,1
+sense,1340,gordo,cdd-br-gordo-fat,1
+sense,1341,gorducho,cdd-br-gorducho-address,1
+sense,1342,gostoso,cdd-br-gostoso-tasty,1
+sense,1343,grande,cdd-br-grande-praise,1
+sense,1344,grandão,cdd-br-tail-grandao-9c089cb70d,1
+sense,1345,guia,cdd-br-guia-amulet,1
+sense,1346,habilidade,cdd-br-tail-habilidade-bc878975be,1
+sense,1347,haver,cdd-br-haver-elapsed,1
+sense,1348,herói,cdd-br-heroi-hero,1
+sense,1349,hippie,cdd-br-tail-hippie-243576e209,1
+sense,1350,homem,cdd-br-homem-address,1
+sense,1351,honestamente,cdd-br-honestamente-honestly,1
+sense,1352,honestidade,cdd-br-tail-honestidade-41d7754d79,1
+sense,1353,honesto,cdd-br-honesto-fair,1
+sense,1354,honra,cdd-br-honra-honor,1
+sense,1355,ideia,cdd-br-ideia-suggestion,1
+sense,1356,importante,cdd-br-tail-importante-29a1adec9a,1
+sense,1357,importar,cdd-br-importar-matter,1
+sense,1358,impressão,cdd-br-impressao-impression,1
+sense,1359,imprestável,cdd-br-imprestavel-useless,1
+sense,1360,incerta,cdd-br-tail-incerta-a4c856e315,1
+sense,1361,inclusive,cdd-br-tail-inclusive-56d3db0a2b,1
+sense,1362,incompetente,cdd-br-incompetente-incompetent,1
+sense,1363,incêndio,cdd-br-incendio-fire,1
+sense,1364,indenização,cdd-br-indenizacao-compensation,1
+sense,1365,indigesto,cdd-br-indigesto-disagreeable,1
+sense,1366,infeliz,cdd-br-infeliz-person,1
+sense,1367,infelizmente,cdd-br-tail-infelizmente-4174f81c28,1
+sense,1368,inferno,cdd-br-inferno-hell,1
+sense,1369,inteligente,cdd-br-inteligente-smart,1
+sense,1370,investigar,cdd-br-tail-investigar-ed3ccc85e2,1
+sense,1371,invocado,cdd-br-invocado-angry,1
+sense,1372,ir,cdd-br-ir-gradual,1
+sense,1373,ir,cdd-br-ir-result-state,1
+sense,1374,ir,cdd-br-tail-ir-8b9d1d4077,1
+sense,1375,ir,cdd-br-tail-ir-cd8bebdb6c,1
+sense,1376,irmandade,cdd-br-tail-irmandade-2d9690e038,1
+sense,1377,israelita,cdd-br-israelita-israeli,1
+sense,1378,isso,cdd-br-isso-meanwhile,1
+sense,1379,isso,cdd-br-isso-reason,1
+sense,1380,iô,cdd-br-tail-io-4cfa265a7d,1
+sense,1381,jantar,cdd-br-tail-jantar-f0f3ab5729,1
+sense,1382,jeito,cdd-br-jeito-skill,1
+sense,1383,jogar,cdd-br-jogar-play,1
+sense,1384,judeu,cdd-br-judeu-jewish,1
+sense,1385,jurar,cdd-br-tail-jurar-16803751fd,1
+sense,1386,justamente,cdd-br-tail-justamente-40da2e9bc0,1
+sense,1387,justo,cdd-br-tail-justo-26b92fe10b,1
+sense,1388,justo,cdd-br-tail-justo-adf343d291,1
+sense,1389,já,cdd-br-ja-duration,1
+sense,1390,ladrão,cdd-br-ladrao-thief,1
+sense,1391,lance,cdd-br-lance-incident,1
+sense,1392,laroiê exu,cdd-br-tail-laroie-exu-23bbf93e6a,1
+sense,1393,lavado,cdd-br-lavado-washed,1
+sense,1394,lavação,cdd-br-lavacao-restoration,1
+sense,1395,legal,cdd-br-legal-lawful,1
+sense,1396,leitinho,cdd-br-leitinho-milk,1
+sense,1397,lente,cdd-br-lente-lens,1
+sense,1398,ler,cdd-br-ler-interpret,1
+sense,1399,letra,cdd-br-tail-letra-14a1a78e20,1
+sense,1400,levantar,cdd-br-tail-levantar-fa3ff46eb6,1
+sense,1401,levar,cdd-br-levar-rejection,1
+sense,1402,levar,cdd-br-levar-skill,1
+sense,1403,levar,cdd-br-levar-talk,1
+sense,1404,leve,cdd-br-leve-easy,1
+sense,1405,leve,cdd-br-leve-light,1
+sense,1406,liberar,cdd-br-tail-liberar-276aaac0cc,1
+sense,1407,liberar,cdd-br-tail-liberar-51c8dcd577,1
+sense,1408,ligar,cdd-br-tail-ligar-7ba61bff8a,1
+sense,1409,ligar,cdd-br-tail-ligar-e59730cca0,1
+sense,1410,linha,cdd-br-linha-line,1
+sense,1411,linha,cdd-br-linha-route,1
+sense,1412,lista,cdd-br-tail-lista-75d753b1a2,1
+sense,1413,livrar,cdd-br-livrar-save,1
+sense,1414,localizado,cdd-br-localizado-localized,1
+sense,1415,lograr,cdd-br-tail-lograr-b52242f84e,1
+sense,1416,louco,cdd-br-louco-eager,1
+sense,1417,louco,cdd-br-tail-louco-e3d8a77f00,1
+sense,1418,lugar,cdd-br-lugar-instead,1
+sense,1419,lutar,cdd-br-tail-lutar-5c024a7621,1
+sense,1420,luz,cdd-br-luz-light,1
+sense,1421,lá,cdd-br-la-rhetorical,1
+sense,1422,macho,cdd-br-tail-macho-2b94b3f6ad,1
+sense,1423,macho,cdd-br-tail-macho-366cb95f08,1
+sense,1424,macumba,cdd-br-macumba-practice,1
+sense,1425,magrela,cdd-br-magrela-bicycle,1
+sense,1426,mais,cdd-br-mais-preference,1
+sense,1427,mal,cdd-br-mal-badly,1
+sense,1428,mal,cdd-br-tail-mal-eedf4002de,1
+sense,1429,malandro,cdd-br-malandro-address,1
+sense,1430,maldade,cdd-br-tail-maldade-89f62631d3,1
+sense,1431,maldito,cdd-br-tail-maldito-a302c9f26f,1
+sense,1432,manchete,cdd-br-manchete-headline,1
+sense,1433,mané,cdd-br-mane-fool,1
+sense,1434,maníaco,cdd-br-maniaco-noun,1
+sense,1435,marca,cdd-br-tail-marca-d97473c134,1
+sense,1436,marrom,cdd-br-marrom-sensational,1
+sense,1437,matagal,cdd-br-matagal-vegetation,1
+sense,1438,matar,cdd-br-matar-satisfy,1
+sense,1439,matuto,cdd-br-matuto-rural,1
+sense,1440,meio,cdd-br-tail-meio-8e3e45295d,1
+sense,1441,meio-dia,cdd-br-meio-dia-noon,1
+sense,1442,menor,cdd-br-menor-least,1
+sense,1443,menor,cdd-br-menor-young-person,1
+sense,1444,mensagem,cdd-br-tail-mensagem-9ee12e87d7,1
+sense,1445,merda,cdd-br-merda-feces,1
+sense,1446,merda,cdd-br-merda-quality,1
+sense,1447,merda,cdd-br-merda-rebuff,1
+sense,1448,merecer,cdd-br-merecer-deserve,1
+sense,1449,meretriz,cdd-br-meretriz-sex-worker,1
+sense,1450,mestre,cdd-br-mestre-expert,1
+sense,1451,meter,cdd-br-meter-interfere,1
+sense,1452,meter,cdd-br-meter-shoot,1
+sense,1453,metralhar,cdd-br-tail-metralhar-63b6fc5887,1
+sense,1454,mexer,cdd-br-mexer-bother,1
+sense,1455,mexer,cdd-br-mexer-frequency,1
+sense,1456,mil,cdd-br-tail-mil-41af5d934e,1
+sense,1457,miolo,cdd-br-tail-miolo-19c72b97e8,1
+sense,1458,mira,cdd-br-mira-sight,1
+sense,1459,moca,cdd-br-tail-moca-fee6366657,1
+sense,1460,mole,cdd-br-mole-flirt,1
+sense,1461,mole,cdd-br-mole-soft,1
+sense,1462,moleza,cdd-br-tail-moleza-3ab886bd2e,1
+sense,1463,molinho,cdd-br-tail-molinho-091d42e053,1
+sense,1464,momento,cdd-br-momento-moment,1
+sense,1465,montagem,cdd-br-montagem-assembly,1
+sense,1466,monte,cdd-br-monte-many,1
+sense,1467,morena,cdd-br-tail-morena-5ca94b8631,1
+sense,1468,mortandade,cdd-br-mortandade-deaths,1
+sense,1469,movimento,cdd-br-tail-movimento-415fdc5737,1
+sense,1470,mpb,cdd-br-tail-mpb-2d6bae197f,1
+sense,1471,mundo,cdd-br-mundo-world,1
+sense,1472,mágico,cdd-br-magico-magic,1
+sense,1473,mão,cdd-br-mao-empty,1
+sense,1474,mãozinha,cdd-br-tail-maozinha-8047c46b47,1
+sense,1475,namoro,cdd-br-tail-namoro-c5a183583c,1
+sense,1476,necessitado,cdd-br-necessitado-needy,1
+sense,1477,nega,cdd-br-tail-nega-f6adc25a24,1
+sense,1478,negar,cdd-br-negar-fail,1
+sense,1479,negativo,cdd-br-negativo-film,1
+sense,1480,negociação,cdd-br-negociacao-negotiation,1
+sense,1481,negro,cdd-br-tail-negro-82c1aa33e5,1
+sense,1482,ninho,cdd-br-ninho-nest,1
+sense,1483,nos,cdd-br-nos-direct,1
+sense,1484,notícia,cdd-br-tail-noticia-2dedabc1fb,1
+sense,1485,nós,cdd-br-nos-object,1
+sense,1486,objetivo,cdd-br-objetivo-objective,1
+sense,1487,obrigadão,cdd-br-brigadao-thanks,1
+sense,1488,ocupado,cdd-br-tail-ocupado-1a44cb17ae,1
+sense,1489,ofender,cdd-br-ofender-offend,1
+sense,1490,ofensa,cdd-br-tail-ofensa-c5d1c2155d,1
+sense,1491,oficial,cdd-br-oficial-official,1
+sense,1492,oito,cdd-br-oito-number,1
+sense,1493,onda,cdd-br-onda-deal,1
+sense,1494,onda,cdd-br-tail-onda-e31c3ec402,1
+sense,1495,onze,cdd-br-onze-number,1
+sense,1496,oração,cdd-br-tail-oracao-574eff7a34,1
+sense,1497,ovo,cdd-br-ovo-egg,1
+sense,1498,pagar,cdd-br-pagar-consequence,1
+sense,1499,pai-nosso,cdd-br-pai-nosso-prayer,1
+sense,1500,palmo,cdd-br-tail-palmo-48b21135ce,1
+sense,1501,pamparra,cdd-br-tail-pamparra-770187fec2,1
+sense,1502,para,cdd-br-pra-imminent,1
+sense,1503,parabéns,cdd-br-parabens-congrats,1
+sense,1504,parafuso,cdd-br-parafuso-screw,1
+sense,1505,paraíso,cdd-br-paraiso-paradise,1
+sense,1506,parceiro,cdd-br-parceiro-companion,1
+sense,1507,parente,cdd-br-parente-relative,1
+sense,1508,parte,cdd-br-parte-share,1
+sense,1509,partir,cdd-br-partir-begin,1
+sense,1510,partir,cdd-br-tail-partir-250f3a78d7,1
+sense,1511,passar,cdd-br-passar-limit,1
+sense,1512,passar,cdd-br-passar-sweep,1
+sense,1513,passar,cdd-br-passar-time,1
+sense,1514,passar,cdd-br-tail-passar-774c0257ed,1
+sense,1515,paulada,cdd-br-tail-paulada-82344b6cd0,1
+sense,1516,pedrada,cdd-br-tail-pedrada-4977c56214,1
+sense,1517,pegar,cdd-br-pegar-gentle,1
+sense,1518,pegar,cdd-br-pegar-intense,1
+sense,1519,pegar,cdd-br-pegar-start,1
+sense,1520,pegar,cdd-br-pegar-touch,1
+sense,1521,pegar,cdd-br-tail-pegar-90e1297bae,1
+sense,1522,pelado,cdd-br-pelado-naked,1
+sense,1523,pelancudo,cdd-br-pelancudo-flabby,1
+sense,1524,pena,cdd-br-tail-pena-5529d3b30b,1
+sense,1525,perdidão,cdd-br-perdidissimo-lost,1
+sense,1526,perfeito,cdd-br-perfeito-perfect,1
+sense,1527,perigoso,cdd-br-perigoso-dangerous,1
+sense,1528,perna-de-pau,cdd-br-tail-perna-de-pau-e186cc9a79,1
+sense,1529,pertencer,cdd-br-tail-pertencer-7cbd80b4c7,1
+sense,1530,perturbar,cdd-br-perturbar-bother,1
+sense,1531,perícia,cdd-br-tail-pericia-3d8a053702,1
+sense,1532,pesado,cdd-br-tail-pesado-5e5f324b50,1
+sense,1533,peso,cdd-br-tail-peso-bf8c6a2bbc,1
+sense,1534,pessoa,cdd-br-tail-pessoa-6dc0ffa75e,1
+sense,1535,peste,cdd-br-peste-plague,1
+sense,1536,peça,cdd-br-tail-peca-67edd7a241,1
+sense,1537,picar,cdd-br-picar-bite,1
+sense,1538,pilha,cdd-br-tail-pilha-f37c2c1e3b,1
+sense,1539,pingar,cdd-br-tail-pingar-1576bdbcdd,1
+sense,1540,pinguim,cdd-br-pinguim-nickname,1
+sense,1541,pinguinho,cdd-br-pinguinho-tiny,1
+sense,1542,pintar,cdd-br-pintar-arise,1
+sense,1543,pintoso,cdd-br-tail-pintoso-7683d30078,1
+sense,1544,pior,cdd-br-pior-worst,1
+sense,1545,pior,cdd-br-tail-pior-ff3e0b6131,1
+sense,1546,pipa,cdd-br-pipa-kite,1
+sense,1547,plantar,cdd-br-plantar-plant,1
+sense,1548,plantão,cdd-br-plantao-duty,1
+sense,1549,playboy,cdd-br-tail-playboy-f68c899ca6,1
+sense,1550,playboyzada,cdd-br-playboyzada-wealthy,1
+sense,1551,pobre,cdd-br-tail-pobre-72f942694a,1
+sense,1552,pobre,cdd-br-tail-pobre-b6d4d7d27d,1
+sense,1553,pois,cdd-br-pois-yes,1
+sense,1554,por,cdd-br-por-almost,1
+sense,1555,por,cdd-br-por-duration,1
+sense,1556,por,cdd-br-por-rate,1
+sense,1557,por,cdd-br-por-start,1
+sense,1558,por,cdd-br-por-support,1
+sense,1559,por,cdd-br-tail-por-42ea440bf9,1
+sense,1560,porra,cdd-br-porra-insult,1
+sense,1561,porta,cdd-br-porta-door,1
+sense,1562,português,cdd-br-portugues-language,1
+sense,1563,portátil,cdd-br-portatil-portable,1
+sense,1564,possível,cdd-br-possivel-possible,1
+sense,1565,poste,cdd-br-poste-pole,1
+sense,1566,posto,cdd-br-posto-rank,1
+sense,1567,pouco,cdd-br-pouco-near-miss,1
+sense,1568,pouco,cdd-br-pouco-quantity,1
+sense,1569,pozinho,cdd-br-pozinho-drug,1
+sense,1570,prazer,cdd-br-tail-prazer-e0f9983802,1
+sense,1571,preparar,cdd-br-tail-preparar-18c0edc61e,1
+sense,1572,presentinho,cdd-br-tail-presentinho-a55939211b,1
+sense,1573,prestar,cdd-br-prestar-pay-attention,1
+sense,1574,prestar,cdd-br-tail-prestar-a2ebb55d22,1
+sense,1575,presunto,cdd-br-tail-presunto-f57980bd9d,1
+sense,1576,preto,cdd-br-preto-person,1
+sense,1577,preto,cdd-br-tail-preto-2b735fcaec,1
+sense,1578,preço,cdd-br-preco-price,1
+sense,1579,principalmente,cdd-br-tail-principalmente-ccc128e96b,1
+sense,1580,procurado,cdd-br-procurado-wanted,1
+sense,1581,procurar,cdd-br-tail-procurar-5c7d483997,1
+sense,1582,profissional,cdd-br-profissional-professional,1
+sense,1583,promessa,cdd-br-tail-promessa-a94ed57cf7,1
+sense,1584,pronto,cdd-br-pronto-ready,1
+sense,1585,pronto,cdd-br-tail-pronto-6eaedce6fa,1
+sense,1586,propor,cdd-br-propor-propose,1
+sense,1587,proteger,cdd-br-tail-proteger-6df5c50914,1
+sense,1588,protetor,cdd-br-tail-protetor-731c69a6d3,1
+sense,1589,próximo,cdd-br-tail-proximo-0625a9d95c,1
+sense,1590,pulinho,cdd-br-tail-pulinho-6a6e54261a,1
+sense,1591,punheteira,cdd-br-punheteira-nickname,1
+sense,1592,purgatório,cdd-br-purgatorio-purgatory,1
+sense,1593,puta,cdd-br-tail-puta-b9a20d16b3,1
+sense,1594,putaria,cdd-br-tail-putaria-0874a60814,1
+sense,1595,página,cdd-br-tail-pagina-56347931ba,1
+sense,1596,pão-nosso,cdd-br-pao-nosso-daily,1
+sense,1597,pé,cdd-br-pe-plant,1
+sense,1598,pé-de-chinelo,cdd-br-pe-de-chinelo-smalltime,1
+sense,1599,pôr-do-sol,cdd-br-tail-por-do-sol-fdaf5932d1,1
+sense,1600,quando,cdd-br-quando-occasion,1
+sense,1601,quarenta,cdd-br-quarenta-number,1
+sense,1602,quarta-feira,cdd-br-quarta-weekday,1
+sense,1603,quatrocentos,cdd-br-number-400,1
+sense,1604,que,cdd-br-que-almost,1
+sense,1605,que,cdd-br-que-consecutive,1
+sense,1606,que,cdd-br-que-finally,1
+sense,1607,que,cdd-br-que-wish,1
+sense,1608,que,cdd-br-tail-que-9fe280c1b4,1
+sense,1609,quebrar,cdd-br-quebrar-help,1
+sense,1610,queimar,cdd-br-queimar-waste,1
+sense,1611,quietinho,cdd-br-quietinho-quiet,1
+sense,1612,quieto,cdd-br-tail-quieto-42a000cdaf,1
+sense,1613,quinta-feira,cdd-br-quinta-weekday,1
+sense,1614,rabo,cdd-br-rabo-butt,1
+sense,1615,rapar,cdd-br-tail-rapar-59d1d8417a,1
+sense,1616,rasgada,cdd-br-tail-rasgada-ddd4f231da,1
+sense,1617,rato,cdd-br-rato-rat,1
+sense,1618,rebolar,cdd-br-tail-rebolar-17cae5f0f5,1
+sense,1619,reconhecer,cdd-br-tail-reconhecer-da8ff6321c,1
+sense,1620,refrigerante,cdd-br-refrigerante-soda,1
+sense,1621,refúgio,cdd-br-refugio-refuge,1
+sense,1622,reino,cdd-br-reino-realm,1
+sense,1623,render,cdd-br-render-yield,1
+sense,1624,repetitivo,cdd-br-tail-repetitivo-d116ef2ac5,1
+sense,1625,respeitar,cdd-br-respeitar-respect,1
+sense,1626,revista,cdd-br-revista-magazine,1
+sense,1627,revolução,cdd-br-tail-revolucao-c61f2dfb37,1
+sense,1628,rodo,cdd-br-rodo-sweep,1
+sense,1629,rolo,cdd-br-tail-rolo-3478a3ab25,1
+sense,1630,rolé,cdd-br-tail-role-08456f3844,1
+sense,1631,roupão,cdd-br-roupao-robe,1
+sense,1632,rua,cdd-br-rua-street,1
+sense,1633,rua,cdd-br-rua-unemployed,1
+sense,1634,ruim,cdd-br-tail-ruim-8ecb98c4b7,1
+sense,1635,rápido,cdd-br-rapido-fast,1
+sense,1636,sacanagem,cdd-br-sacanagem-sexual,1
+sense,1637,sacanagem,cdd-br-sacanagem-trick,1
+sense,1638,sacar,cdd-br-sacar-understand,1
+sense,1639,saco,cdd-br-tail-saco-1c9f6d8e17,1
+sense,1640,sair,cdd-br-tail-sair-1036b7c268,1
+sense,1641,sala,cdd-br-sala-room,1
+sense,1642,salgado,cdd-br-salgado-salty,1
+sense,1643,samba,cdd-br-tail-samba-e9e0203399,1
+sense,1644,sangrento,cdd-br-sangrento-bloody,1
+sense,1645,sangue-bom,cdd-br-tail-sangue-bom-93e351f01a,1
+sense,1646,santificar,cdd-br-santificar-hallow,1
+sense,1647,sargento,cdd-br-sargento-sergeant,1
+sense,1648,saída,cdd-br-tail-saida-5c2b975a67,1
+sense,1649,secura,cdd-br-tail-secura-14d42fd58f,1
+sense,1650,seda,cdd-br-tail-seda-00352a18ea,1
+sense,1651,seguinte,cdd-br-seguinte-next,1
+sense,1652,seguir,cdd-br-tail-seguir-9084ffa38d,1
+sense,1653,segunda-feira,cdd-br-segunda-weekday,1
+sense,1654,segundo,cdd-br-tail-segundo-b47c781604,1
+sense,1655,segurança,cdd-br-seguranca-security,1
+sense,1656,sem,cdd-br-sem-addition,1
+sense,1657,semana,cdd-br-semana-week,1
+sense,1658,senhor,cdd-br-tail-senhor-76d375ecc2,1
+sense,1659,sentir,cdd-br-sentir-realize,1
+sense,1660,separar,cdd-br-separar-sort,1
+sense,1661,ser,cdd-br-ser-hesitation,1
+sense,1662,ser,cdd-br-ser-location,1
+sense,1663,ser,cdd-br-ser-prefer,1
+sense,1664,servir,cdd-br-servir-military,1
+sense,1665,serviço,cdd-br-servico-job,1
+sense,1666,seta,cdd-br-seta-arrow,1
+sense,1667,sete,cdd-br-sete-number,1
+sense,1668,sexo,cdd-br-sexo-sex,1
+sense,1669,sexual,cdd-br-sexual-sexual,1
+sense,1670,short,cdd-br-tail-short-f994731e2f,1
+sense,1671,simples,cdd-br-tail-simples-cbd2246680,1
+sense,1672,sinônimo,cdd-br-sinonimo-synonym,1
+sense,1673,sobrar,cdd-br-sobrar-remain,1
+sense,1674,sociedade,cdd-br-sociedade-partnership,1
+sense,1675,sol,cdd-br-sol-sun,1
+sense,1676,soltar,cdd-br-soltar-discharge,1
+sense,1677,sonho,cdd-br-sonho-dream,1
+sense,1678,sozinhos,cdd-br-tail-sozinhos-ee265ae054,1
+sense,1679,sujeira,cdd-br-sujeira-trouble,1
+sense,1680,sul,cdd-br-sul-south,1
+sense,1681,supermercado,cdd-br-supermercado-supermarket,1
+sense,1682,só,cdd-br-so-single,1
+sense,1683,sócio,cdd-br-socio-partner,1
+sense,1684,tacada,cdd-br-tail-tacada-eb2cd63b96,1
+sense,1685,tainha,cdd-br-tail-tainha-aba1cc82bd,1
+sense,1686,tal,cdd-br-tal-indefinite,1
+sense,1687,tamanduá,cdd-br-tamandua-anteater,1
+sense,1688,tanque,cdd-br-tanque-tank,1
+sense,1689,tanto,cdd-br-tanto-amount,1
+sense,1690,tarde,cdd-br-tarde-afternoon,1
+sense,1691,tarde,cdd-br-tarde-late,1
+sense,1692,teimoso,cdd-br-tail-teimoso-a47b3d2c0f,1
+sense,1693,teleobjetiva,cdd-br-tail-teleobjetiva-d17ff79902,1
+sense,1694,tempão,cdd-br-tempao-long,1
+sense,1695,tentação,cdd-br-tentacao-temptation,1
+sense,1696,ter,cdd-br-ter-possibility,1
+sense,1697,terceiro,cdd-br-terceiro-third,1
+sense,1698,terminar,cdd-br-tail-terminar-85f33e7419,1
+sense,1699,terra,cdd-br-terra-earth,1
+sense,1700,terça-feira,cdd-br-terca-weekday,1
+sense,1701,teste,cdd-br-tail-teste-0c700d9ea3,1
+sense,1702,tio,cdd-br-tio-uncle,1
+sense,1703,tipo,cdd-br-tipo-kind,1
+sense,1704,tirar,cdd-br-tirar-showoff,1
+sense,1705,tiroteio,cdd-br-tail-tiroteio-681d0b7e44,1
+sense,1706,tocar,cdd-br-tail-tocar-b8d65942e1,1
+sense,1707,tocar,cdd-br-tocar-realize,1
+sense,1708,todo,cdd-br-todo-entirely,1
+sense,1709,tomar,cdd-br-tomar-bathe,1
+sense,1710,tomar,cdd-br-tomar-step,1
+sense,1711,torcer,cdd-br-tail-torcer-fead658f78,1
+sense,1712,traidor,cdd-br-tail-traidor-ce56b5472e,1
+sense,1713,tranquilidade,cdd-br-tail-tranquilidade-8d95110a55,1
+sense,1714,tranquilão,cdd-br-tail-tranquilao-e9e2ca098c,1
+sense,1715,transar,cdd-br-transar-sex,1
+sense,1716,transformar,cdd-br-tail-transformar-bf3a8ad84b,1
+sense,1717,trazer,cdd-br-trazer,1
+sense,1718,trepar,cdd-br-trepar-sex,1
+sense,1719,trinta,cdd-br-numero-thirty,1
+sense,1720,trinta e nove,cdd-br-trinta-nove-number,1
+sense,1721,trinta-zero-seis,cdd-br-tail-trinta-zero-seis-969bfed284,1
+sense,1722,troca,cdd-br-troca-exchange,1
+sense,1723,trouxinha,cdd-br-trouxinha-bundle,1
+sense,1724,tênis,cdd-br-tail-tenis-92b0b08636,1
+sense,1725,um,cdd-br-tail-um-065fc78e4c,1
+sense,1726,um-sete-um,cdd-br-umseteum-fraud,1
+sense,1727,urgente,cdd-br-urgente-urgent,1
+sense,1728,vacilação,cdd-br-tail-vacilacao-c29ef695d6,1
+sense,1729,vacilo,cdd-br-tail-vacilo-24017f0c7b,1
+sense,1730,vagabundo,cdd-br-tail-vagabundo-31e6031369,1
+sense,1731,valor,cdd-br-tail-valor-9045203f3e,1
+sense,1732,vazio,cdd-br-tail-vazio-6a85727b76,1
+sense,1733,veadinho,cdd-br-tail-veadinho-bac139c34b,1
+sense,1734,velho,cdd-br-tail-velho-86bc073f98,1
+sense,1735,velho,cdd-br-velho-adult,1
+sense,1736,vendedor,cdd-br-tail-vendedor-56c1391ee4,1
+sense,1737,ver,cdd-br-ver-relation,1
+sense,1738,ver,cdd-br-ver-request,1
+sense,1739,ver,cdd-br-ver-tag,1
+sense,1740,vez,cdd-br-vez-finally,1
+sense,1741,vez,cdd-br-vez-increase,1
+sense,1742,viatura,cdd-br-viatura-vehicle,1
+sense,1743,viciado,cdd-br-tail-viciado-62786aa98b,1
+sense,1744,viciado,cdd-br-viciado-addicted,1
+sense,1745,viciar,cdd-br-tail-viciar-a6833e655b,1
+sense,1746,vida,cdd-br-vida-ever,1
+sense,1747,vidro,cdd-br-tail-vidro-c1578e5b89,1
+sense,1748,vinte-e-dois,cdd-br-tail-vinte-e-dois-4a06ffef4b,1
+sense,1749,violência,cdd-br-violencia-violence,1
+sense,1750,virar,cdd-br-virar-frequency,1
+sense,1751,virar,cdd-br-virar-manage,1
+sense,1752,virgem,cdd-br-virgem-virgin,1
+sense,1753,visitar,cdd-br-visitar-visit,1
+sense,1754,vista,cdd-br-vista-sight,1
+sense,1755,visão,cdd-br-tail-visao-88e5e4013e,1
+sense,1756,visão,cdd-br-visao-sight,1
+sense,1757,viver,cdd-br-viver-live,1
+sense,1758,vizinha,cdd-br-tail-vizinha-e916bccc9e,1
+sense,1759,volta,cdd-br-tail-volta-5b7e03aec3,1
+sense,1760,vontade,cdd-br-vontade-will,1
+sense,1761,vosso,cdd-br-vosso-possess,1
+sense,1762,vários,cdd-br-varios-several,1
+sense,1763,vós,cdd-br-tail-vos-f347abb4e3,1
+sense,1764,xereca,cdd-br-tail-xereca-ee31a4c963,1
+sense,1765,xingar,cdd-br-tail-xingar-b71f3dabba,1
+sense,1766,zona,cdd-br-zona-area,1
+sense,1767,égua,cdd-br-egua-mare,1
+sense,1768,época,cdd-br-epoca-period,1
+sense,1769,ótimo,cdd-br-tail-otimo-b85eb2168e,1
+expression,1,vam'bora,cdd-expr-vambora,46
+expression,2,a gente,cdd-expr-a-gente,44
+expression,3,filho da puta,cdd-expr-filho-da-puta,44
+expression,4,meu irmão,cdd-expr-meu-irmao-address,43
+expression,5,ter que,cdd-expr-ter-que,40
+expression,6,e aí?,cdd-expr-e-ai,20
+expression,7,qual é?,cdd-expr-qual-e-greeting,16
+expression,8,espera aí,cdd-expr-espera-ai,15
+expression,9,como é que,cdd-expr-como-e-que,13
+expression,10,todo mundo,cdd-expr-todo-mundo,11
+expression,11,por causa de,cdd-expr-por-causa-de,10
+expression,12,cala a boca,cdd-expr-cala-a-boca,8
+expression,13,calma aí,cdd-expr-calma-ai,8
+expression,14,olha só,cdd-expr-olha-so,8
+expression,15,chega aí,cdd-expr-chega-ai,7
+expression,16,pra caralho,cdd-expr-pra-caralho,7
+expression,17,pra caramba,cdd-expr-pra-caramba,7
+expression,18,qual é?,cdd-expr-qual-e-challenge,7
+expression,19,atrás de,cdd-expr-atras-de,6
+expression,20,e aí?,cdd-expr-e-ai-prompt,6
+expression,21,ir embora,cdd-expr-ir-embora,6
+expression,22,nunca mais,cdd-expr-nunca-mais,6
+expression,23,tudo bom?,cdd-expr-tudo-bom,5
+expression,24,vem cá,cdd-expr-vem-ca,5
+expression,25,de novo,cdd-expr-de-novo,3
+expression,26,em vez de,cdd-expr-em-vez-de,3
+expression,27,pode ser,cdd-expr-pode-ser,3
+expression,28,por favor,cdd-expr-por-favor,3
+expression,29,com certeza,cdd-expr-com-certeza,2
+expression,30,dar um jeito,cdd-expr-dar-um-jeito,2
+expression,31,de verdade,cdd-expr-de-verdade,2
+expression,32,do nada,cdd-expr-do-nada,2
+expression,33,estar a fim de,cdd-expr-a-fim-de,2
+expression,34,na moral,cdd-expr-na-moral,2
+expression,35,se liga,cdd-expr-se-liga,2
+expression,36,sei lá,cdd-expr-sei-la,2
+expression,37,só que,cdd-expr-so-que,2
+expression,38,tudo bem?,cdd-expr-tudo-bem,2
+expression,39,assim que,cdd-expr-assim-que,1
+expression,40,cara a cara,cdd-expr-cara-a-cara,1
+expression,41,de repente,cdd-expr-de-repente,1
+expression,42,de vez em quando,cdd-expr-de-vez-em-quando,1
+expression,43,estar de olho,cdd-expr-de-olho,1
+expression,44,estar na cara,cdd-expr-na-cara-obvious,1
+expression,45,ser de maior,cdd-expr-de-maior,1
+expression,46,tá bom?,cdd-expr-ta-bom,1

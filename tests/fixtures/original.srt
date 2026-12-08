@@ -1,0 +1,12 @@
+1
+00:00:01,000 --> 00:00:05,000
+ANA: <i>Fechou!</i> Traga-me café.
+[porta fecha] É d’água, 2,5 litros.
+
+2
+00:00:03,000 --> 00:00:05,000
+A garçonete disse: “Tá cedo.”
+
+3
+00:00:03,000 --> 00:00:05,000
+A garçonete disse: “Tá cedo.”

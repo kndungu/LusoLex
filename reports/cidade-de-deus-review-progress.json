@@ -1,0 +1,14 @@
+{
+  "source_id": "sub-6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "sha256": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
+  "edition": "User-supplied SRT labeled 25 fps (matching video edition and sync unverified)",
+  "locale": "pt-BR",
+  "dispositions": {
+    "eligible": 11684,
+    "other_excluded": 1,
+    "proper_name": 690,
+    "punctuation": 4333
+  },
+  "eligible_including_unresolved": 11684,
+  "total_accounted_tokens": 16708
+}

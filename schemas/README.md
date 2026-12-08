@@ -1,0 +1,1 @@
+Initial exchange shapes, not a finished production validator. Cross-record integrity, conditional required media, valid relative paths, end >= start, approval hash binding, release completeness, locale consistency and actual file hashes must be checked by the implementation. Extend with explicit versioning. The PLAN.md data contract is authoritative.

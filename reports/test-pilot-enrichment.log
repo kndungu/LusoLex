@@ -1,0 +1,23 @@
+test_adjudicate_and_private_coverage (test_author.RegistryTests.test_adjudicate_and_private_coverage) ... ok
+test_import_idempotence_and_reconcile (test_author.RegistryTests.test_import_idempotence_and_reconcile) ... ok
+test_legacy_and_backup_roundtrip (test_author.RegistryTests.test_legacy_and_backup_roundtrip) ... ok
+test_upgrade_v1_preserves_records (test_author.RegistryTests.test_upgrade_v1_preserves_records) ... ok
+test_malformed_and_empty_cues (test_author.SubtitleTests.test_malformed_and_empty_cues) ... ok
+test_srt_bom_overlap_duplicates_and_surface_spans (test_author.SubtitleTests.test_srt_bom_overlap_duplicates_and_surface_spans) ... ok
+test_vtt_header_labels_markup_entity_and_overlap (test_author.SubtitleTests.test_vtt_header_labels_markup_entity_and_overlap) ... ok
+test_exact_spans_overlap_and_review_does_not_change_word_counts (test_expressions.ExpressionReviewTests.test_exact_spans_overlap_and_review_does_not_change_word_counts) ... ok
+test_ambiguous_colloquial_normalization_preserves_adverb (test_linguistic.LinguisticNormalizationTests.test_ambiguous_colloquial_normalization_preserves_adverb) ... ok
+test_cue_queue_prioritizes_dense_cues_and_preserves_neighbors (test_linguistic.LinguisticNormalizationTests.test_cue_queue_prioritizes_dense_cues_and_preserves_neighbors) ... ok
+test_group_queue_keeps_contraction_members_and_private_context (test_linguistic.LinguisticNormalizationTests.test_group_queue_keeps_contraction_members_and_private_context) ... ok
+test_model_contraction_representation_and_clitics (test_linguistic.LinguisticNormalizationTests.test_model_contraction_representation_and_clitics) ... ok
+test_speaking_dash_keeps_private_offsets (test_linguistic.LinguisticNormalizationTests.test_speaking_dash_keeps_private_offsets) ... ok
+test_normalization_preserves_accents_and_word_boundaries (test_voice_intelligibility.VoiceIntelligibilityTests.test_normalization_preserves_accents_and_word_boundaries) ... ok
+test_word_error_distance (test_voice_intelligibility.VoiceIntelligibilityTests.test_word_error_distance) ... ok
+test_locale_mismatch_cannot_fall_back_to_another_voice (test_voice_preflight.VoicePreflightTests.test_locale_mismatch_cannot_fall_back_to_another_voice) ... ok
+test_normalization_keeps_padding_and_rejects_loudness_clipping (test_voice_preflight.VoicePreflightTests.test_normalization_keeps_padding_and_rejects_loudness_clipping) ... ok
+test_silence_and_clipping_are_detected (test_voice_preflight.VoicePreflightTests.test_silence_and_clipping_are_detected) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.058s
+
+OK

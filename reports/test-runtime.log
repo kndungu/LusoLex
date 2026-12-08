@@ -1,0 +1,32 @@
+$ tsc --noEmit
+$ vitest run
+
+ RUN  v5.1.2 app
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  00:01:28
+   Duration  204ms (import 57%, tests 33%, transform 8%, worker 2%)
+
+$ pnpm typecheck && vite build
+$ tsc --noEmit
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 2316 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/registerSW.js                0.13 kB
+dist/manifest.webmanifest         0.38 kB
+dist/index.html                   0.78 kB │ gzip:   0.43 kB
+dist/assets/index-Ca5jJ0EP.css   15.02 kB │ gzip:   4.30 kB
+dist/assets/index-G-JD1bZy.js   483.89 kB │ gzip: 149.19 kB
+
+✓ built in 171ms
+
+PWA v2.0.0
+mode      generateSW
+precache  9 entries (492.62 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-9c191d2f.js

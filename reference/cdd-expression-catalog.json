@@ -1,0 +1,909 @@
+[
+  {
+    "id": "cdd-expr-a-gente",
+    "label": "a gente",
+    "gloss": "we",
+    "register": "Conversational",
+    "evidence": "https://www.dicio.com.br/a-gente/",
+    "patterns": [
+      [
+        [
+          "a"
+        ],
+        [
+          "gente"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-por-causa-de",
+    "label": "por causa de",
+    "gloss": "because of",
+    "register": "Neutral",
+    "evidence": "https://dicionario.priberam.org/por%20causa%20de",
+    "patterns": [
+      [
+        [
+          "por"
+        ],
+        [
+          "causa"
+        ],
+        [
+          "de",
+          "do",
+          "da",
+          "dos",
+          "das",
+          "dele",
+          "dela",
+          "deles",
+          "delas",
+          "disso",
+          "disto",
+          "daquilo",
+          "desse",
+          "dessa",
+          "desses",
+          "dessas",
+          "deste",
+          "desta",
+          "daquele",
+          "daquela"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-ter-que",
+    "label": "ter que",
+    "gloss": "to have to",
+    "register": "Common in Brazilian Portuguese",
+    "evidence": "https://www.dicio.com.br/ter-de-ou-ter-que/",
+    "patterns": [
+      [
+        [
+          "tem",
+          "tenho",
+          "temos",
+          "tinha",
+          "tinham",
+          "tive",
+          "teve",
+          "ter",
+          "tiver",
+          "tiveram",
+          "têm",
+          "tens",
+          "tivesse",
+          "teria"
+        ],
+        [
+          "que"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-e-ai",
+    "label": "e aí?",
+    "gloss": "hey; how's it going?",
+    "register": "Informal Brazilian Portuguese",
+    "evidence": "https://idiomas.ifsul.edu.br/conteudo/portugues/modulo_02/pdf/cadernos/caderno_1/POR_M2_C1_imp_estudante.pdf#page=78",
+    "patterns": [
+      [
+        [
+          "e"
+        ],
+        [
+          "aí"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-de-olho",
+    "label": "estar de olho",
+    "gloss": "to keep watch",
+    "register": "Conversational",
+    "evidence": "https://www.aulete.com.br/olho",
+    "patterns": [
+      [
+        [
+          "de"
+        ],
+        [
+          "olho"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-ir-embora",
+    "label": "ir embora",
+    "gloss": "to leave; go away",
+    "register": "Neutral",
+    "evidence": "https://www.dicionario.priberam.org/embora",
+    "patterns": [
+      [
+        [
+          "ir",
+          "vai",
+          "vou",
+          "vamos",
+          "foi",
+          "fui",
+          "ia",
+          "foram",
+          "vá",
+          "vão",
+          "iriam",
+          "iria"
+        ],
+        [
+          "embora"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-vambora",
+    "label": "vam'bora",
+    "gloss": "let's go; come on",
+    "register": "Colloquial Brazilian spelling",
+    "evidence": "https://www.dicionario.priberam.org/embora",
+    "patterns": [
+      [
+        [
+          "vam'bora",
+          "vambora"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-dar-um-jeito",
+    "label": "dar um jeito",
+    "gloss": "to sort it out; find a way",
+    "register": "Conversational",
+    "evidence": "https://dicionario.priberam.org/dar%2Bjeito",
+    "patterns": [
+      [
+        [
+          "dar",
+          "dá",
+          "dou",
+          "deu",
+          "dava",
+          "der",
+          "dê",
+          "darão"
+        ],
+        [
+          "um",
+          "meu",
+          "seu",
+          "teu",
+          "nosso"
+        ],
+        [
+          "jeito"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-por-favor",
+    "label": "por favor",
+    "gloss": "please",
+    "register": "Neutral",
+    "evidence": "https://dicionario.priberam.org/por%20favor",
+    "patterns": [
+      [
+        [
+          "por"
+        ],
+        [
+          "favor"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-de-repente",
+    "label": "de repente",
+    "gloss": "suddenly",
+    "register": "Neutral",
+    "evidence": "https://dicionario.priberam.org/de%20repente",
+    "patterns": [
+      [
+        [
+          "de"
+        ],
+        [
+          "repente"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-a-fim-de",
+    "label": "estar a fim de",
+    "gloss": "to feel like; be in the mood for",
+    "register": "Conversational",
+    "evidence": "https://dicionario.priberam.org/a%20fim%20de",
+    "patterns": [
+      [
+        [
+          "a"
+        ],
+        [
+          "fim"
+        ],
+        [
+          "de"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-com-certeza",
+    "label": "com certeza",
+    "gloss": "certainly; definitely",
+    "register": "Neutral",
+    "evidence": "https://dicionario.priberam.org/com%20certeza",
+    "patterns": [
+      [
+        [
+          "com"
+        ],
+        [
+          "certeza"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-de-verdade",
+    "label": "de verdade",
+    "gloss": "real; genuine",
+    "register": "Conversational",
+    "evidence": "https://www.aulete.com.br/verdade",
+    "patterns": [
+      [
+        [
+          "de"
+        ],
+        [
+          "verdade"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-cara-a-cara",
+    "label": "cara a cara",
+    "gloss": "face to face",
+    "register": "Neutral",
+    "evidence": "https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/cara",
+    "patterns": [
+      [
+        [
+          "cara-a-cara"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-na-cara-obvious",
+    "label": "estar na cara",
+    "gloss": "to be obvious",
+    "register": "Informal",
+    "evidence": "https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/cara",
+    "patterns": [
+      [
+        [
+          "na"
+        ],
+        [
+          "cara"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-qual-e-greeting",
+    "label": "qual é?",
+    "gloss": "hey; what's up?",
+    "register": "Informal Brazilian Portuguese",
+    "evidence": "Reviewed as a greeting in the user-supplied Brazilian Portuguese source.",
+    "patterns": [
+      [
+        [
+          "qual"
+        ],
+        [
+          "é"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-qual-e-challenge",
+    "label": "qual é?",
+    "gloss": "come on; what's the matter?",
+    "register": "Informal Brazilian Portuguese",
+    "evidence": "Reviewed as a challenge in the user-supplied Brazilian Portuguese source.",
+    "patterns": [
+      [
+        [
+          "qual"
+        ],
+        [
+          "é"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-sei-la",
+    "label": "sei lá",
+    "gloss": "I don't know; I guess",
+    "register": "Informal",
+    "evidence": "Reviewed as uncertainty or approximation in the user-supplied Brazilian Portuguese source.",
+    "patterns": [
+      [
+        [
+          "sei"
+        ],
+        [
+          "lá"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-se-liga",
+    "label": "se liga",
+    "gloss": "pay attention; listen up",
+    "register": "Informal Brazilian Portuguese",
+    "evidence": "Reviewed as an attention-getter in the user-supplied Brazilian Portuguese source.",
+    "patterns": [
+      [
+        [
+          "se"
+        ],
+        [
+          "liga"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-na-moral",
+    "label": "na moral",
+    "gloss": "seriously; I'm being straight with you",
+    "register": "Informal Brazilian Portuguese",
+    "evidence": "Reviewed as a sincerity or appeal marker in the user-supplied Brazilian Portuguese source.",
+    "patterns": [
+      [
+        [
+          "na"
+        ],
+        [
+          "moral"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-do-nada",
+    "label": "do nada",
+    "gloss": "out of nowhere",
+    "register": "Conversational",
+    "evidence": "Reviewed as a sudden or unexplained occurrence in the user-supplied Brazilian Portuguese source.",
+    "patterns": [
+      [
+        [
+          "do"
+        ],
+        [
+          "nada"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-de-maior",
+    "label": "ser de maior",
+    "gloss": "to be of legal age",
+    "register": "Colloquial Brazilian Portuguese",
+    "evidence": "Reviewed as a reference to adulthood in the user-supplied Brazilian Portuguese source.",
+    "patterns": [
+      [
+        [
+          "de"
+        ],
+        [
+          "maior"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-ta-bom",
+    "label": "tá bom?",
+    "gloss": "okay?; agreed?",
+    "register": "Conversational",
+    "evidence": "Reviewed as a confirmation marker in the user-supplied Brazilian Portuguese source.",
+    "patterns": [
+      [
+        [
+          "tá"
+        ],
+        [
+          "bom"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-tudo-bem",
+    "label": "tudo bem?",
+    "gloss": "how are you?",
+    "register": "Conversational",
+    "evidence": "Reviewed as a greeting or check-in in the user-supplied Brazilian Portuguese source.",
+    "patterns": [
+      [
+        [
+          "tudo"
+        ],
+        [
+          "bem"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-e-ai-prompt",
+    "label": "e aí?",
+    "gloss": "so?; what now?",
+    "register": "Conversational",
+    "evidence": "https://idiomas.ifsul.edu.br/conteudo/portugues/modulo_02/pdf/cadernos/caderno_1/POR_M2_C1_imp_estudante.pdf#page=78",
+    "patterns": [
+      [
+        [
+          "e"
+        ],
+        [
+          "aí"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-pra-caramba",
+    "label": "pra caramba",
+    "gloss": "very; a lot",
+    "register": "Informal",
+    "evidence": "https://dicionario.priberam.org/caramba",
+    "patterns": [
+      [
+        [
+          "pra",
+          "para"
+        ],
+        [
+          "caramba"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-pra-caralho",
+    "label": "pra caralho",
+    "gloss": "fucking; a hell of a lot",
+    "register": "Vulgar",
+    "evidence": "https://revistas.usp.br/flp/pt_BR/article/download/163977/163209#page=13",
+    "patterns": [
+      [
+        [
+          "pra",
+          "para"
+        ],
+        [
+          "caralho"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-so-que",
+    "label": "só que",
+    "gloss": "but; except that",
+    "register": "Conversational",
+    "evidence": "https://dicionario.priberam.org/s%C3%B3%20que",
+    "patterns": [
+      [
+        [
+          "só"
+        ],
+        [
+          "que"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-em-vez-de",
+    "label": "em vez de",
+    "gloss": "instead of",
+    "register": "Neutral",
+    "evidence": "https://dicionario.priberam.org/em%20vez%20de",
+    "patterns": [
+      [
+        [
+          "em"
+        ],
+        [
+          "vez"
+        ],
+        [
+          "de",
+          "do",
+          "da"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-de-novo",
+    "label": "de novo",
+    "gloss": "again",
+    "register": "Neutral",
+    "evidence": "https://dicionario.priberam.org/de%20novo",
+    "patterns": [
+      [
+        [
+          "de"
+        ],
+        [
+          "novo"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-filho-da-puta",
+    "label": "filho da puta",
+    "gloss": "son of a bitch",
+    "register": "Vulgar insult; recognition only",
+    "evidence": "https://dicionario.priberam.org/filho%20da%20puta",
+    "patterns": [
+      [
+        [
+          "filho",
+          "filha",
+          "filhos",
+          "filhas"
+        ],
+        [
+          "da"
+        ],
+        [
+          "puta"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-todo-mundo",
+    "label": "todo mundo",
+    "gloss": "everyone",
+    "register": "Neutral",
+    "evidence": "Contextual review against the pinned Brazilian Portuguese subtitle revision.",
+    "patterns": [
+      [
+        [
+          "todo"
+        ],
+        [
+          "mundo"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-de-vez-em-quando",
+    "label": "de vez em quando",
+    "gloss": "every now and then",
+    "register": "Neutral",
+    "evidence": "https://dicionario.priberam.org/%C3%A0s%2Bvezes",
+    "patterns": [
+      [
+        [
+          "de"
+        ],
+        [
+          "vez"
+        ],
+        [
+          "em"
+        ],
+        [
+          "quando"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-assim-que",
+    "label": "assim que",
+    "gloss": "as soon as",
+    "register": "Neutral",
+    "evidence": "Contextual review against the pinned Brazilian Portuguese subtitle revision.",
+    "patterns": [
+      [
+        [
+          "assim"
+        ],
+        [
+          "que"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-nunca-mais",
+    "label": "nunca mais",
+    "gloss": "never again",
+    "register": "Neutral",
+    "evidence": "Contextual review against the pinned Brazilian Portuguese subtitle revision.",
+    "patterns": [
+      [
+        [
+          "nunca"
+        ],
+        [
+          "mais"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-olha-so",
+    "label": "olha só",
+    "gloss": "look; listen to this",
+    "register": "Conversational",
+    "evidence": "https://www.dbd.puc-rio.br/pergamum/tesesabertas/9924899_04_cap_03.pdf#page=19",
+    "patterns": [
+      [
+        [
+          "olha"
+        ],
+        [
+          "só"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-vem-ca",
+    "label": "vem cá",
+    "gloss": "come here; listen",
+    "register": "Conversational",
+    "evidence": "https://repositorio.unb.br/bitstream/10482/49651/1/CaioMartinsLopes_DISSERT.pdf#page=172",
+    "patterns": [
+      [
+        [
+          "vem"
+        ],
+        [
+          "cá"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-espera-ai",
+    "label": "espera aí",
+    "gloss": "hold on; wait a second",
+    "register": "Conversational",
+    "evidence": "https://repositorio.unb.br/bitstream/10482/49651/1/CaioMartinsLopes_DISSERT.pdf#page=172",
+    "patterns": [
+      [
+        [
+          "espera",
+          "pera",
+          "péra"
+        ],
+        [
+          "aí"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-cala-a-boca",
+    "label": "cala a boca",
+    "gloss": "shut up",
+    "register": "Rude; recognition only",
+    "evidence": "https://www.whz.de/fileadmin/fakultaeten/spr/docs/Online-Reihe_der_Fakultaet__Johnen_/ZwIKSprache_6-E.pdf#page=18",
+    "patterns": [
+      [
+        [
+          "cala",
+          "cale"
+        ],
+        [
+          "a",
+          "essa"
+        ],
+        [
+          "boca"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-chega-ai",
+    "label": "chega aí",
+    "gloss": "come over here",
+    "register": "Conversational",
+    "evidence": "Contextual review against the pinned Brazilian Portuguese subtitle revision.",
+    "patterns": [
+      [
+        [
+          "chega"
+        ],
+        [
+          "aí"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-vai-ver",
+    "label": "vai ver",
+    "gloss": "maybe; it could be that",
+    "register": "Conversational",
+    "evidence": "Contextual review against the pinned Brazilian Portuguese subtitle revision.",
+    "patterns": [
+      [
+        [
+          "vai"
+        ],
+        [
+          "ver"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-atras-de",
+    "label": "atrás de",
+    "gloss": "looking for; going after",
+    "register": "Neutral",
+    "evidence": "Contextual review against the pinned Brazilian Portuguese subtitle revision.",
+    "patterns": [
+      [
+        [
+          "atrás"
+        ],
+        [
+          "de"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-ficar-com-romance",
+    "label": "ficar com",
+    "gloss": "to hook up with someone",
+    "register": "Brazilian colloquial",
+    "evidence": "Contextual review against the pinned Brazilian Portuguese subtitle revision.",
+    "patterns": [
+      [
+        [
+          "ficar",
+          "fica",
+          "fiquei",
+          "ficou",
+          "ficando"
+        ],
+        [
+          "com"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-meu-irmao-address",
+    "label": "meu irmão",
+    "gloss": "man; bro, as a form of address",
+    "register": "Conversational",
+    "evidence": "Contextual review against the pinned Brazilian Portuguese subtitle revision.",
+    "patterns": [
+      [
+        [
+          "meu"
+        ],
+        [
+          "irmão"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-como-e-que",
+    "label": "como é que",
+    "gloss": "how?; emphatic how question",
+    "register": "Conversational",
+    "evidence": "Contextual review against the pinned Brazilian Portuguese subtitle revision.",
+    "patterns": [
+      [
+        [
+          "como"
+        ],
+        [
+          "é"
+        ],
+        [
+          "que"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-tudo-bom",
+    "label": "tudo bom?",
+    "gloss": "how are you?",
+    "register": "Conversational",
+    "evidence": "Contextual review against the pinned Brazilian Portuguese subtitle revision.",
+    "patterns": [
+      [
+        [
+          "tudo"
+        ],
+        [
+          "bom"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-calma-ai",
+    "label": "calma aí",
+    "gloss": "hold on; take it easy",
+    "register": "Conversational",
+    "evidence": "Contextual review against the pinned Brazilian Portuguese subtitle revision.",
+    "patterns": [
+      [
+        [
+          "calma"
+        ],
+        [
+          "aí"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cdd-expr-pode-ser",
+    "label": "pode ser",
+    "gloss": "okay; that works",
+    "register": "Conversational",
+    "evidence": "Contextual review against the pinned Brazilian Portuguese subtitle revision.",
+    "patterns": [
+      [
+        [
+          "pode"
+        ],
+        [
+          "ser"
+        ]
+      ]
+    ]
+  }
+]
