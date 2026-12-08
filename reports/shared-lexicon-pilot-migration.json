@@ -1,0 +1,26 @@
+{
+  "verified_at": "2026-12-08T23:08:33.065664+00:00",
+  "milestone": "shared lexicon schema and pilot migration",
+  "pack_id": "cidade-de-deus-2002",
+  "pack_version": "0.2.0",
+  "source_directory": "private/content/pilot-0.2.0",
+  "snapshot_sha256": {
+    "lexicon.json": "cb7ea7f909cb400e651fdaf274585dbaa41338e951632c0d80306e4bcf94697d",
+    "media.json": "3b1bc89763895ae31eee43d9164c47bae7be8cdb14c1b390a79215e6a461bbb2",
+    "collection.json": "3ff25aa7ff7148bb8d88e686b96c4fc6c89a4670b01c27b8d2b2ef4a6000e637"
+  },
+  "output_sha256": "967e31a35793ab738e296309f9ce01caad842c278c32c9ee26a97c1dd8694e33",
+  "stable_lexicon_ids": 40,
+  "dialect_comparisons": 13,
+  "approved_recordings": 106,
+  "approved_illustrations": 6,
+  "checks": {
+    "byte_identical_rebuild": "passed",
+    "existing_pack_builder_and_verifier": "passed",
+    "lexicon_free_of_film_statistics_and_media_bindings": "passed",
+    "changed_dependency_checksum": "rejected",
+    "unresolved_and_duplicate_members": "rejected",
+    "changed_media_checksum": "rejected",
+    "typescript_and_eight_runtime_tests": "passed"
+  }
+}

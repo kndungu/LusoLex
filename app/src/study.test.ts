@@ -7,6 +7,7 @@ import {
   startSession, StudyDatabase, submitAnswer, updateSettings,
 } from './db';
 import { digest, verifyBundle } from './pack';
+import { syncPackCatalog } from './pack-catalog';
 import { practice } from './practice';
 import { coverage, dailyPlan, dayKey, defaultSettings, gradeAnswer, schedule } from './study';
 
@@ -88,28 +89,33 @@ describe('study storage', () => {
   });
 });
 
-async function buildFixture(version = '1.0.0') {
+async function fixtureJson(path: string, value: unknown) {
+  const bytes = new TextEncoder().encode(JSON.stringify(value));
+  return {
+    descriptor: { path, sha256: await digest(bytes.buffer), bytes: bytes.byteLength },
+    payload: { path, base64: Buffer.from(bytes).toString('base64') },
+  };
+}
+
+async function buildFixture(version = '1.0.0', expressionTokenFrequency?: number) {
   const rawAudio = Uint8Array.from([0x49, 0x44, 0x33, 3, 0, 0, 0, 0, 0, 0]);
   const audioHash = await digest(rawAudio.buffer);
   const entry = {
     ...practice.entries[0], id: 'test-janela', distractors: undefined, frequency: 1, first_ms: 1000,
+    ...(expressionTokenFrequency === undefined ? {} : { pos: 'expression', token_frequency: expressionTokenFrequency }),
     pronunciation: { ipa: 'test', convention: 'phonemic', evidence: 'Test fixture only', status: 'verified' },
     media: { word_audio: 'media/a.mp3', example_audio: 'media/a.mp3', no_image_reason: 'Functional test fixture' },
   };
-  const makeFile = async (path: string, value: unknown) => {
-    const bytes = new TextEncoder().encode(JSON.stringify(value));
-    return {
-      descriptor: { path, sha256: await digest(bytes.buffer), bytes: bytes.byteLength },
-      payload: { path, base64: Buffer.from(bytes).toString('base64') },
-    };
-  };
-  const entries = await makeFile('entries.json', [entry]);
-  const coverage = await makeFile('coverage.json', [{ segment_ms: 0, count: 1, entry_ids: [entry.id] }]);
+  const entries = await fixtureJson('entries.json', [entry]);
+  const tokenCount = Math.max(1, expressionTokenFrequency ?? 1);
+  const coverage = await fixtureJson('coverage.json', [
+    { segment_ms: 0, count: tokenCount, entry_ids: expressionTokenFrequency === 0 ? [] : [entry.id] },
+  ]);
   return {
     manifest: {
       pack_id: 'pack-check', title: 'Verification fixture', version, schema_version: '1.0.0',
       app_compatibility: 'lusolex-pwa/1', status: 'pilot', source_sha256: '0'.repeat(64), edition: 'Test file',
-      locale: 'pt-BR', rights: 'Test fixture only', entry_count: 1, eligible_token_count: 1, created_at: '2026-02-25T13:00:00Z',
+      locale: 'pt-BR', rights: 'Test fixture only', entry_count: 1, eligible_token_count: tokenCount, created_at: '2026-02-25T13:00:00Z',
       files: [entries.descriptor, coverage.descriptor, {
         path: 'media/a.mp3', sha256: audioHash, bytes: rawAudio.byteLength,
         review: { sha256: audioHash, provenance: 'Synthetic unit test header', rights: 'Test fixture only' },
@@ -120,6 +126,15 @@ async function buildFixture(version = '1.0.0') {
 }
 
 describe('pack integrity', () => {
+  it('keeps expression occurrences and token coverage separate', async () => {
+    for (const tokenFrequency of [0, 3]) {
+      const { pack } = await verifyBundle(await buildFixture('1.0.0', tokenFrequency));
+      expect(pack.entries[0].frequency).toBe(1);
+      expect(pack.entries[0].token_frequency).toBe(tokenFrequency);
+      expect(pack.coverage[0].entry_ids).toEqual(tokenFrequency ? ['test-janela'] : []);
+    }
+  });
+
   it('stages and verifies bytes, installs idempotently and supports rollback', async () => {
     const database = newDb();
     await initialize(database);
@@ -178,4 +193,69 @@ describe('pack integrity', () => {
     await expect(verifyBundle(missingReview)).rejects.toThrow('Missing media review');
     await expect(verifyBundle({ ...fixture, manifest: { ...fixture.manifest, eligible_token_count: 10 } })).rejects.toThrow('denominator');
   });
+});
+
+it('syncs a film and course from a catalog, shares learning and keeps the previous release on a bad update', async () => {
+  const database = newDb();
+  await initialize(database);
+  const film = await buildFixture();
+  const [entry] = JSON.parse(Buffer.from(film.payload[0].base64, 'base64').toString('utf8'));
+  delete entry.frequency;
+  delete entry.first_ms;
+  entry.comparison = {
+    lemma: entry.lemma, accepted: [entry.lemma], example: entry.example, pronunciation: entry.pronunciation,
+    word_audio: 'media/a.mp3', example_audio: 'media/a.mp3',
+  };
+  const records = await Promise.all([fixtureJson('entries.json', [entry]), fixtureJson('coverage.json', [])]);
+  const { source_sha256: _source, ...base } = film.manifest;
+  const course = {
+    manifest: {
+      ...base, status: 'complete', collection_type: 'course', pack_id: 'course-check', eligible_token_count: 0,
+      files: [...records.map((record) => record.descriptor), film.manifest.files[2]],
+    },
+    payload: [...records.map((record) => record.payload), film.payload[2]],
+  };
+  const catalog = {
+    schema_version: '1.0.0', default_collection: 'pack-check',
+    packs: await Promise.all([film, course].map(async (bundle) => ({
+      id: bundle.manifest.pack_id, version: bundle.manifest.version, filename: `${bundle.manifest.pack_id}.json`,
+      manifest_sha256: (await verifyBundle(bundle)).pack.manifestHash!,
+    }))),
+  };
+  const files = new Map<string, unknown>([
+    ['/pack-catalog.json', catalog], ['/collection-packs/pack-check.json', film],
+    ['/collection-packs/course-check.json', course],
+  ]);
+  const requests: string[] = [];
+  const fetchPack: typeof fetch = async (url) => {
+    requests.push(String(url));
+    const data = files.get(String(url));
+    return data ? Response.json(data) : new Response(null, { status: 404 });
+  };
+  expect(await syncPackCatalog(database, fetchPack)).toEqual({ defaultCollection: 'pack-check', failures: [] });
+  expect(await database.assets.count()).toBe(1);
+  const installed = await readStudy(database);
+  const installedCourse = installed.packs.find(({ kind }) => kind === 'course')!;
+  expect(installedCourse.coverage).toEqual([]);
+  await startSession('course-check@1.0.0', 'learn', false, FIRST_DAY, database);
+  const sessionId = (await readStudy(database)).session!.sessionId;
+  await advanceSession(sessionId, 0, {}, FIRST_DAY, database);
+  await submitAnswer(sessionId, 1, entry.gloss, FIRST_DAY, database);
+  await advanceSession(sessionId, 1, {}, FIRST_DAY, database);
+  await advanceSession(sessionId, 2, { skipListening: true }, FIRST_DAY, database);
+  const learned = await readStudy(database);
+  const installedFilm = learned.packs.find(({ id }) => id === 'pack-check')!;
+  expect(dailyPlan(installedFilm, learned.introductions, learned.progress, learned.config, FIRST_DAY).next).toEqual([]);
+  expect(learned.reviews).toMatchObject([{ entryId: entry.id, skill: 'meaning', result: 'correct' }]);
+  expect(learned.progress.map(({ skill }) => skill)).toEqual(expect.arrayContaining(['meaning', 'listening', 'production']));
+  expect(learned.progress.find(({ skill }) => skill === 'production')?.card.reps).toBe(0);
+
+  requests.length = 0;
+  await syncPackCatalog(database, fetchPack);
+  expect(requests).toEqual(['/pack-catalog.json']);
+  catalog.packs[0].version = '2.0.0';
+  const update = await syncPackCatalog(database, fetchPack);
+  expect(update?.failures).toEqual(['pack-check@2.0.0: The download differs from the catalog manifest.']);
+  expect((await readStudy(database)).packs.find(({ id }) => id === 'pack-check')?.key).toBe('pack-check@1.0.0');
+  expect((await readStudy(database)).reviews).toEqual(learned.reviews);
 });

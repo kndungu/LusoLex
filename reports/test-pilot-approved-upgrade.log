@@ -1,0 +1,8 @@
+Verified at 2026-12-08T17:55:47.722728+00:00
+Production typecheck and Vite build passed. Vitest passed 8 tests.
+tools/pack.mjs build --apply and verify exited 0 with 40 entries and 112 assets.
+All packaged MP3 digests match the exact approved recording digests.
+Browser: node work/lusolex-pilot/verify_approved_draft_upgrade.mjs (exit 0 with local production preview on port 4174).
+40-entry draft upgraded to the actual pilot. Review retained, Brazilian and European Portuguese audio and illustration work offline, and reimport is idempotent.
+Browser run covered desktop Chrome in a mobile viewport.
+Pack SHA-256: 967e31a35793ab738e296309f9ce01caad842c278c32c9ee26a97c1dd8694e33

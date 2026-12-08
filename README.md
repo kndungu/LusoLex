@@ -18,6 +18,11 @@ The practice collection uses original examples, with device voice previews where
 
 In LusoLex, choose **Settings → Import pack** and select `packs/Cidade-de-Deus-Text-Draft.json` from the ZIP. It contains 40 original examples with meaning and context practice. Draft counts reflect the reviewed subset. The draft stays usable offline and skips audio. Keep using the same browser profile and URL when upgrading LusoLex to retain your progress. Close old LusoLex tabs before reopening the updated build.
 
+### Load collections
+
+With the private catalog and packs available under `private/packs/`, start `python3 serve.py`. LusoLex loads **Cidade de Deus** by default. Use the collection selector to open **Brazilian Portuguese · First words**. The private pilot has 40 entries and 13 European Portuguese comparisons, backed by 106 approved recordings and six illustrations. Both collections work offline after installation and share progress where they use the same vocabulary.
+
+[Shared lexicon and collection packs](docs/shared-lexicon.md) explains the file formats, catalog setup, permissions, and recovery workflow.
 
 ## Develop and test
 
@@ -61,10 +66,10 @@ Replace the capitalized values with checked source details. The audit reports st
 - Use `migrate-legacy` to verify the supplied asset bundle. Add `--apply` to import the 20 original IDs and their review status into the local registry.
 - Use `adjudicate FILE` to preview a reviewed batch of up to 25 token decisions. Each batch identifies the source fingerprint, a unique batch ID, a reviewer, and decisions containing token IDs, a disposition, a note, and the required senses. Eligible senses need an immutable ID, lemma, POS, sense key, and locale. Add `--apply` to commit the whole batch. Reapplying the same batch is idempotent.
 - After closing the source review, run `PYTHONPATH=. python3 tools/build_baseline.py --db PATH --source-id ID --output reports/cidade-de-deus-baseline.json` from the repository root. This verifies the reordered legacy import and builds the ranked and segmented coverage baseline for the same source revision. [Current baseline](reports/cidade-de-deus-baseline.md)
-- Use `pack-aggregates --source-id ID` to export frequency, first occurrence, and coverage groups. Repeat `--include SENSE_ID` for a pilot subset. Exports contain no cue text or ordered token surfaces.
+- Use `pack-aggregates --source-id ID` to export frequency, first occurrence, and coverage groups. Repeat `--include SENSE_ID` for a pilot subset. An expression’s `frequency` counts reviewed expression matches. Its `token_frequency` counts source tokens that require that expression for coverage, which can be zero. Packs that include this field require the updated app. Exports contain no cue text or ordered token surfaces.
 - After lexical and media review, use `pnpm pack:build -- --config PATH` from `app/` for a pack dry run. The tool's `--help` describes its inputs. To write a release add `--output PATH --apply`, then use `pnpm pack:verify -- PATH`. The app and command line run the same validation rules. The current importer supports JSON bundles up to 192 MiB and retains installed versions for rollback.
 - Use `backup FILE --apply` and `restore FILE --apply` with `python3 -m author` for the private registry. Restore takes a fresh destination via the global `--db` option.
 
-The [checkpoint](state/checkpoint.json) and [implementation plan](PLAN.md) describe the remaining film work. The app has a fixture-tested import and authoring path. The 40-entry text draft uses the reviewed subset. The final pilot requires further linguistic and media production before scaling. No native Android device or film pack was used in testing.
+The [checkpoint](state/checkpoint.json) and [implementation plan](PLAN.md) describe the remaining film work. The private pilot covers the same reviewed 40 entries as the text draft. Full-corpus language review, media production and release QA are tracked separately.
 
 Third-party notices for the bundled runtime are in `licenses/`.

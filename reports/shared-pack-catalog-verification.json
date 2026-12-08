@@ -1,0 +1,41 @@
+{
+  "verified_at": "2026-12-08T23:15:13.557846+00:00",
+  "catalog": {
+    "path": "private/packs/catalog.json",
+    "sha256": "5d8a23738b091cfbb0254432bedd0bd382bd996f9224e95bd5914f23127c91d4",
+    "default": "cidade-de-deus-2002",
+    "packs": [
+      {
+        "id": "cidade-de-deus-2002",
+        "version": "0.2.0",
+        "filename": "Cidade-de-Deus-Private-Media-Pilot.json",
+        "manifest_sha256": "23fb392dbdad914d5f4cf6a39cc541d793c6da0413a82236814a8e3be64f4d36"
+      },
+      {
+        "id": "brazilian-portuguese-first-words",
+        "version": "1.0.0",
+        "filename": "Brazilian-Portuguese-First-Words.json",
+        "manifest_sha256": "e3ce91034ae8c7baa05df061ab821d9327cb7a97f15104b68fcb78468c98851f"
+      }
+    ]
+  },
+  "pilot": {
+    "entries": 40,
+    "assets": 112,
+    "sha256": "967e31a35793ab738e296309f9ce01caad842c278c32c9ee26a97c1dd8694e33"
+  },
+  "course": {
+    "entries": 6,
+    "reused_assets": 19,
+    "sha256": "843ad67d8de7f055aa052a297f54250eadd7ab4d2d00c3ce3255f6429073324c",
+    "film_metadata": false
+  },
+  "verification": {
+    "typescript_and_nine_vitest_tests": "passed",
+    "production_build": "passed",
+    "catalog_unit_tests": "Both packs installed, shared meaning progress, separated skills, one asset record per digest, bad update preserved existing active pack and history.",
+    "chrome_at_390px": "Fresh profile loaded both packs. Offline reload kept both and selected Cidade de Deus. Shared PT-PT audio played from local assets. IndexedDB contained 112 unique assets.",
+    "existing_in_app_browser": "Both collections appeared in the existing browser profile on port 4173 with Cidade de Deus selected.",
+    "private_files": "Ignored by Git and served from the project private directory by the loopback server."
+  }
+}

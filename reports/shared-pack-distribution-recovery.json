@@ -1,0 +1,28 @@
+{
+  "verified_at": "2026-12-08T23:21:11.404425+00:00",
+  "distribution": {
+    "private_pilot_and_course_rejected_for_public_build": true,
+    "missing_collection_and_lexicon_clearances_rejected": true,
+    "private_media_with_clearance_rejected": true,
+    "wrong_media_checksum_clearance_rejected": true,
+    "fully_cleared_synthetic_fixture_verified": true
+  },
+  "content_backup": {
+    "path": "private/backups/LusoLex-Private-Content-2026-12-08.zip",
+    "sha256": "45922692703fa917a6c66f0925a2d92ab2385498367116d630492663df1087b2",
+    "files_verified": 130,
+    "illustration_masters": 6,
+    "approved_audio_receipts": 106,
+    "restore": "Both releases rebuilt byte for byte from the extracted archive and matched their catalog manifest checksums."
+  },
+  "study_backup": {
+    "tested_in": "Two disposable desktop Chrome profiles at 390px. Existing browser history was outside the rehearsal.",
+    "restored_reviews": 2,
+    "restored_introductions": 1,
+    "restored_practice_preferences": true,
+    "restored_skill_seeds": true,
+    "repeat_merge_added_reviews": 0,
+    "film_and_course_progress_verified_after_offline_reload": true
+  },
+  "typescript_and_nine_vitest_tests": "passed"
+}

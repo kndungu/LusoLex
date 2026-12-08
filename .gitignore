@@ -9,6 +9,7 @@ work/
 assets/masters/
 assets/runtime/
 releases/
+/pilot-media/illustrations/
 app/node_modules/
 app/dist/
 app/.vite/

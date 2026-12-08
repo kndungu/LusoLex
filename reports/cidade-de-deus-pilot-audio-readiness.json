@@ -1,0 +1,112 @@
+{
+  "scope": "Private noncommercial 40-entry media pilot",
+  "voice_policy": {
+    "pt-BR": "Cadu evaluation baseline",
+    "pt-PT": "Dii except por causa de uses Tugão"
+  },
+  "listener_preference_receipts": [
+    {
+      "role_id": "expr-por-causa-de-pt-example",
+      "locale": "pt-PT",
+      "voice": "pt_PT-tugão-medium",
+      "output_sha256": "9bba4cf1f6144d43eda0e50052756ad8277e6ad1b415da9a0bd95a49fcaa0580"
+    },
+    {
+      "role_id": "expr-ter-que-pt-example",
+      "locale": "pt-PT",
+      "voice": "pt_PT-dii-medium",
+      "output_sha256": "1659f59404fac8a8d3ac255cf3b2d10b39c248a9219b6f2272092e22a67fb551"
+    },
+    {
+      "role_id": "expr-de-olho-pt-example",
+      "locale": "pt-PT",
+      "voice": "pt_PT-dii-medium",
+      "output_sha256": "a1614f4a06c4536e90af616eb36a01e85010a1f32a73da6998c2f1739a3f5f8d"
+    },
+    {
+      "role_id": "expr-dar-um-jeito-pt-example",
+      "locale": "pt-PT",
+      "voice": "pt_PT-dii-medium",
+      "output_sha256": "f8f0b82238c4b391bc45a83a3cc6f4230ebe3483c56108890e9050c1870784f9"
+    }
+  ],
+  "rendered_audio_by_voice": {
+    "pt_BR-cadu-medium": 80,
+    "pt_PT-dii-medium": 24,
+    "pt_PT-tugão-medium": 2
+  },
+  "rendered_audio_total": 106,
+  "roles_technically_checked": 106,
+  "audio_bytes": 2024196,
+  "duration_ms": 192323,
+  "unpaid_local_runs": true,
+  "audio_roles_explicitly_approved": 106,
+  "rights_evidence": {
+    "Dii": "https://huggingface.co/Phoonnx/pipertts_pt-PT_dii",
+    "Dii attribution": "TigreGotico Lda",
+    "Tugão": "https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_PT/tug%C3%A3o/medium/MODEL_CARD",
+    "Cadu": "https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD"
+  },
+  "asr": {
+    "model": "Systran/faster-whisper-base",
+    "summary": {
+      "samples": 59,
+      "exact_word_matches": 26,
+      "expected_words": 499,
+      "word_errors": 91
+    },
+    "example_sentences": {
+      "pt-BR": {
+        "tested": 40,
+        "complete_matches": 22,
+        "word_errors": 39,
+        "expected_words": 369
+      },
+      "pt-PT": {
+        "tested": 13,
+        "complete_matches": 1,
+        "word_errors": 46,
+        "expected_words": 116
+      }
+    },
+    "priority_role_ids": [
+      "br-voce-pt-example",
+      "br-tu-br-example",
+      "br-tu-pt-example",
+      "br-voces-br-example",
+      "br-ser-description-br-example",
+      "br-cara-person-pt-example",
+      "br-ir-movement-pt-example",
+      "br-valeu-pt-example",
+      "expr-vambora-pt-example"
+    ],
+    "purpose": "Listening triage, not a recording approval"
+  },
+  "staged_pack": {
+    "entries": 40,
+    "comparisons": 13,
+    "illustrations": 6,
+    "schema_validation": "passed",
+    "synthetic_integration": "Draft review retained through upgrade, offline image and audio playback, idempotent reimport."
+  },
+  "audio_roles_awaiting_listening_review": 0,
+  "priority_approval_export_sha256": "7b454769cbf9aef06a8a6831bb720c8896350dbfab7ef3e29ed5cb9d92b158ec",
+  "approved_audio_receipt_sha256": "f0dc09054f4e1d26460b3034565d9a087b716e43e9082945f9507c9319dca1e2",
+  "approval_sources": {
+    "exported_priority_decisions": 9,
+    "user_confirmation_in_chat": 97
+  },
+  "approved_pack": {
+    "pack_id": "cidade-de-deus-2002",
+    "version": "0.2.0",
+    "filename": "Cidade-de-Deus-Private-Media-Pilot.json",
+    "sha256": "967e31a35793ab738e296309f9ce01caad842c278c32c9ee26a97c1dd8694e33",
+    "manifest_sha256": "23fb392dbdad914d5f4cf6a39cc541d793c6da0413a82236814a8e3be64f4d36",
+    "entries": 40,
+    "comparisons": 13,
+    "audio_assets": 106,
+    "illustrations": 6,
+    "visibility": "private",
+    "browser_verification": "Passed in desktop Chrome at a mobile viewport with an offline reload."
+  }
+}

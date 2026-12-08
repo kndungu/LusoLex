@@ -98,7 +98,7 @@ export function dailyPlan(pack: Pack, introductions: Introduction[], progress: P
   const allowance = Math.max(0, settings.dailyNew - learnedToday);
   const states = new Map(progress.map((state) => [state.id, state]));
   const entries = [...pack.entries];
-  if (pack.kind !== 'practice') {
+  if (pack.kind !== 'practice' && pack.kind !== 'course') {
     entries.sort((a, b) => (b.frequency ?? 0) - (a.frequency ?? 0) || a.id.localeCompare(b.id));
   }
   const due = entries.filter((entry) => introduced.has(entry.id)).flatMap((entry) => (

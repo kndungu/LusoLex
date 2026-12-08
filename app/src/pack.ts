@@ -47,6 +47,7 @@ export const entrySchema = z.object({
     production: z.boolean().default(true),
   }).strict().optional(),
   frequency: z.number().int().nonnegative().optional(),
+  token_frequency: z.number().int().nonnegative().optional(),
   first_ms: z.number().int().nonnegative().optional(),
   pronunciation: pronunciation.optional(),
   media: z.object({
@@ -71,7 +72,8 @@ const manifestSchema = z.object({
   schema_version: z.literal('1.0.0'),
   app_compatibility: z.literal('lusolex-pwa/1'),
   status: z.enum(['draft', 'pilot', 'complete']),
-  source_sha256: sha256,
+  source_sha256: sha256.optional(),
+  collection_type: z.literal('course').optional(),
   edition,
   locale: localeSchema,
   rights: prose,
@@ -100,7 +102,7 @@ export type Pack = {
   id: string;
   title: string;
   version: string;
-  kind: 'practice' | 'draft' | 'pilot' | 'complete';
+  kind: 'practice' | 'course' | 'draft' | 'pilot' | 'complete';
   locale: Locale;
   edition: string;
   sourceHash?: string;
@@ -111,6 +113,11 @@ export type Pack = {
 export type Asset = { id: string; mime: string; bytes: ArrayBuffer };
 
 export const MAX_BUNDLE_BYTES = 192 * 1024 * 1024;
+
+export async function verifyPackFile(file: Blob) {
+  if (file.size > MAX_BUNDLE_BYTES) throw new Error('Pack exceeds the supported size');
+  return verifyBundle(JSON.parse(await file.text()));
+}
 
 export async function digest(bytes: ArrayBuffer) {
   const checksum = await crypto.subtle.digest('SHA-256', bytes);
@@ -190,10 +197,15 @@ export async function verifyBundle(input: unknown): Promise<{ pack: Pack; assets
   }
 
   const draft = manifest.status === 'draft';
+  const course = manifest.collection_type === 'course';
+  if (course && (manifest.status !== 'complete' || manifest.source_sha256 || coverage.length || manifest.eligible_token_count)) {
+    throw new Error('A course cannot contain film source or coverage data');
+  }
+  if (!course && !manifest.source_sha256) throw new Error('Missing film source checksum');
   if (draft && (coverage.length || manifest.eligible_token_count || assets.size)) {
     throw new Error('Draft packs support text only and omit film-wide coverage');
   }
-  if (!draft && !manifest.eligible_token_count) throw new Error('Missing film coverage denominator');
+  if (!draft && !course && !manifest.eligible_token_count) throw new Error('Missing film coverage denominator');
   const used = new Set<string>();
   function media(file: string | undefined, image: boolean) {
     const hash = file && mediaPaths.get(file);
@@ -206,6 +218,7 @@ export async function verifyBundle(input: unknown): Promise<{ pack: Pack; assets
   for (const entry of entries) {
     if (draft) {
       if (entry.locale !== manifest.locale || !entry.frequency || typeof entry.first_ms !== 'number'
+          || entry.token_frequency !== undefined
           || Object.keys(entry.media).length || entry.pronunciation || entry.comparison) {
         throw new Error(`Invalid text-only draft entry ${entry.id}`);
       }
@@ -214,8 +227,14 @@ export async function verifyBundle(input: unknown): Promise<{ pack: Pack; assets
     if (entry.locale !== manifest.locale || !entry.pronunciation) {
       throw new Error(`Missing verified pronunciation or wrong locale for ${entry.id}`);
     }
-    if (!entry.frequency || typeof entry.first_ms !== 'number') {
+    if (course && (entry.frequency !== undefined || entry.first_ms !== undefined || entry.token_frequency !== undefined)) {
+      throw new Error(`Unexpected film occurrence data for course entry ${entry.id}`);
+    }
+    if (!course && (!entry.frequency || typeof entry.first_ms !== 'number')) {
       throw new Error(`Missing occurrence data for ${entry.id}`);
+    }
+    if (entry.token_frequency !== undefined && entry.pos !== 'expression') {
+      throw new Error(`Token frequency override requires an expression for ${entry.id}`);
     }
     entry.media.word_audio = media(entry.media.word_audio, false);
     entry.media.example_audio = media(entry.media.example_audio, false);
@@ -248,7 +267,9 @@ export async function verifyBundle(input: unknown): Promise<{ pack: Pack; assets
   if (covered !== manifest.eligible_token_count) throw new Error('Coverage denominator does not reconcile');
   for (const entry of entries) {
     const mapped = mappedCount.get(entry.id) ?? 0;
-    if (!draft && (mapped > entry.frequency! || (manifest.status === 'complete' && mapped !== entry.frequency))) {
+    const tokenFrequency = entry.token_frequency ?? entry.frequency;
+    if (!draft && !course && (tokenFrequency === undefined || mapped > tokenFrequency
+        || (manifest.status === 'complete' && mapped !== tokenFrequency))) {
       throw new Error(`Frequency does not reconcile for ${entry.id}`);
     }
   }
@@ -259,7 +280,7 @@ export async function verifyBundle(input: unknown): Promise<{ pack: Pack; assets
       id: manifest.pack_id,
       title: manifest.title,
       version: manifest.version,
-      kind: manifest.status,
+      kind: course ? 'course' : manifest.status,
       locale: manifest.locale,
       edition: manifest.edition,
       sourceHash: manifest.source_sha256,

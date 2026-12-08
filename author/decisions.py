@@ -115,7 +115,8 @@ def adjudicate(conn, batch, *, apply: bool) -> dict:
         raise
 
 
-def pack_aggregates(conn, source_id: str, include: set[str] | None = None) -> dict:
+def pack_aggregates(conn, source_id: str, include: set[str] | None = None, *,
+                    include_expression_stats: bool = True) -> dict:
     registry.reconcile(conn, source_id)
     summary = registry.status(conn, source_id)
     data = conn.execute("""SELECT token.id, token.disposition, cue.start_ms, token_mapping.entry_id
@@ -139,18 +140,35 @@ def pack_aggregates(conn, source_id: str, include: set[str] | None = None) -> di
             first[member] = min(first.get(member, start_ms), start_ms)
         in_scope = members if include is None or all(member in include for member in members) else ()
         groups[(start_ms // 300_000 * 300_000, in_scope)] += 1
-    if include is not None and not include <= count.keys():
+    # Expression occurrences can overlap token mappings or have none of their own.
+    expressions = {
+        row["expression_id"]: (row["frequency"], row["first_ms"])
+        for row in conn.execute(
+            """SELECT x.expression_id, count(*) AS frequency, min(c.start_ms) AS first_ms
+               FROM expression_occurrence x JOIN cue c ON c.id = x.cue_id
+               WHERE c.source_id = ? AND x.verdict = 'accepted' GROUP BY x.expression_id""", (source_id,),
+        )
+    } if include_expression_stats else {}
+    known = count.keys() | expressions.keys()
+    if include is not None and not include <= known:
         raise ValueError("Pilot selection contains a sense with no resolved source occurrences")
     eligible = sum(groups.values())
     if eligible != summary["eligible_including_unresolved"]:
         raise ValueError("Pack aggregate denominator does not match the source inventory")
+    entries = []
+    for entry in sorted(known if include is None else include):
+        if entry in expressions:
+            frequency, earliest = expressions[entry]
+            entries.append({"id": entry, "frequency": frequency, "first_ms": earliest,
+                            "token_frequency": count[entry]})
+        else:
+            entries.append({"id": entry, "frequency": count[entry], "first_ms": first[entry]})
     return {
         "source_sha256": summary["sha256"],
         "edition": summary["edition"],
         "locale": summary["locale"],
         "eligible_token_count": eligible,
-        "entries": [{"id": entry, "frequency": count[entry], "first_ms": first[entry]}
-                    for entry in sorted(count if include is None else include)],
+        "entries": entries,
         "coverage": [{"segment_ms": segment, "count": amount, "entry_ids": list(members)}
                      for (segment, members), amount in sorted(groups.items())],
     }

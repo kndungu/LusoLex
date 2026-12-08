@@ -96,14 +96,13 @@
       "depends_on": [
         "P05"
       ],
-      "status": "running",
+      "status": "done",
       "evidence": [
-        "reports/pilot-enrichment-audit.json",
+        "reports/cidade-de-deus-pilot-audio-readiness.json",
         "reports/cidade-de-deus-pilot-media-status.json",
-        "reports/cidade-de-deus-pilot-audio-asr.json",
-        "reports/cidade-de-deus-pilot-audio-dii-asr.json",
-        "reports/cidade-de-deus-pilot-illustration.json",
-        "reports/test-pilot-media.log"
+        "reports/test-pilot-final-audio-review.log",
+        "reports/test-pilot-draft-upgrade.log",
+        "reports/test-pilot-approved-upgrade.log"
       ],
       "blockers": []
     },
@@ -114,7 +113,9 @@
         "P06"
       ],
       "status": "pending",
-      "evidence": [],
+      "evidence": [
+        "reports/shared-pack-distribution-recovery.json"
+      ],
       "blockers": []
     },
     {

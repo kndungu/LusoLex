@@ -10,7 +10,8 @@ import {
 import { activatePack, db, endSession, initialize, installPack, readStudy, startSession, updateSettings, type StudySnapshot } from './db';
 import { makeBackup, previewBackup, restoreBackup, settingsSchema, type Backup } from './backup';
 import { AssetImage, AudioButton, localeVoice, useVoices } from './media';
-import { MAX_BUNDLE_BYTES, verifyBundle, type Entry, type Pack } from './pack';
+import { syncPackCatalog } from './pack-catalog';
+import { verifyPackFile, type Entry, type Pack } from './pack';
 import { SessionView } from './session';
 import { coverage, dailyPlan, dayKey, skillLabels } from './study';
 
@@ -26,8 +27,9 @@ const number = new Intl.NumberFormat('en');
 const percent = new Intl.NumberFormat('en', { style: 'percent', maximumFractionDigits: 1 });
 const dateLabel = new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric' });
 const filmId = 'cidade-de-deus-2002';
+const catalogDefaultKey = 'lusolex.catalog.default';
 const collectionKinds: Record<Pack['kind'], string> = {
-  practice: 'Practice collection', draft: 'Text draft', pilot: 'Media pilot', complete: 'Film collection',
+  practice: 'Practice collection', course: 'Vocabulary course', draft: 'Text draft', pilot: 'Media pilot', complete: 'Film collection',
 };
 
 function currentPage(): Page {
@@ -72,7 +74,10 @@ export function App() {
   const [snapshot, setSnapshot] = useState<StudySnapshot>();
   const [fatal, setFatal] = useState('');
   const [page, setPage] = useState<Page>(currentPage);
-  const [collection, setCollection] = useState('practice');
+  const [collection, setCollection] = useState<string>();
+  const [catalogDefault, setCatalogDefault] = useState<string | null>(() => {
+    try { return localStorage.getItem(catalogDefaultKey); } catch { return null; }
+  });
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -88,7 +93,21 @@ export function App() {
     const onError = (problem: unknown) => {
       if (!disposed) setFatal(problem instanceof Error ? problem.message : String(problem));
     };
-    void initialize().then(() => {
+    void initialize().then(async () => {
+      if (disposed) return;
+      try {
+        const catalog = navigator.onLine ? await syncPackCatalog() : undefined;
+        if (catalog && !disposed) {
+          setCatalogDefault(catalog.defaultCollection ?? null);
+          try {
+            if (catalog.defaultCollection) localStorage.setItem(catalogDefaultKey, catalog.defaultCollection);
+            else localStorage.removeItem(catalogDefaultKey);
+          } catch { /* IndexedDB is enough to use installed collections. */ }
+          if (catalog.failures.length) setError(catalog.failures.join(' '));
+        }
+      } catch (problem) {
+        if (!disposed) setError(problem instanceof Error ? problem.message : 'The local pilot could not be loaded.');
+      }
       if (disposed) return;
       subscription = liveQuery(() => readStudy()).subscribe({
         next: (value) => { if (!disposed) setSnapshot(value); },
@@ -122,7 +141,10 @@ export function App() {
     }).finally(() => { running.current = false; setBusy(false); });
   };
 
-  const pack = snapshot?.packs.find((candidate) => candidate.id === collection) ?? snapshot?.packs[0];
+  const pack = snapshot?.packs.find((candidate) => candidate.id === collection)
+    ?? snapshot?.packs.find((candidate) => candidate.id === catalogDefault)
+    ?? snapshot?.packs.find((candidate) => candidate.id === filmId && ['pilot', 'complete'].includes(candidate.kind))
+    ?? snapshot?.packs[0];
   const session = snapshot?.session;
   const sessionPack = snapshot?.releases.find((candidate) => candidate.key === session?.packKey);
   const hasPracticeAudio = Boolean(pack?.kind === 'practice' && localeVoice(voices, pack.locale));
@@ -301,12 +323,13 @@ function Library({ pack, snapshot, voices }: { pack: Pack; snapshot: StudySnapsh
   const fold = (text: string) => text.toLocaleLowerCase('pt').normalize('NFD').replace(/\p{M}/gu, '');
   const phrase = fold(search.trim());
   const registers = [...new Set(pack.entries.map((entry) => entry.register))].sort();
+  const film = pack.kind !== 'practice' && pack.kind !== 'course';
   const filtered = pack.entries.filter((entry) => (!register || entry.register === register)
     && (!phrase || [entry.lemma, entry.gloss, entry.comparison?.lemma ?? '', ...entry.forms].some((text) => fold(text).includes(phrase))));
   filtered.sort((a, b) => {
     if (sort === 'chronological') return (a.first_ms ?? Infinity) - (b.first_ms ?? Infinity) || a.id.localeCompare(b.id);
     if (sort === 'alphabetical') return a.lemma.localeCompare(b.lemma, 'pt') || a.id.localeCompare(b.id);
-    return pack.kind === 'practice' ? 0 : (b.frequency ?? 0) - (a.frequency ?? 0) || a.id.localeCompare(b.id);
+    return film ? (b.frequency ?? 0) - (a.frequency ?? 0) || a.id.localeCompare(b.id) : 0;
   });
   const [limit, setLimit] = useState(60);
 
@@ -320,8 +343,8 @@ function Library({ pack, snapshot, voices }: { pack: Pack; snapshot: StudySnapsh
           onChange={(event) => { setSearch(event.target.value); setLimit(60); }} /></label>
       <label className="select-shell"><ListFilter size={17} /><span className="sr-only">Sort order</span>
         <select value={sort} onChange={(event) => setSort(event.target.value)}>
-          <option value="frequency">{pack.kind === 'practice' ? 'Collection order' : pack.kind === 'draft' ? 'Reviewed frequency' : 'Frequency'}</option>
-          {pack.kind !== 'practice' && <option value="chronological">{pack.kind === 'draft' ? 'First reviewed appearance' : 'First appearance'}</option>}
+          <option value="frequency">{!film ? 'Collection order' : pack.kind === 'draft' ? 'Reviewed frequency' : 'Frequency'}</option>
+          {film && <option value="chronological">{pack.kind === 'draft' ? 'First reviewed appearance' : 'First appearance'}</option>}
           <option value="alphabetical">Alphabetical</option>
         </select><ChevronDown size={16} className="select-chevron" /></label>
       {registers.length > 1 && <label className="select-shell"><span className="sr-only">Register</span>
@@ -405,8 +428,11 @@ function Progress({ pack, snapshot, now }: { pack: Pack; snapshot: StudySnapshot
     <div className="metrics">
       <Metric icon={<BookOpenText size={20} />} label="Words introduced" value={number.format(learned)} detail={pack.title} />
       <Metric icon={<Timer size={20} />} label="Answers today" value={number.format(todayReviews)} detail="All practice modes" />
-      <Metric icon={<ChartNoAxesCombined size={20} />} label="Subtitle coverage" value={result.fraction === null ? '—' : percent.format(result.fraction)}
-        detail={result.fraction === null ? 'Requires film occurrence data' : `${result.familiar} of ${result.total} eligible tokens`} />
+      {pack.kind === 'course'
+        ? <Metric icon={<ChartNoAxesCombined size={20} />} label="Course progress" value={percent.format(learned / pack.entries.length)}
+          detail={`${learned} of ${pack.entries.length} entries introduced`} />
+        : <Metric icon={<ChartNoAxesCombined size={20} />} label="Subtitle coverage" value={result.fraction === null ? '—' : percent.format(result.fraction)}
+          detail={result.fraction === null ? 'Requires film occurrence data' : `${result.familiar} of ${result.total} eligible tokens`} />}
     </div>
     <div className="progress-grid">
       <section className="panel section-panel"><h2>Accuracy by skill</h2>
@@ -423,7 +449,7 @@ function Progress({ pack, snapshot, now }: { pack: Pack; snapshot: StudySnapshot
           })}
         </section>) : <p className="muted">Complete a practice session to see your results here.</p>}
       </section>
-      <section className="panel section-panel"><h2>Coverage by film segment</h2>
+      {pack.kind !== 'course' && <section className="panel section-panel"><h2>Coverage by film segment</h2>
         {!result.total ? <p className="muted">Coverage will appear when you install a pack with verified film occurrences.</p> : <>
           <p className="muted">A word counts toward coverage after a successful delayed meaning review and an estimated recall of at least 90%.</p>
           {!snapshot.config.spoilers && [...result.segments].sort(([a], [b]) => a - b).map(([time, segment]) => <div className="stat-line" key={time}>
@@ -431,7 +457,7 @@ function Progress({ pack, snapshot, now }: { pack: Pack; snapshot: StudySnapshot
             <progress value={segment.mastered} max={segment.total} aria-label={`Coverage at ${timestamp(time)}`} />
           </div>)}
         </>}
-      </section>
+      </section>}
     </div>
   </>;
 }
@@ -454,8 +480,7 @@ function Preferences({ snapshot, busy, perform, notify, select }: {
   function onImport(file?: File) {
     if (!file) return;
     perform(async () => {
-      if (file.size > MAX_BUNDLE_BYTES) throw new Error('Pack exceeds the supported size');
-      const staged = await verifyBundle(JSON.parse(await file.text()));
+      const staged = await verifyPackFile(file);
       const installed = await installPack(staged.pack, staged.assets);
       select(staged.pack.id);
       notify(installed ? `${staged.pack.title} is available offline.` : 'This pack version is already installed.');
@@ -501,7 +526,7 @@ function Preferences({ snapshot, busy, perform, notify, select }: {
         {snapshot.releases.map((release) => {
           const active = snapshot.packs.some((pack) => pack.key === release.key);
           return <div className="release-row" key={release.key}>
-            <div><strong>{release.title}</strong><small>{release.kind === 'practice' ? 'Practice collection' : `${release.kind === 'pilot' ? 'Pilot' : release.kind === 'draft' ? 'Text-only draft' : 'Complete pack'} · v${release.version}`}</small></div>
+            <div><strong>{release.title}</strong><small>{release.kind === 'practice' ? collectionKinds.practice : `${collectionKinds[release.kind]} · v${release.version}`}</small></div>
             {active ? <span className="installed-status"><Check size={16} /> Active</span>
               : <button className="button secondary compact" disabled={busy} onClick={() => perform(async () => {
                 await activatePack(release.key); select(release.id); notify(`Activated version ${release.version}.`);

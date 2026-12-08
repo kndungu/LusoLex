@@ -1,0 +1,293 @@
+{
+  "status": "pilot_illustration_review_complete",
+  "entry_count": 40,
+  "illustrated": 6,
+  "contextual_examples": 34,
+  "assets": [
+    {
+      "asset_id": "cdd-br-fotografo-v1",
+      "entry_id": "cdd-br-fotografo",
+      "role": "image",
+      "locale": null,
+      "version": 1,
+      "status": "approved",
+      "path": "pilot-media/illustrations/cdd-br-fotografo-v1.webp",
+      "sha256": "c9297d64aba0fee902cb4a9777c86b59c2991ea3678a996852959731c944116e",
+      "provenance": {
+        "provider": "OpenAI built-in ImageGen",
+        "model_version": null,
+        "provider_request_id": null,
+        "style": "anime-manga-v1",
+        "input_source": "Text brief for the photographer sense based on the project style notes.",
+        "terms": "https://openai.com/policies/eu-terms-of-use/",
+        "prompt": "Create one original square, text-free vocabulary illustration for the Brazilian Portuguese word fotógrafo (photographer). Stylized concept for a personal language-learning flashcard. A fictional adult photographer, standing in a modest Brazilian neighborhood public square, brings a clearly recognizable camera with a viewfinder up to one eye to take a picture. Three-quarter waist-up view. The camera and the hands holding it are the strongest recognizable shapes, large enough to read on a phone. Keep the photographer and camera well inside the frame. Soft, uncluttered greenery and pavement behind them. Cinematic slice-of-life anime and manga, crisp ink lines, controlled cel shading, subtle warm afternoon light, balanced color, and a clean expressive silhouette. Draw one continuous composition that fills the square. No lettering, signage, logos, watermarks, borders, panels, interface elements, celebrity likenesses or movie imagery. Make a native square master suitable for 1024-pixel flashcard art.",
+        "master": {
+          "path": "pilot-media/illustrations/cdd-br-fotografo-v1.png",
+          "sha256": "ca3de76745f65cbd08a7a2febb1328ba26912738eab19294db34f9096589f813",
+          "bytes": 2279380,
+          "width": 1254,
+          "height": 1254
+        },
+        "runtime": {
+          "path": "pilot-media/illustrations/cdd-br-fotografo-v1.webp",
+          "sha256": "c9297d64aba0fee902cb4a9777c86b59c2991ea3678a996852959731c944116e",
+          "bytes": 98642,
+          "width": 768,
+          "height": 768
+        },
+        "pilot_only": true
+      },
+      "review": {
+        "verdict": "approved_for_private_pilot",
+        "reviewer": "Codex",
+        "checks": [
+          "Camera-to-eye gesture identifies a photographer at small sizes.",
+          "Clear subject within composition and clean silhouette.",
+          "No discernible text, logo, watermark, film still or copied visual reference.",
+          "Both independent master and runtime derivative decoded at expected dimensions."
+        ]
+      }
+    },
+    {
+      "asset_id": "cdd-br-dinheiro-v1",
+      "entry_id": "cdd-br-dinheiro",
+      "role": "image",
+      "locale": null,
+      "version": 1,
+      "status": "approved",
+      "path": "pilot-media/illustrations/cdd-br-dinheiro-v1.webp",
+      "sha256": "ca9237b782839b6e58f26df4073613cff893081abb4c4912c2bf7ad4af32625f",
+      "provenance": {
+        "provider": "OpenAI built-in ImageGen",
+        "style": "anime-manga-v1",
+        "model_version": null,
+        "provider_request_id": null,
+        "prompt": "Target: dinheiro, money. Close view of a hand holding three illustrated paper bills alongside a few metallic coins on a smooth wooden counter. Monetary shapes must be immediately identifiable with fictional simple printed patterns and no writing, numbers, real currency portrait, or visible denomination. The money is the clear focal point. One original square, text-free vocabulary illustration for a Brazilian Portuguese study card. Cinematic slice-of-life anime and manga, crisp ink lines, controlled cel shading, balanced warm natural light, legible at phone size. One continuous composition filling the square, strong central visual shapes safely away from edges. No words, lettering, numerals, signage, logos, watermarks, borders, panels, interface elements, celebrity likenesses or movie imagery. Native square master at least 1024 pixels.",
+        "pilot_only": true,
+        "terms": "https://openai.com/policies/eu-terms-of-use/",
+        "master": {
+          "path": "pilot-media/illustrations/cdd-br-dinheiro-v1.png",
+          "sha256": "5b9629f865c39a26dc603780bf2ab8402a687bdc8c46f3be5627e5601aa33b5e",
+          "bytes": 2442101,
+          "width": 1254,
+          "height": 1254
+        },
+        "runtime": {
+          "path": "pilot-media/illustrations/cdd-br-dinheiro-v1.webp",
+          "sha256": "ca9237b782839b6e58f26df4073613cff893081abb4c4912c2bf7ad4af32625f",
+          "bytes": 81024,
+          "width": 768,
+          "height": 768
+        }
+      },
+      "review": {
+        "verdict": "approved_for_private_pilot",
+        "reviewer": "Codex",
+        "checks": [
+          "Currency is clear at small sizes. Notes and coins use fictional, text-free markings.",
+          "Square native master and 768 px WebP verified. No visible text or branding."
+        ]
+      }
+    },
+    {
+      "asset_id": "cdd-br-policia-v1",
+      "entry_id": "cdd-br-policia",
+      "role": "image",
+      "locale": null,
+      "version": 1,
+      "status": "approved",
+      "path": "pilot-media/illustrations/cdd-br-policia-v1.webp",
+      "sha256": "bc06b9b7281a2f66ad9ea83a226139ab5e5764f86df5666a16a69fdd50a3cd49",
+      "provenance": {
+        "provider": "OpenAI built-in ImageGen",
+        "style": "anime-manga-v1",
+        "model_version": null,
+        "provider_request_id": null,
+        "prompt": "Target: polícia, the police as an institution or group. Two uniformed community police officers peacefully directing street traffic at a quiet pedestrian crossing in a Brazilian neighborhood. Waist-up or medium-wide view with two recognizable navy uniforms and neutral, simple badge shapes. No weapons, confrontation, military gear, or real agency insignia. The uniforms rather than the crossing are the focal point. One original square, text-free vocabulary illustration for a Brazilian Portuguese study card. Cinematic slice-of-life anime and manga, crisp ink lines, controlled cel shading, balanced warm natural light, legible at phone size. One continuous composition filling the square, strong central visual shapes safely away from edges. No words, lettering, numerals, signage, logos, watermarks, borders, panels, interface elements, celebrity likenesses or movie imagery. Native square master at least 1024 pixels.",
+        "pilot_only": true,
+        "terms": "https://openai.com/policies/eu-terms-of-use/",
+        "master": {
+          "path": "pilot-media/illustrations/cdd-br-policia-v1.png",
+          "sha256": "fd0d96f971f8e7f30ef230d1b8618e89c3c7ac7472f0824df309967cf2b05bf4",
+          "bytes": 2465360,
+          "width": 1254,
+          "height": 1254
+        },
+        "runtime": {
+          "path": "pilot-media/illustrations/cdd-br-policia-v1.webp",
+          "sha256": "bc06b9b7281a2f66ad9ea83a226139ab5e5764f86df5666a16a69fdd50a3cd49",
+          "bytes": 98964,
+          "width": 768,
+          "height": 768
+        }
+      },
+      "review": {
+        "verdict": "approved_for_private_pilot",
+        "reviewer": "Codex",
+        "checks": [
+          "Two uniformed officers and visible badges convey the collective sense through a calm street scene.",
+          "Square native master and 768 px WebP verified. No visible text or branding."
+        ]
+      }
+    },
+    {
+      "asset_id": "cdd-br-favela-v1",
+      "entry_id": "cdd-br-favela",
+      "role": "image",
+      "locale": null,
+      "version": 1,
+      "status": "approved",
+      "path": "pilot-media/illustrations/cdd-br-favela-v1.webp",
+      "sha256": "e404ead944ed2eff10b01fc8b11c483770b5d4b2e8e5d3606405691feaa32d02",
+      "provenance": {
+        "provider": "OpenAI built-in ImageGen",
+        "style": "anime-manga-v1",
+        "model_version": null,
+        "provider_request_id": null,
+        "prompt": "Target: favela, a kind of Brazilian urban community. A respectful wide view of a lived-in Rio hillside neighborhood with close-set, multistory brick and painted homes assembled along a steep slope. Show ordinary domestic life through a few plants, laundry, and residents in the middle distance. Use true spatial detail and warm afternoon light. No crime, poverty spectacle, caricature, or views copied from the film. One original square, text-free vocabulary illustration for a Brazilian Portuguese study card. Cinematic slice-of-life anime and manga, crisp ink lines, controlled cel shading, balanced warm natural light, legible at phone size. One continuous composition filling the square, strong central visual shapes safely away from edges. No words, lettering, numerals, signage, logos, watermarks, borders, panels, interface elements, celebrity likenesses or movie imagery. Native square master at least 1024 pixels.",
+        "pilot_only": true,
+        "terms": "https://openai.com/policies/eu-terms-of-use/",
+        "master": {
+          "path": "pilot-media/illustrations/cdd-br-favela-v1.png",
+          "sha256": "53c17510dd2e13a5a8e42b6dd73956aecfda43705d554e6f03a38986b4490cbb",
+          "bytes": 3295732,
+          "width": 1254,
+          "height": 1254
+        },
+        "runtime": {
+          "path": "pilot-media/illustrations/cdd-br-favela-v1.webp",
+          "sha256": "e404ead944ed2eff10b01fc8b11c483770b5d4b2e8e5d3606405691feaa32d02",
+          "bytes": 186852,
+          "width": 768,
+          "height": 768
+        }
+      },
+      "review": {
+        "verdict": "approved_for_private_pilot",
+        "reviewer": "Codex",
+        "checks": [
+          "Hillside homes, paths, and ordinary domestic activity convey the Brazilian urban community sense.",
+          "Square native master and 768 px WebP verified. No visible text or branding."
+        ]
+      }
+    },
+    {
+      "asset_id": "cdd-br-praia-v1",
+      "entry_id": "cdd-br-praia",
+      "role": "image",
+      "locale": null,
+      "version": 1,
+      "status": "approved",
+      "path": "pilot-media/illustrations/cdd-br-praia-v1.webp",
+      "sha256": "db6d2e13d488928dbb819f84e36599563d38c54c2f05d92dcd69effb2aaf856f",
+      "provenance": {
+        "provider": "OpenAI built-in ImageGen",
+        "style": "anime-manga-v1",
+        "model_version": null,
+        "provider_request_id": null,
+        "prompt": "Target: praia, beach. An inviting Brazilian beach viewed from low on the broad sandy shore, with a large sweep of pale warm sand and blue-green waves washing across it. Keep the dividing edge of sand and sea clear. Two distant people may be tiny for scale. Clean, simple silhouette and relaxed natural afternoon atmosphere. One original square, text-free vocabulary illustration for a Brazilian Portuguese study card. Cinematic slice-of-life anime and manga, crisp ink lines, controlled cel shading, balanced warm natural light, legible at phone size. One continuous composition filling the square, strong central visual shapes safely away from edges. No words, lettering, numerals, signage, logos, watermarks, borders, panels, interface elements, celebrity likenesses or movie imagery. Native square master at least 1024 pixels.",
+        "pilot_only": true,
+        "terms": "https://openai.com/policies/eu-terms-of-use/",
+        "master": {
+          "path": "pilot-media/illustrations/cdd-br-praia-v1.png",
+          "sha256": "9ed02bef3ddf960bb5943bbca6165a3c7fe8a1a8e7ff909a31fc5105c8c57f0f",
+          "bytes": 2714962,
+          "width": 1254,
+          "height": 1254
+        },
+        "runtime": {
+          "path": "pilot-media/illustrations/cdd-br-praia-v1.webp",
+          "sha256": "db6d2e13d488928dbb819f84e36599563d38c54c2f05d92dcd69effb2aaf856f",
+          "bytes": 113126,
+          "width": 768,
+          "height": 768
+        }
+      },
+      "review": {
+        "verdict": "approved_for_private_pilot",
+        "reviewer": "Codex",
+        "checks": [
+          "The large areas of sand and sea clearly convey the shore sense of praia.",
+          "Square native master and 768 px WebP verified. No visible text or branding."
+        ]
+      }
+    },
+    {
+      "asset_id": "cdd-br-boca-mouth-v1",
+      "entry_id": "cdd-br-boca-mouth",
+      "role": "image",
+      "locale": null,
+      "version": 1,
+      "status": "approved",
+      "path": "pilot-media/illustrations/cdd-br-boca-mouth-v1.webp",
+      "sha256": "adcf0952f4e81163840fe9160e9eaee13abd2ffebd884a777413b5d54d095851",
+      "provenance": {
+        "provider": "OpenAI built-in ImageGen",
+        "style": "anime-manga-v1",
+        "model_version": null,
+        "provider_request_id": null,
+        "prompt": "Target: boca, the mouth as a body part. Educational portrait detail of the lower half of a fictional adult face in a natural gentle smile with lips slightly open and teeth barely visible. Center the lips and natural mouth shape, with the chin and a small part of the nose for anatomical context. Keep it neutral, friendly and non-sensual, with a plain warm pale background, no dental tools or unrelated props. One original square, text-free vocabulary illustration for a Brazilian Portuguese study card. Cinematic slice-of-life anime and manga, crisp ink lines, controlled cel shading, balanced warm natural light, legible at phone size. One continuous composition filling the square, strong central visual shapes safely away from edges. No words, lettering, numerals, signage, logos, watermarks, borders, panels, interface elements, celebrity likenesses or movie imagery. Native square master at least 1024 pixels.",
+        "pilot_only": true,
+        "terms": "https://openai.com/policies/eu-terms-of-use/",
+        "master": {
+          "path": "pilot-media/illustrations/cdd-br-boca-mouth-v1.png",
+          "sha256": "8097750c61d3d89199bb07d1c9ddd281bcc18ee844c8ff44ef2da70ceeafbf29",
+          "bytes": 2195395,
+          "width": 1254,
+          "height": 1254
+        },
+        "runtime": {
+          "path": "pilot-media/illustrations/cdd-br-boca-mouth-v1.webp",
+          "sha256": "adcf0952f4e81163840fe9160e9eaee13abd2ffebd884a777413b5d54d095851",
+          "bytes": 33188,
+          "width": 768,
+          "height": 768
+        }
+      },
+      "review": {
+        "verdict": "approved_for_private_pilot",
+        "reviewer": "Codex",
+        "checks": [
+          "The crop centers the mouth and its shape in a neutral anatomical context.",
+          "Square native master and 768 px WebP verified. No visible text or branding."
+        ]
+      }
+    }
+  ],
+  "no_image_reasons": {
+    "cdd-br-definite": "The original sentence demonstrates the grammatical form and its function.",
+    "cdd-br-nao": "The original sentence demonstrates the grammatical form and its function.",
+    "cdd-br-indefinite": "The original sentence demonstrates the grammatical form and its function.",
+    "cdd-br-sem": "The original sentence demonstrates the grammatical form and its function.",
+    "cdd-br-ser-description": "The original sentence demonstrates the grammatical form and its function.",
+    "cdd-br-eu": "The original sentence identifies the speaker or addressee; a portrait would leave the grammatical person ambiguous.",
+    "cdd-br-voce": "The original sentence identifies the speaker or addressee; a portrait would leave the grammatical person ambiguous.",
+    "cdd-br-ele": "The original sentence identifies the speaker or addressee; a portrait would leave the grammatical person ambiguous.",
+    "cdd-br-eles": "The original sentence identifies the speaker or addressee; a portrait would leave the grammatical person ambiguous.",
+    "cdd-br-ninguem": "The original sentence identifies the speaker or addressee; a portrait would leave the grammatical person ambiguous.",
+    "cdd-br-tu": "The original sentence identifies the speaker or addressee; a portrait would leave the grammatical person ambiguous.",
+    "cdd-br-ela": "The original sentence identifies the speaker or addressee; a portrait would leave the grammatical person ambiguous.",
+    "cdd-br-voces": "The original sentence identifies the speaker or addressee; a portrait would leave the grammatical person ambiguous.",
+    "cdd-br-nos-subject": "The original sentence identifies the speaker or addressee; a portrait would leave the grammatical person ambiguous.",
+    "cdd-br-hoje": "The original sentence distinguishes the time reference or frequency without relying on calendar marks.",
+    "cdd-br-nunca": "The original sentence distinguishes the time reference or frequency without relying on calendar marks.",
+    "cdd-br-sempre": "The original sentence distinguishes the time reference or frequency without relying on calendar marks.",
+    "cdd-br-ano": "The original sentence distinguishes the time reference or frequency without relying on calendar marks.",
+    "cdd-br-cara-person": "The original sentence and usage note convey context and register.",
+    "cdd-br-boca-dealing": "The original sentence and usage note convey context and register.",
+    "cdd-br-mane": "The original sentence and usage note convey context and register.",
+    "cdd-br-valeu": "The original sentence and usage note convey context and register.",
+    "cdd-br-ir-movement": "The original sentence contrasts the direction or purpose of the movement.",
+    "cdd-br-voltar": "The original sentence contrasts the direction or purpose of the movement.",
+    "cdd-br-aqui": "The original example demonstrates location relative to the speaker.",
+    "cdd-br-falar": "The original sentence identifies spoken conversation as the intended action.",
+    "cdd-expr-a-gente": "The example demonstrates that the phrase means we with third-person singular agreement.",
+    "cdd-expr-por-causa-de": "The example makes the cause and consequence explicit.",
+    "cdd-expr-ter-que": "The example demonstrates obligation in context.",
+    "cdd-expr-e-ai": "The original sentence conveys the phrase’s contextual meaning.",
+    "cdd-expr-de-olho": "The original sentence conveys the phrase’s contextual meaning.",
+    "cdd-expr-ir-embora": "The original sentence conveys the phrase’s contextual meaning.",
+    "cdd-expr-vambora": "The original sentence conveys the phrase’s contextual meaning.",
+    "cdd-expr-dar-um-jeito": "The original sentence conveys the phrase’s contextual meaning."
+  }
+}

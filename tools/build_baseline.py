@@ -72,7 +72,7 @@ def build(conn, bundle, source, draft_ids):
     if conn.execute("""SELECT 1 FROM token_mapping m JOIN token t ON t.id=m.token_id
                         WHERE t.disposition!='eligible' OR m.mapping_role!='required' LIMIT 1""").fetchone():
         raise ValueError("Coverage requires eligible tokens and reviewed required mappings")
-    aggregate = decisions.pack_aggregates(conn, source)
+    aggregate = decisions.pack_aggregates(conn, source, include_expression_stats=False)
     ranked = sorted(aggregate["entries"], key=lambda entry: (-entry["frequency"], entry["id"]))
     rank = {entry["id"]: i for i, entry in enumerate(ranked, 1)}
     legacy, entries, images = registry.read_legacy(bundle)

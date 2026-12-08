@@ -1,0 +1,33 @@
+$ vitest run
+
+ RUN  v5.1.2 app
+
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  17:33:24
+   Duration  256ms (import 45%, tests 30%, transform 23%, worker 2%)
+
+$ pnpm typecheck && vite build
+$ tsc --noEmit
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 2318 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/registerSW.js                               0.13 kB
+dist/manifest.webmanifest                        0.76 kB
+dist/assets/symbol-gradient-7gxenk0a.svg         1.06 kB │ gzip:   0.48 kB
+dist/index.html                                  1.23 kB │ gzip:   0.52 kB
+dist/assets/cdd-br-fotografo-v1-DrU3Com8.webp   98.64 kB
+dist/assets/index-DpuJLzsi.css                  19.31 kB │ gzip:   4.98 kB
+dist/assets/index-qlD489WI.js                  486.99 kB │ gzip: 149.93 kB
+
+✓ built in 176ms
+
+PWA v2.0.0
+mode      generateSW
+precache  31 entries (882.62 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-9c191d2f.js

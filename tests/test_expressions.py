@@ -40,6 +40,13 @@ class ExpressionReviewTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     expressions.apply_review(conn, catalog, invalid)
                 self.assertEqual(conn.execute("SELECT count(*) FROM expression_occurrence").fetchone()[0], 1)
+                export = decisions.pack_aggregates(conn, source, {"por-causa-de"})
+                self.assertEqual(export["entries"], [
+                    {"id": "por-causa-de", "frequency": 1, "first_ms": 1000, "token_frequency": 0},
+                ])
+                self.assertEqual(export["coverage"], [
+                    {"segment_ms": 0, "count": before["eligible_including_unresolved"], "entry_ids": []},
+                ])
                 queue_dir = Path(directory) / "token-review"
                 queued = expressions.queue_fixed_components(conn, source, ["por-causa-de"], "fixture", queue_dir)
                 self.assertEqual(queued["draft_token_decisions"], 3)
@@ -50,3 +57,7 @@ class ExpressionReviewTests(unittest.TestCase):
                 self.assertEqual(mapped["dispositions"]["eligible"], 3)
                 self.assertEqual(mapped["eligible_including_unresolved"], before["eligible_including_unresolved"])
                 self.assertEqual(conn.execute("SELECT count(*) FROM expression_occurrence").fetchone()[0], 1)
+                export = decisions.pack_aggregates(conn, source, {"por-causa-de"})
+                self.assertEqual(export["entries"][0]["frequency"], 1)
+                self.assertEqual(export["entries"][0]["token_frequency"], 3)
+                self.assertEqual(sum(row["count"] for row in export["coverage"]), export["eligible_token_count"])
