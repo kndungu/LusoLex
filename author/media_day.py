@@ -2,8 +2,11 @@
 
 from base64 import b64decode
 from collections import Counter
+from argparse import ArgumentParser
+from datetime import date as calendar_date
 from datetime import datetime
 import fcntl
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -24,6 +27,7 @@ STYLE = (
 )
 AUDIO_LIMIT = 10
 IMAGE_LIMIT = 5
+DEFAULT_LIMITS = {"image": 5, "audio": 10}
 BODY_LIMIT = 24 * 1024 * 1024
 
 
@@ -84,6 +88,8 @@ class MediaDay:
                 self.render_audio(book, batch)
             elif action == "image":
                 self.add_image(book, batch, data)
+            elif action == "image-bytes":
+                self.add_image_bytes(book, batch, data, data["master"])
             elif action == "review":
                 self.review(book, data)
             elif action not in (None, "start"):
@@ -152,7 +158,7 @@ class MediaDay:
                 available.update(self.candidates(book, batch, kind))
         counts = Counter(self.latest(book, key)["status"] if key in book["attempts"] else "queued"
                          for key in self.jobs)
-        return {"date": date, "batch": bool(batch), "limits": batch["limits"] if batch else {"image": 1, "audio": 4},
+        return {"date": date, "batch": bool(batch), "limits": batch["limits"] if batch else DEFAULT_LIMITS,
                 "counts": counts, "rows": [
                     {"key": key, **job, "attempt": self.latest(book, key), "actionable": key in available}
                     for key, job in rows.items()
@@ -190,13 +196,16 @@ class MediaDay:
             self.record(book, key, file, {**record, "retry": retries.get(key)})
 
     def add_image(self, book, batch, data):
+        master = b64decode(data.get("png", ""), validate=True)
+        self.add_image_bytes(book, batch, data, master)
+
+    def add_image_bytes(self, book, batch, data, master):
         key = data.get("key")
         if key not in self.candidates(book, batch, "image"):
             raise ValueError("This image is not awaiting a file in today's batch")
         provider = data.get("provider", "").strip()
         if not provider or len(provider) > 120:
             raise ValueError("Enter the image tool or creator")
-        master = b64decode(data.get("png", ""), validate=True)
         if not master.startswith(b"\x89PNG\r\n\x1a\n") or len(master) > 16 * 1024 * 1024:
             raise ValueError("Use a PNG master up to 16 MiB")
         output = self.root / "images"
@@ -224,6 +233,92 @@ class MediaDay:
         self.record(book, key, output / (web_hash + ".webp"),
                     {"provider": provider, "prompt": self.jobs[key]["prompt"], "width": width, "height": height,
                      "master": f"images/{master_hash}.png", "master_sha256": master_hash})
+
+    def export_batch(self, date, output, scope="progress", clearances=None):
+        """Snapshot the allotted attempt for each job, even after later retries."""
+        self.root.mkdir(parents=True, exist_ok=True)
+        with (self.root / ".lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_SH)
+            book = self.read("ledger.json", {"batches": {}, "attempts": {}})
+            batch = book["batches"].get(date)
+            if not batch:
+                raise ValueError(f"No reserved batch for {date}")
+            if scope == "public":
+                if not clearances or clearances.get("date") != date:
+                    raise ValueError("Provide release clearances for this batch date")
+                approvals = clearances["approvals"]
+                if not isinstance(approvals, dict) or set(approvals) - set(batch["jobs"]):
+                    raise ValueError("Clearances must identify jobs from this batch")
+            else:
+                approvals = {}
+            rows, transfers = [], []
+            for key, job in batch["jobs"].items():
+                slot = batch["versions"][key]
+                history = book["attempts"].get(key, [])
+                attempt = history[slot] if len(history) > slot else None
+                row = {"job_id": key, "entry_id": job["entry_id"], "kind": job["kind"],
+                       "status": attempt["status"] if attempt else "queued"}
+                if attempt:
+                    candidate = self.root / attempt["file"]
+                    if hash_file(candidate) != attempt["sha256"]:
+                        raise ValueError(f"Candidate checksum mismatch for {key}")
+                    row.update(version=attempt["version"], sha256=attempt["sha256"])
+                    permission = approvals.get(key)
+                    if permission is not None:
+                        self.check_clearance(job, attempt, permission)
+                    if scope == "private" or (permission is not None and attempt["status"] != "rejected"):
+                        name = "audio.mp3" if job["kind"] == "audio" else "runtime.webp"
+                        row["asset"] = f"{key}/{name}"
+                        transfers.append((candidate, output.parent / row["asset"], attempt["sha256"]))
+                        provenance = attempt["provenance"]
+                        if "master" in provenance:
+                            row["master"] = f"{key}/master.png"
+                            transfers.append((self.root / provenance["master"], output.parent / row["master"],
+                                              provenance["master_sha256"]))
+                        if scope == "private":
+                            row.update(job=job, attempt=attempt)
+                        else:
+                            row["clearance"] = permission
+                            if job["kind"] == "audio":
+                                row.update(locale=attempt["provenance"]["locale"], role=job["role"],
+                                           voice=attempt["provenance"]["voice"])
+                elif key in approvals:
+                    raise ValueError(f"No candidate to clear for {key}")
+                rows.append(row)
+            for source, target, checksum in transfers:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                self.export_asset(source, target, checksum)
+            data = {"date": date, "limits": batch["limits"], "scope": scope,
+                    "counts": dict(Counter(row["status"] for row in rows)), "jobs": rows}
+            output.parent.mkdir(parents=True, exist_ok=True)
+            save_receipt(output, data)
+            return data
+
+    @staticmethod
+    def check_clearance(job, attempt, permission):
+        provenance = attempt["provenance"]
+        allowed = {"sha256", "rights", "evidence"}
+        if job["kind"] == "image":
+            allowed.add("master_sha256")
+        if (not isinstance(permission, dict) or set(permission) != allowed
+                or permission["sha256"] != attempt["sha256"]
+                or not all(isinstance(permission[k], str) and permission[k].strip() for k in ("rights", "evidence"))
+                or (job["kind"] == "image" and permission["master_sha256"] != provenance.get("master_sha256"))):
+            raise ValueError(f"Distribution clearance does not match the candidate for {job['entry_id']}")
+
+    @staticmethod
+    def export_asset(source, output, checksum):
+        contents = source.read_bytes()
+        if sha256(contents).hexdigest() != checksum:
+            raise ValueError(f"Asset checksum mismatch: {source.name}")
+        if output.exists():
+            if hash_file(output) != checksum:
+                raise ValueError(f"An exported asset already differs: {output.name}")
+            return
+        with TemporaryDirectory(dir=output.parent) as scratch:
+            staged = Path(scratch) / output.name
+            staged.write_bytes(contents)
+            staged.replace(output)
 
     def record(self, book, key, file, provenance):
         history = book["attempts"].setdefault(key, [])
@@ -283,7 +378,10 @@ def handle(handler, board, method):
                 payload = json.loads(handler.rfile.read(size))
                 if not isinstance(payload, dict):
                     raise ValueError("Expected a JSON object")
-                result = board.state(payload.pop("action"), payload)
+                action = payload.pop("action")
+                if action not in ("start", "audio", "image", "review"):
+                    raise ValueError("Unknown media action")
+                result = board.state(action, payload)
             else:
                 result = board.state()
             send_json(handler, result)
@@ -313,3 +411,51 @@ def send(handler, contents, content_type, status=200):
     handler.send_header("X-Frame-Options", "DENY")
     handler.end_headers()
     handler.wfile.write(contents)
+
+
+def main():
+    project = Path(__file__).resolve().parents[1]
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=project / "private" / "media-production")
+    parser.add_argument("--date", type=calendar_date.fromisoformat)
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("status")
+    start = commands.add_parser("start")
+    start.add_argument("--images", type=int, default=DEFAULT_LIMITS["image"])
+    start.add_argument("--audio", type=int, default=DEFAULT_LIMITS["audio"])
+    commands.add_parser("render-audio")
+    image = commands.add_parser("add-image")
+    image.add_argument("job")
+    image.add_argument("png", type=Path)
+    image.add_argument("--provider", required=True)
+    for command in ("progress", "export-private", "export-public"):
+        export = commands.add_parser(command)
+        export.add_argument("output", type=Path)
+        if command == "export-public":
+            export.add_argument("--clearances", type=Path, required=True)
+    args = parser.parse_args()
+    board = MediaDay(args.root.resolve(), project, args.date.isoformat() if args.date else None)
+    try:
+        if args.command == "status":
+            result = board.state()
+        elif args.command == "start":
+            result = board.state("start", {"image": args.images, "audio": args.audio})
+        elif args.command == "render-audio":
+            result = board.state("audio", {})
+        elif args.command == "add-image":
+            if args.png.stat().st_size > 16 * 1024 * 1024:
+                raise ValueError("Use a PNG master up to 16 MiB")
+            result = board.state("image-bytes", {"key": args.job, "provider": args.provider, "master": args.png.read_bytes()})
+        else:
+            scope = args.command.removeprefix("export-")
+            if scope == "private" and not args.output.resolve().is_relative_to((project / "private").resolve()):
+                raise ValueError("Export private media inside the project's ignored private/ directory")
+            permissions = json.loads(args.clearances.read_text()) if scope == "public" else None
+            result = board.export_batch(board.state()["date"], args.output, scope=scope, clearances=permissions)
+    except (ValueError, KeyError, OSError, subprocess.SubprocessError) as error:
+        parser.exit(1, f"{error}\n")
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

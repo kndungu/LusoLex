@@ -2,12 +2,13 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Reconciled the initial workbench queue with reviewed source senses and the completed pilot. Staged seven image prompts and 28 audio jobs, and verified bounded resume, local rendering, exact-hash review, and PNG-to-WebP conversion.",
-  "next_action": "Open the local /media-today/ workbench and start the first production batch. Review the candidates against their stable sense IDs, then extend the starter queue from the reviewed inventory using docs/daily-media.md.",
+  "last_completed_unit": "Established chat-triggered media generation and checksum-bound public export. The starter queue now contains 25 images and 64 audio jobs. Verified the CLI in a disposable batch.",
+  "next_action": "On “Generate today’s media,” follow docs/daily-media.md from the repository root. Resume today’s existing reservation or reserve five images and ten audio clips. Generate, validate, and push only cleared candidates.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
   "blockers": [],
   "test_evidence": [
+    "docs/daily-media.md",
     "reports/bootstrap.json",
     "reports/cidade-de-deus-baseline.json",
     "reports/cidade-de-deus-baseline.md",
@@ -92,6 +93,6 @@
     "reports/test-text-draft-runtime.log",
     "reports/test-voice-preflight.log"
   ],
-  "updated_at": "2026-12-08T23:44:01.328009+00:00",
+  "updated_at": "2026-12-08T23:55:15.947171+00:00",
   "status": "running"
 }

@@ -114,7 +114,8 @@
       ],
       "status": "running",
       "evidence": [
-        "reports/daily-media-workbench.json"
+        "reports/daily-media-workbench.json",
+        "docs/daily-media.md"
       ],
       "blockers": []
     },

@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from author.media_day import MediaDay
+from author.media_day import MediaDay, save_receipt
 
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -24,7 +24,8 @@ class MediaDayTests(unittest.TestCase):
         entries = {job["entry_id"] for job in board.jobs.values()}
         self.assertTrue(entries <= reviewed)
         self.assertFalse(entries & pilot)
-        self.assertEqual(len(board.jobs), 35)
+        self.assertEqual(len(board.jobs), 89)
+        self.assertEqual(sum(job["kind"] == "image" for job in board.jobs.values()), 25)
 
     def test_batch_is_fixed_and_unfinished_jobs_carry_over(self):
         today = MediaDay(self.root, PROJECT, "2026-12-08")
@@ -38,8 +39,6 @@ class MediaDayTests(unittest.TestCase):
                          [row["key"] for row in batch["rows"] if row["kind"] == "audio"][:2])
 
     def test_review_checks_exact_file_and_replacement_waits_for_next_day(self):
-        from author.media_day import save_receipt
-
         board = MediaDay(self.root, PROJECT, "2026-12-08")
         job = board.state("start", {"image": 0, "audio": 1})["rows"][0]
         book = board.read("ledger.json", {})
@@ -61,3 +60,29 @@ class MediaDayTests(unittest.TestCase):
         self.assertEqual(row["key"], job["key"])
         self.assertTrue(row["actionable"])
         self.assertEqual(row["attempt"]["version"], 1)
+
+    def test_public_export_requires_matching_clearance_and_leaves_review_status_intact(self):
+        board = MediaDay(self.root, PROJECT, "2026-12-08")
+        planned = board.state("start", {"image": 0, "audio": 2})
+        book = board.read("ledger.json", {})
+        for index, row in enumerate(planned["rows"]):
+            candidate = self.root / f"fixture-{index}.mp3"
+            candidate.write_bytes(f"synthetic test {index}".encode())
+            board.record(book, row["key"], candidate, {"voice": row["voice"], "locale": row["locale"]})
+        save_receipt(self.root / "ledger.json", book)
+        date = planned["date"]
+        report = board.export_batch(date, self.root / "progress.json")
+        self.assertTrue(all("asset" not in row and "attempt" not in row for row in report["jobs"]))
+        first, second = report["jobs"]
+        output = self.root / "public" / "manifest.json"
+        receipt = {"date": date, "approvals": {first["job_id"]: {
+            "sha256": "0" * 64, "rights": "Test fixture", "evidence": "Test only",
+        }}}
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            board.export_batch(date, output, scope="public", clearances=receipt)
+        self.assertFalse(output.parent.exists())
+        receipt["approvals"][first["job_id"]]["sha256"] = first["sha256"]
+        result = board.export_batch(date, output, scope="public", clearances=receipt)
+        self.assertEqual(result["counts"], {"needs_review": 2})
+        self.assertEqual((output.parent / result["jobs"][0]["asset"]).read_bytes(), b"synthetic test 0")
+        self.assertFalse((output.parent / second["job_id"]).exists())
