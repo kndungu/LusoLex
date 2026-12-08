@@ -25,7 +25,7 @@ export default defineConfig({
         icons: iconManifest.icons,
       },
       workbox: {
-        globPatterns: ['**/*.{html,js,css,svg,png,ico,woff2,webmanifest}'],
+        globPatterns: ['**/*.{html,js,css,svg,png,ico,webp,woff2,webmanifest}'],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
       },

@@ -1,4 +1,4 @@
-import { useCallback, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { BookOpen, Check, ChevronLeft, Ear, PencilLine, X } from 'lucide-react';
 import { Rating, type Grade } from 'ts-fsrs';
 import { advanceSession, saveDraft, submitAnswer } from './db';
@@ -24,9 +24,13 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
   const [rating, setRating] = useState<Grade | undefined>(feedback?.rating);
   const [audioFailed, setAudioFailed] = useState(false);
   const [heard, setHeard] = useState(false);
+  const promptHeading = useRef<HTMLHeadingElement>(null);
   const onAudioFailure = useCallback(() => setAudioFailed(true), []);
   const onPlayback = useCallback(() => setHeard(true), []);
   const voice = pack.kind === 'practice' ? localeVoice(voices, prompt.locale) : undefined;
+  useEffect(() => {
+    promptHeading.current?.focus({ preventScroll: true });
+  }, []);
 
   function next(skipListening = false) {
     perform(async () => {
@@ -50,15 +54,21 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
   const Icon = intro ? BookOpen : prompt.skill === 'listening' ? Ear : PencilLine;
 
   return <div className="session-container">
-    <button className="button subtle back-link" type="button" onClick={onBack}><ChevronLeft size={18} /> Today</button>
+    <header className="session-header">
+      <button className="button subtle back-link" type="button" onClick={onBack}>
+        <ChevronLeft size={18} aria-hidden="true" /> Today
+      </button>
+      <span className="muted small">{session.type === 'learn' ? 'Learn' : 'Review'}</span>
+    </header>
     <div className="session-progress">
-      <span>{session.type === 'learn' ? 'Learn' : 'Review'} · {pack.title}</span>
+      <span>{pack.title}</span>
       <span>{cursor + 1} of {session.prompts.length}</span>
     </div>
     <progress max={session.prompts.length} value={cursor} aria-label="Session progress" />
     <article className="panel session-panel">
-      <div className="prompt-icon"><Icon size={22} /> <span>{skillLabels[prompt.skill]}</span></div>
-      <h1 lang={intro ? prompt.locale : undefined}>{title}</h1>
+      <div className="prompt-icon"><Icon size={18} aria-hidden="true" /> <span>{skillLabels[prompt.skill]} · {prompt.locale}</span></div>
+      <h1 ref={promptHeading} tabIndex={-1} className={intro ? 'study-term' : undefined}
+        lang={intro ? prompt.locale : undefined}>{title}</h1>
       {intro && entry && <>
         <p className="session-gloss">{entry.gloss} <span>· {entry.pos.toLowerCase()}</span></p>
         {entry.pronunciation && <p className="ipa">{entry.pronunciation.ipa}</p>}
@@ -71,7 +81,8 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
       </>}
       {prompt.skill === 'listening' && <AudioButton id={prompt.audio} text={prompt.cue} label="Play audio" voice={voice}
         onFailure={onAudioFailure} onPlayback={onPlayback} />}
-      {!intro && prompt.skill !== 'listening' && <p className="prompt-word" lang={prompt.skill === 'production' ? 'en' : prompt.locale}>{prompt.cue}</p>}
+      {!intro && prompt.skill !== 'listening' && <p className={prompt.skill === 'context' ? 'prompt-word context-cue' : 'prompt-word'}
+        lang={prompt.skill === 'production' ? 'en' : prompt.locale}>{prompt.cue}</p>}
       {prompt.supporting && <p className="muted">{prompt.supporting}</p>}
       {!intro && !feedback && <form onSubmit={submit} className="answer-form">
         {prompt.choices ? <fieldset className="choices" disabled={busy}>

@@ -28,6 +28,16 @@ try {
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 15_000 });
   await local.setOffline(true);
   await page.getByRole('link', { name: 'Today', exact: true }).click();
+  await page.getByRole('heading', { name: 'Cidade de Deus', exact: true }).waitFor();
+  const cover = page.locator('.hero-cover img');
+  await cover.evaluate(async (image) => {
+    await image.decode();
+    const stored = await caches.match(image.currentSrc, { ignoreSearch: true });
+    if (!stored?.ok) throw new Error('Film room cover is missing from the offline precache');
+  });
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.emulateMedia({ colorScheme: 'dark' });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
   await page.getByRole('button', { name: 'Start learning' }).click();
   await page.getByRole('heading', { name: 'o', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
