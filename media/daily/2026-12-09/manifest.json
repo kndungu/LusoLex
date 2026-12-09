@@ -1,0 +1,263 @@
+{
+  "date": "2026-12-09",
+  "limits": {
+    "image": 5,
+    "audio": 10
+  },
+  "scope": "public",
+  "counts": {
+    "needs_review": 15
+  },
+  "jobs": [
+    {
+      "job_id": "cdd-br-foto-image",
+      "entry_id": "cdd-br-foto",
+      "kind": "image",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "7dad0ca851ed7b6758ae1a0b7c9163b635f40f0b3408e316f87c891336f360f8",
+      "asset": "cdd-br-foto-image/runtime.webp",
+      "master": "cdd-br-foto-image/master.png",
+      "clearance": {
+        "sha256": "7dad0ca851ed7b6758ae1a0b7c9163b635f40f0b3408e316f87c891336f360f8",
+        "rights": "Project owner authorized public GitHub distribution of this generated file.",
+        "evidence": "Built-in OpenAI ImageGen produced this original illustration. Project owner authorized public GitHub publication. https://openai.com/policies/eu-terms-of-use/",
+        "master_sha256": "22acb2a1e35ecb8d68042b56bc2fc51793634441f59b63bdcd357245d05db4a6"
+      }
+    },
+    {
+      "job_id": "cdd-br-foto-br-word",
+      "entry_id": "cdd-br-foto",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "c54a3b4f821e5953876e0ee74f3e2c6020b5bfdae99c3de205f746426c208592",
+      "asset": "cdd-br-foto-br-word/audio.mp3",
+      "clearance": {
+        "sha256": "c54a3b4f821e5953876e0ee74f3e2c6020b5bfdae99c3de205f746426c208592",
+        "rights": "Project owner authorized public GitHub distribution of this generated file.",
+        "evidence": "Piper Cadu medium, exact model and config match the recorded CC0 rdh training chain. The text is an independently authored LusoLex word or example. https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "word_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-foto-br-example",
+      "entry_id": "cdd-br-foto",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "beb242d567dc6827ecfcae6663fad97503aafb22ab20c58809a2df12be56c703",
+      "asset": "cdd-br-foto-br-example/audio.mp3",
+      "clearance": {
+        "sha256": "beb242d567dc6827ecfcae6663fad97503aafb22ab20c58809a2df12be56c703",
+        "rights": "Project owner authorized public GitHub distribution of this generated file.",
+        "evidence": "Piper Cadu medium, exact model and config match the recorded CC0 rdh training chain. The text is an independently authored LusoLex word or example. https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "example_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-carro-car-image",
+      "entry_id": "cdd-br-carro-car",
+      "kind": "image",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "3a43137d073328a6ea90bf913d1cecb8fd941b5abac575c9602189aaf28124f0",
+      "asset": "cdd-br-carro-car-image/runtime.webp",
+      "master": "cdd-br-carro-car-image/master.png",
+      "clearance": {
+        "sha256": "3a43137d073328a6ea90bf913d1cecb8fd941b5abac575c9602189aaf28124f0",
+        "rights": "Project owner authorized public GitHub distribution of this generated file.",
+        "evidence": "Built-in OpenAI ImageGen produced this original illustration. Project owner authorized public GitHub publication. https://openai.com/policies/eu-terms-of-use/",
+        "master_sha256": "5ec1fe71901b0b0d8aacf336d8771d6821f86d6f91a68fe63419407cac96107c"
+      }
+    },
+    {
+      "job_id": "cdd-br-carro-car-br-word",
+      "entry_id": "cdd-br-carro-car",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "78a18371ee44cbb0ca713b6aeffb09d65985174d45d7ad3a491dd85068752c8e",
+      "asset": "cdd-br-carro-car-br-word/audio.mp3",
+      "clearance": {
+        "sha256": "78a18371ee44cbb0ca713b6aeffb09d65985174d45d7ad3a491dd85068752c8e",
+        "rights": "Project owner authorized public GitHub distribution of this generated file.",
+        "evidence": "Piper Cadu medium, exact model and config match the recorded CC0 rdh training chain. The text is an independently authored LusoLex word or example. https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "word_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-carro-car-br-example",
+      "entry_id": "cdd-br-carro-car",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "7485e665b3ccff6144b24c9869c6d750b07c68902365dd155bcf8ca87945335b",
+      "asset": "cdd-br-carro-car-br-example/audio.mp3",
+      "clearance": {
+        "sha256": "7485e665b3ccff6144b24c9869c6d750b07c68902365dd155bcf8ca87945335b",
+        "rights": "Project owner authorized public GitHub distribution of this generated file.",
+        "evidence": "Piper Cadu medium, exact model and config match the recorded CC0 rdh training chain. The text is an independently authored LusoLex word or example. https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "example_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-casa-home-image",
+      "entry_id": "cdd-br-casa-home",
+      "kind": "image",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "9711b76252e51d3ec8981f2ccb525780cef699db5af4eaf39bfaa802e652e871",
+      "asset": "cdd-br-casa-home-image/runtime.webp",
+      "master": "cdd-br-casa-home-image/master.png",
+      "clearance": {
+        "sha256": "9711b76252e51d3ec8981f2ccb525780cef699db5af4eaf39bfaa802e652e871",
+        "rights": "Project owner authorized public GitHub distribution of this generated file.",
+        "evidence": "Built-in OpenAI ImageGen produced this original illustration. Project owner authorized public GitHub publication. https://openai.com/policies/eu-terms-of-use/",
+        "master_sha256": "1a0a87de088ad134b01e801e63587b2b4ae91b7785beda5a289919616183a943"
+      }
+    },
+    {
+      "job_id": "cdd-br-casa-home-br-word",
+      "entry_id": "cdd-br-casa-home",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "8ee7655c1cf3de6971e05cf744285b7e8ee96b231e494e75c12ed31fe394d806",
+      "asset": "cdd-br-casa-home-br-word/audio.mp3",
+      "clearance": {
+        "sha256": "8ee7655c1cf3de6971e05cf744285b7e8ee96b231e494e75c12ed31fe394d806",
+        "rights": "Project owner authorized public GitHub distribution of this generated file.",
+        "evidence": "Piper Cadu medium, exact model and config match the recorded CC0 rdh training chain. The text is an independently authored LusoLex word or example. https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "word_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-casa-home-br-example",
+      "entry_id": "cdd-br-casa-home",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "b86d04c8325fae3dd76eb12123bdd1806f173c5c458dc6f38fdb93376a80011d",
+      "asset": "cdd-br-casa-home-br-example/audio.mp3",
+      "clearance": {
+        "sha256": "b86d04c8325fae3dd76eb12123bdd1806f173c5c458dc6f38fdb93376a80011d",
+        "rights": "Project owner authorized public GitHub distribution of this generated file.",
+        "evidence": "Piper Cadu medium, exact model and config match the recorded CC0 rdh training chain. The text is an independently authored LusoLex word or example. https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "example_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-bola-ball-image",
+      "entry_id": "cdd-br-bola-ball",
+      "kind": "image",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "7e91969cb7ba2f66fb1dbe7c4c3c56f56a1482d6753e3de7a1b82c194eff7ed3",
+      "asset": "cdd-br-bola-ball-image/runtime.webp",
+      "master": "cdd-br-bola-ball-image/master.png",
+      "clearance": {
+        "sha256": "7e91969cb7ba2f66fb1dbe7c4c3c56f56a1482d6753e3de7a1b82c194eff7ed3",
+        "rights": "Project owner authorized public GitHub distribution of this generated file.",
+        "evidence": "Built-in OpenAI ImageGen produced this original illustration. Project owner authorized public GitHub publication. https://openai.com/policies/eu-terms-of-use/",
+        "master_sha256": "44c977c3aa3b6d25d7dbe129882389fb04616382529932bf7356a1ef74c6729c"
+      }
+    },
+    {
+      "job_id": "cdd-br-bola-ball-br-word",
+      "entry_id": "cdd-br-bola-ball",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "055bd9b6d5b2af69cbd4c359de573fc7dbbb88c96f5e2a6ada47d0cd2e6a0b50",
+      "asset": "cdd-br-bola-ball-br-word/audio.mp3",
+      "clearance": {
+        "sha256": "055bd9b6d5b2af69cbd4c359de573fc7dbbb88c96f5e2a6ada47d0cd2e6a0b50",
+        "rights": "Project owner authorized public GitHub distribution of this generated file.",
+        "evidence": "Piper Cadu medium, exact model and config match the recorded CC0 rdh training chain. The text is an independently authored LusoLex word or example. https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "word_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-bola-ball-br-example",
+      "entry_id": "cdd-br-bola-ball",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "b9e65c4ac71be693a6af5f9784aa470c6ba09ab3f2c3ff1071275c0a97fa05de",
+      "asset": "cdd-br-bola-ball-br-example/audio.mp3",
+      "clearance": {
+        "sha256": "b9e65c4ac71be693a6af5f9784aa470c6ba09ab3f2c3ff1071275c0a97fa05de",
+        "rights": "Project owner authorized public GitHub distribution of this generated file.",
+        "evidence": "Piper Cadu medium, exact model and config match the recorded CC0 rdh training chain. The text is an independently authored LusoLex word or example. https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "example_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-escola-school-image",
+      "entry_id": "cdd-br-escola-school",
+      "kind": "image",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "2dce1fcf2a555b5308cfe57ded6505e59b861bd33908b5bf9f2bbaddba5ddc07",
+      "asset": "cdd-br-escola-school-image/runtime.webp",
+      "master": "cdd-br-escola-school-image/master.png",
+      "clearance": {
+        "sha256": "2dce1fcf2a555b5308cfe57ded6505e59b861bd33908b5bf9f2bbaddba5ddc07",
+        "rights": "Project owner authorized public GitHub distribution of this generated file.",
+        "evidence": "Built-in OpenAI ImageGen produced this original illustration. Project owner authorized public GitHub publication. https://openai.com/policies/eu-terms-of-use/",
+        "master_sha256": "fe4b90fadc1f43dc6e930f9cc8e5630bc939a5ab6959810c5bca1530984556c1"
+      }
+    },
+    {
+      "job_id": "cdd-br-escola-school-br-word",
+      "entry_id": "cdd-br-escola-school",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "c9a80df367ad02e2471c68f5d7e1b43b90607c78a404853a277a158798db9d77",
+      "asset": "cdd-br-escola-school-br-word/audio.mp3",
+      "clearance": {
+        "sha256": "c9a80df367ad02e2471c68f5d7e1b43b90607c78a404853a277a158798db9d77",
+        "rights": "Project owner authorized public GitHub distribution of this generated file.",
+        "evidence": "Piper Cadu medium, exact model and config match the recorded CC0 rdh training chain. The text is an independently authored LusoLex word or example. https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "word_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-escola-school-br-example",
+      "entry_id": "cdd-br-escola-school",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "52df4ecf701a1c481e14feb2e93cf04a08c7c8fca060fcba51455f06edd457ef",
+      "asset": "cdd-br-escola-school-br-example/audio.mp3",
+      "clearance": {
+        "sha256": "52df4ecf701a1c481e14feb2e93cf04a08c7c8fca060fcba51455f06edd457ef",
+        "rights": "Project owner authorized public GitHub distribution of this generated file.",
+        "evidence": "Piper Cadu medium, exact model and config match the recorded CC0 rdh training chain. The text is an independently authored LusoLex word or example. https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "example_audio",
+      "voice": "pt_BR-cadu-medium"
+    }
+  ]
+}
