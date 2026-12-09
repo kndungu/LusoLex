@@ -4,6 +4,8 @@ LusoLex is a personal Portuguese vocabulary trainer. This build includes an offl
 
 ## Run the app
 
+To study as a guest, open [LusoLex on GitHub Pages](https://kndungu.github.io/LusoLex/). The [hosting guide](docs/hosting.md) covers deployment and installing the app on iPad.
+
 Open a terminal in this directory and run:
 
 ```sh

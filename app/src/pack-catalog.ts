@@ -18,9 +18,10 @@ const catalogSchema = z.strictObject({
 }, 'Duplicate or unresolved catalog collection');
 
 const requestOptions = () => ({ cache: 'no-store' as const, signal: AbortSignal.timeout(6000) });
+const base = import.meta.env.BASE_URL;
 
 export async function syncPackCatalog(database: StudyDatabase = db, request: typeof fetch = fetch) {
-  const response = await request('/pack-catalog.json', requestOptions());
+  const response = await request(`${base}pack-catalog.json`, requestOptions());
   if (response.status === 404) return;
   if (!response.ok) throw new Error(`The pack catalog could not be loaded (HTTP ${response.status}).`);
   // Vite's SPA fallback returns the app shell when no catalog is configured.
@@ -33,7 +34,7 @@ export async function syncPackCatalog(database: StudyDatabase = db, request: typ
       const current = await database.packs.get(key);
       if (current?.manifestHash === item.manifest_sha256) continue;
       if (current) throw new Error('The stored version has a different manifest.');
-      const download = await request(`/collection-packs/${item.filename}`, requestOptions());
+      const download = await request(`${base}collection-packs/${item.filename}`, requestOptions());
       if (!download.ok) throw new Error(`Download failed (HTTP ${download.status}).`);
       const { pack, assets } = await verifyPackFile(await download.blob());
       if (pack.key !== key || pack.manifestHash !== item.manifest_sha256) {

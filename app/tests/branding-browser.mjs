@@ -4,6 +4,8 @@ import { readFile } from 'node:fs/promises';
 import { chromium, devices, webkit } from 'playwright';
 
 const url = process.env.LUSOLEX_PREVIEW_URL || 'http://127.0.0.1:4173/';
+const base = new URL('.', url).pathname;
+const underBase = (path) => base + path.replace(/^\//, '');
 const library = new URL('../../reference/lusolex-icon-library-v1.0.0/', import.meta.url);
 const { version, files } = JSON.parse(await readFile(new URL('asset-manifest.json', library), 'utf8'));
 const assets = new Map(files.map((entry) => [entry.path, entry]));
@@ -49,22 +51,22 @@ try {
       const manifestResponse = await context.request.get(new URL(manifestPath, url).href);
       assert.equal(manifestResponse.ok(), true);
       const manifest = await manifestResponse.json();
-      assert.equal(manifest.start_url, '/');
-      assert.equal(manifest.scope, '/');
+      assert.equal(manifest.start_url, base);
+      assert.equal(manifest.scope, base);
       assert.equal(manifest.display, 'standalone');
       assert.equal(manifest.description, 'A personal Portuguese vocabulary trainer.');
       assert.equal(manifest.background_color, libraryManifest.background_color);
-      assert.deepEqual(manifest.icons, libraryManifest.icons);
+      assert.deepEqual(manifest.icons, libraryManifest.icons.map((icon) => ({ ...icon, src: underBase(icon.src) })));
 
       const tabIcons = await page.locator('link[rel=icon], link[rel=mask-icon]').evaluateAll(
         (links) => links.map((link) => new URL(link.href).pathname),
       );
-      assert.deepEqual(tabIcons, ['/favicon.ico', '/favicon.svg', '/safari-pinned-tab.svg']);
+      assert.deepEqual(tabIcons, ['/favicon.ico', '/favicon.svg', '/safari-pinned-tab.svg'].map(underBase));
       const touchIcons = await page.locator('link[rel=apple-touch-icon]').evaluateAll(
         (links) => links.map((link) => [link.sizes.value, new URL(link.href).pathname]),
       );
       assert.deepEqual(touchIcons, [120, 152, 167, 180].map((size) =>
-        [`${size}x${size}`, `/icons/apple-touch-icon-${size}.png`]));
+        [`${size}x${size}`, underBase(`/icons/apple-touch-icon-${size}.png`)]));
 
       await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 15_000 });
       if (!inWebKit) {
@@ -72,11 +74,11 @@ try {
         const installability = await session.send('Page.getInstallabilityErrors');
         assert.deepEqual(installability.installabilityErrors.filter(({ errorId }) => errorId !== 'in-incognito'), []);
         const icon = await session.send('Page.getAppId');
-        assert.equal(new URL(icon.recommendedId, url).href, new URL('/', url).href);
+        assert.equal(new URL(icon.recommendedId, url).href, new URL(base, url).href);
       }
       const publicPaths = [...tabIcons, ...touchIcons.map(([, path]) => path), ...manifest.icons.map(({ src }) => src)];
       if (!inWebKit) {
-        assert.ok(requestedFavicons.has(new URL('/favicon.svg', url).href), 'Chromium selected the SVG tab icon');
+        assert.ok(requestedFavicons.has(new URL(underBase('/favicon.svg'), url).href), 'Chromium selected the SVG tab icon');
         await context.setOffline(true);
         await page.reload();
         await page.getByRole('link', { name: 'LusoLex home' }).locator('img').evaluate((image) => image.decode());
@@ -89,7 +91,7 @@ try {
           return response?.ok ? Array.from(new Uint8Array(await response.arrayBuffer())) : null;
         }, { assetPath: path, useCache: inWebKit });
         assert.ok(bytes, path);
-        const assetSource = path === markPath ? 'masters/symbol-gradient.svg' : `web${path}`;
+        const assetSource = path === markPath ? 'masters/symbol-gradient.svg' : `web/${path.slice(base.length)}`;
         assert.equal(hash(Buffer.from(bytes)), assets.get(assetSource).sha256, path);
       }
       console.log(`${platform} ${colorScheme}: canonical mark, tab links, launcher metadata, and ${inWebKit ? 'precache' : 'offline'} icon bytes verified.`);

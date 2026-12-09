@@ -8,28 +8,34 @@ const iconManifest = JSON.parse(readFileSync(
   'utf8',
 )) as Pick<ManifestOptions, 'background_color' | 'theme_color' | 'icons'>;
 
-export default defineConfig({
-  plugins: [
-    react(),
-    VitePWA({
-      registerType: 'prompt',
-      injectRegister: 'auto',
-      includeManifestIcons: false,
-      manifest: {
-        name: 'LusoLex',
-        short_name: 'LusoLex',
-        description: 'A personal Portuguese vocabulary trainer.',
-        display: 'standalone',
-        theme_color: iconManifest.theme_color,
-        background_color: iconManifest.background_color,
-        icons: iconManifest.icons,
-      },
-      workbox: {
-        globPatterns: ['**/*.{html,js,css,svg,png,ico,webp,woff2,webmanifest}'],
-        navigateFallbackDenylist: [/^\/media-today(?:\/|$)/],
-        cleanupOutdatedCaches: true,
-        clientsClaim: true,
-      },
-    }),
-  ],
+export default defineConfig(({ mode }) => {
+  const base = mode === 'pages' ? '/LusoLex/' : '/';
+  return {
+    base,
+    plugins: [
+      react(),
+      VitePWA({
+        registerType: 'prompt',
+        injectRegister: 'auto',
+        includeManifestIcons: false,
+        manifest: {
+          name: 'LusoLex',
+          short_name: 'LusoLex',
+          description: 'A personal Portuguese vocabulary trainer.',
+          display: 'standalone',
+          start_url: base,
+          scope: base,
+          theme_color: iconManifest.theme_color,
+          background_color: iconManifest.background_color,
+          icons: iconManifest.icons?.map((icon) => ({ ...icon, src: base + icon.src.replace(/^\//, '') })),
+        },
+        workbox: {
+          globPatterns: ['**/*.{html,js,css,svg,png,ico,webp,woff2,webmanifest}'],
+          navigateFallbackDenylist: [/^\/(?:LusoLex\/)?media-today(?:\/|$)/],
+          cleanupOutdatedCaches: true,
+          clientsClaim: true,
+        },
+      }),
+    ],
+  };
 });
