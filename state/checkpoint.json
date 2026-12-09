@@ -67,6 +67,7 @@
     "reports/cidade-de-deus-voice-evaluation.json",
     "reports/daily-media-workbench.json",
     "reports/frequency.csv",
+    "reports/github-pages-deployment.json",
     "reports/legacy-audit.json",
     "reports/linguistic-audit.json",
     "reports/pilot-enrichment-01.json",
@@ -95,6 +96,6 @@
     "reports/test-text-draft-runtime.log",
     "reports/test-voice-preflight.log"
   ],
-  "updated_at": "2026-12-09T00:08:40.927769+00:00",
+  "updated_at": "2026-12-09T00:26:58.316687+00:00",
   "status": "running"
 }

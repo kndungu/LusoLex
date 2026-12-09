@@ -1,0 +1,16 @@
+{
+  "verified_at": "2026-12-09T00:26:58.316687+00:00",
+  "url": "https://kndungu.github.io/LusoLex/",
+  "source_commit": "76aca5eab7c15d89a1486062a7e3418f0dc14514",
+  "pages_commit": "43b2ebff1c7b4dbbd0575a1b43b5c9a3886722bf",
+  "workflow_run": "https://github.com/kndungu/LusoLex/actions/runs/48195778069",
+  "publishing_source": "gh-pages branch root",
+  "checks": {
+    "https_and_artifact_bytes": "passed",
+    "private_pack_routes": "404",
+    "desktop_chromium_study_and_offline_resume": "passed",
+    "desktop_and_android_chromium_pwa_installability_and_offline_icons": "passed",
+    "iphone_and_ipad_webkit_profiles_icons_and_precache": "passed",
+    "guest_profile_review_isolation": "passed"
+  }
+}
