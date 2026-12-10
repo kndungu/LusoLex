@@ -8,14 +8,16 @@ const endpoint = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
 
 export const cloudAuth = endpoint && publishableKey
-  ? createClient(endpoint, publishableKey, { auth: { flowType: 'pkce' } }).auth : undefined;
+  ? createClient(endpoint, publishableKey, { auth: { detectSessionInUrl: false } }).auth : undefined;
 
-export async function signIn() {
-  const { error } = await cloudAuth!.signInWithOAuth({
-    provider: 'google',
-    options: { redirectTo: new URL(import.meta.env.BASE_URL, location.origin).href },
-  });
-  if (error) throw error;
+export async function signIn(email: string, password: string) {
+  const { error } = await cloudAuth!.signInWithPassword({ email: email.trim(), password });
+  if (!error) return;
+  if (error.status === 429) throw new Error('Too many sign-in attempts. Try again shortly.');
+  if (error.status === 400 || error.status === 401 || error.status === 403) {
+    throw new Error('Sign-in failed. Check your email and password.');
+  }
+  throw new Error('Sign-in is unavailable. Check your connection and try again.');
 }
 
 async function request(path: string, session: AuthSession, options: RequestInit = {}) {

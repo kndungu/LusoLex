@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { liveQuery } from 'dexie';
 import type { Session as AuthSession } from '@supabase/supabase-js';
 import { makeBackup, mergeStudyHistory } from './backup';
@@ -16,15 +16,6 @@ export function useCloudSession() {
     void cloudAuth.getSession().then(({ error }) => {
       if (error) setError(error.message);
     });
-    const callback = new URL(location.href);
-    const callbackError = callback.searchParams.get('error_description');
-    if (callbackError) {
-      setError(callbackError);
-      for (const key of ['error', 'error_code', 'error_description']) callback.searchParams.delete(key);
-      callback.hash = 'settings';
-      history.replaceState(null, '', callback);
-      window.dispatchEvent(new Event('hashchange'));
-    }
     return () => data.subscription.unsubscribe();
   }, []);
   return { session, error };
@@ -162,6 +153,17 @@ export function CloudAccount({ account, status, hydrated, syncNow, busy, migrate
   if (!cloudAuth) return null;
   const auth = cloudAuth;
   const canMigrate = hydrated && hasLocalProgress && !migrated;
+
+  function submitCredentials(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const credentials = new FormData(form);
+    perform(async () => {
+      await signIn(String(credentials.get('email')), String(credentials.get('password')));
+      form.reset();
+    });
+  }
+
   return <section className="panel section-panel" aria-labelledby="account-heading">
     <h2 id="account-heading">LusoLex account</h2>
     {error && <p className="message error">{error}</p>}
@@ -181,7 +183,15 @@ export function CloudAccount({ account, status, hydrated, syncNow, busy, migrate
       </div>
     </> : <>
       <p className="muted">Sign in to sync your library and practice across devices.</p>
-      <button className="button primary" disabled={busy} onClick={() => perform(signIn)}>Continue with Google</button>
+      <form className="preferences-form" method="post" onSubmit={submitCredentials}>
+        <label className="input-label">Email
+          <input type="email" name="email" autoComplete="username" autoCapitalize="none" spellCheck={false} required />
+        </label>
+        <label className="input-label">Password
+          <input type="password" name="password" autoComplete="current-password" required />
+        </label>
+        <button className="button primary" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
+      </form>
     </>}
   </section>;
 }

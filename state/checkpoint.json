@@ -2,14 +2,16 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Implemented cloud study, guest migration, session handoff and cloud pack delivery. Applied the Supabase SQL and verified sync and account isolation with fixtures.",
+  "last_completed_unit": "Implemented and tested email and password sign-in for the private cloud pilot. Public self-signup is disabled in Supabase.",
   "next_action": "On the next media request, run python3 -m author.media_day start to resume the existing reservation or reserve whole-card sets with the new defaults.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
   "blockers": [],
   "test_evidence": [
     "app/src/app.tsx",
+    "app/src/cloud-account.tsx",
     "app/src/cloud-sync.test.ts",
+    "app/src/cloud.ts",
     "app/src/style.css",
     "docs/complete-card-study.md",
     "docs/daily-media.md",
@@ -106,6 +108,6 @@
     "supabase/migrations/20261210000100_cloud_study.sql",
     "tests/test_media_day.py"
   ],
-  "updated_at": "2026-12-10T20:54:36.849229+00:00",
+  "updated_at": "2026-12-10T21:16:20.465378+00:00",
   "status": "running"
 }
