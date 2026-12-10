@@ -35,7 +35,7 @@ export const entrySchema = z.object({
   accepted: z.array(term).max(50),
   gloss_variants: z.array(term).max(25).optional(),
   distractors: z.array(id).max(3).optional(),
-  example,
+  example: example.optional(),
   comparison: z.object({
     lemma: term,
     accepted: z.array(term).max(50),
@@ -71,7 +71,7 @@ const manifestSchema = z.object({
   version: z.string().regex(/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/).max(26),
   schema_version: z.literal('1.0.0'),
   app_compatibility: z.literal('lusolex-pwa/1'),
-  status: z.enum(['draft', 'pilot', 'complete']),
+  status: z.enum(['draft', 'pilot', 'preview', 'complete']),
   source_sha256: sha256.optional(),
   collection_type: z.literal('course').optional(),
   edition,
@@ -102,7 +102,7 @@ export type Pack = {
   id: string;
   title: string;
   version: string;
-  kind: 'practice' | 'course' | 'draft' | 'pilot' | 'complete';
+  kind: 'practice' | 'course' | 'draft' | 'pilot' | 'preview' | 'complete';
   locale: Locale;
   edition: string;
   sourceHash?: string;
@@ -197,6 +197,8 @@ export async function verifyBundle(input: unknown): Promise<{ pack: Pack; assets
   }
 
   const draft = manifest.status === 'draft';
+  const preview = manifest.status === 'preview';
+  const fullInventory = preview || manifest.status === 'complete';
   const course = manifest.collection_type === 'course';
   if (course && (manifest.status !== 'complete' || manifest.source_sha256 || coverage.length || manifest.eligible_token_count)) {
     throw new Error('A course cannot contain film source or coverage data');
@@ -216,6 +218,7 @@ export async function verifyBundle(input: unknown): Promise<{ pack: Pack; assets
     return hash;
   }
   for (const entry of entries) {
+    if (!preview && !entry.example) throw new Error(`Missing study example for ${entry.id}`);
     if (draft) {
       if (entry.locale !== manifest.locale || !entry.frequency || typeof entry.first_ms !== 'number'
           || entry.token_frequency !== undefined
@@ -224,7 +227,7 @@ export async function verifyBundle(input: unknown): Promise<{ pack: Pack; assets
       }
       continue;
     }
-    if (entry.locale !== manifest.locale || !entry.pronunciation) {
+    if (entry.locale !== manifest.locale || (!preview && !entry.pronunciation)) {
       throw new Error(`Missing verified pronunciation or wrong locale for ${entry.id}`);
     }
     if (course && (entry.frequency !== undefined || entry.first_ms !== undefined || entry.token_frequency !== undefined)) {
@@ -236,16 +239,17 @@ export async function verifyBundle(input: unknown): Promise<{ pack: Pack; assets
     if (entry.token_frequency !== undefined && entry.pos !== 'expression') {
       throw new Error(`Token frequency override requires an expression for ${entry.id}`);
     }
-    entry.media.word_audio = media(entry.media.word_audio, false);
-    entry.media.example_audio = media(entry.media.example_audio, false);
+    if (!preview || entry.media.word_audio) entry.media.word_audio = media(entry.media.word_audio, false);
+    if (entry.media.example_audio && !entry.example) throw new Error(`Missing example for audio on ${entry.id}`);
+    if (!preview || entry.media.example_audio) entry.media.example_audio = media(entry.media.example_audio, false);
     if (entry.media.image) entry.media.image = media(entry.media.image, true);
-    else if (!entry.media.no_image_reason) throw new Error(`Missing image review or exemption for ${entry.id}`);
+    else if (!preview && !entry.media.no_image_reason) throw new Error(`Missing image review or exemption for ${entry.id}`);
     if (entry.comparison) {
-      if (entry.locale !== 'pt-BR' || !entry.comparison.pronunciation) {
+      if (entry.locale !== 'pt-BR' || (!preview && !entry.comparison.pronunciation)) {
         throw new Error(`Missing verified comparison pronunciation for ${entry.id}`);
       }
-      entry.comparison.word_audio = media(entry.comparison.word_audio, false);
-      entry.comparison.example_audio = media(entry.comparison.example_audio, false);
+      if (!preview || entry.comparison.word_audio) entry.comparison.word_audio = media(entry.comparison.word_audio, false);
+      if (!preview || entry.comparison.example_audio) entry.comparison.example_audio = media(entry.comparison.example_audio, false);
     }
   }
   if (used.size !== mediaPaths.size) throw new Error('Pack contains unreferenced media');
@@ -257,7 +261,7 @@ export async function verifyBundle(input: unknown): Promise<{ pack: Pack; assets
     const members = [...new Set(group.entry_ids)].sort();
     const key = `${group.segment_ms}:${members.join(',')}`;
     if (members.length !== group.entry_ids.length || members.some((member) => !ids.has(member))
-        || segments.has(key) || (manifest.status === 'complete' && !members.length)) {
+        || segments.has(key) || (fullInventory && !members.length)) {
       throw new Error('Invalid token coverage references');
     }
     segments.add(key);
@@ -269,7 +273,7 @@ export async function verifyBundle(input: unknown): Promise<{ pack: Pack; assets
     const mapped = mappedCount.get(entry.id) ?? 0;
     const tokenFrequency = entry.token_frequency ?? entry.frequency;
     if (!draft && !course && (tokenFrequency === undefined || mapped > tokenFrequency
-        || (manifest.status === 'complete' && mapped !== tokenFrequency))) {
+        || (fullInventory && mapped !== tokenFrequency))) {
       throw new Error(`Frequency does not reconcile for ${entry.id}`);
     }
   }

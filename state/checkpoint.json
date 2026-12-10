@@ -31,6 +31,7 @@
     "reports/cidade-de-deus-expressions.json",
     "reports/cidade-de-deus-extraction-rerun.json",
     "reports/cidade-de-deus-extraction.json",
+    "reports/cidade-de-deus-full-film-preview.json",
     "reports/cidade-de-deus-group-queue-baseline.json",
     "reports/cidade-de-deus-group-queue.json",
     "reports/cidade-de-deus-high-frequency-v1.json",
@@ -98,6 +99,6 @@
     "reports/test-text-draft-runtime.log",
     "reports/test-voice-preflight.log"
   ],
-  "updated_at": "2026-12-10T19:46:23.297627+00:00",
+  "updated_at": "2026-12-10T19:54:15.354353+00:00",
   "status": "running"
 }

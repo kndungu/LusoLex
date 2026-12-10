@@ -95,7 +95,7 @@ export async function installPack(pack: Pack, assets: Asset[], database = db) {
     await database.packs.add(pack);
     const active = await database.collections.get(pack.id);
     const current = active && await database.packs.get(active.packKey);
-    const stage = { practice: 0, draft: 1, pilot: 2, complete: 3, course: 3 };
+    const stage = { practice: 0, draft: 1, pilot: 2, preview: 3, complete: 4, course: 4 };
     if (!current || stage[pack.kind] > stage[current.kind]
       || (stage[pack.kind] === stage[current.kind] && compareVersions(pack.version, current.version) > 0)) {
       await database.collections.put({ id: pack.id, packKey: pack.key });

@@ -29,7 +29,8 @@ const dateLabel = new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long'
 const filmId = 'cidade-de-deus-2002';
 const catalogDefaultKey = 'lusolex.catalog.default';
 const collectionKinds: Record<Pack['kind'], string> = {
-  practice: 'Practice collection', course: 'Vocabulary course', draft: 'Text draft', pilot: 'Media pilot', complete: 'Film collection',
+  practice: 'Practice collection', course: 'Vocabulary course', draft: 'Text draft', pilot: 'Media pilot',
+  preview: 'Full-film preview', complete: 'Film collection',
 };
 
 function currentPage(): Page {
@@ -143,7 +144,7 @@ export function App() {
 
   const pack = snapshot?.packs.find((candidate) => candidate.id === collection)
     ?? snapshot?.packs.find((candidate) => candidate.id === catalogDefault)
-    ?? snapshot?.packs.find((candidate) => candidate.id === filmId && ['pilot', 'complete'].includes(candidate.kind))
+    ?? snapshot?.packs.find((candidate) => candidate.id === filmId && ['pilot', 'preview', 'complete'].includes(candidate.kind))
     ?? snapshot?.packs[0];
   const session = snapshot?.session;
   const sessionPack = snapshot?.releases.find((candidate) => candidate.key === session?.packKey);
@@ -337,6 +338,9 @@ function Library({ pack, snapshot, voices }: { pack: Pack; snapshot: StudySnapsh
     {pack.kind === 'draft' && <div className="message"><BookOpenText size={18} />
       <span>Draft film vocabulary. Counts reflect reviewed occurrences. Pronunciation and media are pending.</span>
     </div>}
+    {pack.kind === 'preview' && <div className="message"><BookOpenText size={18} />
+      <span>Full-film vocabulary preview. Definitions and media are being added and reviewed.</span>
+    </div>}
     <div className="library-toolbar">
       <label className="search-field"><Search size={20} /><span className="sr-only">Search words</span>
         <input ref={searchInput} placeholder="Search words or meanings" value={search}
@@ -398,12 +402,12 @@ function WordDetail({ entry, demo, voices, hideTiming, onClose }: {
       onClick={() => setComparison(!comparison)}>{comparison ? 'Brazilian Portuguese' : 'European Portuguese'}</button>}
     {entry.usage_note && <p className="muted">{entry.usage_note}</p>}
     {selected?.note && <p className="muted">{selected.note}</p>}
-    <div className="example-box"><p lang={locale}>{example.sentence}</p><span>{example.translation}</span></div>
+    {example && <div className="example-box"><p lang={locale}>{example.sentence}</p><span>{example.translation}</span></div>}
     <div className="word-audio" key={locale}>
       <AudioButton id={selected ? selected.word_audio : entry.media.word_audio}
         text={selected?.lemma ?? entry.lemma} label="Word" voice={voice} />
-      <AudioButton id={selected ? selected.example_audio : entry.media.example_audio}
-        text={example.sentence} label="Example" voice={voice} />
+      {example && <AudioButton id={selected ? selected.example_audio : entry.media.example_audio}
+        text={example.sentence} label="Example" voice={voice} />}
     </div>
     {entry.forms.length > 1 && <p className="forms"><b>Observed forms</b><span lang={entry.locale}>{entry.forms.join(', ')}</span></p>}
     {!hideTiming && typeof entry.first_ms === 'number' && <p className="muted">First appearance at {timestamp(entry.first_ms)}</p>}

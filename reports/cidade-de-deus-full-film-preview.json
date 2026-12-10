@@ -1,0 +1,19 @@
+{
+  "verified_at": "2026-12-10T19:54:15.354353+00:00",
+  "pack": "cidade-de-deus-2002@0.3.0",
+  "distribution": "private",
+  "sha256": "7f83b3c0b133cc31b2aaed4671cf9f5810d95b49dfbcb0201056800c12a6858e",
+  "manifest_sha256": "fd56e3b810f2b9c712c0cddbe95df56e606398d5c6227490fb9b6becf047da71",
+  "entries": 1815,
+  "word_senses": 1769,
+  "expressions": 46,
+  "eligible_tokens": 11684,
+  "reviewed_pilot_entries": 40,
+  "carried_forward_audio": 106,
+  "carried_forward_illustrations": 6,
+  "verification": [
+    "Exact lexical and media IDs, reconciled source coverage, and 112 byte-identical assets.",
+    "Verified pilot upgrade, saved review and session retention, 1,815 preview entries offline, text-only rendering, and carried-forward image and audio playback.",
+    "23 Python tests, 10 Vitest tests, TypeScript, local build, and Pages build passed."
+  ]
+}

@@ -73,10 +73,10 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
         <p className="session-gloss">{entry.gloss} <span>· {entry.pos.toLowerCase()}</span></p>
         {entry.pronunciation && <p className="ipa">{entry.pronunciation.ipa}</p>}
         {entry.media.image && <AssetImage id={entry.media.image} label={entry.gloss} />}
-        <div className="example-box">
+        {entry.example && <div className="example-box">
           <p lang={entry.locale}>{entry.example.sentence}</p>
           <span>{entry.example.translation}</span>
-        </div>
+        </div>}
         <AudioButton id={entry.media.word_audio} text={entry.lemma} label="Play word" voice={voice} />
       </>}
       {prompt.skill === 'listening' && <AudioButton id={prompt.audio} text={prompt.cue} label="Play audio" voice={voice}

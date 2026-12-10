@@ -115,6 +115,7 @@ export function dailyPlan(pack: Pack, introductions: Introduction[], progress: P
 export function availableSkills(entry: Entry, practiceAudio: boolean): Skill[] {
   return skills.filter((skill) => {
     if (skill === 'listening') return Boolean(practiceAudio || entry.media.word_audio);
+    if (skill === 'context') return Boolean(entry.example);
     if (skill === 'production') return entry.comparison?.production === true;
     return true;
   });
@@ -144,6 +145,7 @@ export function makePrompt(entry: Entry, skill: Prompt['skill'], pack: Pack): Pr
     case 'production':
       return { entryId, skill, locale: 'pt-PT', cue: entry.gloss, answers: [entry.comparison!.lemma, ...entry.comparison!.accepted] };
     case 'context': {
+      if (!example) throw new Error(`No study example for ${entryId}`);
       const pattern = example.answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const cloze = example.sentence.replace(new RegExp(`(?<![\\p{L}\\p{M}])${pattern}(?![\\p{L}\\p{M}])`, 'iu'), '______');
       return { entryId, skill, locale, cue: cloze, supporting: example.translation, answers: [example.answer] };

@@ -9,7 +9,7 @@ import {
 import { digest, verifyBundle } from './pack';
 import { syncPackCatalog } from './pack-catalog';
 import { practice } from './practice';
-import { coverage, dailyPlan, dayKey, defaultSettings, gradeAnswer, schedule } from './study';
+import { availableSkills, coverage, dailyPlan, dayKey, defaultSettings, gradeAnswer, schedule } from './study';
 
 const FIRST_DAY = new Date('2026-02-25T13:00:00.000Z');
 const databases: StudyDatabase[] = [];
@@ -126,6 +126,44 @@ async function buildFixture(version = '1.0.0', expressionTokenFrequency?: number
 }
 
 describe('pack integrity', () => {
+  it('upgrades a pilot to a partially populated full-film preview without losing study history', async () => {
+    const database = newDb();
+    await initialize(database);
+    const pilot = await buildFixture('0.2.0');
+    const initial = await verifyBundle(pilot);
+    await installPack(initial.pack, initial.assets, database);
+    await startSession(initial.pack.key, 'learn', false, FIRST_DAY, database);
+    const plan = (await readStudy(database)).session!;
+    await advanceSession(plan.sessionId, 0, {}, FIRST_DAY, database);
+    await submitAnswer(plan.sessionId, 1, initial.pack.entries[0].gloss, FIRST_DAY, database);
+    await advanceSession(plan.sessionId, 1, {}, FIRST_DAY, database);
+    const reviewed = (await readStudy(database)).reviews;
+    expect(reviewed).toHaveLength(1);
+
+    const [existing] = JSON.parse(Buffer.from(pilot.payload[0].base64, 'base64').toString('utf8'));
+    const bare = { id: 'test-cavalo', lemma: 'cavalo', pos: 'noun', gloss: 'horse', register: 'Neutral',
+      locale: 'pt-BR', forms: ['cavalo'], accepted: [], frequency: 1, first_ms: 10_000 };
+    const entries = await fixtureJson('entries.json', [existing, bare]);
+    const completeCoverage = await fixtureJson('coverage.json', [existing.id, bare.id].map((id) =>
+      ({ segment_ms: 0, count: 1, entry_ids: [id] })));
+    const bundle = {
+      manifest: { ...pilot.manifest, status: 'preview', version: '0.3.0', eligible_token_count: 2, entry_count: 2,
+        files: [entries.descriptor, completeCoverage.descriptor, pilot.manifest.files[2]] },
+      payload: [entries.payload, completeCoverage.payload, pilot.payload[2]],
+    };
+    const upgraded = await verifyBundle(bundle);
+    expect(upgraded.assets).toEqual(initial.assets);
+    expect(availableSkills(upgraded.pack.entries[1], false)).toEqual(['meaning']);
+    await installPack(upgraded.pack, upgraded.assets, database);
+    const snapshot = await readStudy(database);
+    expect(snapshot.packs.find(({ id }) => id === initial.pack.id)?.kind).toBe('preview');
+    expect(snapshot.reviews).toEqual(reviewed);
+    expect(snapshot.session?.packKey).toBe(initial.pack.key);
+    expect(await database.assets.count()).toBe(1);
+    await expect(verifyBundle({ ...bundle, manifest: { ...bundle.manifest, status: 'complete' } }))
+      .rejects.toThrow('Missing study example');
+  });
+
   it('keeps expression occurrences and token coverage separate', async () => {
     for (const tokenFrequency of [0, 3]) {
       const { pack } = await verifyBundle(await buildFixture('1.0.0', tokenFrequency));

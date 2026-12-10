@@ -36,6 +36,10 @@ The example's `split` command requires a fresh directory, and `compile` requires
 
 ## Load collections automatically
 
+The private **Cidade de Deus full-film preview** can be imported from **Settings → Import pack**. It packs 1,815 entries (1,769 word senses and 46 expressions) and carries the 40-entry pilot’s approved media forward. Text study is available across the preview. Context exercises and audio playback become available for each entry when its reviewed example or recording is included. Importing the preview upgrades the pilot collection and preserves study history under the existing sense IDs.
+
+To rebuild the private preview, use `python3 -m author.film_preview --help` to export a source-reconciled inventory from the private registry and the reviewed glossary. Then use `node tools/preview-pack.mjs --help` from `app/` to assemble it with a verified same-source media pack. The full-film preview includes private, source-derived data and goes through the personal pack import path.
+
 The loopback server started by `python3 serve.py` reads `private/packs/catalog.json` and serves the listed packs from the same directory. The private releases and catalog are available from the private content archive. A fresh Git checkout includes the built-in practice collection and can load private packs once those files have been restored.
 
 ```json
