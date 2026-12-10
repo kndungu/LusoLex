@@ -13,7 +13,7 @@ import { AssetImage, AudioButton, localeVoice, useVoices } from './media';
 import { syncPackCatalog } from './pack-catalog';
 import { verifyPackFile, type Entry, type Pack } from './pack';
 import { SessionView } from './session';
-import { coverage, dailyPlan, dayKey, skillLabels } from './study';
+import { coverage, dailyPlan, dayKey, isStudyReady, skillLabels } from './study';
 
 const pages = [
   { id: 'today', label: 'Today', icon: LayoutGrid },
@@ -242,6 +242,7 @@ function Today({ pack, snapshot, now, busy, audio, onLearn, onImport, onLibrary 
   const action = session ? 'Resume session' : due ? 'Start review' : next ? 'Start learning' : 'Open library';
   const label = pack.locale === 'pt-BR' ? 'Brazilian Portuguese' : 'European Portuguese';
   const packSize = `${number.format(pack.entries.length)} ${pack.entries.length === 1 ? 'entry' : 'entries'}`;
+  const previewSize = pack.kind === 'preview' ? `${number.format(plan.studyReady)} of ${number.format(pack.entries.length)} ready to study.` : undefined;
   return <>
     <section className={filmActive ? 'hero film-hero' : 'hero'} aria-labelledby="daily-practice">
       {filmActive && <div className="hero-cover"><img src={filmCover} alt="" width={768} height={768} /></div>}
@@ -249,9 +250,9 @@ function Today({ pack, snapshot, now, busy, audio, onLearn, onImport, onLibrary 
         <p className="hero-kicker">{label} <span aria-hidden="true">·</span> {collectionKinds[pack.kind]}</p>
         <h2 id="daily-practice">{filmActive ? 'Cidade de Deus' : pack.title}</h2>
         <p>{session ? `Continue your saved session${sessionPack ? ` in ${sessionPack.title}` : ''}.`
-          : !ready ? 'You’re caught up in this collection.'
+          : !ready ? (plan.studyReady === 0 ? 'Cards are in preparation.' : 'You’re caught up in this collection.')
             : due ? `${number.format(due)} ${due === 1 ? 'review' : 'reviews'} due in this collection.`
-              : filmActive ? `${packSize} from the film.` : `${packSize} for everyday conversation.`}</p>
+              : filmActive ? (previewSize ?? `${packSize} from the film.`) : `${packSize} for everyday conversation.`}</p>
         <button type="button" className="button primary hero-button" disabled={busy}
           onClick={ready ? () => onLearn(due ? 'review' : 'learn') : () => onLibrary()}>
           {action} <ArrowRight size={18} aria-hidden="true" />
@@ -268,6 +269,7 @@ function Today({ pack, snapshot, now, busy, audio, onLearn, onImport, onLibrary 
         <h2 id="daily-plan-title">Today’s plan</h2>
         <p className="muted small">{number.format(plan.learnedToday)} of {number.format(snapshot.config.dailyNew)} new words studied today</p>
       </div>
+      {previewSize && (!filmActive || session || due > 0 || !ready) && <p className="muted small">{previewSize}</p>}
       <div className="plan-grid">
         <div className="panel plan-row">
           <span className="section-icon"><RotateCcw size={19} aria-hidden="true" /></span>
@@ -339,7 +341,7 @@ function Library({ pack, snapshot, voices }: { pack: Pack; snapshot: StudySnapsh
       <span>Draft film vocabulary. Counts reflect reviewed occurrences. Pronunciation and media are pending.</span>
     </div>}
     {pack.kind === 'preview' && <div className="message"><BookOpenText size={18} />
-      <span>Full-film vocabulary preview. Definitions and media are being added and reviewed.</span>
+      <span>All film vocabulary is available to browse. Ready cards appear in study and review.</span>
     </div>}
     <div className="library-toolbar">
       <label className="search-field"><Search size={20} /><span className="sr-only">Search words</span>
@@ -373,6 +375,7 @@ function Library({ pack, snapshot, voices }: { pack: Pack; snapshot: StudySnapsh
         {filtered.length > limit && <button className="button secondary compact show-more" onClick={() => setLimit(limit + 60)}>Show more words</button>}
       </div>
       {active && <WordDetail key={active.id} entry={active} demo={pack.kind === 'practice'} voices={voices}
+        studyReady={pack.kind === 'preview' ? isStudyReady(active, pack) : undefined}
         hideTiming={snapshot.config.spoilers || pack.kind === 'draft'} onClose={() => {
           setActive(undefined);
           (activeRow.current?.isConnected ? activeRow.current : searchInput.current)?.focus();
@@ -381,8 +384,8 @@ function Library({ pack, snapshot, voices }: { pack: Pack; snapshot: StudySnapsh
   </>;
 }
 
-function WordDetail({ entry, demo, voices, hideTiming, onClose }: {
-  entry: Entry; demo: boolean; voices: SpeechSynthesisVoice[]; hideTiming: boolean; onClose: () => void;
+function WordDetail({ entry, demo, voices, hideTiming, studyReady, onClose }: {
+  entry: Entry; demo: boolean; voices: SpeechSynthesisVoice[]; hideTiming: boolean; studyReady?: boolean; onClose: () => void;
 }) {
   const [comparison, setComparison] = useState(false);
   const detailTitle = useRef<HTMLHeadingElement>(null);
@@ -394,7 +397,8 @@ function WordDetail({ entry, demo, voices, hideTiming, onClose }: {
   useEffect(() => { detailTitle.current?.focus(); }, []);
   return <article className="panel word-detail">
     <button className="icon-button word-close" onClick={onClose} aria-label="Close word details"><X size={19} /></button>
-    <div className="word-detail-tags"><span>{locale}</span><span>{entry.register}</span></div>
+    <div className="word-detail-tags"><span>{locale}</span><span>{entry.register}</span>
+      {studyReady !== undefined && <span>{studyReady ? 'Ready to study' : 'In preparation'}</span>}</div>
     <h2 ref={detailTitle} tabIndex={-1} lang={locale}>{selected?.lemma ?? entry.lemma}</h2><p>{entry.gloss}</p>
     {pronunciation && <p className="ipa">{pronunciation.ipa}</p>}
     {entry.media.image && <AssetImage id={entry.media.image} label={entry.gloss} />}

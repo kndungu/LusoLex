@@ -2,7 +2,7 @@
 
 ## Generate from chat
 
-Say **“Generate today’s media”** in the LusoLex project chat. Codex will reserve or resume today's batch, generate the assets, validate the files, and commit and push the candidates cleared for GitHub. The default is **five images and ten audio clips** per Europe/Lisbon calendar date. Specify smaller limits in the same request if needed. The workbench is available for previews and review.
+Say **“Generate today’s media”** in the LusoLex project chat. Codex will reserve or resume today's batch, generate the assets, validate the files, and commit and push the candidates cleared for GitHub. The default limits are **five images and ten audio clips** per Europe/Lisbon calendar date. New reservations group all remaining media for a card and prioritize cards already underway, then use reviewed film frequency within the same level of completion. A batch can use fewer slots when another whole card will not fit. Existing reservations keep their original jobs. Specify smaller limits in the same request if needed. The workbench is available for previews and review.
 
 ### Agent runbook
 
@@ -22,7 +22,7 @@ Open [Daily media](http://127.0.0.1:4173/media-today/) while LusoLex is running 
 2. Select **Render today’s audio locally** to generate just the assigned clips with Piper and the configured Cadu model. Listen to the candidates before approving them. For an illustration, copy the prompt, generate or create the image in your chosen tool, and upload the square PNG master. LusoLex checks the PNG and builds the 768 px WebP preview.
 3. Use **Approve** when an asset is ready, or **Request replacement** and give a reason. The queue retains the exact reviewed bytes and prior attempts. Reviews can be done later. Unfinished generation jobs can be picked up on a subsequent day. Image replacements use a later day's allocation. Flagged audio waits for a revised pronunciation recipe so it does not spend another slot on the same input. Each job allows up to three attempts.
 
-This workbench produces private candidates and records listening or visual review. Pack release still requires the separate linguistic, provenance, and distribution checks documented in [Shared lexicon and collection packs](shared-lexicon.md).
+This workbench produces private candidates and records listening or visual review. The board distinguishes cards awaiting media review from cards with every media check approved. The [complete-card release procedure](complete-card-study.md) combines those approvals with a separate linguistic review. Distribution checks are documented in [Shared lexicon and collection packs](shared-lexicon.md).
 
 ## Local setup and storage
 

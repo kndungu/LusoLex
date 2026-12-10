@@ -2,6 +2,7 @@
 
 from base64 import b64decode
 from collections import Counter
+import csv
 from argparse import ArgumentParser
 from datetime import date as calendar_date
 from datetime import datetime
@@ -38,6 +39,9 @@ class MediaDay:
         self.date = date
         self.config = self.read("config.json", {})
         self.jobs = self.load_jobs()
+        self.cards = {}
+        for key, job in self.jobs.items():
+            self.cards.setdefault(job["entry_id"], []).append(key)
 
     def read(self, name, default):
         path = self.root / name
@@ -120,23 +124,51 @@ class MediaDay:
         selected = {}
         retries = {}
         audio_retries = self.read("audio-retries.json", {})
-        for key, job in self.jobs.items():
-            history = book["attempts"].get(key, [])
-            if not caps[job["kind"]] or (history and (len(history) >= 3 or history[-1]["status"] != "rejected")):
+        with (self.project / "reports" / "cidade-de-deus-reviewed-senses.csv").open(encoding="utf-8", newline="") as stream:
+            frequencies = {row["entry_id"]: int(row["reviewed_occurrences_only"]) for row in csv.DictReader(stream)}
+        candidates = []
+        for entry_id, keys in self.cards.items():
+            missing = [key for key in keys if not (latest := self.latest(book, key))
+                       or latest["status"] == "rejected"]
+            if not missing:
                 continue
-            if history and job["kind"] == "audio":
-                revised = audio_retries.get(key)
-                if not revised or revised == history[-1]["provenance"].get("retry"):
-                    continue
-                if not isinstance(revised, dict) or set(revised) - {"voice", "phonemes", "override_target"}:
-                    raise ValueError(f"Invalid pronunciation revision for {key}")
-                if not revised.get("phonemes") and revised.get("voice", job["voice"]) == job["voice"]:
-                    raise ValueError(f"Specify a different voice or checked phonemes for {key}")
-                retries[key] = revised
-            selected[key] = job
-            caps[job["kind"]] -= 1
+            revision = self.card_retries(book, missing, audio_retries)
+            if revision is None:
+                continue
+            partial = len(missing) < len(keys)
+            rank = (not partial, len(missing) if partial else 0, -frequencies.get(entry_id, 0), entry_id)
+            candidates.append((rank, missing, revision))
+        for _, missing, revision in sorted(candidates):
+            costs = Counter(self.jobs[key]["kind"] for key in missing)
+            if any(cost > caps[kind] for kind, cost in costs.items()):
+                continue
+            selected.update((key, self.jobs[key]) for key in missing)
+            retries.update(revision)
+            for kind, cost in costs.items():
+                caps[kind] -= cost
+        if not selected:
+            raise ValueError("No complete card fits these limits. Try higher limits or review waiting candidates.")
         return {"limits": {kind: data[kind] for kind in caps}, "jobs": selected,
                 "versions": {key: len(book["attempts"].get(key, [])) for key in selected}, "audio_retries": retries}
+
+    def card_retries(self, book, missing, audio_retries):
+        revisions = {}
+        for key in missing:
+            history = book["attempts"].get(key, [])
+            if len(history) >= 3:
+                return None
+            job = self.jobs[key]
+            if not history or job["kind"] != "audio":
+                continue
+            revised = audio_retries.get(key)
+            if not revised or revised == history[-1]["provenance"].get("retry"):
+                return None
+            if not isinstance(revised, dict) or set(revised) - {"voice", "phonemes", "override_target"}:
+                raise ValueError(f"Invalid pronunciation revision for {key}")
+            if not revised.get("phonemes") and revised.get("voice", job["voice"]) == job["voice"]:
+                raise ValueError(f"Specify a different voice or checked phonemes for {key}")
+            revisions[key] = revised
+        return revisions
 
     def candidates(self, book, batch, kind):
         if not batch:
@@ -158,8 +190,15 @@ class MediaDay:
                 available.update(self.candidates(book, batch, kind))
         counts = Counter(self.latest(book, key)["status"] if key in book["attempts"] else "queued"
                          for key in self.jobs)
+        media_sets = Counter()
+        for keys in self.cards.values():
+            states = {attempt["status"] if (attempt := self.latest(book, key)) else "queued" for key in keys}
+            if states == {"approved"}:
+                media_sets["approved"] += 1
+            elif states <= {"needs_review", "approved"}:
+                media_sets["awaiting_review"] += 1
         return {"date": date, "batch": bool(batch), "limits": batch["limits"] if batch else DEFAULT_LIMITS,
-                "counts": counts, "rows": [
+                "counts": counts, "media_sets": media_sets, "rows": [
                     {"key": key, **job, "attempt": self.latest(book, key), "actionable": key in available}
                     for key, job in rows.items()
                 ]}

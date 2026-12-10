@@ -30,17 +30,28 @@ class MediaDayTests(unittest.TestCase):
     def test_batch_is_fixed_and_unfinished_jobs_carry_over(self):
         today = MediaDay(self.root, PROJECT, "2026-12-08")
         batch = today.state("start", {"image": 1, "audio": 4})
-        self.assertEqual(len(batch["rows"]), 5)
+        self.assertEqual(sum(row["kind"] == "audio" for row in batch["rows"]), 4)
+        self.assertLessEqual(sum(row["kind"] == "image" for row in batch["rows"]), 1)
         resumed = MediaDay(self.root, PROJECT, "2026-12-08").state("start", {"image": 5, "audio": 10})
         self.assertEqual(resumed, batch)
         tomorrow = MediaDay(self.root, PROJECT, "2026-12-09")
-        smaller = tomorrow.state("start", {"image": 0, "audio": 2})
-        self.assertEqual([row["key"] for row in smaller["rows"]],
-                         [row["key"] for row in batch["rows"] if row["kind"] == "audio"][:2])
+        carried = tomorrow.state("start", {"image": 1, "audio": 4})
+        self.assertEqual([row["key"] for row in carried["rows"]], [row["key"] for row in batch["rows"]])
+
+    def test_batch_does_not_spend_a_slot_on_an_isolated_recording_or_illustration(self):
+        board = MediaDay(self.root, PROJECT, "2026-12-08")
+        with self.assertRaisesRegex(ValueError, "No complete card fits"):
+            board.state("start", {"image": 5, "audio": 1})
+        self.assertFalse(board.state()["batch"])
+        batch = board.state("start", {"image": 5, "audio": 10})
+        selected = {row["key"] for row in batch["rows"]}
+        self.assertLessEqual(len([row for row in batch["rows"] if row["kind"] == "audio"]), 10)
+        for row in batch["rows"]:
+            self.assertTrue(set(board.cards[row["entry_id"]]) <= selected)
 
     def test_review_checks_exact_file_and_replacement_waits_for_next_day(self):
         board = MediaDay(self.root, PROJECT, "2026-12-08")
-        job = board.state("start", {"image": 0, "audio": 1})["rows"][0]
+        job = board.state("start", {"image": 0, "audio": 2})["rows"][0]
         book = board.read("ledger.json", {})
         candidate = self.root / "fixture.mp3"
         candidate.write_bytes(b"fixture")
@@ -53,10 +64,10 @@ class MediaDayTests(unittest.TestCase):
         data = {"key": job["key"], "sha256": row["attempt"]["sha256"], "verdict": "rejected", "note": "Fixture"}
         self.assertFalse(board.state("review", data)["rows"][0]["actionable"])
         tomorrow = MediaDay(self.root, PROJECT, "2026-12-09")
-        self.assertNotEqual(tomorrow.state("start", {"image": 0, "audio": 1})["rows"][0]["key"], job["key"])
+        self.assertNotIn(job["key"], {row["key"] for row in tomorrow.state("start", {"image": 0, "audio": 2})["rows"]})
         save_receipt(self.root / "audio-retries.json", {job["key"]: {"phonemes": "test fixture"}})
         following_day = MediaDay(self.root, PROJECT, "2026-12-10")
-        row = following_day.state("start", {"image": 0, "audio": 1})["rows"][0]
+        row = next(row for row in following_day.state("start", {"image": 0, "audio": 10})["rows"] if row["key"] == job["key"])
         self.assertEqual(row["key"], job["key"])
         self.assertTrue(row["actionable"])
         self.assertEqual(row["attempt"]["version"], 1)

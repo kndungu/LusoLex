@@ -97,7 +97,7 @@ export function dailyPlan(pack: Pack, introductions: Introduction[], progress: P
   const learnedToday = introductions.filter(({ introducedAt }) => dayKey(new Date(introducedAt), settings.timezone) === today).length;
   const allowance = Math.max(0, settings.dailyNew - learnedToday);
   const states = new Map(progress.map((state) => [state.id, state]));
-  const entries = [...pack.entries];
+  const entries = pack.entries.filter((entry) => isStudyReady(entry, pack));
   if (pack.kind !== 'practice' && pack.kind !== 'course') {
     entries.sort((a, b) => (b.frequency ?? 0) - (a.frequency ?? 0) || a.id.localeCompare(b.id));
   }
@@ -109,7 +109,16 @@ export function dailyPlan(pack: Pack, introductions: Introduction[], progress: P
     })
   )).sort((a, b) => a.due.getTime() - b.due.getTime()
     || a.entry.id.localeCompare(b.entry.id) || skills.indexOf(a.skill) - skills.indexOf(b.skill));
-  return { allowance, learnedToday, due, next: entries.filter((entry) => !introduced.has(entry.id)).slice(0, allowance) };
+  return { allowance, learnedToday, due, studyReady: entries.length,
+    next: entries.filter((entry) => !introduced.has(entry.id)).slice(0, allowance) };
+}
+
+export function isStudyReady(entry: Entry, pack: Pack): boolean {
+  if (pack.kind !== 'preview') return true;
+  const { comparison, example, pronunciation, media } = entry;
+  return Boolean(example && pronunciation && media.word_audio && media.example_audio
+    && (media.image || media.no_image_reason)
+    && (!comparison?.production || (comparison.pronunciation && comparison.word_audio && comparison.example_audio)));
 }
 
 export function availableSkills(entry: Entry, practiceAudio: boolean): Skill[] {

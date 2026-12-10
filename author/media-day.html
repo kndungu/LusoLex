@@ -27,6 +27,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}input:focus-visible,textarea:fo
     <button>Start batch</button>
   </form>
   <p id="summary"></p>
+  <p id="media-sets" class="muted"></p>
   <button id="generate" type="button" hidden>Render today’s audio locally</button>
 </section>
 <p id="message" role="status" aria-live="polite"></p>
@@ -148,6 +149,9 @@ function render(state) {
   document.querySelector('#summary').textContent =
     (counts.approved || 0) + ' approved · ' + (counts.needs_review || 0) + ' to review · ' + (counts.queued || 0) + ' queued'
     + (counts.rejected ? ' · ' + counts.rejected + ' rejected' : '');
+  const sets = state.media_sets || {};
+  document.querySelector('#media-sets').textContent =
+    (sets.approved || 0) + ' cards with approved media · ' + (sets.awaiting_review || 0) + ' complete media sets to review';
   generate.hidden = !state.rows.some(job => job.kind === 'audio' && job.actionable);
   jobs.replaceChildren();
   if (state.batch && !state.rows.length) jobs.append(el('p', 'No jobs are ready in these lanes.'));

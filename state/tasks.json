@@ -114,6 +114,7 @@
       ],
       "status": "running",
       "evidence": [
+        "docs/complete-card-study.md",
         "media/daily/2026-12-10/manifest.json",
         "media/daily/2026-12-10/README.md"
       ],

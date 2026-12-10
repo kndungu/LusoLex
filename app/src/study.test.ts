@@ -3,13 +3,13 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { Rating } from 'ts-fsrs';
 import { makeBackup, previewBackup, restoreBackup } from './backup';
 import {
-  activatePack, advanceSession, initialize, installPack, readStudy, saveDraft,
+  activatePack, advanceSession, endSession, initialize, installPack, readStudy, saveDraft,
   startSession, StudyDatabase, submitAnswer, updateSettings,
 } from './db';
 import { digest, verifyBundle } from './pack';
 import { syncPackCatalog } from './pack-catalog';
 import { practice } from './practice';
-import { availableSkills, coverage, dailyPlan, dayKey, defaultSettings, gradeAnswer, schedule } from './study';
+import { availableSkills, coverage, dailyPlan, dayKey, defaultSettings, gradeAnswer, isStudyReady, makePrompt, schedule } from './study';
 
 const FIRST_DAY = new Date('2026-02-25T13:00:00.000Z');
 const databases: StudyDatabase[] = [];
@@ -160,6 +160,33 @@ describe('pack integrity', () => {
     expect(snapshot.reviews).toEqual(reviewed);
     expect(snapshot.session?.packKey).toBe(initial.pack.key);
     expect(await database.assets.count()).toBe(1);
+    const [ready, incomplete] = upgraded.pack.entries;
+    expect(isStudyReady(ready, upgraded.pack)).toBe(true);
+    expect(isStudyReady({ ...ready, comparison: {
+      lemma: 'janela', accepted: [], example: ready.example!, production: true,
+    } }, upgraded.pack)).toBe(false);
+    const scheduled = dailyPlan(upgraded.pack, [{ entryId: incomplete.id, introducedAt: FIRST_DAY.toISOString() }],
+      [], defaultSettings, FIRST_DAY);
+    expect(scheduled.studyReady).toBe(1);
+    expect(scheduled.next).toEqual([ready]);
+    expect(scheduled.due).toEqual([]);
+
+    await endSession(plan.sessionId, database);
+    // This represents a session saved by the earlier preview version.
+    const oldSession = crypto.randomUUID();
+    await database.sessions.put({
+      id: 'active', sessionId: oldSession, packKey: upgraded.pack.key, type: 'review', cursor: 0,
+      prompts: [makePrompt(incomplete, 'meaning', upgraded.pack), makePrompt(ready, 'meaning', upgraded.pack)],
+      draft: '', createdAt: FIRST_DAY.toISOString(),
+    });
+    await submitAnswer(oldSession, 0, incomplete.gloss, FIRST_DAY, database);
+    await initialize(database);
+    await initialize(database);
+    const resumed = await readStudy(database);
+    expect(resumed.reviews).toHaveLength(2);
+    expect(resumed.reviews.find(({ id }) => id === `${oldSession}:0`)?.result).toBe('correct');
+    expect(resumed.session?.prompts.slice(resumed.session.cursor).map(({ entryId }) => entryId)).toEqual([ready.id]);
+    expect(resumed.session?.feedback).toBeUndefined();
     await expect(verifyBundle({ ...bundle, manifest: { ...bundle.manifest, status: 'complete' } }))
       .rejects.toThrow('Missing study example');
   });

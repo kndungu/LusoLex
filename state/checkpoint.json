@@ -2,12 +2,13 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Generated and verified the 10 December batch of five independent illustrations and ten Brazilian Portuguese audio candidates. Retained all PNG masters and WebP derivatives. The audio awaits listening review.",
-  "next_action": "Review the audio candidates in the Daily Media workbench. On the next Generate today’s media request, use the Lisbon date and run the bounded workflow in docs/daily-media.md.",
+  "last_completed_unit": "Implemented complete-card study for the full-film preview. Verified the 40 ready cards, existing review retention, offline browsing, whole-card reservations, and the reviewed release workflow.",
+  "next_action": "Review the existing Daily Media candidates. On the next media request, reserve whole-card sets under the Lisbon date and use the complete-card release procedure after review.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
   "blockers": [],
   "test_evidence": [
+    "docs/complete-card-study.md",
     "docs/daily-media.md",
     "media/daily/2026-12-09/README.md",
     "media/daily/2026-12-09/manifest.json",
@@ -99,6 +100,6 @@
     "reports/test-text-draft-runtime.log",
     "reports/test-voice-preflight.log"
   ],
-  "updated_at": "2026-12-10T19:54:15.354353+00:00",
+  "updated_at": "2026-12-10T20:09:13.565544+00:00",
   "status": "running"
 }

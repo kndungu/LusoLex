@@ -3,7 +3,7 @@ import { createEmptyCard, Rating, type Grade } from 'ts-fsrs';
 import type { Asset, Pack } from './pack';
 import { practice } from './practice';
 import {
-  availableSkills, cardId, dailyPlan, defaultSettings, gradeAnswer, makePrompt, previewRating,
+  availableSkills, cardId, dailyPlan, defaultSettings, gradeAnswer, isStudyReady, makePrompt, previewRating,
   queueReviews, schedule, type Introduction, type Progress, type Review, type Session, type Settings,
 } from './study';
 
@@ -39,10 +39,39 @@ export const db = new StudyDatabase();
 const activeId = 'active';
 
 export async function initialize(database = db) {
-  await database.transaction('rw', database.packs, database.collections, database.settings, async () => {
+  await database.transaction('rw', [
+    database.packs, database.collections, database.settings, database.sessions, database.reviews, database.progress,
+  ], async () => {
     if (!(await database.packs.get(practice.key))) await database.packs.add(practice);
     if (!(await database.collections.get(practice.id))) await database.collections.add({ id: practice.id, packKey: practice.key });
     if (!(await database.settings.get('settings'))) await database.settings.add({ key: 'settings', value: defaultSettings });
+    await reconcilePreviewSession(database);
+  });
+}
+
+async function reconcilePreviewSession(database: StudyDatabase) {
+  const session = await database.sessions.get(activeId);
+  if (!session) return;
+  const pack = await database.packs.get(session.packKey);
+  if (pack?.kind !== 'preview') return;
+  const eligible = new Set(pack.entries.filter((entry) => isStudyReady(entry, pack)).map(({ id }) => id));
+  const pending = session.prompts.slice(session.cursor);
+  const ready = pending.filter(({ entryId }) => eligible.has(entryId));
+  if (pending.length === ready.length) return;
+  const keepCurrent = pending[0] === ready[0];
+  // A graded answer retains its original prompt index, including when its card is deferred.
+  const graded = !keepCurrent ? session.feedback : undefined;
+  if (graded) await recordReview(database, graded);
+  if (!ready.length) {
+    await database.sessions.delete(activeId);
+    return;
+  }
+  const cursor = session.cursor + (graded ? 1 : 0);
+  await database.sessions.put({
+    ...session, cursor,
+    prompts: [...session.prompts.slice(0, cursor), ...ready],
+    feedback: keepCurrent ? session.feedback : undefined,
+    draft: keepCurrent ? session.draft : '',
   });
 }
 
@@ -179,16 +208,7 @@ export async function advanceSession(
     const prompt = session.prompts[index];
     const skipListening = options.skipListening && prompt.skill === 'listening';
     if (prompt.skill !== 'introduce' && !session.feedback && !skipListening) return false;
-    if (session.feedback) {
-      const review = session.feedback;
-      const desired = options.rating ?? review.rating;
-      const rating = review.result === 'incorrect' ? Rating.Again
-        : review.result === 'near_miss' ? Math.min(Rating.Hard, desired) as Grade : desired;
-      const old = await database.progress.get(cardId(review.entryId, review.skill));
-      await database.reviews.add({ ...review, rating });
-      await database.progress.put(schedule(review.entryId, review.skill, old, review.result, rating,
-        new Date(review.at), review.retention));
-    }
+    if (session.feedback) await recordReview(database, session.feedback, options.rating);
     const next = index + 1;
     if (session.type === 'learn' && session.prompts[next]?.entryId !== prompt.entryId
       && !(await database.introductions.get(prompt.entryId))) {
@@ -214,6 +234,15 @@ export async function advanceSession(
     await database.sessions.put({ ...session, cursor: next, draft: '', feedback: undefined });
     return 'advanced';
   });
+}
+
+async function recordReview(database: StudyDatabase, review: Review, desired = review.rating) {
+  const rating = review.result === 'incorrect' ? Rating.Again
+    : review.result === 'near_miss' ? Math.min(Rating.Hard, desired) as Grade : desired;
+  const old = await database.progress.get(cardId(review.entryId, review.skill));
+  await database.reviews.add({ ...review, rating });
+  await database.progress.put(schedule(review.entryId, review.skill, old, review.result, rating,
+    new Date(review.at), review.retention));
 }
 
 export async function endSession(sessionId: string, database = db) {

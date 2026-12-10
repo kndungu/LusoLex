@@ -36,7 +36,7 @@ The example's `split` command requires a fresh directory, and `compile` requires
 
 ## Load collections automatically
 
-The private **Cidade de Deus full-film preview** can be imported from **Settings → Import pack**. It packs 1,815 entries (1,769 word senses and 46 expressions) and carries the 40-entry pilot’s approved media forward. Text study is available across the preview. Context exercises and audio playback become available for each entry when its reviewed example or recording is included. Importing the preview upgrades the pilot collection and preserves study history under the existing sense IDs.
+The private **Cidade de Deus full-film preview** can be imported from **Settings → Import pack**. It packs 1,815 entries (1,769 word senses and 46 expressions) and carries the 40-entry pilot’s approved media forward. All entries are browsable in the Library. Learning and review draw from entries that pass the [complete-card checks](complete-card-study.md). Importing the preview upgrades the pilot collection and preserves study history under the existing sense IDs.
 
 To rebuild the private preview, use `python3 -m author.film_preview --help` to export a source-reconciled inventory from the private registry and the reviewed glossary. Then use `node tools/preview-pack.mjs --help` from `app/` to assemble it with a verified same-source media pack. The full-film preview includes private, source-derived data and goes through the personal pack import path.
 
