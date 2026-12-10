@@ -3,7 +3,7 @@ import { liveQuery } from 'dexie';
 import brandSymbol from '../../reference/lusolex-icon-library-v1.0.0/masters/symbol-gradient.svg?no-inline';
 import filmCover from '../../pilot-media/illustrations/cdd-br-fotografo-v1.webp?no-inline';
 import {
-  ArrowRight, ArrowUpRight, BookOpenText, ChartNoAxesCombined, Check, ChevronDown, ChevronRight,
+  ArrowRight, BookOpenText, ChartNoAxesCombined, Check, ChevronDown,
   CircleHelp, Clapperboard, CloudDownload, DatabaseBackup, FolderInput, LayoutGrid, LibraryBig,
   ListFilter, Plus, RotateCcw, Search, Settings2, Timer, WifiOff, X,
 } from 'lucide-react';
@@ -28,6 +28,7 @@ const percent = new Intl.NumberFormat('en', { style: 'percent', maximumFractionD
 const dateLabel = new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric' });
 const filmId = 'cidade-de-deus-2002';
 const catalogDefaultKey = 'lusolex.catalog.default';
+const selectedCollectionKey = 'lusolex.collection.selected';
 const collectionKinds: Record<Pack['kind'], string> = {
   practice: 'Practice collection', course: 'Vocabulary course', draft: 'Text draft', pilot: 'Media pilot',
   preview: 'Full-film preview', complete: 'Film collection',
@@ -75,7 +76,9 @@ export function App() {
   const [snapshot, setSnapshot] = useState<StudySnapshot>();
   const [fatal, setFatal] = useState('');
   const [page, setPage] = useState<Page>(currentPage);
-  const [collection, setCollection] = useState<string>();
+  const [collection, setCollection] = useState<string | null>(() => {
+    try { return localStorage.getItem(selectedCollectionKey); } catch { return null; }
+  });
   const [catalogDefault, setCatalogDefault] = useState<string | null>(() => {
     try { return localStorage.getItem(catalogDefaultKey); } catch { return null; }
   });
@@ -131,6 +134,11 @@ export function App() {
     location.hash = destination;
   }
 
+  function selectCollection(id: string) {
+    setCollection(id);
+    try { localStorage.setItem(selectedCollectionKey, id); } catch { /* Keep the current selection in this tab. */ }
+  }
+
   const perform: Perform = (action) => {
     if (running.current) return;
     running.current = true;
@@ -174,20 +182,7 @@ export function App() {
           className={page === id || (id === 'today' && page === 'study') ? 'active-link' : undefined}
           aria-current={page === id ? 'page' : undefined}><Icon size={17} aria-hidden="true" /> <span>{label}</span></a>)}
       </nav>
-      <div className="top-actions">
-          {!online && <span className="offline-indicator" role="status"><WifiOff size={17} aria-hidden="true" /> <span>Offline</span></span>}
-          {snapshot && pack && <label className="select-shell collection-select">
-            <BookOpenText size={17} aria-hidden="true" />
-            <span className="sr-only">Active collection</span>
-            <select value={pack.id} onChange={(event) => {
-              setCollection(event.target.value);
-              if (page === 'study') go('today');
-            }}>
-              {snapshot.packs.map((candidate) => <option value={candidate.id} key={candidate.id}>{candidate.title}</option>)}
-            </select>
-            <ChevronDown size={16} className="select-chevron" />
-          </label>}
-        </div>
+      {!online && <span className="offline-indicator" role="status"><WifiOff size={17} aria-hidden="true" /> Offline</span>}
     </div></header>
     <main className="workspace" id="main-content" ref={workspace} tabIndex={-1}>
       <div className="page">
@@ -204,19 +199,14 @@ export function App() {
         {error && <div role="alert" className="message error"><span>{error}</span><button aria-label="Dismiss error" onClick={() => setError('')}><X size={17} /></button></div>}
         {notice && <div role="status" className="message"><Check size={18} /><span>{notice}</span><button aria-label="Dismiss message" onClick={() => setNotice('')}><X size={17} /></button></div>}
         {snapshot && pack && page === 'today' && <Today pack={pack} snapshot={snapshot} now={now}
-          busy={busy} audio={hasPracticeAudio} onLearn={learn}
-          onLibrary={(id) => {
-            if (id) setCollection(id);
-            go('library');
-          }}
-          onImport={() => {
-            go('settings');
-            window.setTimeout(() => document.getElementById('packs')?.scrollIntoView(), 50);
-          }} />}
-        {snapshot && pack && page === 'library' && <Library key={pack.key} pack={pack} snapshot={snapshot} voices={voices} />}
+          busy={busy} audio={hasPracticeAudio} onLearn={learn} onLibrary={() => go('library')} />}
+        {snapshot && pack && page === 'library' && <>
+          {snapshot.packs.length > 1 && <Collections packs={snapshot.packs} selected={pack.id} onSelect={selectCollection} />}
+          <Library key={pack.key} pack={pack} snapshot={snapshot} voices={voices} />
+        </>}
         {snapshot && pack && page === 'progress' && <Progress pack={pack} snapshot={snapshot} now={now} />}
         {snapshot && pack && page === 'settings' && <Preferences key={JSON.stringify(snapshot.config)}
-          snapshot={snapshot} busy={busy} perform={perform} notify={setNotice} select={(id) => setCollection(id)} />}
+          snapshot={snapshot} busy={busy} perform={perform} notify={setNotice} select={selectCollection} />}
         {snapshot && page === 'study' && session && sessionPack && <SessionView key={`${session.sessionId}:${session.cursor}`}
           session={session} pack={sessionPack} voices={voices} busy={busy} perform={perform}
           onBack={() => go('today')} onFinish={() => { go('today'); setNotice('Session complete. Your progress is saved.'); }} />}
@@ -228,9 +218,9 @@ export function App() {
   </div>;
 }
 
-function Today({ pack, snapshot, now, busy, audio, onLearn, onImport, onLibrary }: {
+function Today({ pack, snapshot, now, busy, audio, onLearn, onLibrary }: {
   pack: Pack; snapshot: StudySnapshot; now: Date; busy: boolean; audio: boolean;
-  onLearn: (intent: 'learn' | 'review') => void; onImport: () => void; onLibrary: (id?: string) => void;
+  onLearn: (intent: 'learn' | 'review') => void; onLibrary: () => void;
 }) {
   const plan = dailyPlan(pack, snapshot.introductions, snapshot.progress, snapshot.config, now, audio);
   const session = snapshot.session;
@@ -254,7 +244,7 @@ function Today({ pack, snapshot, now, busy, audio, onLearn, onImport, onLibrary 
             : due ? `${number.format(due)} ${due === 1 ? 'review' : 'reviews'} due in this collection.`
               : filmActive ? (previewSize ?? `${packSize} from the film.`) : `${packSize} for everyday conversation.`}</p>
         <button type="button" className="button primary hero-button" disabled={busy}
-          onClick={ready ? () => onLearn(due ? 'review' : 'learn') : () => onLibrary()}>
+          onClick={ready ? () => onLearn(due ? 'review' : 'learn') : onLibrary}>
           {action} <ArrowRight size={18} aria-hidden="true" />
         </button>
       </div>
@@ -283,31 +273,28 @@ function Today({ pack, snapshot, now, busy, audio, onLearn, onImport, onLibrary 
         </div>
       </div>
     </section>
-    <section className="collections" aria-labelledby="collection-title">
-      <div className="section-heading">
-        <h2 id="collection-title">Collections</h2>
-        <button className="button subtle compact" onClick={() => onLibrary()}>
-          Browse library <ArrowUpRight size={16} aria-hidden="true" />
-        </button>
-      </div>
+  </>;
+}
+
+function Collections({ packs, selected, onSelect }: {
+  packs: Pack[]; selected: string; onSelect: (id: string) => void;
+}) {
+  return <section className="collections" aria-labelledby="collection-title">
+      <h2 id="collection-title">Collections</h2>
       <div className="collection-grid">
-        {snapshot.packs.map((candidate) => {
-          const film = candidate.id === filmId;
+        {packs.map((pack) => {
+          const film = pack.id === filmId;
           const Icon = film ? Clapperboard : BookOpenText;
-          return <button type="button" className="panel collection-card" key={candidate.id} onClick={() => onLibrary(candidate.id)}>
-            <span className={film ? 'section-icon' : 'section-icon warm-icon'}><Icon size={20} aria-hidden="true" /></span>
-            <span><strong>{candidate.title}</strong><small>{number.format(candidate.entries.length)} entries · {candidate.locale}</small></span>
-            <ChevronRight className="collection-chevron" size={18} aria-hidden="true" />
+          const active = pack.id === selected;
+          return <button type="button" className="panel collection-card" key={pack.id}
+            aria-pressed={active} onClick={() => onSelect(pack.id)}>
+            <Icon size={18} aria-hidden="true" />
+            <span><strong>{pack.title}</strong><small>{number.format(pack.entries.length)} entries · {pack.locale}</small></span>
+            {active && <Check size={18} aria-hidden="true" />}
           </button>;
         })}
-        {!snapshot.packs.some(({ id }) => id === filmId) && <button type="button" className="panel collection-card" onClick={onImport}>
-          <img className="collection-preview" src={filmCover} alt="" width={40} height={40} />
-          <span><strong>Cidade de Deus</strong><small>Import a pack</small></span>
-          <ChevronRight className="collection-chevron" size={18} aria-hidden="true" />
-        </button>}
       </div>
-    </section>
-  </>;
+    </section>;
 }
 
 function Metric({ icon, label, value, detail }: { icon: ReactNode; label: string; value: string; detail: string }) {
