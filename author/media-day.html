@@ -21,9 +21,9 @@ fieldset{border:0;margin:0;padding:0;min-width:0}input:focus-visible,textarea:fo
 <header><h1>Daily media</h1><p id="date" class="muted"></p></header>
 <section class="card">
   <h2>Today’s batch</h2>
-  <form id="start" class="row">
-    <label>Images<input name="image" type="number" min="0" max="5" value="5" required></label>
-    <label>Audio clips<input name="audio" type="number" min="0" max="10" value="10" required></label>
+  <form id="start" class="row" hidden>
+    <label>Images<input name="image" type="number" min="0" required></label>
+    <label>Audio clips<input name="audio" type="number" min="0" required></label>
     <button>Start batch</button>
   </form>
   <p id="summary"></p>
@@ -145,6 +145,13 @@ function reviewForm(job) {
 function render(state) {
   document.querySelector('#date').textContent = state.date;
   start.hidden = state.batch;
+  if (!state.batch) {
+    for (const [kind, limit] of Object.entries(state.limits)) {
+      const input = start.elements.namedItem(kind);
+      input.max = limit;
+      input.value = limit;
+    }
+  }
   const counts = state.counts;
   document.querySelector('#summary').textContent =
     (counts.approved || 0) + ' approved · ' + (counts.needs_review || 0) + ' to review · ' + (counts.queued || 0) + ' queued'

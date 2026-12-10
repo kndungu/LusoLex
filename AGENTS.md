@@ -13,7 +13,7 @@ Read `PLAN.md` in full at first launch. On subsequent launches read `state/check
 
 ## On-demand media generation
 
-When the user says **“Generate today’s media”**, run the [chat workflow](docs/daily-media.md#generate-from-chat) end to end. Default to five image jobs and ten audio jobs per Europe/Lisbon calendar date. Resume an existing reservation and generate only its unfinished candidates. The request authorizes generation through the available built-in image tool and local Piper, and a commit and push of cleared daily files and progress to `kndungu/LusoLex`. The catalog and full-pack gates still apply. Keep private dependencies local and report any withheld files. Never record human review that did not occur.
+When the user says **“Generate today’s media”**, run the [chat workflow](docs/daily-media.md#generate-from-chat) end to end. Default to ten image jobs and twenty audio jobs per Europe/Lisbon calendar date. Resume an existing reservation and generate only its unfinished candidates. The request authorizes generation through the available built-in image tool and local Piper, and a commit and push of cleared daily files and progress to `kndungu/LusoLex`. The catalog and full-pack gates still apply. Keep private dependencies local and report any withheld files. Never record human review that did not occur.
 
 ## Start command
 Read README.md and PLAN.md; inspect reference bundle and available project repository; run `python tools/check_state.py`; execute P00. Do not generate full content until P01–P04 gates pass. At each new session use RESUME.md.

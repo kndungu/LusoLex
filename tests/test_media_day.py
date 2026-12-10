@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from author.media_day import MediaDay, save_receipt
+from author.media_day import DEFAULT_LIMITS, MediaDay, save_receipt
 
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -32,7 +32,7 @@ class MediaDayTests(unittest.TestCase):
         batch = today.state("start", {"image": 1, "audio": 4})
         self.assertEqual(sum(row["kind"] == "audio" for row in batch["rows"]), 4)
         self.assertLessEqual(sum(row["kind"] == "image" for row in batch["rows"]), 1)
-        resumed = MediaDay(self.root, PROJECT, "2026-12-08").state("start", {"image": 5, "audio": 10})
+        resumed = MediaDay(self.root, PROJECT, "2026-12-08").state("start", DEFAULT_LIMITS)
         self.assertEqual(resumed, batch)
         tomorrow = MediaDay(self.root, PROJECT, "2026-12-09")
         carried = tomorrow.state("start", {"image": 1, "audio": 4})
@@ -43,9 +43,14 @@ class MediaDayTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "No complete card fits"):
             board.state("start", {"image": 5, "audio": 1})
         self.assertFalse(board.state()["batch"])
-        batch = board.state("start", {"image": 5, "audio": 10})
+        self.assertEqual(board.state()["limits"], {"image": 10, "audio": 20})
+        with self.assertRaisesRegex(ValueError, "Choose between 0 and 20 audio jobs"):
+            board.state("start", {"image": 10, "audio": 21})
+        batch = board.state("start", DEFAULT_LIMITS)
         selected = {row["key"] for row in batch["rows"]}
-        self.assertLessEqual(len([row for row in batch["rows"] if row["kind"] == "audio"]), 10)
+        self.assertEqual(sum(row["kind"] == "audio" for row in batch["rows"]), 20)
+        self.assertLessEqual(sum(row["kind"] == "image" for row in batch["rows"]), 10)
+        self.assertEqual(len({row["entry_id"] for row in batch["rows"]}), 10)
         for row in batch["rows"]:
             self.assertTrue(set(board.cards[row["entry_id"]]) <= selected)
 

@@ -2,7 +2,9 @@
 
 ## Generate from chat
 
-Say **“Generate today’s media”** in the LusoLex project chat. Codex will reserve or resume today's batch, generate the assets, validate the files, and commit and push the candidates cleared for GitHub. The default limits are **five images and ten audio clips** per Europe/Lisbon calendar date. New reservations group all remaining media for a card and prioritize cards already underway, then use reviewed film frequency within the same level of completion. A batch can use fewer slots when another whole card will not fit. Existing reservations keep their original jobs. Specify smaller limits in the same request if needed. The workbench is available for previews and review.
+Say **“Generate today’s media”** in the LusoLex project chat. Codex will reserve or resume today's batch, generate the assets, validate the files, and commit and push the candidates cleared for GitHub. The default limits are **ten images and twenty audio clips** per Europe/Lisbon calendar date. New reservations group all remaining media for a card and prioritize cards already underway, then use reviewed film frequency within the same level of completion. A batch can use fewer slots when another whole card will not fit. Existing reservations keep their original jobs. Specify smaller limits in the same request if needed. The workbench is available for previews and review.
+
+At ten new cards a day, a two-day buffer is twenty approved, unstudied cards in the installed pack. The defaults can supply ten new Brazilian Portuguese recording pairs per day. Cards with European Portuguese recordings use two additional audio slots each. Media counts toward the study buffer after approval and import of the updated pack.
 
 ### Agent runbook
 

@@ -2,7 +2,7 @@
 
 1. Keep the full film inventory in the Library. The details panel shows whether each card is ready or in preparation, and Today shows how many are ready.
 2. Use the same eligibility check for new cards, due reviews, and resumed preview sessions. Keep existing review history and due dates under stable sense IDs. Save an already graded response before deferring its card.
-3. Reserve all outstanding media jobs for a card together. Within the daily limits of five illustrations and ten recordings, finish partially produced cards first. Among those, prioritize fewer missing files, then use reviewed film frequency. Use film frequency for untouched cards. A rejected recording requires a revised pronunciation recipe before its card can be scheduled again.
+3. Reserve all outstanding media jobs for a card together. Within the daily limits of ten illustrations and twenty recordings, finish partially produced cards first. Among those, prioritize fewer missing files, then use reviewed film frequency. Use film frequency for untouched cards. A rejected recording requires a revised pronunciation recipe before its card can be scheduled again.
 4. Release completed cards in a versioned private preview. The pack builder combines reviewed language content with checksum-verified media approvals and carries existing cards forward. Import the newer preview from Settings to study the newly eligible cards.
 
 ## What makes a preview card ready

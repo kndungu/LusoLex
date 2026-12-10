@@ -26,9 +26,7 @@ STYLE = (
     "crisp anime/manga linework and a single readable composition. Use fictional subjects and a native "
     "square PNG at least 1024 × 1024. Avoid lettering, logos, watermarks, borders and film imagery."
 )
-AUDIO_LIMIT = 10
-IMAGE_LIMIT = 5
-DEFAULT_LIMITS = {"image": 5, "audio": 10}
+DEFAULT_LIMITS = {"image": 10, "audio": 20}
 BODY_LIMIT = 24 * 1024 * 1024
 
 
@@ -116,7 +114,7 @@ class MediaDay:
     def reserve(self, book, data):
         caps = {kind: data.get(kind) for kind in ("image", "audio")}
         for kind, cap in caps.items():
-            limit = IMAGE_LIMIT if kind == "image" else AUDIO_LIMIT
+            limit = DEFAULT_LIMITS[kind]
             if type(cap) is not int or not 0 <= cap <= limit:
                 raise ValueError(f"Choose between 0 and {limit} {kind} jobs")
         if not any(caps.values()):
