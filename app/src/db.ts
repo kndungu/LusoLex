@@ -9,6 +9,13 @@ import {
 
 type Setting = { key: 'settings'; value: Settings };
 type Collection = { id: string; packKey: string };
+export type CloudOperation = {
+  id: string; kind: 'review' | 'introduction' | 'seed' | 'setting' | 'selection' | 'session';
+  key: string; value: unknown; base?: string | null;
+};
+export type PendingOperation = CloudOperation & { order?: number };
+type CloudState = { key: 'sync'; cursor: number; sessionVersion: string | null; selection: string | null; migrated?: boolean };
+export const initialCloudState: CloudState = { key: 'sync', cursor: 0, sessionVersion: null, selection: null };
 
 export class StudyDatabase extends Dexie {
   packs!: EntityTable<Pack, 'key'>;
@@ -19,8 +26,10 @@ export class StudyDatabase extends Dexie {
   introductions!: EntityTable<Introduction, 'entryId'>;
   sessions!: EntityTable<Session, 'id'>;
   settings!: EntityTable<Setting, 'key'>;
+  outbox!: EntityTable<PendingOperation, 'order'>;
+  cloudState!: EntityTable<CloudState, 'key'>;
 
-  constructor(name = 'lusolex') {
+  constructor(name = 'lusolex', readonly account?: string) {
     super(name);
     this.version(1).stores({
       packs: 'key, id',
@@ -32,15 +41,38 @@ export class StudyDatabase extends Dexie {
       sessions: 'id',
       settings: 'key',
     });
+    this.version(2).stores({ outbox: '++order', cloudState: 'key' });
   }
 }
 
 export const db = new StudyDatabase();
 const activeId = 'active';
 
+export async function queueCloud(database: StudyDatabase, kind: CloudOperation['kind'], key: string, value: unknown) {
+  if (!database.account) return;
+  const id = crypto.randomUUID();
+  if (kind === 'session') {
+    const state = await database.cloudState.get('sync') ?? initialCloudState;
+    await database.outbox.add({ id, kind, key, value, base: state.sessionVersion });
+    await database.cloudState.put({ ...state, sessionVersion: id });
+  } else {
+    await database.outbox.add({ id, kind, key, value });
+  }
+}
+
+export async function selectCloudCollection(database: StudyDatabase, selection: string) {
+  await database.transaction('rw', database.cloudState, database.outbox, async () => {
+    const state = await database.cloudState.get('sync') ?? initialCloudState;
+    if (state.selection === selection) return;
+    await database.cloudState.put({ ...state, selection });
+    await queueCloud(database, 'selection', 'collection', selection);
+  });
+}
+
 export async function initialize(database = db) {
   await database.transaction('rw', [
     database.packs, database.collections, database.settings, database.sessions, database.reviews, database.progress,
+    database.outbox, database.cloudState,
   ], async () => {
     if (!(await database.packs.get(practice.key))) await database.packs.add(practice);
     if (!(await database.collections.get(practice.id))) await database.collections.add({ id: practice.id, packKey: practice.key });
@@ -64,38 +96,47 @@ async function reconcilePreviewSession(database: StudyDatabase) {
   if (graded) await recordReview(database, graded);
   if (!ready.length) {
     await database.sessions.delete(activeId);
+    await queueCloud(database, 'session', activeId, null);
     return;
   }
   const cursor = session.cursor + (graded ? 1 : 0);
-  await database.sessions.put({
+  const updated = {
     ...session, cursor,
     prompts: [...session.prompts.slice(0, cursor), ...ready],
     feedback: keepCurrent ? session.feedback : undefined,
     draft: keepCurrent ? session.draft : '',
-  });
+  };
+  await database.sessions.put(updated);
+  await queueCloud(database, 'session', activeId, updated);
 }
 
 export async function readStudy(database = db) {
   return database.transaction('r', [
     database.packs, database.collections, database.settings, database.progress,
-    database.introductions, database.sessions, database.reviews,
+    database.introductions, database.sessions, database.reviews, database.cloudState,
   ], async () => {
-    const [active, releases, config, progress, introductions, session, reviews] = await Promise.all([
+    const [active, releases, config, progress, introductions, session, reviews, cloudState] = await Promise.all([
       database.collections.toArray(), database.packs.toArray(), database.settings.get('settings'),
       database.progress.toArray(), database.introductions.toArray(), database.sessions.get(activeId),
-      database.reviews.toArray(),
+      database.reviews.toArray(), database.cloudState.get('sync'),
     ]);
     const activeKeys = new Set(active.map((record) => record.packKey));
     return {
       packs: releases.filter((pack) => activeKeys.has(pack.key)),
-      releases, config: config?.value ?? defaultSettings, progress, introductions, session, reviews,
+      releases, config: config?.value ?? defaultSettings, progress, introductions, session, reviews, cloudState,
     };
   });
 }
 export type StudySnapshot = Awaited<ReturnType<typeof readStudy>>;
 
 export async function updateSettings(value: Settings, database = db) {
-  await database.settings.put({ key: 'settings', value });
+  await database.transaction('rw', database.settings, database.outbox, async () => {
+    const previous = (await database.settings.get('settings'))?.value ?? defaultSettings;
+    await database.settings.put({ key: 'settings', value });
+    for (const key of Object.keys(value) as (keyof Settings)[]) {
+      if (value[key] !== previous[key]) await queueCloud(database, 'setting', key, value[key]);
+    }
+  });
 }
 
 function compareVersions(first: string, second: string) {
@@ -144,6 +185,7 @@ export async function activatePack(key: string, database = db) {
 export async function startSession(packKey: string, intent: 'learn' | 'review', practiceAudio: boolean, now = new Date(), database = db) {
   return database.transaction('rw', [
     database.packs, database.settings, database.introductions, database.progress, database.sessions,
+    database.outbox, database.cloudState,
   ], async () => {
     if (await database.sessions.get(activeId)) throw new Error('Resume or end your current session first');
     const pack = await database.packs.get(packKey);
@@ -161,10 +203,12 @@ export async function startSession(packKey: string, intent: 'learn' | 'review', 
         return intro;
       });
     if (!prompts.length) return false;
-    await database.sessions.put({
+    const session: Session = {
       id: activeId, sessionId: crypto.randomUUID(), packKey, type,
       prompts, cursor: 0, draft: '', createdAt: now.toISOString(),
-    });
+    };
+    await database.sessions.put(session);
+    await queueCloud(database, 'session', activeId, session);
     return true;
   });
 }
@@ -179,7 +223,7 @@ export async function saveDraft(sessionId: string, index: number, draft: string,
 }
 
 export async function submitAnswer(sessionId: string, index: number, answer: string, now = new Date(), database = db) {
-  return database.transaction('rw', database.sessions, database.settings, async () => {
+  return database.transaction('rw', [database.sessions, database.settings, database.outbox, database.cloudState], async () => {
     const session = await database.sessions.get(activeId);
     if (!session || session.sessionId !== sessionId || session.cursor !== index || session.feedback) return false;
     const prompt = session.prompts[index];
@@ -187,11 +231,14 @@ export async function submitAnswer(sessionId: string, index: number, answer: str
     const result = gradeAnswer(answer, prompt.answers);
     const config = (await database.settings.get('settings'))?.value ?? defaultSettings;
     const feedback: Review = {
-      id: `${session.sessionId}:${index}`, entryId: prompt.entryId, skill: prompt.skill,
+      id: `${session.sessionId}:${index}${database.account ? `:${crypto.randomUUID()}` : ''}`,
+      entryId: prompt.entryId, skill: prompt.skill,
       at: now.toISOString(), sessionId: session.sessionId, answer, result, rating: previewRating(result),
       retention: config.retention,
     };
-    await database.sessions.put({ ...session, feedback, draft: answer });
+    const updated = { ...session, feedback, draft: answer };
+    await database.sessions.put(updated);
+    await queueCloud(database, 'session', activeId, updated);
     return true;
   });
 }
@@ -202,6 +249,7 @@ export async function advanceSession(
 ) {
   return database.transaction('rw', [
     database.sessions, database.packs, database.progress, database.reviews, database.introductions,
+    database.outbox, database.cloudState,
   ], async () => {
     const session = await database.sessions.get(activeId);
     if (!session || session.sessionId !== sessionId || session.cursor !== index) return false;
@@ -223,31 +271,45 @@ export async function advanceSession(
             id, entryId: entry.id, skill, algorithm: 'ts-fsrs/5.4.2',
             card: createEmptyCard(now), delayedRecall: false,
           });
+          await queueCloud(database, 'seed', id, { entryId: entry.id, skill, due: now.toISOString() });
         }
       }
-      await database.introductions.add({ entryId: entry.id, introducedAt: now.toISOString() });
+      const introduction = { entryId: entry.id, introducedAt: now.toISOString() };
+      await database.introductions.add(introduction);
+      await queueCloud(database, 'introduction', entry.id, introduction);
     }
     if (next === session.prompts.length) {
       await database.sessions.delete(activeId);
+      await queueCloud(database, 'session', activeId, null);
       return 'finished';
     }
-    await database.sessions.put({ ...session, cursor: next, draft: '', feedback: undefined });
+    const updated = { ...session, cursor: next, draft: '', feedback: undefined };
+    await database.sessions.put(updated);
+    await queueCloud(database, 'session', activeId, updated);
     return 'advanced';
   });
 }
 
 async function recordReview(database: StudyDatabase, review: Review, desired = review.rating) {
+  if (await database.reviews.get(review.id)) return;
   const rating = review.result === 'incorrect' ? Rating.Again
     : review.result === 'near_miss' ? Math.min(Rating.Hard, desired) as Grade : desired;
   const old = await database.progress.get(cardId(review.entryId, review.skill));
   await database.reviews.add({ ...review, rating });
+  await queueCloud(database, 'review', review.id, { ...review, rating });
   await database.progress.put(schedule(review.entryId, review.skill, old, review.result, rating,
     new Date(review.at), review.retention));
 }
 
 export async function endSession(sessionId: string, database = db) {
-  await database.transaction('rw', database.sessions, async () => {
+  await database.transaction('rw', [
+    database.sessions, database.outbox, database.cloudState, database.reviews, database.progress,
+  ], async () => {
     const session = await database.sessions.get(activeId);
-    if (session?.sessionId === sessionId) await database.sessions.delete(activeId);
+    if (session?.sessionId === sessionId) {
+      if (database.account && session.feedback) await recordReview(database, session.feedback);
+      await database.sessions.delete(activeId);
+      await queueCloud(database, 'session', activeId, null);
+    }
   });
 }

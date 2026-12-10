@@ -1,5 +1,8 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { liveQuery } from 'dexie';
+import type { Session as AuthSession } from '@supabase/supabase-js';
+import { bringLocalProgress, CloudAccount, useCloudSession, useCloudSync } from './cloud-account';
+import { StudyDatabaseContext, useStudyDatabase } from './study-database-context';
 import brandSymbol from '../../reference/lusolex-icon-library-v1.0.0/masters/symbol-gradient.svg?no-inline';
 import filmCover from '../../pilot-media/illustrations/cdd-br-fotografo-v1.webp?no-inline';
 import {
@@ -7,7 +10,7 @@ import {
   CircleHelp, Clapperboard, CloudDownload, DatabaseBackup, FolderInput, LayoutGrid, LibraryBig,
   ListFilter, Plus, RotateCcw, Search, Settings2, Timer, WifiOff, X,
 } from 'lucide-react';
-import { activatePack, db, endSession, initialize, installPack, readStudy, startSession, updateSettings, type StudySnapshot } from './db';
+import { activatePack, db, endSession, initialize, installPack, readStudy, selectCloudCollection, startSession, StudyDatabase, updateSettings, type StudySnapshot } from './db';
 import { makeBackup, previewBackup, restoreBackup, settingsSchema, type Backup } from './backup';
 import { AssetImage, AudioButton, localeVoice, useVoices } from './media';
 import { syncPackCatalog } from './pack-catalog';
@@ -73,6 +76,17 @@ function Blank({ icon, title, children }: { icon: ReactNode; title: string; chil
 }
 
 export function App() {
+  const { session, error } = useCloudSession();
+  const userId = session?.user.id;
+  const database = useMemo(() => userId ? new StudyDatabase(`lusolex-account-${userId}`, userId) : db, [userId]);
+  if (session === undefined) return <main className="page"><p role="status">Opening your library…</p></main>;
+  return <StudyDatabaseContext.Provider value={database}>
+    <StudyWorkspace key={userId ?? 'guest'} account={session ?? undefined} authError={error} />
+  </StudyDatabaseContext.Provider>;
+}
+
+function StudyWorkspace({ account, authError }: { account?: AuthSession; authError: string }) {
+  const database = useStudyDatabase();
   const [snapshot, setSnapshot] = useState<StudySnapshot>();
   const [fatal, setFatal] = useState('');
   const [page, setPage] = useState<Page>(currentPage);
@@ -90,6 +104,7 @@ export function App() {
   const [now, setNow] = useState(() => new Date());
   const voices = useVoices();
   const online = useOnline();
+  const cloud = useCloudSync(database, snapshot ? account : undefined);
 
   useEffect(() => {
     let disposed = false;
@@ -97,10 +112,10 @@ export function App() {
     const onError = (problem: unknown) => {
       if (!disposed) setFatal(problem instanceof Error ? problem.message : String(problem));
     };
-    void initialize().then(async () => {
+    void initialize(database).then(async () => {
       if (disposed) return;
       try {
-        const catalog = navigator.onLine ? await syncPackCatalog() : undefined;
+        const catalog = navigator.onLine && !database.account ? await syncPackCatalog(database) : undefined;
         if (catalog && !disposed) {
           setCatalogDefault(catalog.defaultCollection ?? null);
           try {
@@ -113,7 +128,7 @@ export function App() {
         if (!disposed) setError(problem instanceof Error ? problem.message : 'The local pilot could not be loaded.');
       }
       if (disposed) return;
-      subscription = liveQuery(() => readStudy()).subscribe({
+      subscription = liveQuery(() => readStudy(database)).subscribe({
         next: (value) => { if (!disposed) setSnapshot(value); },
         error: onError,
       });
@@ -127,7 +142,7 @@ export function App() {
       window.removeEventListener('hashchange', onHash);
       clearInterval(timer);
     };
-  }, []);
+  }, [database]);
 
   function go(destination: Page) {
     setPage(destination);
@@ -135,6 +150,11 @@ export function App() {
   }
 
   function selectCollection(id: string) {
+    if (account) { perform(() => selectCloudCollection(database, id)); return; }
+    selectGuestCollection(id);
+  }
+
+  function selectGuestCollection(id: string) {
     setCollection(id);
     try { localStorage.setItem(selectedCollectionKey, id); } catch { /* Keep the current selection in this tab. */ }
   }
@@ -150,8 +170,8 @@ export function App() {
     }).finally(() => { running.current = false; setBusy(false); });
   };
 
-  const pack = snapshot?.packs.find((candidate) => candidate.id === collection)
-    ?? snapshot?.packs.find((candidate) => candidate.id === catalogDefault)
+  const pack = snapshot?.packs.find((candidate) => candidate.id === (account ? snapshot.cloudState?.selection : collection))
+    ?? snapshot?.packs.find((candidate) => !account && candidate.id === catalogDefault)
     ?? snapshot?.packs.find((candidate) => candidate.id === filmId && ['pilot', 'preview', 'complete'].includes(candidate.kind))
     ?? snapshot?.packs[0];
   const session = snapshot?.session;
@@ -161,7 +181,7 @@ export function App() {
     if (session) return go('study');
     if (!pack) return;
     perform(async () => {
-      if (await startSession(pack.key, intent, hasPracticeAudio)) go('study');
+      if (await startSession(pack.key, intent, hasPracticeAudio, new Date(), database)) go('study');
       else setNotice('There is nothing due in this collection.');
     });
   }
@@ -206,11 +226,18 @@ export function App() {
         </>}
         {snapshot && pack && page === 'progress' && <Progress pack={pack} snapshot={snapshot} now={now} />}
         {snapshot && pack && page === 'settings' && <Preferences key={JSON.stringify(snapshot.config)}
-          snapshot={snapshot} busy={busy} perform={perform} notify={setNotice} select={selectCollection} />}
+          snapshot={snapshot} busy={busy} perform={perform} notify={setNotice}
+          select={(id) => account ? selectCloudCollection(database, id) : selectGuestCollection(id)}
+          accountPanel={<CloudAccount {...cloud} account={account} busy={busy} migrated={Boolean(snapshot.cloudState?.migrated)}
+            error={authError} perform={perform} onMigrate={async () => {
+              await bringLocalProgress(database, collection);
+              cloud.syncNow();
+              setNotice('This device’s progress was added to your account.');
+            }} />} />}
         {snapshot && page === 'study' && session && sessionPack && <SessionView key={`${session.sessionId}:${session.cursor}`}
           session={session} pack={sessionPack} voices={voices} busy={busy} perform={perform}
           onBack={() => go('today')} onFinish={() => { go('today'); setNotice('Session complete. Your progress is saved.'); }} />}
-        {snapshot && page === 'study' && !session && !busy && <Blank icon={<BookOpenText size={24} />} title="No session in progress">
+        {snapshot && page === 'study' && (!session || !sessionPack) && !busy && <Blank icon={<BookOpenText size={24} />} title="No session in progress">
           <a href="#today">Go to today’s practice</a>
         </Blank>}
       </div>
@@ -457,9 +484,10 @@ function Progress({ pack, snapshot, now }: { pack: Pack; snapshot: StudySnapshot
   </>;
 }
 
-function Preferences({ snapshot, busy, perform, notify, select }: {
-  snapshot: StudySnapshot; busy: boolean; perform: Perform; notify: (message: string) => void; select: (id: string) => void;
+function Preferences({ snapshot, busy, perform, notify, select, accountPanel }: {
+  snapshot: StudySnapshot; busy: boolean; perform: Perform; notify: (message: string) => void; select: (id: string) => void | Promise<void>; accountPanel: ReactNode;
 }) {
+  const database = useStudyDatabase();
   const [form, setForm] = useState(snapshot.config);
   const [preview, setPreview] = useState<Backup>();
   const [restoreSettings, setRestoreSettings] = useState(false);
@@ -469,15 +497,15 @@ function Preferences({ snapshot, busy, perform, notify, select }: {
 
   function save(event: FormEvent) {
     event.preventDefault();
-    perform(async () => { await updateSettings(settingsSchema.parse(form)); notify('Practice preferences saved.'); });
+    perform(async () => { await updateSettings(settingsSchema.parse(form), database); notify('Practice preferences saved.'); });
   }
 
   function onImport(file?: File) {
     if (!file) return;
     perform(async () => {
       const staged = await verifyPackFile(file);
-      const installed = await installPack(staged.pack, staged.assets);
-      select(staged.pack.id);
+      const installed = await installPack(staged.pack, staged.assets, database);
+      await select(staged.pack.id);
       notify(installed ? `${staged.pack.title} is available offline.` : 'This pack version is already installed.');
     });
   }
@@ -492,6 +520,7 @@ function Preferences({ snapshot, busy, perform, notify, select }: {
   }
 
   return <div className="settings-grid">
+    {accountPanel}
     <section className="panel section-panel">
       <div className="section-icon"><Settings2 size={22} /></div><h2>Practice preferences</h2>
       <form className="preferences-form" onSubmit={save}>
@@ -525,7 +554,7 @@ function Preferences({ snapshot, busy, perform, notify, select }: {
             <div><strong>{release.title}</strong><small>{release.kind === 'practice' ? collectionKinds.practice : `${collectionKinds[release.kind]} · v${release.version}`}</small></div>
             {active ? <span className="installed-status"><Check size={16} /> Active</span>
               : <button className="button secondary compact" disabled={busy} onClick={() => perform(async () => {
-                await activatePack(release.key); select(release.id); notify(`Activated version ${release.version}.`);
+                await activatePack(release.key, database); await select(release.id); notify(`Activated version ${release.version}.`);
               })}>Use release</button>}
           </div>;
         })}
@@ -536,7 +565,7 @@ function Preferences({ snapshot, busy, perform, notify, select }: {
       <p className="muted">Save your review history and preferences. Keep collection packs separately for reinstalling media.</p>
       <div className="button-group">
         <button className="button secondary" disabled={busy} onClick={() => perform(async () => {
-          downloadJson(await makeBackup(), `lusolex-backup-${new Date().toISOString().slice(0, 10)}.json`);
+          downloadJson(await makeBackup(database), `lusolex-backup-${new Date().toISOString().slice(0, 10)}.json`);
         })}>Export backup</button>
         <button className="button secondary" disabled={busy} onClick={() => backupRef.current?.click()}>Preview restore</button>
       </div>
@@ -550,7 +579,7 @@ function Preferences({ snapshot, busy, perform, notify, select }: {
           onChange={(event) => setRestoreSettings(event.target.checked)} /> Restore practice preferences too</label>
         <div className="button-group">
           <button className="button primary compact" disabled={busy} onClick={() => perform(async () => {
-            const count = await restoreBackup(preview, restoreSettings); setPreview(undefined);
+            const count = await restoreBackup(preview, restoreSettings, database); setPreview(undefined);
             notify(count ? `Restored ${count} review ${count === 1 ? 'event' : 'events'}.` : 'Backup merged. No additional review events.');
           })}>Merge backup</button>
           <button className="button subtle compact" onClick={() => setPreview(undefined)}>Cancel</button>
@@ -561,7 +590,7 @@ function Preferences({ snapshot, busy, perform, notify, select }: {
           <p>End the current session? Saved answers will remain in your history.</p>
           <div className="button-group">
             <button type="button" className="button secondary compact" disabled={busy} onClick={() => perform(async () => {
-              await endSession(snapshot.session!.sessionId); setConfirmEnd(false); notify('Session ended.');
+              await endSession(snapshot.session!.sessionId, database); setConfirmEnd(false); notify('Session ended.');
             })}>End session</button>
             <button type="button" className="button subtle compact" onClick={() => setConfirmEnd(false)}>Cancel</button>
           </div>

@@ -20,3 +20,21 @@ The Pages build uses `/LusoLex/` for the app, collection downloads, and service 
 ## Install on iPad
 
 Open the public URL in Safari. From **Share**, choose **Add to Home Screen**, turn on **Open as Web App** if shown, and tap **Add**. Launch from the Home Screen and load the course while online to warm the offline cache. Import any backup you want available in the installed app. [Apple’s iPad guide](https://support.apple.com/guide/ipad/turn-a-website-into-an-app-ipad8f1f7a29/ipados)
+
+## Enable cloud accounts
+
+Supply `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` at build time or in `app/.env.local`. An unconfigured build runs in guest mode. Only the publishable key belongs in frontend configuration. Apply the versioned SQL in `supabase/migrations/` to create the account sync endpoint and private pack catalog.
+
+Enable Google under Supabase Authentication providers and enter the Google OAuth client credentials there. Register the Supabase OAuth callback with Google and the app's complete origin and base URL in Supabase's redirect allowlist. The production destination is `https://kndungu.github.io/LusoLex/`. For a pilot, keep the Google app in testing and allow the pilot sign-in address. [Supabase Google sign-in setup](https://supabase.com/docs/guides/auth/social-sign-in/auth-google)
+
+Use **Settings → LusoLex account → Bring this device’s progress** from the browser that already has the guest history. Existing backup files can also be merged in Settings. A signed-in browser keeps a dedicated IndexedDB database with its offline media and unsent actions. The guest database stays separate. Reviews sync on saves, reconnects and app foregrounding. Sync status appears under the LusoLex account.
+
+## Publish a pack to the cloud catalog
+
+Build the approved release with the existing pack tools. Prepare the versioned destination and registration SQL from `app/`. Use the intended learner's Supabase Auth user ID for a private release.
+
+```sh
+node tools/cloud-pack.mjs --pack /path/to/verified-pack.json --learner AUTH_USER_UUID
+```
+
+Upload the verified file to the printed object path in the private `lusolex-packs` bucket. Run the generated SQL in the project SQL editor. It checks that the uploaded object exists and switches the current version in one transaction. Keep a version available while a learner might still resume its sessions. The source inputs, master images, and review receipts stay in private authoring storage. Pack publication requires clearance for this specific hosting scope. A manually imported pack stays on the importing device until it has an authorized cloud release.

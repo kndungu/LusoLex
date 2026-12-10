@@ -34,3 +34,4 @@
 - D032: Keep the full-film Library browsable. Require a reviewed example, verified IPA, approved recordings, and approved visual context before a preview card enters study. Reserve missing media in whole-card sets within the daily limits.
 - D033: Raise new daily reservations to ten illustrations and twenty recordings for a ten-card Brazilian Portuguese study pace. Keep previous reservations at their original limits. Track the two-day buffer as twenty approved, unstudied cards.
 - D034: Move collection switching from the global header and Today to the Library. Remember the selected collection by stable ID on each device and keep saved sessions tied to their original release.
+- D035: Keep GitHub Pages as the web frontend and use Supabase as the account authority. Isolate offline profiles, sync reviews through an idempotent account feed, and publish authorized immutable pack versions to private Storage.

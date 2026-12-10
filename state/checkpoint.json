@@ -2,16 +2,18 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Moved collection switching to the Library and verified remembered selection and saved sessions across desktop, tablet portrait, and phone viewports.",
+  "last_completed_unit": "Implemented cloud study, guest migration, session handoff and cloud pack delivery. Applied the Supabase SQL and verified sync and account isolation with fixtures.",
   "next_action": "On the next media request, run python3 -m author.media_day start to resume the existing reservation or reserve whole-card sets with the new defaults.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
   "blockers": [],
   "test_evidence": [
     "app/src/app.tsx",
+    "app/src/cloud-sync.test.ts",
     "app/src/style.css",
     "docs/complete-card-study.md",
     "docs/daily-media.md",
+    "docs/hosting.md",
     "media/daily/2026-12-09/README.md",
     "media/daily/2026-12-09/manifest.json",
     "media/daily/2026-12-10/README.md",
@@ -101,8 +103,9 @@
     "reports/test-text-draft-browser.log",
     "reports/test-text-draft-runtime.log",
     "reports/test-voice-preflight.log",
+    "supabase/migrations/20261210000100_cloud_study.sql",
     "tests/test_media_day.py"
   ],
-  "updated_at": "2026-12-10T20:21:31.202311+00:00",
+  "updated_at": "2026-12-10T20:54:36.849229+00:00",
   "status": "running"
 }

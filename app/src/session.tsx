@@ -4,6 +4,7 @@ import { Rating, type Grade } from 'ts-fsrs';
 import { advanceSession, saveDraft, submitAnswer } from './db';
 import { AssetImage, AudioButton, localeVoice } from './media';
 import type { Pack } from './pack';
+import { useStudyDatabase } from './study-database-context';
 import { skillLabels, type Session } from './study';
 
 const ratingOptions = [
@@ -17,6 +18,7 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
   session: Session; pack: Pack; voices: SpeechSynthesisVoice[]; busy: boolean;
   perform: (action: () => Promise<void>) => void; onBack: () => void; onFinish: () => void;
 }) {
+  const database = useStudyDatabase();
   const { cursor, feedback, sessionId } = session;
   const prompt = session.prompts[cursor];
   const entry = pack.entries.find(({ id }) => id === prompt.entryId);
@@ -36,14 +38,14 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
     perform(async () => {
       const result = await advanceSession(sessionId, cursor, {
         rating, skipListening, practiceAudio: Boolean(localeVoice(voices, pack.locale)),
-      });
+      }, new Date(), database);
       if (result === 'finished') onFinish();
     });
   }
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    perform(async () => { await submitAnswer(sessionId, cursor, answer); });
+    perform(async () => { await submitAnswer(sessionId, cursor, answer, new Date(), database); });
   }
 
   const intro = prompt.skill === 'introduce';
@@ -90,7 +92,7 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
           {prompt.choices.map((choice) => <label className={answer === choice ? 'selected-choice' : ''} key={choice}>
             <input type="radio" name="answer" value={choice} checked={answer === choice} onChange={(event) => {
               setAnswer(event.target.value);
-              void saveDraft(sessionId, cursor, event.target.value);
+              void saveDraft(sessionId, cursor, event.target.value, database);
             }} />
             {choice}
           </label>)}
@@ -99,7 +101,7 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
             lang={prompt.skill === 'meaning' ? 'en' : prompt.locale} autoCapitalize="none" spellCheck={false}
             disabled={busy || !audioReady} onChange={(event) => {
               setAnswer(event.target.value);
-              void saveDraft(sessionId, cursor, event.target.value);
+              void saveDraft(sessionId, cursor, event.target.value, database);
             }} />
         </label>}
         <button type="submit" className="button primary" disabled={!answer.trim() || busy || !audioReady}>Check answer</button>

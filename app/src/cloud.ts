@@ -1,0 +1,60 @@
+import { createClient, type Session as AuthSession } from '@supabase/supabase-js';
+import { z } from 'zod';
+import { MAX_BUNDLE_BYTES, verifyPackFile } from './pack';
+import { installPack, type CloudOperation, type StudyDatabase } from './db';
+import { defaultSettings } from './study';
+
+const endpoint = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
+
+export const cloudAuth = endpoint && publishableKey
+  ? createClient(endpoint, publishableKey, { auth: { flowType: 'pkce' } }).auth : undefined;
+
+export async function signIn() {
+  const { error } = await cloudAuth!.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo: new URL(import.meta.env.BASE_URL, location.origin).href },
+  });
+  if (error) throw error;
+}
+
+async function request(path: string, session: AuthSession, options: RequestInit = {}) {
+  const headers = new Headers(options.headers);
+  headers.set('apikey', publishableKey!);
+  headers.set('Authorization', `Bearer ${session.access_token}`);
+  const signal = options.signal ? AbortSignal.any([options.signal, AbortSignal.timeout(20000)]) : AbortSignal.timeout(20000);
+  const response = await fetch(new URL(path, endpoint!), { ...options, headers, signal, cache: 'no-store' });
+  if (!response.ok) throw new Error(`Cloud request failed (HTTP ${response.status}).`);
+  return response;
+}
+
+export async function exchangeStudy(session: AuthSession, cursor: number, pending: CloudOperation[], signal: AbortSignal) {
+  const response = await request('/rest/v1/rpc/sync_lusolex', session, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ account_id: session.user.id, after_sequence: cursor, pending, initial_settings: defaultSettings }), signal,
+  });
+  return response.json();
+}
+
+const releases = z.array(z.object({
+  pack_key: z.string().max(145), manifest_hash: z.string().regex(/^[0-9a-f]{64}$/),
+  object_path: z.string().regex(/^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*$/),
+  current_release: z.boolean(),
+})).max(500);
+
+export async function syncCloudPacks(database: StudyDatabase, session: AuthSession, signal: AbortSignal, pinned?: string) {
+  const filter = pinned ? `or=(current_release.eq.true,pack_key.eq.${encodeURIComponent(pinned)})` : 'current_release=eq.true';
+  const response = await request(`/rest/v1/study_pack_releases?select=pack_key,manifest_hash,object_path,current_release&${filter}`, session, { signal });
+  for (const row of releases.parse(await response.json())) {
+    const current = await database.packs.get(row.pack_key);
+    if (current?.manifestHash === row.manifest_hash) continue;
+    if (current) throw new Error('A cloud pack differs from the installed version.');
+    const path = row.object_path.split('/').map(encodeURIComponent).join('/');
+    const file = await request(`/storage/v1/object/authenticated/lusolex-packs/${path}`, session, { signal });
+    if (Number(file.headers.get('Content-Length')) > MAX_BUNDLE_BYTES) throw new Error('Cloud pack exceeds the supported size.');
+    const { pack, assets } = await verifyPackFile(await file.blob());
+    signal.throwIfAborted();
+    if (pack.key !== row.pack_key || pack.manifestHash !== row.manifest_hash) throw new Error('Cloud pack verification failed.');
+    await installPack(pack, assets, database);
+  }
+}

@@ -1,0 +1,93 @@
+import 'fake-indexeddb/auto';
+import { afterEach, expect, it } from 'vitest';
+import { Rating } from 'ts-fsrs';
+import { previewBackup, makeBackup } from './backup';
+import { syncStudy, type Exchange } from './cloud-sync';
+import { advanceSession, initialize, readStudy, selectCloudCollection, startSession, StudyDatabase, submitAnswer, updateSettings, type CloudOperation } from './db';
+import { practice } from './practice';
+import { defaultSettings } from './study';
+
+const databases: StudyDatabase[] = [];
+const now = new Date('2026-12-10T10:00:00Z');
+afterEach(async () => { await Promise.all(databases.splice(0).map((db) => db.delete())); });
+
+async function device() {
+  const database = new StudyDatabase(crypto.randomUUID(), 'test-account');
+  databases.push(database);
+  await initialize(database);
+  return database;
+}
+
+function server() {
+  const changes: (CloudOperation & { sequence: number })[] = [];
+  let sessionVersion: string | null = null;
+  let session: unknown = null;
+  const exchange: Exchange = async (after, pending) => {
+    for (const op of structuredClone(pending)) {
+      if (op.kind === 'session') {
+        if (op.base === sessionVersion) {
+          session = op.value;
+          sessionVersion = op.id;
+        }
+      } else if (!changes.some((item) => item.id === op.id || (item.kind === 'review' && item.key === op.key))) {
+        changes.push({ ...op, sequence: changes.length + 1 });
+      }
+    }
+    return JSON.parse(JSON.stringify({ changes: changes.slice(after, after + 200), sessionVersion, session }));
+  };
+  return exchange;
+}
+
+it('resumes at the graded prompt on a second device and retries accepted history exactly once', async () => {
+  const [laptop, tablet] = await Promise.all([device(), device()]);
+  const exchange = server();
+  await updateSettings({ ...defaultSettings, dailyNew: 10 }, laptop);
+  await selectCloudCollection(laptop, practice.id);
+  await startSession(practice.key, 'learn', false, now, laptop);
+  const started = (await readStudy(laptop)).session!;
+  await advanceSession(started.sessionId, 0, {}, now, laptop);
+  await submitAnswer(started.sessionId, 1, started.prompts[1].answers[0], now, laptop);
+  await syncStudy(laptop, exchange);
+  await syncStudy(tablet, exchange);
+  const handoff = await readStudy(tablet);
+  expect(handoff.config.dailyNew).toBe(10);
+  expect(handoff.cloudState?.selection).toBe(practice.id);
+  expect(handoff.session?.cursor).toBe(1);
+  expect(handoff.session?.feedback?.result).toBe('correct');
+  await advanceSession(started.sessionId, 1, { rating: Rating.Good }, now, tablet);
+  await expect(syncStudy(tablet, async (cursor, pending) => {
+    await exchange(cursor, pending);
+    throw new Error('connection lost after server commit');
+  })).rejects.toThrow('connection lost');
+  expect(await tablet.outbox.count()).toBeGreaterThan(0);
+  await syncStudy(tablet, exchange);
+  await syncStudy(laptop, exchange);
+  expect(await tablet.outbox.count()).toBe(0);
+  expect((await readStudy(laptop)).session?.cursor).toBe(2);
+  expect((await readStudy(laptop)).reviews).toHaveLength(1);
+  expect(previewBackup(await makeBackup(laptop)).reviews).toHaveLength(1);
+});
+
+it('keeps independently completed answers from two offline devices and converges on one session', async () => {
+  const [a, b] = await Promise.all([device(), device()]);
+  const exchange = server();
+  await startSession(practice.key, 'learn', false, now, a);
+  const started = (await readStudy(a)).session!;
+  await advanceSession(started.sessionId, 0, {}, now, a);
+  await syncStudy(a, exchange);
+  await syncStudy(b, exchange);
+  for (const [i, database] of [a, b].entries()) {
+    const at = new Date(now.getTime() + i * 30_000);
+    expect(await submitAnswer(started.sessionId, 1, i ? 'wrong' : started.prompts[1].answers[0], at, database)).toBe(true);
+    expect(await advanceSession(started.sessionId, 1, {}, at, database)).toBe('advanced');
+  }
+  await syncStudy(b, exchange);
+  await syncStudy(a, exchange);
+  await syncStudy(b, exchange);
+  const [first, second] = await Promise.all([readStudy(a), readStudy(b)]);
+  expect(first.reviews).toHaveLength(2);
+  expect(first.reviews).toEqual(second.reviews);
+  expect(first.progress).toEqual(second.progress);
+  expect(first.session).toEqual(second.session);
+  expect(first.introductions[0].introducedAt).toBe(now.toISOString());
+});

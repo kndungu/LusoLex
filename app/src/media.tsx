@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Volume2 } from 'lucide-react';
-import { db } from './db';
+import { useStudyDatabase } from './study-database-context';
 import type { Locale } from './pack';
 
 export function useVoices() {
@@ -21,12 +21,13 @@ export function localeVoice(voices: SpeechSynthesisVoice[], locale: Locale) {
 }
 
 function useAsset(id: string | undefined) {
+  const database = useStudyDatabase();
   const [data, setData] = useState<{ id?: string; url?: string; loading: boolean }>({ loading: Boolean(id) });
   useEffect(() => {
     if (!id) return;
     let cancelled = false;
     let url: string | undefined;
-    void db.assets.get(id).then((asset) => {
+    void database.assets.get(id).then((asset) => {
       if (cancelled) return;
       if (asset) url = URL.createObjectURL(new Blob([asset.bytes], { type: asset.mime }));
       setData({ id, url, loading: false });
@@ -35,7 +36,7 @@ function useAsset(id: string | undefined) {
       cancelled = true;
       if (url) URL.revokeObjectURL(url);
     };
-  }, [id]);
+  }, [id, database]);
   return data.id === id ? data : { loading: Boolean(id) };
 }
 
