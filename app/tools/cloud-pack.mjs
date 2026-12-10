@@ -35,8 +35,9 @@ begin
   end if;
 end
 $$;
-insert into public.study_pack_releases (pack_key, collection_id, manifest_hash, object_path)
-  values (${key}, ${collection}, ${hash}, ${object}) on conflict (pack_key) do nothing;
+insert into public.study_pack_releases (pack_key, collection_id, manifest_hash, object_path, title, locale, entry_count)
+  values (${key}, ${collection}, ${hash}, ${object}, ${quote(pack.title)}, ${quote(pack.locale)}, ${pack.entries.length})
+  on conflict (pack_key) do update set title=excluded.title, locale=excluded.locale, entry_count=excluded.entry_count;
 insert into public.study_pack_access (collection_id, user_id)
   values (${collection}, ${learner}) on conflict do nothing;
 do $$

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } 
 import { liveQuery } from 'dexie';
 import type { Session as AuthSession } from '@supabase/supabase-js';
 import { bringLocalProgress, CloudAccount, useCloudSession, useCloudSync } from './cloud-account';
+import { cloudAuth, installCloudPack, type CatalogPack } from './cloud';
 import { StudyDatabaseContext, useStudyDatabase } from './study-database-context';
 import brandSymbol from '../../reference/lusolex-icon-library-v1.0.0/masters/symbol-gradient.svg?no-inline';
 import filmCover from '../../pilot-media/illustrations/cdd-br-fotografo-v1.webp?no-inline';
@@ -105,6 +106,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
   const voices = useVoices();
   const online = useOnline();
   const cloud = useCloudSync(database, snapshot ? account : undefined);
+  const [downloading, setDownloading] = useState<string>();
 
   useEffect(() => {
     let disposed = false;
@@ -186,6 +188,21 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
     });
   }
 
+  function chooseOnlinePack(release: CatalogPack) {
+    if (!account || !online) return;
+    perform(async () => {
+      setDownloading(release.pack_key);
+      try {
+        const installed = await installCloudPack(database, account, release);
+        await selectCloudCollection(database, installed.id);
+        setNotice(`${installed.title} is available offline.`);
+        go('today');
+      } finally {
+        setDownloading(undefined);
+      }
+    });
+  }
+
   const title = page === 'library' ? 'Library' : page === 'progress' ? 'Progress' : page === 'settings' ? 'Settings' : 'Today';
   return <div className="app-shell">
     <a className="skip-link" href="#main-content" onClick={(event) => {
@@ -222,6 +239,9 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
           busy={busy} audio={hasPracticeAudio} onLearn={learn} onLibrary={() => go('library')} />}
         {snapshot && pack && page === 'library' && <>
           {snapshot.packs.length > 1 && <Collections packs={snapshot.packs} selected={pack.id} onSelect={selectCollection} />}
+          {cloudAuth && <AvailablePacks account={Boolean(account)} online={online} state={cloud.catalogState}
+            releases={cloud.catalog.filter((release) => !snapshot.packs.some((item) => item.id === release.collection_id))}
+            busy={busy} downloading={downloading} onChoose={chooseOnlinePack} onRetry={cloud.syncNow} />}
           <Library key={pack.key} pack={pack} snapshot={snapshot} voices={voices} />
         </>}
         {snapshot && pack && page === 'progress' && <Progress pack={pack} snapshot={snapshot} now={now} />}
@@ -322,6 +342,36 @@ function Collections({ packs, selected, onSelect }: {
         })}
       </div>
     </section>;
+}
+
+function AvailablePacks({ account, online, state, releases, busy, downloading, onChoose, onRetry }: {
+  account: boolean; online: boolean; state: 'loading' | 'ready' | 'unavailable'; releases: CatalogPack[];
+  busy: boolean; downloading?: string; onChoose: (pack: CatalogPack) => void; onRetry: () => void;
+}) {
+  return <section className="collections" aria-labelledby="available-packs-title">
+    <h2 id="available-packs-title">Available packs</h2>
+    {!account ? <p className="muted small"><a href="#settings">Sign in</a> to see the packs available to your account.</p>
+      : !online ? <p className="muted small">Connect to the internet to choose an online pack.</p>
+        : state === 'loading' ? <p className="muted small" role="status">Checking for packs…</p>
+          : state === 'unavailable' ? <div className="button-group">
+            <p className="muted small">Online packs are temporarily unavailable.</p>
+            <button type="button" className="button subtle compact" onClick={onRetry}>Try again</button>
+          </div>
+            : !releases.length && <p className="muted small">No additional packs are available to your account.</p>}
+    {releases.length > 0 && <div className="collection-grid">
+      {releases.map((release) => {
+        const title = release.title ?? (release.collection_id === filmId ? 'Cidade de Deus' : release.collection_id.replace(/[-_]/g, ' '));
+        const locale = release.locale === 'pt-BR' ? 'Brazilian Portuguese' : release.locale === 'pt-PT' ? 'European Portuguese' : undefined;
+        const info = [locale, release.entry_count && `${number.format(release.entry_count)} entries`].filter(Boolean).join(' · ');
+        return <button type="button" className="panel collection-card" key={release.pack_key}
+          disabled={!online || busy} onClick={() => onChoose(release)}>
+          <CloudDownload size={18} aria-hidden="true" />
+          <span><strong>{title}</strong>{info && <small>{info}</small>}</span>
+          <small>{downloading === release.pack_key ? 'Downloading…' : 'Choose pack'}</small>
+        </button>;
+      })}
+    </div>}
+  </section>;
 }
 
 function Metric({ icon, label, value, detail }: { icon: ReactNode; label: string; value: string; detail: string }) {

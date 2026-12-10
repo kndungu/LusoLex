@@ -38,25 +38,40 @@ export async function exchangeStudy(session: AuthSession, cursor: number, pendin
   return response.json();
 }
 
-const releases = z.array(z.object({
-  pack_key: z.string().max(145), manifest_hash: z.string().regex(/^[0-9a-f]{64}$/),
+const packKeySchema = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}@[0-9]+\.[0-9]+\.[0-9]+$/).max(145);
+const releaseSchema = z.object({
+  pack_key: packKeySchema,
+  collection_id: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/),
+  manifest_hash: z.string().regex(/^[0-9a-f]{64}$/),
   object_path: z.string().regex(/^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*$/),
   current_release: z.boolean(),
-})).max(500);
+  title: z.string().min(1).max(200).nullish(),
+  locale: z.enum(['pt-BR', 'pt-PT']).nullish(),
+  entry_count: z.int().positive().max(50_000).nullish(),
+}).refine((release) => release.pack_key.split('@')[0] === release.collection_id);
 
-export async function syncCloudPacks(database: StudyDatabase, session: AuthSession, signal: AbortSignal, pinned?: string) {
-  const filter = pinned ? `or=(current_release.eq.true,pack_key.eq.${encodeURIComponent(pinned)})` : 'current_release=eq.true';
-  const response = await request(`/rest/v1/study_pack_releases?select=pack_key,manifest_hash,object_path,current_release&${filter}`, session, { signal });
-  for (const row of releases.parse(await response.json())) {
-    const current = await database.packs.get(row.pack_key);
-    if (current?.manifestHash === row.manifest_hash) continue;
-    if (current) throw new Error('A cloud pack differs from the installed version.');
-    const path = row.object_path.split('/').map(encodeURIComponent).join('/');
-    const file = await request(`/storage/v1/object/authenticated/lusolex-packs/${path}`, session, { signal });
-    if (Number(file.headers.get('Content-Length')) > MAX_BUNDLE_BYTES) throw new Error('Cloud pack exceeds the supported size.');
-    const { pack, assets } = await verifyPackFile(await file.blob());
-    signal.throwIfAborted();
-    if (pack.key !== row.pack_key || pack.manifestHash !== row.manifest_hash) throw new Error('Cloud pack verification failed.');
-    await installPack(pack, assets, database);
-  }
+export type CatalogPack = z.infer<typeof releaseSchema>;
+
+export async function listCloudPacks(session: AuthSession, signal: AbortSignal, pinned?: string) {
+  const params = new URLSearchParams(pinned
+    ? { pack_key: `eq.${packKeySchema.parse(pinned)}` }
+    : { current_release: 'eq.true', order: 'collection_id.asc' });
+  const response = await request(`/rest/v1/study_pack_releases?${params}`, session, { signal });
+  return z.array(releaseSchema).max(500).parse(await response.json());
+}
+
+export async function installCloudPack(database: StudyDatabase, session: AuthSession, row: CatalogPack, signal?: AbortSignal) {
+  const current = await database.packs.get(row.pack_key);
+  if (current?.manifestHash === row.manifest_hash) return current;
+  if (current) throw new Error('A cloud pack differs from the installed version.');
+  const path = row.object_path.split('/').map(encodeURIComponent).join('/');
+  const file = await request(`/storage/v1/object/authenticated/lusolex-packs/${path}`, session, { signal });
+  if (Number(file.headers.get('Content-Length')) > MAX_BUNDLE_BYTES) throw new Error('Cloud pack exceeds the supported size.');
+  const { pack, assets } = await verifyPackFile(await file.blob());
+  signal?.throwIfAborted();
+  if (pack.key !== row.pack_key || pack.manifestHash !== row.manifest_hash
+    || (row.title && pack.title !== row.title) || (row.locale && pack.locale !== row.locale)
+    || (row.entry_count && pack.entries.length !== row.entry_count)) throw new Error('Cloud pack verification failed.');
+  await installPack(pack, assets, database);
+  return pack;
 }

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { liveQuery } from 'dexie';
 import type { Session as AuthSession } from '@supabase/supabase-js';
 import { makeBackup, mergeStudyHistory } from './backup';
-import { cloudAuth, exchangeStudy, signIn, syncCloudPacks } from './cloud';
+import { cloudAuth, exchangeStudy, installCloudPack, listCloudPacks, signIn, type CatalogPack } from './cloud';
 import { syncStudy } from './cloud-sync';
 import { db, initialize, initialCloudState, queueCloud, readStudy, selectCloudCollection, updateSettings, type StudyDatabase } from './db';
 import { defaultSettings } from './study';
@@ -26,6 +26,8 @@ export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
   latest.current = session;
   const [status, setStatus] = useState('Waiting to sync');
   const [hydrated, setHydrated] = useState(false);
+  const [catalog, setCatalog] = useState<CatalogPack[]>([]);
+  const [catalogState, setCatalogState] = useState<'loading' | 'ready' | 'unavailable'>('loading');
   const run = useRef<() => void>(() => {});
   const userId = session?.user.id;
 
@@ -36,6 +38,7 @@ export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
     let rerun = false;
     let timer: ReturnType<typeof setTimeout>;
     let lastCatalog = 0;
+    let releases: CatalogPack[] = [];
 
     async function synchronize(force = false) {
       if (abort.signal.aborted) return;
@@ -50,18 +53,36 @@ export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
           const result = await exchangeStudy(auth, cursor, pending, abort.signal);
           const pinned = result?.session?.packKey;
           if (typeof pinned === 'string' && !await database.packs.get(pinned)) {
-            await syncCloudPacks(database, auth, abort.signal, pinned);
+            const [release] = await listCloudPacks(auth, abort.signal, pinned);
+            if (release) await installCloudPack(database, auth, release, abort.signal);
           }
           return result;
         }, abort.signal);
         setHydrated(true);
-        if (force || Date.now() - lastCatalog > 60_000) {
-          await syncCloudPacks(database, auth, abort.signal);
-          lastCatalog = Date.now();
+        try {
+          if (force || Date.now() - lastCatalog > 60_000) {
+            releases = await listCloudPacks(auth, abort.signal);
+            if (abort.signal.aborted) return;
+            setCatalog(releases);
+            setCatalogState('ready');
+            lastCatalog = Date.now();
+          }
+          const [installed, preferences] = await Promise.all([
+            database.collections.toArray(), database.cloudState.get('sync'),
+          ]);
+          const chosen = new Set([...installed.map(({ id }) => id), preferences?.selection]);
+          for (const release of releases) {
+            if (chosen.has(release.collection_id)) await installCloudPack(database, auth, release, abort.signal);
+          }
+        } catch {
+          if (!abort.signal.aborted) setCatalogState('unavailable');
         }
         if (!abort.signal.aborted) setStatus('Synced');
       } catch {
-        if (!abort.signal.aborted) setStatus('Sync paused · changes are saved on this device');
+        if (!abort.signal.aborted) {
+          setStatus('Sync paused · changes are saved on this device');
+          setCatalogState((previous) => previous === 'loading' ? 'unavailable' : previous);
+        }
       } finally {
         running = false;
         if (rerun && !abort.signal.aborted) { rerun = false; void synchronize(); }
@@ -97,7 +118,7 @@ export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
     };
   }, [database, userId]);
 
-  return { status, hydrated, syncNow: () => run.current() };
+  return { status, hydrated, catalog, catalogState, syncNow: () => run.current() };
 }
 
 export async function bringLocalProgress(database: StudyDatabase, selection?: string | null) {

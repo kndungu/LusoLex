@@ -29,6 +29,8 @@ Keep the Email provider enabled and disable public signups in **Authentication �
 
 Use **Settings → LusoLex account → Bring this device’s progress** from the browser that already has the guest history. Existing backup files can also be merged in Settings. A signed-in browser keeps a dedicated IndexedDB database with its offline media and unsent actions. The guest database stays separate. Reviews sync on saves, reconnects and app foregrounding. Sync status appears under the LusoLex account.
 
+Open **Library → Available packs** to see uninstalled packs the account can access. Choose a pack to download it for offline use and make it your active collection. The account remembers the choice, so another device downloads that pack when it syncs. Downloaded packs appear under **Collections**.
+
 ## Publish a pack to the cloud catalog
 
 Build the approved release with the existing pack tools. Prepare the versioned destination and registration SQL from `app/`. Use the intended learner's Supabase Auth user ID for a private release.
@@ -37,4 +39,4 @@ Build the approved release with the existing pack tools. Prepare the versioned d
 node tools/cloud-pack.mjs --pack /path/to/verified-pack.json --learner AUTH_USER_UUID
 ```
 
-Upload the verified file to the printed object path in the private `lusolex-packs` bucket. Run the generated SQL in the project SQL editor. It checks that the uploaded object exists and switches the current version in one transaction. Keep a version available while a learner might still resume its sessions. The source inputs, master images, and review receipts stay in private authoring storage. Pack publication requires clearance for this specific hosting scope. A manually imported pack stays on the importing device until it has an authorized cloud release.
+Apply the pack catalog metadata migration before registering releases. Upload the verified file to the printed object path in the private `lusolex-packs` bucket. Run the generated SQL in the project SQL editor. It checks that the uploaded object exists, lists the pack for the entitled learner, and publishes the latest version in one transaction. Keep a version available while a learner might still resume its sessions. The source inputs, master images, and review receipts stay in private authoring storage. Pack publication requires clearance for this specific hosting scope. A manually imported pack stays on the importing device until it has an authorized cloud release.
