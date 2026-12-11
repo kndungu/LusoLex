@@ -10,15 +10,16 @@ import filmCover from '../../pilot-media/illustrations/cdd-br-fotografo-v1.webp?
 import {
   ArrowRight, BookOpenText, ChartNoAxesCombined, Check, ChevronDown,
   CircleHelp, Clapperboard, CloudDownload, DatabaseBackup, FolderInput, LayoutGrid, LibraryBig,
-  ListFilter, Plus, RotateCcw, Search, Settings2, Timer, WifiOff, X,
+  ListFilter, Plus, RotateCcw, Search, Settings2, WifiOff, X,
 } from 'lucide-react';
 import { activatePack, db, endSession, initialize, installPack, readStudy, selectCloudCollection, startSession, StudyDatabase, updateSettings, type StudySnapshot } from './db';
 import { makeBackup, previewBackup, restoreBackup, settingsSchema, type Backup } from './backup';
 import { AssetImage, AudioButton, localeVoice, useVoices } from './media';
 import { syncPackCatalog } from './pack-catalog';
 import { verifyPackFile, type Entry, type Pack } from './pack';
+import { ProgressPage } from './progress-page';
 import { SessionView } from './session';
-import { coverage, dailyPlan, dayKey, isStudyReady, skillLabels } from './study';
+import { dailyPlan, isStudyReady } from './study';
 
 const pages = [
   { id: 'today', label: 'Today', icon: LayoutGrid },
@@ -29,7 +30,6 @@ const pages = [
 type Page = typeof pages[number]['id'] | 'study';
 type Perform = (action: () => Promise<void>) => void;
 const number = new Intl.NumberFormat('en');
-const percent = new Intl.NumberFormat('en', { style: 'percent', maximumFractionDigits: 1 });
 const dateLabel = new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric' });
 const filmId = 'cidade-de-deus-2002';
 const catalogDefaultKey = 'lusolex.catalog.default';
@@ -180,14 +180,26 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
     ?? snapshot?.packs[0];
   const session = snapshot?.session;
   const sessionPack = snapshot?.releases.find((candidate) => candidate.key === session?.packKey);
-  const hasPracticeAudio = Boolean(pack?.kind === 'practice' && localeVoice(voices, pack.locale));
-  function learn(intent: 'learn' | 'review') {
+  const practiceAudio = Boolean(localeVoice(voices, 'pt-BR'));
+  function learn(intent: 'learn' | 'review', target = pack) {
     if (session) return go('study');
-    if (!pack) return;
+    if (!target) return;
     perform(async () => {
-      if (await startSession(pack.key, intent, hasPracticeAudio, new Date(), database)) go('study');
+      if (await startSession(target.key, intent, practiceAudio, new Date(), database)) go('study');
       else setNotice('There is nothing due in this collection.');
     });
+  }
+
+  function browsePack(target: Pack) {
+    if (account) {
+      perform(async () => {
+        await selectCloudCollection(database, target.id);
+        go('library');
+      });
+    } else {
+      selectGuestCollection(target.id);
+      go('library');
+    }
   }
 
   function chooseOnlinePack(release: CatalogPack) {
@@ -238,7 +250,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
         {error && <div role="alert" className="message error"><span>{error}</span><button aria-label="Dismiss error" onClick={() => setError('')}><X size={17} /></button></div>}
         {notice && <div role="status" className="message"><Check size={18} /><span>{notice}</span><button aria-label="Dismiss message" onClick={() => setNotice('')}><X size={17} /></button></div>}
         {snapshot && pack && page === 'today' && <Today pack={pack} snapshot={snapshot} now={now}
-          busy={busy} audio={hasPracticeAudio} onLearn={learn} onLibrary={() => go('library')} />}
+          busy={busy} audio={practiceAudio} onLearn={learn} onLibrary={() => go('library')} />}
         {snapshot && pack && page === 'library' && <>
           {account && cloudSourceAuthoring && (creatingSource
             ? <SourceCreator account={account} busy={busy} perform={perform} onClose={() => setCreatingSource(false)}
@@ -257,7 +269,9 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
           {pack.kind === 'source' && <SourceExplorer key={'source:' + pack.key} pack={pack} />}
           <Library key={pack.key} pack={pack} snapshot={snapshot} voices={voices} />
         </>}
-        {snapshot && pack && page === 'progress' && <Progress pack={pack} snapshot={snapshot} now={now} />}
+        {snapshot && pack && page === 'progress' && <ProgressPage active={pack} snapshot={snapshot} now={now}
+          practiceAudio={practiceAudio} busy={busy} onPractice={(target, intent) => learn(intent, target)}
+          onBrowse={browsePack} onResume={() => go('study')} />}
         {snapshot && pack && page === 'settings' && <Preferences key={JSON.stringify(snapshot.config)}
           snapshot={snapshot} busy={busy} perform={perform} notify={setNotice}
           select={(id) => account ? selectCloudCollection(database, id) : selectGuestCollection(id)}
@@ -387,12 +401,6 @@ function AvailablePacks({ account, online, state, releases, busy, downloading, o
   </section>;
 }
 
-function Metric({ icon, label, value, detail }: { icon: ReactNode; label: string; value: string; detail: string }) {
-  return <section className="panel metric">
-    <div className="metric-label"><span>{icon}</span>{label}</div><div className="metric-value">{value}</div><span className="muted small">{detail}</span>
-  </section>;
-}
-
 function Library({ pack, snapshot, voices }: { pack: Pack; snapshot: StudySnapshot; voices: SpeechSynthesisVoice[] }) {
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState('frequency');
@@ -493,61 +501,6 @@ function WordDetail({ entry, demo, voices, hideTiming, studyReady, onClose }: {
     {entry.forms.length > 1 && <p className="forms"><b>Observed forms</b><span lang={entry.locale}>{entry.forms.join(', ')}</span></p>}
     {!hideTiming && typeof entry.first_ms === 'number' && <p className="muted">First appearance at {timestamp(entry.first_ms)}</p>}
   </article>;
-}
-
-function Progress({ pack, snapshot, now }: { pack: Pack; snapshot: StudySnapshot; now: Date }) {
-  const result = coverage(pack, snapshot.progress, now);
-  const ids = new Set(pack.entries.map((entry) => entry.id));
-  const learned = snapshot.introductions.filter((intro) => ids.has(intro.entryId)).length;
-  const zone = snapshot.config.timezone;
-  const today = dayKey(now, zone);
-  const reviews = snapshot.reviews.filter((review) => ids.has(review.entryId));
-  const todayReviews = reviews.filter((review) => dayKey(new Date(review.at), zone) === today).length;
-  const skills = [...new Set(reviews.map(({ skill }) => skill))];
-  const skillGroups = [
-    { title: pack.locale === 'pt-BR' ? 'Brazilian Portuguese recognition' : 'European Portuguese recognition',
-      skills: skills.filter((skill) => skill !== 'production') },
-    { title: 'European Portuguese production', skills: skills.filter((skill) => skill === 'production') },
-  ].filter((group) => group.skills.length);
-  return <>
-    <div className="metrics">
-      <Metric icon={<BookOpenText size={20} />} label="Words introduced" value={number.format(learned)} detail={pack.title} />
-      <Metric icon={<Timer size={20} />} label="Answers today" value={number.format(todayReviews)} detail="All practice modes" />
-      {pack.kind === 'course'
-        ? <Metric icon={<ChartNoAxesCombined size={20} />} label="Course progress" value={percent.format(learned / pack.entries.length)}
-          detail={`${learned} of ${pack.entries.length} entries introduced`} />
-        : pack.kind === 'source' ? <Metric icon={<BookOpenText size={20} />} label="Ready to study"
-          value={number.format(pack.entries.filter((entry) => isStudyReady(entry, pack)).length)}
-          detail={`${number.format(pack.entries.length)} selected meanings`} />
-        : <Metric icon={<ChartNoAxesCombined size={20} />} label="Subtitle coverage" value={result.fraction === null ? '—' : percent.format(result.fraction)}
-          detail={result.fraction === null ? 'Requires film occurrence data' : `${result.familiar} of ${result.total} eligible tokens`} />}
-    </div>
-    <div className="progress-grid">
-      <section className="panel section-panel"><h2>Accuracy by skill</h2>
-        {skillGroups.length ? skillGroups.map((group) => <section key={group.title} className="skill-group">
-          <h3>{group.title}</h3>
-          {group.skills.map((skill) => {
-            const answers = reviews.filter((review) => review.skill === skill);
-            const accuracy = answers.filter(({ result }) => result === 'correct').length / answers.length;
-            return <div className="stat-line" key={skill}>
-              <div><span>{skillLabels[skill]}</span><b>{percent.format(accuracy)}</b></div>
-              <progress value={accuracy} max={1} aria-label={`Accuracy for ${skillLabels[skill]}`} />
-              <small>{answers.length} {answers.length === 1 ? 'answer' : 'answers'}</small>
-            </div>;
-          })}
-        </section>) : <p className="muted">Complete a practice session to see your results here.</p>}
-      </section>
-      {pack.kind !== 'course' && pack.kind !== 'source' && <section className="panel section-panel"><h2>Coverage by film segment</h2>
-        {!result.total ? <p className="muted">Coverage will appear when you install a pack with verified film occurrences.</p> : <>
-          <p className="muted">A word counts toward coverage after a successful delayed meaning review and an estimated recall of at least 90%.</p>
-          {!snapshot.config.spoilers && [...result.segments].sort(([a], [b]) => a - b).map(([time, segment]) => <div className="stat-line" key={time}>
-            <div><span>{timestamp(time)}–{timestamp(time + 300_000)}</span><b>{percent.format(segment.mastered / segment.total)}</b></div>
-            <progress value={segment.mastered} max={segment.total} aria-label={`Coverage at ${timestamp(time)}`} />
-          </div>)}
-        </>}
-      </section>}
-    </div>
-  </>;
 }
 
 function Preferences({ snapshot, busy, perform, notify, select, accountPanel }: {

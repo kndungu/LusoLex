@@ -183,8 +183,6 @@ h3 { font-size: 1.12rem; line-height: 1.2; }
 .audio-controls [aria-pressed=true] { background: var(--soft-green); }
 
 .stat-line { margin-top: 14px; }
-.skill-group h3 { color: var(--action); font-size: .9rem; }
-.skill-group + .skill-group { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--edge); }
 .stat-line > div { display: flex; justify-content: space-between; gap: 8px; }
 .stat-line > small { color: var(--muted); }
 progress { appearance: none; display: block; border: 0; width: 100%; height: 7px; overflow: hidden; background: var(--soft-neutral); border-radius: 10px; }
@@ -318,3 +316,36 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 10px; }
 .source-corrections label { margin-block: 9px; }
 .source-corrections textarea { width: 100%; padding: .55rem .65rem; border: 1px solid var(--control-edge);
   border-radius: 9px; color: var(--ink); background: var(--paper); font: inherit; }
+
+.learner-progress { display: grid; gap: 25px; }
+.learner-progress .metrics { margin: 0; }
+.learner-progress .metric-label { margin: 0; }
+.learner-progress .progress-grid { align-items: start; }
+.learner-progress .section-panel h3 { margin-bottom: 10px; }
+.practice-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; padding: 0; margin: 14px 0 0; list-style: none; }
+.practice-week li { display: grid; grid-template-rows: auto 76px auto; justify-items: center; gap: 5px; font-size: .76rem; color: var(--muted); }
+.practice-count { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+.practice-bar { display: flex; align-items: end; width: min(100%, 28px); background: var(--soft-neutral); border-radius: 6px; overflow: hidden; }
+.practice-bar > span { width: 100%; background: var(--action); border-radius: 6px; }
+.pack-progress-list { display: grid; gap: 10px; }
+.pack-progress { padding: 12px 16px; }
+.pack-progress h3 { margin: 0; }
+.pack-progress-toggle { width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 0; background: transparent; border: 0; color: var(--ink); font: inherit; text-align: left; }
+.pack-progress-toggle strong { overflow-wrap: anywhere; }
+.pack-progress-toggle small { display: block; color: var(--muted); font-weight: 500; font-size: .8rem; }
+.pack-progress-toggle > svg { flex: 0 0 auto; color: var(--action); }
+.pack-progress-toggle[aria-expanded=true] > svg { transform: rotate(180deg); }
+.pack-progress-counts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 10px 0 0; }
+.pack-progress-counts > div { display: flex; flex-direction: column-reverse; gap: 2px; min-width: 0; }
+.pack-progress-counts dt { font-size: .78rem; color: var(--muted); }
+.pack-progress-counts dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pack-progress-details { border-top: 1px solid var(--edge); margin-top: 12px; padding-top: 12px; }
+.pack-progress-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.film-progress { margin-top: 15px; }
+.film-progress-segments { margin-top: 12px; }
+.film-progress-segments summary { color: var(--action); }
+@media (max-width: 480px) {
+  .pack-progress { padding-inline: 12px; }
+  .pack-progress-counts dt { font-size: .73rem; }
+}

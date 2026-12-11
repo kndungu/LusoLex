@@ -33,8 +33,14 @@ export const skillLabels: Record<Skill | 'introduce', string> = {
   meaning: 'Meaning', listening: 'Listening', context: 'Context', production: 'PT-PT production', introduce: 'New word',
 };
 
+const dayFormats = new Map<string, Intl.DateTimeFormat>();
 export function dayKey(date: Date, zone: string): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
+  let format = dayFormats.get(zone);
+  if (!format) {
+    format = new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' });
+    dayFormats.set(zone, format);
+  }
+  return format.format(date);
 }
 
 function normalize(answer: string) {
@@ -71,11 +77,14 @@ export function schedule(entryId: string, skill: Skill, old: Progress | undefine
   };
 }
 
-export function coverage(pack: Pack, states: Progress[], now: Date) {
+export function recalledMeanings(states: Progress[], now: Date) {
   const retention = scheduler(0.9);
-  const mastered = new Set(states.filter((state) => state.skill === 'meaning'
+  return new Set(states.filter((state) => state.skill === 'meaning'
     && state.delayedRecall && state.card.state === State.Review
     && retention.get_retrievability(state.card, now, false) >= 0.9).map((state) => state.entryId));
+}
+
+export function coverage(pack: Pack, states: Progress[], now: Date, mastered = recalledMeanings(states, now)) {
   const segments = new Map<number, { total: number; mastered: number }>();
   let total = 0;
   let familiar = 0;
