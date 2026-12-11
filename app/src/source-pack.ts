@@ -2,10 +2,11 @@ import { z } from 'zod';
 import { digest, localeSchema, type Entry, type Locale, type Pack } from './pack';
 
 const identifier = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/);
-const sourceType = z.enum(['song', 'poem', 'text', 'subtitles', 'epub', 'pdf', 'image']);
+const sourceType = z.enum(['song', 'poem', 'text', 'subtitles', 'epub', 'pdf', 'image', 'audio']);
 const time = z.int().nonnegative();
 export const sourceDocumentSchema = z.object({
   type: sourceType,
+  extractor: z.string().max(200).optional(),
   segments: z.array(z.object({
     text: z.string().min(1).max(4000),
     location: z.discriminatedUnion('type', [
@@ -21,7 +22,7 @@ export const sourceDocumentSchema = z.object({
 export type SourceDocument = z.infer<typeof sourceDocumentSchema>;
 export type SourceType = z.infer<typeof sourceType>;
 export const sourceLabels: Record<SourceType, string> = { song: 'Song', poem: 'Poem', text: 'Plain text', subtitles: 'Subtitles',
-  epub: 'EPUB book', pdf: 'PDF document', image: 'Image or photo' };
+  epub: 'EPUB book', pdf: 'PDF document', image: 'Image or photo', audio: 'Audio or video recording' };
 export const SOURCE_MAX_BYTES = 100_000;
 
 const anchorSchema = z.object({ segment: z.int().nonnegative(), start: z.int().nonnegative(), end: z.int().positive() })
@@ -68,7 +69,7 @@ function timecode(value: string) {
   return ((Number(match[1] ?? 0) * 60 + Number(match[2])) * 60 + Number(match[3])) * 1000 + Number(match[4]);
 }
 
-export type TextSourceType = Exclude<SourceType, 'epub' | 'pdf' | 'image'>;
+export type TextSourceType = Exclude<SourceType, 'epub' | 'pdf' | 'image' | 'audio'>;
 
 export function importSource(type: TextSourceType, input: string): SourceDocument {
   if (new TextEncoder().encode(input).byteLength > SOURCE_MAX_BYTES) throw new Error('Use up to 100 KB per text import.');

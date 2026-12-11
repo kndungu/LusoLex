@@ -1,7 +1,7 @@
 import { sourceDocumentSchema, SOURCE_MAX_BYTES, type SourceDocument } from './source-pack';
 
-export type FileSourceType = 'epub' | 'pdf' | 'image';
-export const isFileSource = (value: string): value is FileSourceType => ['epub', 'pdf', 'image'].includes(value);
+export type FileSourceType = 'epub' | 'pdf' | 'image' | 'audio';
+export const isFileSource = (value: string): value is FileSourceType => ['epub', 'pdf', 'image', 'audio'].includes(value);
 const maxPages = 30;
 const maxFileBytes = 20_000_000;
 const maxExtractedBytes = 12_000_000;
@@ -144,6 +144,7 @@ async function extractImage(file: File, report: (message: string) => void) {
 export async function importSourceFile(type: FileSourceType, file: File, start: number, end: number | undefined,
   report: (message: string) => void): Promise<SourceDocument> {
   if (file.size > maxFileBytes) throw new Error('Choose a source file up to 20 MB.');
+  if (type === 'audio') return (await import('./source-audio')).importRecording(file, report);
   const segments = type === 'pdf' ? await extractPdf(file, start, end, report)
     : type === 'epub' ? await extractEpub(file, start, end, report) : await extractImage(file, report);
   if (!segments.length) {

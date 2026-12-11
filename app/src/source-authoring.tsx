@@ -162,7 +162,7 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
           placeholder={type === 'subtitles' ? 'Paste SRT or WebVTT subtitles' : 'Paste the lyrics, poem, or passage'} />
       </label>}
       <label className="input-label">{isFileSource(type) ? 'Open a source file' : 'Or open a source file'}
-        <input type="file" accept=".txt,.srt,.vtt,.epub,.pdf,.png,.jpg,.jpeg,.webp" onChange={(event) => {
+        <input type="file" accept=".txt,.srt,.vtt,.epub,.pdf,.png,.jpg,.jpeg,.webp,.mp3,.m4a,.mp4,.wav,.ogg,.opus,.webm" onChange={(event) => {
           const picked = event.currentTarget.files?.[0];
           event.currentTarget.value = '';
           if (!picked) return;
@@ -173,6 +173,7 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
           if (/\.pdf$/i.test(name)) setType('pdf');
           else if (/\.epub$/i.test(name)) setType('epub');
           else if (/\.(png|jpe?g|webp)$/i.test(name)) setType('image');
+          else if (/\.(mp3|m4a|mp4|wav|ogg|opus|webm)$/i.test(name)) setType('audio');
           else perform(async () => {
             if (picked.size > SOURCE_MAX_BYTES) throw new Error('Choose a text file up to 100 KB.');
             setInput(await picked.text());
@@ -181,6 +182,7 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
           });
         }} />
       </label>
+      {type === 'audio' && <p className="muted small">Use a recording up to 3 minutes. The first transcription downloads a speech model. Keep this page open while it runs.</p>}
       {file && isFileSource(type) && <p className="muted small">{file.name}</p>}
       {(type === 'epub' || type === 'pdf') && <div className="source-options">
         <label className="input-label">First {type === 'pdf' ? 'page' : 'section'}

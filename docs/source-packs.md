@@ -4,6 +4,8 @@ Sign in and open **Library → Create a pack**. Paste lyrics, poems, or plain te
 
 For a book or PDF, choose up to 30 pages or sections per import. PDFs need selectable text. For an image, the browser downloads the Portuguese OCR model and extracts text on the device. Expand **Correct extracted text** to edit recognition errors, then rematch vocabulary before saving. The original book, PDF, or image stays on the device. The private pack stores the extracted text and its location.
 
+For a recording, choose an audio or video file up to three minutes and 20 MB. The browser downloads the [Whisper Tiny speech model](https://huggingface.co/onnx-community/whisper-tiny) on the first import and transcribes the audio on the device. Review the transcript and fix recognition errors before saving. Codec support depends on the browser. For sung lyrics, noisy audio, unsupported formats, or longer recordings, paste a transcript or import a TXT, SRT, or WebVTT file. The original recording stays on the device. The account stores the reviewed transcript with timestamps where available.
+
 ## Lexicon and source data
 
 - The central lexicon starts with the verified catalog releases in `study_lexicon_sources`. The current seed is the authorized Cidade de Deus preview. The account gets the lexicon entries it can access. Each selected entry retains its canonical sense ID, approved media references, and review history.
@@ -17,4 +19,4 @@ For a book or PDF, choose up to 30 pages or sections per import. PDFs need selec
 2. Build Pages with `VITE_LUSOLEX_SOURCE_PACKS=true` and the normal publishable Supabase configuration. The feature starts disabled in unconfigured builds.
 3. From a signed-in device, create a pack containing a known complete entry and a new private draft. Verify that only the complete card is available in Study, both meanings are browseable, and a second device can open the same source.
 
-Audio and video transcription and automatic enrichment build on the same anchored source contract and review flow. For recordings and video, you can import an existing transcript or subtitles today.
+Automatic enrichment and promotion of private draft meanings into the shared lexicon are future steps. The existing study readiness rules apply to every source format.

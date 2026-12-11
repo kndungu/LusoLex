@@ -2,6 +2,8 @@
 
 LusoLex is a personal Portuguese vocabulary trainer. This build includes an offline app, an eight-entry practice collection, and the subtitle authoring tools for the Cidade de Deus collection. The supplied Brazilian Portuguese subtitle file has been imported into the private authoring registry. An optional 40-entry text draft is available. The full film pack is still in review.
 
+Signed-in users can [create a private pack from Portuguese media](docs/source-packs.md) and open it on other devices. Packs reuse the shared lexicon, including existing review history for the same meaning.
+
 ## Run the app
 
 To study as a guest, open [LusoLex on GitHub Pages](https://kndungu.github.io/LusoLex/). The [hosting guide](docs/hosting.md) covers deployment and installing the app on iPad.

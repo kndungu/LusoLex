@@ -19,6 +19,7 @@
     "test:draft-browser": "node tests/draft-browser.mjs"
   },
   "dependencies": {
+    "@huggingface/transformers": "3.8.1",
     "@supabase/supabase-js": "2.120.0",
     "dexie": "4.4.7",
     "fflate": "0.8.4",

@@ -12,8 +12,19 @@ export default defineConfig(({ mode }) => {
   const base = mode === 'pages' ? '/LusoLex/' : '/';
   return {
     base,
+    worker: { format: 'es' },
     plugins: [
       react(),
+      {
+        name: 'source-importer-notices',
+        apply: 'build',
+        generateBundle() {
+          for (const name of ['source-file-importers.txt', 'source-recording-import.txt', 'onnxruntime-third-party-notices.txt']) {
+            const source = readFileSync(new URL(`../licenses/${name}`, import.meta.url));
+            this.emitFile({ type: 'asset', fileName: `licenses/${name}`, source });
+          }
+        },
+      },
       VitePWA({
         registerType: 'prompt',
         injectRegister: 'auto',
@@ -31,6 +42,7 @@ export default defineConfig(({ mode }) => {
         },
         workbox: {
           globPatterns: ['**/*.{html,js,css,svg,png,ico,webp,woff2,webmanifest}'],
+          globIgnores: ['**/source-audio-worker-*.js'],
           navigateFallbackDenylist: [/^\/(?:LusoLex\/)?media-today(?:\/|$)/],
           cleanupOutdatedCaches: true,
           clientsClaim: true,
