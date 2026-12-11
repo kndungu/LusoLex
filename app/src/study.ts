@@ -122,7 +122,7 @@ export function dailyPlan(pack: Pack, introductions: Introduction[], progress: P
     next: entries.filter((entry) => !introduced.has(entry.id)).slice(0, allowance) };
 }
 
-export function isStudyReady(entry: Entry, pack: Pack): boolean {
+export function isStudyReady(entry: Entry, pack: Pick<Pack, 'kind'>): boolean {
   if (pack.kind !== 'preview' && pack.kind !== 'source') return true;
   const { comparison, example, pronunciation, media } = entry;
   return Boolean(example && pronunciation && media.word_audio && media.example_audio

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { digest, localeSchema, type Entry, type Locale, type Pack } from './pack';
+import { isStudyReady } from './study';
 
 const identifier = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/);
 const sourceType = z.enum(['song', 'poem', 'text', 'subtitles', 'epub', 'pdf', 'image', 'audio']);
@@ -24,6 +25,8 @@ export type SourceType = z.infer<typeof sourceType>;
 export const sourceLabels: Record<SourceType, string> = { song: 'Song', poem: 'Poem', text: 'Plain text', subtitles: 'Subtitles',
   epub: 'EPUB book', pdf: 'PDF document', image: 'Image or photo', audio: 'Audio or video recording' };
 export const SOURCE_MAX_BYTES = 100_000;
+export const SOURCE_CARD_LIMIT = 250;
+export const pendingSourceMeaning = 'Meaning needs review';
 
 const anchorSchema = z.object({ segment: z.int().nonnegative(), start: z.int().nonnegative(), end: z.int().positive() })
   .refine(({ start, end }) => end > start);
@@ -33,7 +36,7 @@ export const sourceCardsSchema = z.array(z.object({
     z.object({ kind: z.literal('canonical'), id: identifier, packKey: z.string().max(145) }),
     z.object({ kind: z.literal('draft'), id: identifier, word: z.string().min(1).max(150), meaning: z.string().min(1).max(150) }),
   ]),
-})).min(1).max(250);
+})).min(1).max(SOURCE_CARD_LIMIT);
 
 export type SourceCard = z.infer<typeof sourceCardsSchema>[number];
 export type Anchor = z.infer<typeof anchorSchema>;
@@ -46,7 +49,7 @@ export const sourceReleaseSchema = z.object({
   source_id: z.string().regex(/^[a-f0-9]{64}$/),
   title: z.string().trim().min(1).max(200),
   locale: localeSchema,
-  entry_count: z.int().min(1).max(250),
+  entry_count: z.int().min(1).max(SOURCE_CARD_LIMIT),
   current_release: z.boolean(),
 });
 export type SourceRelease = z.infer<typeof sourceReleaseSchema>;
@@ -146,6 +149,89 @@ export function proposeSourceCards(source: SourceDocument, lexicon: LexiconSense
     || a.anchors[0].start - b.anchors[0].start || b.word.length - a.word.length);
 }
 
+export type SourcePick = { id: string; meaning?: string };
+export type KeyedSourceCandidate = SourceCandidate & { key: string };
+export const pendingSourcePick = ':pending';
+const commonUnmatchedWords = new Set(
+  'a ao aos as com da das de do dos e em é na nas no nos o os ou para pela pelas pelo pelos por que se um uma uns umas'.split(' '),
+);
+
+function pickGroup(candidate: SourceCandidate, pick: SourcePick) {
+  if (pick.id === pendingSourcePick) return `pending:${normalized(candidate.word)}`;
+  if (pick.id === 'draft') return `draft:${candidate.word.toLocaleLowerCase('pt')}:${pick.meaning?.trim() ?? ''}`;
+  return pick.id;
+}
+
+export function automaticSourcePicks(candidates: KeyedSourceCandidate[]) {
+  const groups = new Map<string, { first: number; count: number; priority: number; rows: [string, SourcePick][] }>();
+  for (const [index, candidate] of candidates.entries()) {
+    const known = candidate.senses.length === 1;
+    if (!candidate.senses.length && commonUnmatchedWords.has(normalized(candidate.word))) continue;
+    const pick = { id: known ? candidate.senses[0].entry.id : pendingSourcePick };
+    const key = pickGroup(candidate, pick);
+    const priority = known ? (isStudyReady(candidate.senses[0].entry, { kind: 'source' }) ? 2 : 1) : 0;
+    const group = groups.get(key) ?? { first: index, count: 0, priority, rows: [] };
+    group.count += candidate.anchors.length;
+    group.rows.push([candidate.key, pick]);
+    groups.set(key, group);
+  }
+  const ranked = [...groups.values()].sort((a, b) => b.priority - a.priority
+    || b.count - a.count || a.first - b.first);
+  if (!ranked.length && candidates.length) {
+    ranked.push({ first: 0, count: candidates[0].anchors.length, priority: 0, rows: [[candidates[0].key, { id: pendingSourcePick }]] });
+  }
+  const included = ranked.slice(0, SOURCE_CARD_LIMIT);
+  return {
+    picks: Object.fromEntries(included.flatMap(({ rows }) => rows)) as Record<string, SourcePick>,
+    omitted: ranked.length - included.length,
+  };
+}
+
+export function countSourcePicks(candidates: KeyedSourceCandidate[], picks: Record<string, SourcePick>) {
+  return new Set(candidates.flatMap((candidate) => {
+    const pick = picks[candidate.key];
+    return pick?.id ? [pickGroup(candidate, pick)] : [];
+  })).size;
+}
+
+export async function buildSourceSelection(
+  source: SourceDocument, candidates: KeyedSourceCandidate[], picks: Record<string, SourcePick>, locale: Locale,
+): Promise<SourceCard[]> {
+  const sourceId = await hashSource(source);
+  const grouped = new Map<string, SourceCard>();
+  for (const candidate of candidates) {
+    const pick = picks[candidate.key];
+    if (!pick?.id) continue;
+    const group = pickGroup(candidate, pick);
+    const existing = grouped.get(group);
+    if (existing) {
+      existing.anchors.push(...candidate.anchors);
+      continue;
+    }
+
+    let sense: SourceCard['sense'];
+    if (pick.id === pendingSourcePick || pick.id === 'draft') {
+      const meaning = pick.id === pendingSourcePick ? pendingSourceMeaning : pick.meaning?.trim();
+      if (!meaning) throw new Error(`Enter a meaning for ${candidate.word}.`);
+      const id = 'draft-' + await hashSource(pick.id === pendingSourcePick
+        ? { source: sourceId, word: normalized(candidate.word), locale, unresolved: true }
+        : { source: sourceId, word: candidate.word.toLocaleLowerCase('pt'), locale, meaning });
+      sense = { kind: 'draft', id, word: candidate.word, meaning };
+    } else {
+      const match = candidate.senses.find(({ entry }) => entry.id === pick.id);
+      if (!match) throw new Error(`The selected meaning for ${candidate.word} is unavailable.`);
+      sense = { kind: 'canonical', id: match.entry.id, packKey: match.packKey };
+    }
+    grouped.set(group, { sense, anchors: [...candidate.anchors] });
+  }
+  // Limit repeated context references so long sources fit the cloud release payload.
+  return sourceCardsSchema.parse([...grouped.values()].map(({ sense, anchors }) => {
+    anchors.sort((a, b) => a.segment - b.segment || a.start - b.start || b.end - a.end);
+    return { sense, anchors: anchors.length <= 24 ? anchors
+      : Array.from({ length: 24 }, (_, index) => anchors[Math.round(index * (anchors.length - 1) / 23)]) };
+  }));
+}
+
 export async function materializeSourcePack(release: SourceRelease, source: SourceDocument, selection: SourceCard[],
   resolveSense: (packKey: string, entryId: string) => Entry | undefined): Promise<Pack> {
   const cards = sourceCardsSchema.parse(selection);
@@ -161,7 +247,8 @@ export async function materializeSourcePack(release: SourceRelease, source: Sour
     if (sense.kind === 'draft') {
       if (!/^draft-[a-f0-9]{64}$/.test(sense.id)) throw new Error('Invalid draft meaning ID.');
       return { id: sense.id, lemma: sense.word, gloss: sense.meaning, locale: release.locale,
-        pos: 'Unreviewed', register: 'Unreviewed', forms: [], accepted: [sense.meaning], media: {}, frequency: anchors.length };
+        pos: 'Unreviewed', register: 'Unreviewed', forms: [],
+        accepted: sense.meaning === pendingSourceMeaning ? [] : [sense.meaning], media: {}, frequency: anchors.length };
     }
     const entry = resolveSense(sense.packKey, sense.id);
     if (!entry || entry.locale !== release.locale) throw new Error('A shared lexicon entry is unavailable.');

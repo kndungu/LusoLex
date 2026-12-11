@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import type { Entry } from './pack';
-import { hashSource, importSource, materializeSourcePack, proposeSourceCards } from './source-pack';
+import { automaticSourcePicks, buildSourceSelection, countSourcePicks, hashSource, importSource, materializeSourcePack,
+  pendingSourceMeaning, pendingSourcePick, proposeSourceCards, SOURCE_CARD_LIMIT } from './source-pack';
 import { cardId, dailyPlan, defaultSettings, isStudyReady } from './study';
 
 const ready: Entry = { id: 'canonical-banco-bench', lemma:'banco', gloss:'bench', pos:'noun',
@@ -47,4 +48,32 @@ it('retains the canonical progress key, verifies source anchors, and queues only
   expect(dailyPlan(pack,[],[],defaultSettings,new Date()).next.map(entry => entry.id)).toEqual([ready.id]);
   await expect(materializeSourcePack(release, source, [items[0],{...items[1],anchors:[{segment:0,start:0,end:80}]}], () => ready))
     .rejects.toThrow('source reference');
+});
+
+it('automatically saves clear matches and groups unresolved words without guessing their meanings', async () => {
+  const source = importSource('song', 'Banco luzinha.\nLuzinha fotógrafo.');
+  const bank = { ...ready, id: 'canonical-banco-finance', gloss: 'bank' };
+  const photographer = { ...ready, id: 'canonical-fotografo', lemma: 'fotógrafo', forms: [], gloss: 'photographer' };
+  const rows = proposeSourceCards(source, [ready, bank, photographer].map((entry) => ({ entry, packKey: 'fixture@1.0.0' })), 'pt-BR')
+    .map((row, index) => ({ ...row, key: String(index) }));
+  const { picks } = automaticSourcePicks(rows);
+  expect(countSourcePicks(rows, picks)).toBe(3);
+  expect(rows.filter(({ word }) => word.toLowerCase() === 'luzinha').every(({ key }) => picks[key].id === pendingSourcePick)).toBe(true);
+  const cards = await buildSourceSelection(source, rows, picks, 'pt-BR');
+  expect(cards).toMatchObject([
+    { sense: { kind: 'draft', word: 'Banco', meaning: pendingSourceMeaning } },
+    { sense: { kind: 'draft', word: 'luzinha', meaning: pendingSourceMeaning }, anchors: [{ segment: 0 }, { segment: 1 }] },
+    { sense: { kind: 'canonical', id: photographer.id } },
+  ]);
+});
+
+it('keeps canonical matches when the source has more candidates than a pack can hold', () => {
+  const rows = Array.from({ length: SOURCE_CARD_LIMIT + 1 }, (_, index) => ({
+    key: String(index), word: 'fixture' + index, anchors: [{ segment: index, start: 0, end: 9 }],
+    senses: index === SOURCE_CARD_LIMIT ? [{ entry: ready, packKey: 'fixture@1.0.0' }] : [],
+  }));
+  const { picks, omitted } = automaticSourcePicks(rows);
+  expect(countSourcePicks(rows, picks)).toBe(SOURCE_CARD_LIMIT);
+  expect(omitted).toBe(1);
+  expect(picks[String(SOURCE_CARD_LIMIT)].id).toBe(ready.id);
 });

@@ -2,14 +2,13 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { BookOpenText, FilePlus2 } from 'lucide-react';
 import type { Session } from '@supabase/supabase-js';
 import { loadSharedLexicon, saveSourcePack } from './cloud';
-import { hashSource, importSource, proposeSourceCards, SOURCE_MAX_BYTES, sourceLabels,
-  type Anchor, type LexiconSense, type SourceCandidate, type SourceCard, type SourceDocument, type SourceMap, type SourceType } from './source-pack';
+import { automaticSourcePicks, buildSourceSelection, countSourcePicks, importSource, pendingSourcePick, proposeSourceCards,
+  SOURCE_CARD_LIMIT, SOURCE_MAX_BYTES, sourceLabels, type Anchor, type KeyedSourceCandidate, type LexiconSense,
+  type SourceDocument, type SourceMap, type SourcePick, type SourceType } from './source-pack';
 import type { Locale, Pack } from './pack';
 import { importSourceFile, isFileSource } from './source-files';
 import { useStudyDatabase } from './study-database-context';
 
-type Picked = { id: string; meaning?: string };
-type Candidate = SourceCandidate & { key: string };
 const number = new Intl.NumberFormat('en');
 
 function locationLabel(location: SourceDocument['segments'][number]['location']) {
@@ -41,33 +40,48 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
   const [corrected, setCorrected] = useState<Record<number, string>>({});
   const [correctionLimit, setCorrectionLimit] = useState(24);
   const [source, setSource] = useState<SourceDocument>();
-  const [candidates, setCandidates] = useState<Candidate[]>([]);
-  const [picks, setPicks] = useState<Record<string, Picked>>({});
+  const [candidates, setCandidates] = useState<KeyedSourceCandidate[]>([]);
+  const [picks, setPicks] = useState<Record<string, SourcePick>>({});
+  const [omitted, setOmitted] = useState(0);
   const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(24);
   const review = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => { if (source) review.current?.focus(); }, [source]);
 
-  function reviewSource(document: SourceDocument, senses: LexiconSense[]) {
+  function suggest(document: SourceDocument, senses: LexiconSense[]) {
     const suggested = proposeSourceCards(document, senses, locale);
     if (!suggested.length) throw new Error('The source has no Portuguese word candidates.');
-    setCandidates(suggested.map((candidate) => {
+    return suggested.map((candidate) => {
       const { segment, start, end } = candidate.anchors[0];
       return { ...candidate, key: `${segment}:${start}:${end}` };
-    }));
+    });
+  }
+
+  function reviewSource(document: SourceDocument, rows: KeyedSourceCandidate[], defaults = automaticSourcePicks(rows)) {
+    setCandidates(rows);
     setSource(document);
-    setPicks({});
+    setPicks(defaults.picks);
+    setOmitted(defaults.omitted);
     setCorrected({});
     setCorrectionLimit(24);
     setQuery('');
     setLimit(24);
   }
 
+  async function savePack(document: SourceDocument, rows: KeyedSourceCandidate[], choices: Record<string, SourcePick>) {
+    setActivity('Saving private pack…');
+    const cards = await buildSourceSelection(document, rows, choices, locale);
+    const defaultTitle = file?.name.replace(/\.[^.]+$/, '')
+      || document.segments[0].text.replace(/\s+/g, ' ').trim().slice(0, 70);
+    await onSaved(await saveSourcePack(database, account, (title.trim() || defaultTitle || sourceLabels[type]).slice(0, 200),
+      locale, document, cards));
+  }
+
   function analyze(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const preview = (event.nativeEvent as SubmitEvent).submitter?.getAttribute('value') === 'preview';
     perform(async () => {
-      if (!title.trim()) throw new Error('Add a title for this pack.');
       try {
         let document: SourceDocument;
         if (isFileSource(type)) {
@@ -80,7 +94,10 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
         setActivity('Matching vocabulary…');
         const senses = await loadSharedLexicon(database, account, locale);
         setLexicon(senses);
-        reviewSource(document, senses);
+        const rows = suggest(document, senses);
+        const defaults = automaticSourcePicks(rows);
+        if (preview) reviewSource(document, rows, defaults);
+        else await savePack(document, rows, defaults.picks);
       } finally { setActivity(''); }
     });
   }
@@ -95,43 +112,21 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
         || new TextEncoder().encode(segments.map(({text}) => text).join('\n')).byteLength > SOURCE_MAX_BYTES) {
         throw new Error('Keep each corrected passage nonempty and the full source within 100 KB.');
       }
-      reviewSource({ ...source, segments }, lexicon);
+      const document = { ...source, segments };
+      reviewSource(document, suggest(document, lexicon));
     });
   }
 
   function save() {
     if (!source) return;
     perform(async () => {
-      const byId = new Map<string, SourceCard>();
-      const sourceId = await hashSource(source);
-      for (const candidate of candidates) {
-        const picked = picks[candidate.key];
-        if (!picked?.id) continue;
-        const anchors = candidate.anchors;
-        let sense: SourceCard['sense'];
-        if (picked.id === 'draft') {
-          const meaning = picked.meaning?.trim();
-          if (!meaning) throw new Error(`Enter a meaning for ${candidate.word}.`);
-          const id = 'draft-' + await hashSource({ source: sourceId,
-            word: candidate.word.toLocaleLowerCase('pt'), locale, meaning });
-          sense = { kind: 'draft', id, word: candidate.word, meaning };
-        } else {
-          const match = candidate.senses.find(({ entry }) => entry.id === picked.id)!;
-          sense = { kind: 'canonical', id: match.entry.id, packKey: match.packKey };
-        }
-        const previous = byId.get(sense.id);
-        if (previous) previous.anchors.push(...anchors);
-        else byId.set(sense.id, { sense, anchors: [...anchors] });
-      }
-      const cards = [...byId.values()].map(({ sense, anchors }) => ({ sense, anchors: anchors
-        .sort((a, b) => a.segment - b.segment || a.start - b.start || b.end - a.end).slice(0, 3000) }));
-      if (!cards.length || cards.length > 250) throw new Error('Choose between 1 and 250 meanings.');
-      await onSaved(await saveSourcePack(database, account, title.trim(), locale, source, cards));
+      try { await savePack(source, candidates, picks); }
+      finally { setActivity(''); }
     });
   }
 
   const hasCorrections = Object.keys(corrected).length > 0;
-  const selected = Object.values(picks).filter(({ id }) => id).length;
+  const selected = countSourcePicks(candidates, picks);
   const filtered = candidates.filter(({ word }) => word.toLocaleLowerCase('pt').includes(query.trim().toLocaleLowerCase('pt')));
   return <section className="panel section-panel source-creator" aria-labelledby="create-pack-heading">
     <div className="section-heading">
@@ -139,8 +134,8 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
       <button type="button" className="button subtle compact" onClick={onClose} disabled={busy}>Close</button>
     </div>
     {!source ? <form className="preferences-form source-form" onSubmit={analyze}>
-      <label className="input-label">Pack title
-        <input required maxLength={200} value={title} onChange={(event) => setTitle(event.target.value)} />
+      <label className="input-label">Pack title (optional)
+        <input maxLength={200} value={title} onChange={(event) => setTitle(event.target.value)} />
       </label>
       <div className="source-options">
         <label className="input-label">Source type
@@ -194,13 +189,16 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
         </label>
       </div>}
       {activity && <p className="muted small" role="status">{activity}</p>}
-      <button type="submit" className="button primary" disabled={busy}>{busy ? 'Working…' : 'Find vocabulary'}</button>
+      <div className="source-import-actions">
+        <button type="submit" className="button primary" disabled={busy}>{busy ? 'Working…' : 'Import automatically'}</button>
+        <button type="submit" value="preview" className="button secondary" disabled={busy}>Preview import</button>
+      </div>
     </form> : <>
       <div className="section-heading source-review-heading">
         <h3 ref={review} tabIndex={-1}>Review vocabulary</h3>
         <button type="button" className="button subtle compact" onClick={() => setSource(undefined)} disabled={busy}>Edit source</button>
       </div>
-      <p className="muted small">Choose the meaning used here. Private drafts are available to explore while their study media is in preparation.</p>
+      <p className="muted small">Clear matches are selected automatically. Uncertain words are saved for later review and stay out of study.</p>
       {isFileSource(type) && <details className="source-corrections">
         <summary>Correct extracted text</summary>
         {source.segments.slice(0,correctionLimit).map((segment,index) => <label className="input-label" key={index}>
@@ -216,41 +214,45 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
         <button type="button" className="button secondary compact" disabled={!hasCorrections || busy}
           onClick={applyCorrections}>Rematch vocabulary</button>
       </details>}
-      <label className="search-field source-search"><span className="sr-only">Filter vocabulary candidates</span>
-        <input value={query} onChange={(event) => { setQuery(event.target.value); setLimit(24); }} placeholder="Find a word or expression" />
-      </label>
-      <div className="source-candidates">
-        {filtered.slice(0, limit).map((candidate) => {
-          const picked = picks[candidate.key];
-          const first = source.segments[candidate.anchors[0].segment];
-          return <div key={candidate.key} className="source-candidate">
-            <div><strong lang={locale}>{candidate.word}</strong><small className="muted"> {number.format(candidate.anchors.length)} found · {locationLabel(first.location)}</small>
-              <p lang={locale}>{first.text}</p></div>
-            <label className="input-label"><span className="sr-only">Meaning for {candidate.word}</span>
-              <select value={picked?.id ?? ''} disabled={busy} onChange={(event) => {
-                const id = event.target.value;
-                setPicks((old) => ({ ...old, [candidate.key]: { id } }));
-              }}>
-                <option value="">Skip</option>
-                {candidate.senses.map(({ entry }) => <option value={entry.id} key={entry.id}>{entry.gloss} · {entry.pos}</option>)}
-                <option value="draft">Add a private draft meaning</option>
-              </select>
-            </label>
-            {picked?.id === 'draft' && <label className="input-label">Draft meaning for {candidate.word}
-              <input value={picked.meaning ?? ''} maxLength={150} disabled={busy} onChange={(event) => {
-                const meaning = event.target.value;
-                setPicks((old) => ({ ...old, [candidate.key]: { id: 'draft', meaning } }));
-              }} />
-            </label>}
-          </div>;
-        })}
-      </div>
-      {!filtered.length && <p className="muted">No matching words or expressions.</p>}
-      {filtered.length > limit && <button type="button" className="button subtle compact"
-        onClick={() => setLimit(limit + 24)}>Show more candidates</button>}
+      <details className="source-corrections">
+        <summary>Edit vocabulary choices</summary>
+        <label className="search-field source-search"><span className="sr-only">Filter vocabulary candidates</span>
+          <input value={query} onChange={(event) => { setQuery(event.target.value); setLimit(24); }} placeholder="Find a word or expression" />
+        </label>
+        <div className="source-candidates">
+          {filtered.slice(0, limit).map((candidate) => {
+            const picked = picks[candidate.key];
+            const first = source.segments[candidate.anchors[0].segment];
+            return <div key={candidate.key} className="source-candidate">
+              <div><strong lang={locale}>{candidate.word}</strong><small className="muted"> {number.format(candidate.anchors.length)} found · {locationLabel(first.location)}</small>
+                <p lang={locale}>{first.text}</p></div>
+              <label className="input-label"><span className="sr-only">Meaning for {candidate.word}</span>
+                <select value={picked?.id ?? ''} disabled={busy} onChange={(event) => {
+                  const id = event.target.value;
+                  setPicks((old) => ({ ...old, [candidate.key]: { id } }));
+                }}>
+                  <option value="">Skip</option>
+                  <option value={pendingSourcePick}>Keep for later review</option>
+                  {candidate.senses.map(({ entry }) => <option value={entry.id} key={entry.id}>{entry.gloss} · {entry.pos}</option>)}
+                  <option value="draft">Add a private draft meaning</option>
+                </select>
+              </label>
+              {picked?.id === 'draft' && <label className="input-label">Draft meaning for {candidate.word}
+                <input value={picked.meaning ?? ''} maxLength={150} disabled={busy} onChange={(event) => {
+                  const meaning = event.target.value;
+                  setPicks((old) => ({ ...old, [candidate.key]: { id: 'draft', meaning } }));
+                }} />
+              </label>}
+            </div>;
+          })}
+        </div>
+        {!filtered.length && <p className="muted">No matching words or expressions.</p>}
+        {filtered.length > limit && <button type="button" className="button subtle compact"
+          onClick={() => setLimit(limit + 24)}>Show more candidates</button>}
+      </details>
       <div className="section-heading source-save">
-        <p className="muted small" role="status">{selected} selected</p>
-        <button type="button" className="button primary" disabled={busy || !selected || hasCorrections} onClick={save}>
+        <p className="muted small" role="status">{number.format(selected)} selected{omitted > 0 && ` · ${number.format(omitted)} more in the source`}</p>
+        <button type="button" className="button primary" disabled={busy || !selected || selected > SOURCE_CARD_LIMIT || hasCorrections} onClick={save}>
           {busy ? 'Saving…' : 'Save private pack'}
         </button>
       </div>

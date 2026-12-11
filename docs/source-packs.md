@@ -1,6 +1,8 @@
 # Create a pack from Portuguese media
 
-Sign in and open **Library → Create a pack**. Paste lyrics, poems, or plain text, or open a TXT, SRT, WebVTT, EPUB, PDF, PNG, JPEG, or WebP file. Choose **Find vocabulary**, select the meanings used in context, then choose **Save private pack**. The account makes the pack available on other devices. Open **Explore source** in the Library to read the selected context by line, subtitle timestamp, PDF page, EPUB section, or OCR region.
+Sign in and open **Library → Create a pack**. Paste lyrics, poems, or plain text, or choose a source file. Select **Import automatically** to create and save the pack in one step. The app supplies a title from the file or source text when the field is empty. Clear matches reuse central lexicon meanings and their study history. Uncertain and unmatched terms are saved as private entries for later review. The importer prioritizes lexicon matches and recurring vocabulary when a source has over 250 candidates. The full extracted text stays available in **Explore source**.
+
+Choose **Preview import** if you want to check the extracted text or edit the automatic vocabulary choices before saving. The account makes the pack available on other devices.
 
 For a book or PDF, choose up to 30 pages or sections per import. PDFs need selectable text. For an image, the browser downloads the Portuguese OCR model and extracts text on the device. Expand **Correct extracted text** to edit recognition errors, then rematch vocabulary before saving. The original book, PDF, or image stays on the device. The private pack stores the extracted text and its location.
 
@@ -17,6 +19,6 @@ For a recording, choose an audio or video file up to three minutes and 20 MB. Th
 
 1. Apply `supabase/migrations/20261211000100_source_packs.sql`. It registers Cidade v0.3.0 if already published. A different project can register its own verified release in `study_lexicon_sources`.
 2. Build Pages with `VITE_LUSOLEX_SOURCE_PACKS=true` and the normal publishable Supabase configuration. The feature starts disabled in unconfigured builds.
-3. From a signed-in device, create a pack containing a known complete entry and a new private draft. Verify that only the complete card is available in Study, both meanings are browseable, and a second device can open the same source.
+3. From a signed-in device, import a source containing a known complete entry and an unmatched word. Verify that only the complete card is available in Study, the unmatched term appears for later review, and a second device can open the same source.
 
 Automatic enrichment and promotion of private draft meanings into the shared lexicon are future steps. The existing study readiness rules apply to every source format.

@@ -302,6 +302,7 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 10px; }
 }
 .source-form textarea { resize: vertical; }
 .source-review-heading,.source-save { margin-top: 15px; }
+.source-import-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .source-search { display: flex; margin-block: 10px; }
 .source-candidate,.source-segment { border-top: 1px solid var(--edge); padding-block: 12px; overflow-wrap: anywhere; }
 .source-candidate { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); align-items: start; gap: .65rem; }
