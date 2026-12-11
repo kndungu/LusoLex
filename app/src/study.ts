@@ -114,7 +114,7 @@ export function dailyPlan(pack: Pack, introductions: Introduction[], progress: P
 }
 
 export function isStudyReady(entry: Entry, pack: Pack): boolean {
-  if (pack.kind !== 'preview') return true;
+  if (pack.kind !== 'preview' && pack.kind !== 'source') return true;
   const { comparison, example, pronunciation, media } = entry;
   return Boolean(example && pronunciation && media.word_audio && media.example_audio
     && (media.image || media.no_image_reason)

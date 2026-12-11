@@ -1,0 +1,212 @@
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { BookOpenText, FilePlus2 } from 'lucide-react';
+import type { Session } from '@supabase/supabase-js';
+import { loadSharedLexicon, saveSourcePack } from './cloud';
+import { hashSource, importSource, proposeSourceCards, SOURCE_MAX_BYTES, sourceLabels,
+  type Anchor, type SourceCandidate, type SourceCard, type SourceDocument, type SourceMap, type SourceType } from './source-pack';
+import type { Locale, Pack } from './pack';
+import { useStudyDatabase } from './study-database-context';
+
+type Picked = { id: string; meaning?: string };
+type Candidate = SourceCandidate & { key: string };
+const number = new Intl.NumberFormat('en');
+
+function locationLabel(location: SourceDocument['segments'][number]['location']) {
+  if (location.type === 'line') return `Line ${location.number}`;
+  function timestamp(ms: number) {
+    const seconds = Math.floor(ms / 1000);
+    return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+  }
+  return `${timestamp(location.start)}–${timestamp(location.end)}`;
+}
+
+export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
+  account: Session; busy: boolean; perform: (action: () => Promise<void>) => void;
+  onClose: () => void; onSaved: (pack: Pack) => Promise<void>;
+}) {
+  const database = useStudyDatabase();
+  const [title, setTitle] = useState('');
+  const [locale, setLocale] = useState<Locale>('pt-BR');
+  const [type, setType] = useState<SourceType>('song');
+  const [input, setInput] = useState('');
+  const [source, setSource] = useState<SourceDocument>();
+  const [candidates, setCandidates] = useState<Candidate[]>([]);
+  const [picks, setPicks] = useState<Record<string, Picked>>({});
+  const [query, setQuery] = useState('');
+  const [limit, setLimit] = useState(24);
+  const review = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => { if (source) review.current?.focus(); }, [source]);
+
+  function analyze(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    perform(async () => {
+      if (!title.trim() || !input.trim()) throw new Error('Add a title and some Portuguese text.');
+      const document = importSource(type, input);
+      const lexicon = await loadSharedLexicon(database, account, locale);
+      const suggested = proposeSourceCards(document, lexicon, locale);
+      if (!suggested.length) throw new Error('The source has no Portuguese word candidates.');
+      setCandidates(suggested.map((candidate) => {
+        const { segment, start, end } = candidate.anchors[0];
+        return { ...candidate, key: `${segment}:${start}:${end}` };
+      }));
+      setSource(document);
+      setPicks({});
+      setQuery('');
+      setLimit(24);
+    });
+  }
+
+  function save() {
+    if (!source) return;
+    perform(async () => {
+      const byId = new Map<string, SourceCard>();
+      const sourceId = await hashSource(source);
+      for (const candidate of candidates) {
+        const picked = picks[candidate.key];
+        if (!picked?.id) continue;
+        const anchors = candidate.anchors;
+        let sense: SourceCard['sense'];
+        if (picked.id === 'draft') {
+          const meaning = picked.meaning?.trim();
+          if (!meaning) throw new Error(`Enter a meaning for ${candidate.word}.`);
+          const id = 'draft-' + await hashSource({ source: sourceId,
+            word: candidate.word.toLocaleLowerCase('pt'), locale, meaning });
+          sense = { kind: 'draft', id, word: candidate.word, meaning };
+        } else {
+          const match = candidate.senses.find(({ entry }) => entry.id === picked.id)!;
+          sense = { kind: 'canonical', id: match.entry.id, packKey: match.packKey };
+        }
+        const previous = byId.get(sense.id);
+        if (previous) previous.anchors.push(...anchors);
+        else byId.set(sense.id, { sense, anchors: [...anchors] });
+      }
+      const cards = [...byId.values()].map(({ sense, anchors }) => ({ sense, anchors: anchors
+        .sort((a, b) => a.segment - b.segment || a.start - b.start || b.end - a.end).slice(0, 3000) }));
+      if (!cards.length || cards.length > 250) throw new Error('Choose between 1 and 250 meanings.');
+      await onSaved(await saveSourcePack(database, account, title.trim(), locale, source, cards));
+    });
+  }
+
+  const selected = Object.values(picks).filter(({ id }) => id).length;
+  const filtered = candidates.filter(({ word }) => word.toLocaleLowerCase('pt').includes(query.trim().toLocaleLowerCase('pt')));
+  return <section className="panel section-panel source-creator" aria-labelledby="create-pack-heading">
+    <div className="section-heading">
+      <h2 id="create-pack-heading"><FilePlus2 size={20} aria-hidden="true" /> Create a pack</h2>
+      <button type="button" className="button subtle compact" onClick={onClose} disabled={busy}>Close</button>
+    </div>
+    {!source ? <form className="preferences-form source-form" onSubmit={analyze}>
+      <label className="input-label">Pack title
+        <input required maxLength={200} value={title} onChange={(event) => setTitle(event.target.value)} />
+      </label>
+      <div className="source-options">
+        <label className="input-label">Source type
+          <select value={type} onChange={(event) => setType(event.target.value as SourceType)}>
+            {Object.entries(sourceLabels).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+          </select>
+        </label>
+        <label className="input-label">Portuguese variety
+          <select value={locale} onChange={(event) => setLocale(event.target.value as Locale)}>
+            <option value="pt-BR">Brazilian Portuguese</option>
+            <option value="pt-PT">European Portuguese</option>
+          </select>
+        </label>
+      </div>
+      <label className="input-label">Portuguese source text
+        <textarea required rows={7} maxLength={SOURCE_MAX_BYTES} value={input} onChange={(event) => setInput(event.target.value)}
+          placeholder={type === 'subtitles' ? 'Paste SRT or WebVTT subtitles' : 'Paste the lyrics, poem, or passage'} />
+      </label>
+      <label className="input-label">Or open a text or subtitle file
+        <input type="file" accept=".txt,.srt,.vtt,text/plain,text/vtt" onChange={(event) => {
+          const file = event.currentTarget.files?.[0];
+          event.currentTarget.value = '';
+          if (!file) return;
+          perform(async () => {
+            if (file.size > SOURCE_MAX_BYTES) throw new Error('Choose a text file up to 100 KB.');
+            setInput(await file.text());
+            if (/\.(srt|vtt)$/i.test(file.name)) setType('subtitles');
+          });
+        }} />
+      </label>
+      <button type="submit" className="button primary" disabled={busy}>{busy ? 'Working…' : 'Find vocabulary'}</button>
+    </form> : <>
+      <div className="section-heading source-review-heading">
+        <h3 ref={review} tabIndex={-1}>Review vocabulary</h3>
+        <button type="button" className="button subtle compact" onClick={() => setSource(undefined)} disabled={busy}>Edit source</button>
+      </div>
+      <p className="muted small">Choose the meaning used here. Private drafts are available to explore while their study media is in preparation.</p>
+      <label className="search-field source-search"><span className="sr-only">Filter vocabulary candidates</span>
+        <input value={query} onChange={(event) => { setQuery(event.target.value); setLimit(24); }} placeholder="Find a word or expression" />
+      </label>
+      <div className="source-candidates">
+        {filtered.slice(0, limit).map((candidate) => {
+          const picked = picks[candidate.key];
+          const first = source.segments[candidate.anchors[0].segment];
+          return <div key={candidate.key} className="source-candidate">
+            <div><strong lang={locale}>{candidate.word}</strong><small className="muted"> {number.format(candidate.anchors.length)} found · {locationLabel(first.location)}</small>
+              <p lang={locale}>{first.text}</p></div>
+            <label className="input-label"><span className="sr-only">Meaning for {candidate.word}</span>
+              <select value={picked?.id ?? ''} disabled={busy} onChange={(event) => {
+                const id = event.target.value;
+                setPicks((old) => ({ ...old, [candidate.key]: { id } }));
+              }}>
+                <option value="">Skip</option>
+                {candidate.senses.map(({ entry }) => <option value={entry.id} key={entry.id}>{entry.gloss} · {entry.pos}</option>)}
+                <option value="draft">Add a private draft meaning</option>
+              </select>
+            </label>
+            {picked?.id === 'draft' && <label className="input-label">Draft meaning for {candidate.word}
+              <input value={picked.meaning ?? ''} maxLength={150} disabled={busy} onChange={(event) => {
+                const meaning = event.target.value;
+                setPicks((old) => ({ ...old, [candidate.key]: { id: 'draft', meaning } }));
+              }} />
+            </label>}
+          </div>;
+        })}
+      </div>
+      {!filtered.length && <p className="muted">No matching words or expressions.</p>}
+      {filtered.length > limit && <button type="button" className="button subtle compact"
+        onClick={() => setLimit(limit + 24)}>Show more candidates</button>}
+      <div className="section-heading source-save">
+        <p className="muted small" role="status">{selected} selected</p>
+        <button type="button" className="button primary" disabled={busy || !selected} onClick={save}>
+          {busy ? 'Saving…' : 'Save private pack'}
+        </button>
+      </div>
+    </>}
+  </section>;
+}
+
+export function SourceExplorer({ pack }: { pack: Pack }) {
+  const database = useStudyDatabase();
+  const [map, setMap] = useState<SourceMap>();
+  const [limit, setLimit] = useState(24);
+  const entries = new Map(pack.entries.map((entry) => [entry.id, entry]));
+  useEffect(() => {
+    let active = true;
+    void database.sourceMaps.get(pack.key).then((value) => { if (active) setMap(value); }).catch(() => {});
+    return () => { active = false; };
+  }, [database, pack.key]);
+  if (!map) return null;
+  const bySegment = new Map<number, Map<string, Anchor>>();
+  for (const { sense, anchors } of map.cards) {
+    for (const anchor of anchors) {
+      if (anchor.segment >= limit) continue;
+      const group = bySegment.get(anchor.segment) ?? new Map<string, Anchor>();
+      group.set(sense.id, anchor);
+      bySegment.set(anchor.segment, group);
+    }
+  }
+  return <details className="panel section-panel source-explorer">
+    <summary><BookOpenText size={18} aria-hidden="true" /> Explore source</summary>
+    {map.document.segments.slice(0, limit).map((segment, index) => <div className="source-segment" key={index}>
+      <small className="muted">{locationLabel(segment.location)}</small>
+      <p lang={pack.locale}>{segment.text}</p>
+      {[...(bySegment.get(index)?.entries() ?? [])].map(([id, anchor]) => <small className="source-gloss" key={id}>
+        <strong lang={pack.locale}>{segment.text.slice(anchor.start, anchor.end)}</strong> {entries.get(id)?.gloss}
+      </small>)}
+    </div>)}
+    {map.document.segments.length > limit && <button type="button" className="button subtle compact"
+      onClick={() => setLimit(limit + 24)}>Show more source</button>}
+  </details>;
+}

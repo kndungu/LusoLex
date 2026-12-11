@@ -1,6 +1,7 @@
 import Dexie, { type EntityTable } from 'dexie';
 import { createEmptyCard, Rating, type Grade } from 'ts-fsrs';
 import type { Asset, Pack } from './pack';
+import type { SourceMap } from './source-pack';
 import { practice } from './practice';
 import {
   availableSkills, cardId, dailyPlan, defaultSettings, gradeAnswer, isStudyReady, makePrompt, previewRating,
@@ -28,6 +29,8 @@ export class StudyDatabase extends Dexie {
   settings!: EntityTable<Setting, 'key'>;
   outbox!: EntityTable<PendingOperation, 'order'>;
   cloudState!: EntityTable<CloudState, 'key'>;
+  lexiconPacks!: EntityTable<Pack, 'key'>;
+  sourceMaps!: EntityTable<SourceMap & { packKey: string }, 'packKey'>;
 
   constructor(name = 'lusolex', readonly account?: string) {
     super(name);
@@ -42,6 +45,7 @@ export class StudyDatabase extends Dexie {
       settings: 'key',
     });
     this.version(2).stores({ outbox: '++order', cloudState: 'key' });
+    this.version(3).stores({ lexiconPacks: 'key', sourceMaps: 'packKey' });
   }
 }
 
@@ -85,7 +89,7 @@ async function reconcilePreviewSession(database: StudyDatabase) {
   const session = await database.sessions.get(activeId);
   if (!session) return;
   const pack = await database.packs.get(session.packKey);
-  if (pack?.kind !== 'preview') return;
+  if (pack?.kind !== 'preview' && pack?.kind !== 'source') return;
   const eligible = new Set(pack.entries.filter((entry) => isStudyReady(entry, pack)).map(({ id }) => id));
   const pending = session.prompts.slice(session.cursor);
   const ready = pending.filter(({ entryId }) => eligible.has(entryId));
@@ -165,7 +169,7 @@ export async function installPack(pack: Pack, assets: Asset[], database = db) {
     await database.packs.add(pack);
     const active = await database.collections.get(pack.id);
     const current = active && await database.packs.get(active.packKey);
-    const stage = { practice: 0, draft: 1, pilot: 2, preview: 3, complete: 4, course: 4 };
+    const stage = { practice: 0, draft: 1, pilot: 2, preview: 3, complete: 4, course: 4, source: 4 };
     if (!current || stage[pack.kind] > stage[current.kind]
       || (stage[pack.kind] === stage[current.kind] && compareVersions(pack.version, current.version) > 0)) {
       await database.collections.put({ id: pack.id, packKey: pack.key });

@@ -3,9 +3,14 @@ import { z } from 'zod';
 import { MAX_BUNDLE_BYTES, verifyPackFile } from './pack';
 import { installPack, type CloudOperation, type StudyDatabase } from './db';
 import { defaultSettings } from './study';
+import { hashSource, materializeSourcePack, sourceCardsSchema, sourceDocumentSchema, sourceReleaseSchema,
+  type LexiconSense, type SourceCard, type SourceDocument, type SourceRelease } from './source-pack';
+import type { Locale, Pack } from './pack';
 
 const endpoint = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
+
+export const cloudSourceAuthoring = import.meta.env.VITE_LUSOLEX_SOURCE_PACKS === 'true';
 
 export const cloudAuth = endpoint && publishableKey
   ? createClient(endpoint, publishableKey, { auth: { detectSessionInUrl: false } }).auth : undefined;
@@ -50,9 +55,10 @@ const releaseSchema = z.object({
   entry_count: z.int().positive().max(50_000).nullish(),
 }).refine((release) => release.pack_key.split('@')[0] === release.collection_id);
 
-export type CatalogPack = z.infer<typeof releaseSchema>;
+type PublishedPack = z.infer<typeof releaseSchema>;
+export type CatalogPack = PublishedPack | SourceRelease;
 
-export async function listCloudPacks(session: AuthSession, signal: AbortSignal, pinned?: string) {
+async function listPublishedPacks(session: AuthSession, signal?: AbortSignal, pinned?: string) {
   const params = new URLSearchParams(pinned
     ? { pack_key: `eq.${packKeySchema.parse(pinned)}` }
     : { current_release: 'eq.true', order: 'collection_id.asc' });
@@ -60,18 +66,109 @@ export async function listCloudPacks(session: AuthSession, signal: AbortSignal, 
   return z.array(releaseSchema).max(500).parse(await response.json());
 }
 
-export async function installCloudPack(database: StudyDatabase, session: AuthSession, row: CatalogPack, signal?: AbortSignal) {
-  const current = await database.packs.get(row.pack_key);
-  if (current?.manifestHash === row.manifest_hash) return current;
-  if (current) throw new Error('A cloud pack differs from the installed version.');
+const sourceCatalogFields = 'collection_id,pack_key,source_id,title,locale,entry_count,current_release';
+
+async function listSourceReleases(session: AuthSession, signal?: AbortSignal, pinned?: string) {
+  const params = new URLSearchParams({ select: sourceCatalogFields, ...(pinned
+    ? { pack_key: `eq.${packKeySchema.parse(pinned)}` }
+    : { current_release: 'eq.true', order: 'title.asc' }) });
+  const result = await request(`/rest/v1/study_source_releases?${params}`, session, { signal });
+  return z.array(sourceReleaseSchema).max(500).parse(await result.json());
+}
+
+export async function listCloudPacks(session: AuthSession, signal: AbortSignal, pinned?: string): Promise<CatalogPack[]> {
+  if (cloudSourceAuthoring && pinned?.startsWith('source-')) return listSourceReleases(session, signal, pinned);
+  if (!cloudSourceAuthoring || pinned) return listPublishedPacks(session, signal, pinned);
+  const [published, personal] = await Promise.all([listPublishedPacks(session, signal), listSourceReleases(session, signal)]);
+  return [...published, ...personal];
+}
+
+async function fetchPublishedPack(session: AuthSession, row: PublishedPack, signal?: AbortSignal) {
   const path = row.object_path.split('/').map(encodeURIComponent).join('/');
   const file = await request(`/storage/v1/object/authenticated/lusolex-packs/${path}`, session, { signal });
   if (Number(file.headers.get('Content-Length')) > MAX_BUNDLE_BYTES) throw new Error('Cloud pack exceeds the supported size.');
-  const { pack, assets } = await verifyPackFile(await file.blob());
+  const result = await verifyPackFile(await file.blob());
+  const { pack } = result;
   signal?.throwIfAborted();
   if (pack.key !== row.pack_key || pack.manifestHash !== row.manifest_hash
     || (row.title && pack.title !== row.title) || (row.locale && pack.locale !== row.locale)
     || (row.entry_count && pack.entries.length !== row.entry_count)) throw new Error('Cloud pack verification failed.');
+  return result;
+}
+
+async function loadLexiconPack(database: StudyDatabase, session: AuthSession, packKey: string, signal?: AbortSignal) {
+  const [installed, cached] = await Promise.all([database.packs.get(packKey), database.lexiconPacks.get(packKey)]);
+  if (installed ?? cached) return (installed ?? cached)!;
+  const [row] = await listPublishedPacks(session, signal, packKey);
+  if (!row) throw new Error('An authorized shared lexicon release is unavailable.');
+  const { pack, assets } = await fetchPublishedPack(session, row, signal);
+  await database.transaction('rw', database.lexiconPacks, database.assets, async () => {
+    await database.assets.bulkPut(assets);
+    await database.lexiconPacks.put(pack);
+  });
+  return pack;
+}
+
+export async function loadSharedLexicon(database: StudyDatabase, session: AuthSession, locale: Locale, signal?: AbortSignal) {
+  const result = await request('/rest/v1/study_lexicon_sources?select=pack_key&order=priority.asc', session, { signal });
+  const rows = z.array(z.object({ pack_key: packKeySchema })).parse(await result.json());
+  const senses = new Map<string, LexiconSense>();
+  for (const { pack_key } of rows) {
+    const pack = await loadLexiconPack(database, session, pack_key, signal);
+    for (const entry of pack.entries) {
+      if (entry.locale === locale && !senses.has(entry.id)) senses.set(entry.id, { entry, packKey: pack.key });
+    }
+  }
+  return [...senses.values()];
+}
+
+async function installSourceRelease(database: StudyDatabase, session: AuthSession, row: SourceRelease, signal?: AbortSignal) {
+  const current = await database.packs.get(row.pack_key);
+  if (current && await database.sourceMaps.get(row.pack_key)) return current;
+  const [definition, document] = await Promise.all([
+    request(`/rest/v1/study_source_releases?select=definition&pack_key=eq.${encodeURIComponent(row.pack_key)}`, session, { signal }),
+    request(`/rest/v1/study_source_documents?select=source&source_id=eq.${row.source_id}`, session, { signal }),
+  ]);
+  const [rawCards] = await definition.json();
+  const [rawSource] = await document.json();
+  const cards = sourceCardsSchema.parse(rawCards?.definition);
+  const source = sourceDocumentSchema.parse(rawSource?.source);
+  const shards = new Map<string, Pack>();
+  for (const { sense } of cards) {
+    if (sense.kind === 'canonical' && !shards.has(sense.packKey)) {
+      shards.set(sense.packKey, await loadLexiconPack(database, session, sense.packKey, signal));
+    }
+  }
+  const pack = await materializeSourcePack(row, source, cards, (key, id) => shards.get(key)?.entries.find((entry) => entry.id === id));
+  signal?.throwIfAborted();
+  await database.transaction('rw', [database.packs, database.assets, database.collections, database.sourceMaps], async () => {
+    await installPack(pack, [], database);
+    await database.sourceMaps.put({ packKey: pack.key, document: source, cards });
+  });
+  return pack;
+}
+
+export async function installCloudPack(database: StudyDatabase, session: AuthSession, row: CatalogPack, signal?: AbortSignal) {
+  if ('source_id' in row) return installSourceRelease(database, session, row, signal);
+  const current = await database.packs.get(row.pack_key);
+  if (current?.manifestHash === row.manifest_hash) return current;
+  if (current) throw new Error('A cloud pack differs from the installed version.');
+  const { pack, assets } = await fetchPublishedPack(session, row, signal);
   await installPack(pack, assets, database);
   return pack;
+}
+
+export async function saveSourcePack(database: StudyDatabase, session: AuthSession,
+  title: string, locale: Locale, document: SourceDocument, cards: SourceCard[]) {
+  const sourceId = await hashSource(document);
+  const collectionId = 'source-' + await hashSource({ sourceId, title, locale });
+  const response = await request('/rest/v1/rpc/save_lusolex_source_pack', session, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ source_key: sourceId, pack_id: collectionId, pack_title: title, pack_locale: locale,
+      document, card_selection: sourceCardsSchema.parse(cards) }),
+  });
+  const key = packKeySchema.parse(await response.json());
+  const [row] = await listSourceReleases(session, undefined, key);
+  if (!row || row.collection_id !== collectionId) throw new Error('The saved release could not be verified.');
+  return installSourceRelease(database, session, row);
 }

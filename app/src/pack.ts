@@ -102,7 +102,7 @@ export type Pack = {
   id: string;
   title: string;
   version: string;
-  kind: 'practice' | 'course' | 'draft' | 'pilot' | 'preview' | 'complete';
+  kind: 'practice' | 'course' | 'draft' | 'pilot' | 'preview' | 'complete' | 'source';
   locale: Locale;
   edition: string;
   sourceHash?: string;

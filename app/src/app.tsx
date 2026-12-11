@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } 
 import { liveQuery } from 'dexie';
 import type { Session as AuthSession } from '@supabase/supabase-js';
 import { bringLocalProgress, CloudAccount, useCloudSession, useCloudSync } from './cloud-account';
-import { cloudAuth, installCloudPack, type CatalogPack } from './cloud';
+import { cloudAuth, cloudSourceAuthoring, installCloudPack, type CatalogPack } from './cloud';
+import { SourceCreator, SourceExplorer } from './source-authoring';
 import { StudyDatabaseContext, useStudyDatabase } from './study-database-context';
 import brandSymbol from '../../reference/lusolex-icon-library-v1.0.0/masters/symbol-gradient.svg?no-inline';
 import filmCover from '../../pilot-media/illustrations/cdd-br-fotografo-v1.webp?no-inline';
@@ -35,7 +36,7 @@ const catalogDefaultKey = 'lusolex.catalog.default';
 const selectedCollectionKey = 'lusolex.collection.selected';
 const collectionKinds: Record<Pack['kind'], string> = {
   practice: 'Practice collection', course: 'Vocabulary course', draft: 'Text draft', pilot: 'Media pilot',
-  preview: 'Full-film preview', complete: 'Film collection',
+  preview: 'Full-film preview', complete: 'Film collection', source: 'Personal pack',
 };
 
 function currentPage(): Page {
@@ -107,6 +108,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
   const online = useOnline();
   const cloud = useCloudSync(database, snapshot ? account : undefined);
   const [downloading, setDownloading] = useState<string>();
+  const [creatingSource, setCreatingSource] = useState(false);
 
   useEffect(() => {
     let disposed = false;
@@ -238,10 +240,21 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
         {snapshot && pack && page === 'today' && <Today pack={pack} snapshot={snapshot} now={now}
           busy={busy} audio={hasPracticeAudio} onLearn={learn} onLibrary={() => go('library')} />}
         {snapshot && pack && page === 'library' && <>
+          {account && cloudSourceAuthoring && (creatingSource
+            ? <SourceCreator account={account} busy={busy} perform={perform} onClose={() => setCreatingSource(false)}
+              onSaved={async (created) => {
+                await selectCloudCollection(database, created.id);
+                setCreatingSource(false);
+                setNotice(`${created.title} was saved to your account.`);
+                cloud.syncNow();
+              }} />
+            : <button type="button" className="button secondary source-create-button" disabled={!online || busy}
+              onClick={() => setCreatingSource(true)}>Create a pack</button>)}
           {snapshot.packs.length > 1 && <Collections packs={snapshot.packs} selected={pack.id} onSelect={selectCollection} />}
           {cloudAuth && <AvailablePacks account={Boolean(account)} online={online} state={cloud.catalogState}
             releases={cloud.catalog.filter((release) => !snapshot.packs.some((item) => item.id === release.collection_id))}
             busy={busy} downloading={downloading} onChoose={chooseOnlinePack} onRetry={cloud.syncNow} />}
+          {pack.kind === 'source' && <SourceExplorer key={pack.key} pack={pack} />}
           <Library key={pack.key} pack={pack} snapshot={snapshot} voices={voices} />
         </>}
         {snapshot && pack && page === 'progress' && <Progress pack={pack} snapshot={snapshot} now={now} />}
@@ -279,7 +292,7 @@ function Today({ pack, snapshot, now, busy, audio, onLearn, onLibrary }: {
   const action = session ? 'Resume session' : due ? 'Start review' : next ? 'Start learning' : 'Open library';
   const label = pack.locale === 'pt-BR' ? 'Brazilian Portuguese' : 'European Portuguese';
   const packSize = `${number.format(pack.entries.length)} ${pack.entries.length === 1 ? 'entry' : 'entries'}`;
-  const previewSize = pack.kind === 'preview' ? `${number.format(plan.studyReady)} of ${number.format(pack.entries.length)} ready to study.` : undefined;
+  const previewSize = pack.kind === 'preview' || pack.kind === 'source' ? `${number.format(plan.studyReady)} of ${number.format(pack.entries.length)} ready to study.` : undefined;
   return <>
     <section className={filmActive ? 'hero film-hero' : 'hero'} aria-labelledby="daily-practice">
       {filmActive && <div className="hero-cover"><img src={filmCover} alt="" width={768} height={768} /></div>}
@@ -289,7 +302,7 @@ function Today({ pack, snapshot, now, busy, audio, onLearn, onLibrary }: {
         <p>{session ? `Continue your saved session${sessionPack ? ` in ${sessionPack.title}` : ''}.`
           : !ready ? (plan.studyReady === 0 ? 'Cards are in preparation.' : 'You’re caught up in this collection.')
             : due ? `${number.format(due)} ${due === 1 ? 'review' : 'reviews'} due in this collection.`
-              : filmActive ? (previewSize ?? `${packSize} from the film.`) : `${packSize} for everyday conversation.`}</p>
+              : previewSize ?? (filmActive ? `${packSize} from the film.` : `${packSize} for everyday conversation.`)}</p>
         <button type="button" className="button primary hero-button" disabled={busy}
           onClick={ready ? () => onLearn(due ? 'review' : 'learn') : onLibrary}>
           {action} <ArrowRight size={18} aria-hidden="true" />
@@ -306,7 +319,7 @@ function Today({ pack, snapshot, now, busy, audio, onLearn, onLibrary }: {
         <h2 id="daily-plan-title">Today’s plan</h2>
         <p className="muted small">{number.format(plan.learnedToday)} of {number.format(snapshot.config.dailyNew)} new words studied today</p>
       </div>
-      {previewSize && (!filmActive || session || due > 0 || !ready) && <p className="muted small">{previewSize}</p>}
+      {previewSize && (session || due > 0 || !ready) && <p className="muted small">{previewSize}</p>}
       <div className="plan-grid">
         <div className="panel plan-row">
           <span className="section-icon"><RotateCcw size={19} aria-hidden="true" /></span>
@@ -390,13 +403,13 @@ function Library({ pack, snapshot, voices }: { pack: Pack; snapshot: StudySnapsh
   const fold = (text: string) => text.toLocaleLowerCase('pt').normalize('NFD').replace(/\p{M}/gu, '');
   const phrase = fold(search.trim());
   const registers = [...new Set(pack.entries.map((entry) => entry.register))].sort();
-  const film = pack.kind !== 'practice' && pack.kind !== 'course';
+  const film = ['draft', 'pilot', 'preview', 'complete'].includes(pack.kind);
   const filtered = pack.entries.filter((entry) => (!register || entry.register === register)
     && (!phrase || [entry.lemma, entry.gloss, entry.comparison?.lemma ?? '', ...entry.forms].some((text) => fold(text).includes(phrase))));
   filtered.sort((a, b) => {
     if (sort === 'chronological') return (a.first_ms ?? Infinity) - (b.first_ms ?? Infinity) || a.id.localeCompare(b.id);
     if (sort === 'alphabetical') return a.lemma.localeCompare(b.lemma, 'pt') || a.id.localeCompare(b.id);
-    return film ? (b.frequency ?? 0) - (a.frequency ?? 0) || a.id.localeCompare(b.id) : 0;
+    return film || pack.kind === 'source' ? (b.frequency ?? 0) - (a.frequency ?? 0) || a.id.localeCompare(b.id) : 0;
   });
   const [limit, setLimit] = useState(60);
 
@@ -413,7 +426,7 @@ function Library({ pack, snapshot, voices }: { pack: Pack; snapshot: StudySnapsh
           onChange={(event) => { setSearch(event.target.value); setLimit(60); }} /></label>
       <label className="select-shell"><ListFilter size={17} /><span className="sr-only">Sort order</span>
         <select value={sort} onChange={(event) => setSort(event.target.value)}>
-          <option value="frequency">{!film ? 'Collection order' : pack.kind === 'draft' ? 'Reviewed frequency' : 'Frequency'}</option>
+          <option value="frequency">{!film && pack.kind !== 'source' ? 'Collection order' : pack.kind === 'draft' ? 'Reviewed frequency' : 'Frequency'}</option>
           {film && <option value="chronological">{pack.kind === 'draft' ? 'First reviewed appearance' : 'First appearance'}</option>}
           <option value="alphabetical">Alphabetical</option>
         </select><ChevronDown size={16} className="select-chevron" /></label>
@@ -439,7 +452,7 @@ function Library({ pack, snapshot, voices }: { pack: Pack; snapshot: StudySnapsh
         {filtered.length > limit && <button className="button secondary compact show-more" onClick={() => setLimit(limit + 60)}>Show more words</button>}
       </div>
       {active && <WordDetail key={active.id} entry={active} demo={pack.kind === 'practice'} voices={voices}
-        studyReady={pack.kind === 'preview' ? isStudyReady(active, pack) : undefined}
+        studyReady={pack.kind === 'preview' || pack.kind === 'source' ? isStudyReady(active, pack) : undefined}
         hideTiming={snapshot.config.spoilers || pack.kind === 'draft'} onClose={() => {
           setActive(undefined);
           (activeRow.current?.isConnected ? activeRow.current : searchInput.current)?.focus();
@@ -503,6 +516,9 @@ function Progress({ pack, snapshot, now }: { pack: Pack; snapshot: StudySnapshot
       {pack.kind === 'course'
         ? <Metric icon={<ChartNoAxesCombined size={20} />} label="Course progress" value={percent.format(learned / pack.entries.length)}
           detail={`${learned} of ${pack.entries.length} entries introduced`} />
+        : pack.kind === 'source' ? <Metric icon={<BookOpenText size={20} />} label="Ready to study"
+          value={number.format(pack.entries.filter((entry) => isStudyReady(entry, pack)).length)}
+          detail={`${number.format(pack.entries.length)} selected meanings`} />
         : <Metric icon={<ChartNoAxesCombined size={20} />} label="Subtitle coverage" value={result.fraction === null ? '—' : percent.format(result.fraction)}
           detail={result.fraction === null ? 'Requires film occurrence data' : `${result.familiar} of ${result.total} eligible tokens`} />}
     </div>
@@ -521,7 +537,7 @@ function Progress({ pack, snapshot, now }: { pack: Pack; snapshot: StudySnapshot
           })}
         </section>) : <p className="muted">Complete a practice session to see your results here.</p>}
       </section>
-      {pack.kind !== 'course' && <section className="panel section-panel"><h2>Coverage by film segment</h2>
+      {pack.kind !== 'course' && pack.kind !== 'source' && <section className="panel section-panel"><h2>Coverage by film segment</h2>
         {!result.total ? <p className="muted">Coverage will appear when you install a pack with verified film occurrences.</p> : <>
           <p className="muted">A word counts toward coverage after a successful delayed meaning review and an estimated recall of at least 90%.</p>
           {!snapshot.config.spoilers && [...result.segments].sort(([a], [b]) => a - b).map(([time, segment]) => <div className="stat-line" key={time}>

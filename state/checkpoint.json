@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Published the Cidade de Deus full-film preview 0.3.0 to private Supabase Storage for the pilot account. Verified catalog and object access.",
+  "last_completed_unit": "Built the first Create a pack release for pasted text and subtitles. Verified canonical card reuse, private owner-only source storage, and offline cross-device access.",
   "next_action": "On the next media request, run python3 -m author.media_day start to resume the existing reservation or reserve whole-card sets with the new defaults.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
@@ -12,11 +12,13 @@
     "app/src/cloud-account.tsx",
     "app/src/cloud-sync.test.ts",
     "app/src/cloud.ts",
+    "app/src/source-pack.test.ts",
     "app/src/style.css",
     "app/tools/cloud-pack.mjs",
     "docs/complete-card-study.md",
     "docs/daily-media.md",
     "docs/hosting.md",
+    "docs/source-packs.md",
     "media/daily/2026-12-09/README.md",
     "media/daily/2026-12-09/manifest.json",
     "media/daily/2026-12-10/README.md",
@@ -108,8 +110,9 @@
     "reports/test-voice-preflight.log",
     "supabase/migrations/20261210000100_cloud_study.sql",
     "supabase/migrations/20261210000200_pack_catalog_metadata.sql",
+    "supabase/migrations/20261211000100_source_packs.sql",
     "tests/test_media_day.py"
   ],
-  "updated_at": "2026-12-11T12:42:46.332437+00:00",
+  "updated_at": "2026-12-11T13:00:33.715540+00:00",
   "status": "running"
 }

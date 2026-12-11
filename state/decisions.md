@@ -37,3 +37,4 @@
 - D035: Keep GitHub Pages as the web frontend and use Supabase as the account authority. Isolate offline profiles, sync reviews through an idempotent account feed, and publish authorized immutable pack versions to private Storage.
 - D036: Use email and password for the invite-only cloud pilot. Provision the learner as a confirmed account in Supabase so sign-in can work without an external email sender.
 - D037: Show authorized online releases under Library → Available packs. Download on selection and restore the active choice on other devices. Keep downloaded packs under Collections.
+- D038: Build personal source packs as private overlays on explicitly pinned canonical lexicon releases. Keep source text separate from the selected sense references and use the same complete-card checks for regular study.
