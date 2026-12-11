@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Added Library pack discovery and selection. Verified on-demand download, cloud selection hydration, and idempotent release publication.",
+  "last_completed_unit": "Published the Cidade de Deus full-film preview 0.3.0 to private Supabase Storage for the pilot account. Verified catalog and object access.",
   "next_action": "On the next media request, run python3 -m author.media_day start to resume the existing reservation or reserve whole-card sets with the new defaults.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
@@ -110,6 +110,6 @@
     "supabase/migrations/20261210000200_pack_catalog_metadata.sql",
     "tests/test_media_day.py"
   ],
-  "updated_at": "2026-12-10T21:27:02.118866+00:00",
+  "updated_at": "2026-12-11T12:42:46.332437+00:00",
   "status": "running"
 }
