@@ -16,7 +16,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
-from .voice_preflight import hash_file, save_receipt
+from .voice_preflight import MAX_VOICE_SAMPLES, hash_file, save_receipt
 
 STARTER = Path(__file__).with_name("media-starter.json")
 PAGE = Path(__file__).with_name("media-day.html")
@@ -215,15 +215,17 @@ class MediaDay:
             for key, job in jobs.items()
         ]
         output = self.root / "audio"
+        records = []
         with TemporaryDirectory(dir=self.root) as scratch:
             job_file = Path(scratch) / "jobs.json"
-            save_receipt(job_file, rendered)
-            result = subprocess.run(
-                [str(python), "-m", "author.voice_preflight", "--jobs", str(job_file),
-                 "--models", str(models), "--output", str(output), "--apply"],
-                cwd=self.project, capture_output=True, text=True, timeout=180, check=True,
-            )
-        records = json.loads(result.stdout)["samples"]
+            for offset in range(0, len(rendered), MAX_VOICE_SAMPLES):
+                save_receipt(job_file, rendered[offset:offset + MAX_VOICE_SAMPLES])
+                result = subprocess.run(
+                    [str(python), "-m", "author.voice_preflight", "--jobs", str(job_file),
+                     "--models", str(models), "--output", str(output), "--apply"],
+                    cwd=self.project, capture_output=True, text=True, timeout=180, check=True,
+                )
+                records.extend(json.loads(result.stdout)["samples"])
         if [row["id"] for row in records] != [row["id"] for row in rendered]:
             raise ValueError("Audio receipt does not match the daily batch")
         for key, record in zip(jobs, records):

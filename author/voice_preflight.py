@@ -18,6 +18,7 @@ VOICE_CODES = {"pt_BR": "pt-BR", "pt_PT": "pt-PT"}
 SAMPLE_ID = re.compile(r"[a-z0-9][a-z0-9-]{0,59}\Z")
 PEAK_TARGET = 10 ** (-1.5 / 20) * 32767
 RMS_TARGET = 10 ** (-22 / 20) * 32767
+MAX_VOICE_SAMPLES = 10
 
 
 def hash_file(path):
@@ -193,8 +194,8 @@ def main():
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     jobs = json.loads(args.jobs.read_text())
-    if not 1 <= len(jobs) <= 10 or len({job["id"] for job in jobs}) != len(jobs):
-        raise ValueError("Provide 1–10 distinct voice samples")
+    if not 1 <= len(jobs) <= MAX_VOICE_SAMPLES or len({job["id"] for job in jobs}) != len(jobs):
+        raise ValueError(f"Provide 1–{MAX_VOICE_SAMPLES} distinct voice samples")
     if not args.apply:
         print(json.dumps({"applied": False, "jobs": len(jobs), "paid_calls": 0}))
         return
