@@ -313,3 +313,8 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 10px; }
 @media (max-width: 560px) { .source-candidate { grid-template-columns: 1fr; } }
 
 .source-create-button { margin-bottom: 16px; }
+.source-corrections { margin-top: 12px; }
+.source-corrections summary { cursor: pointer; min-height: 36px; }
+.source-corrections label { margin-block: 9px; }
+.source-corrections textarea { width: 100%; padding: .55rem .65rem; border: 1px solid var(--control-edge);
+  border-radius: 9px; color: var(--ink); background: var(--paper); font: inherit; }

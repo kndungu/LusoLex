@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { digest, localeSchema, type Entry, type Locale, type Pack } from './pack';
 
 const identifier = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/);
-const sourceType = z.enum(['song', 'poem', 'text', 'subtitles']);
+const sourceType = z.enum(['song', 'poem', 'text', 'subtitles', 'epub', 'pdf', 'image']);
 const time = z.int().nonnegative();
 export const sourceDocumentSchema = z.object({
   type: sourceType,
@@ -11,12 +11,17 @@ export const sourceDocumentSchema = z.object({
     location: z.discriminatedUnion('type', [
       z.object({ type: z.literal('line'), number: z.int().positive() }),
       z.object({ type: z.literal('time'), start: time, end: time }).refine(({ start, end }) => end > start),
+      z.object({ type: z.literal('page'), number: z.int().positive() }),
+      z.object({ type: z.literal('chapter'), number: z.int().positive() }),
+      z.object({ type: z.literal('region'), x: time, y: time, width: z.int().positive(), height: z.int().positive(),
+        confidence: z.number().min(0).max(100) }),
     ]),
   })).min(1).max(3000),
 });
 export type SourceDocument = z.infer<typeof sourceDocumentSchema>;
 export type SourceType = z.infer<typeof sourceType>;
-export const sourceLabels: Record<SourceType, string> = { song: 'Song', poem: 'Poem', text: 'Plain text', subtitles: 'Subtitles' };
+export const sourceLabels: Record<SourceType, string> = { song: 'Song', poem: 'Poem', text: 'Plain text', subtitles: 'Subtitles',
+  epub: 'EPUB book', pdf: 'PDF document', image: 'Image or photo' };
 export const SOURCE_MAX_BYTES = 100_000;
 
 const anchorSchema = z.object({ segment: z.int().nonnegative(), start: z.int().nonnegative(), end: z.int().positive() })
@@ -63,7 +68,9 @@ function timecode(value: string) {
   return ((Number(match[1] ?? 0) * 60 + Number(match[2])) * 60 + Number(match[3])) * 1000 + Number(match[4]);
 }
 
-export function importSource(type: SourceType, input: string): SourceDocument {
+export type TextSourceType = Exclude<SourceType, 'epub' | 'pdf' | 'image'>;
+
+export function importSource(type: TextSourceType, input: string): SourceDocument {
   if (new TextEncoder().encode(input).byteLength > SOURCE_MAX_BYTES) throw new Error('Use up to 100 KB per text import.');
   const text = input.normalize('NFC').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
   if (type !== 'subtitles') {

@@ -1,6 +1,8 @@
 # Create a pack from Portuguese media
 
-Sign in, open **Library → Create a pack**, and select Song, Poem, Plain text, or Subtitles. Paste the Portuguese text or open a TXT, SRT, or WebVTT file. Choose **Find vocabulary**, select the meanings used in context, then choose **Save private pack**. The account makes the pack available on other devices. Open **Explore source** in the Library to read the selected context by line or subtitle timestamp.
+Sign in and open **Library → Create a pack**. Paste lyrics, poems, or plain text, or open a TXT, SRT, WebVTT, EPUB, PDF, PNG, JPEG, or WebP file. Choose **Find vocabulary**, select the meanings used in context, then choose **Save private pack**. The account makes the pack available on other devices. Open **Explore source** in the Library to read the selected context by line, subtitle timestamp, PDF page, EPUB section, or OCR region.
+
+For a book or PDF, choose up to 30 pages or sections per import. PDFs need selectable text. For an image, the browser downloads the Portuguese OCR model and extracts text on the device. Expand **Correct extracted text** to edit recognition errors, then rematch vocabulary before saving. The original book, PDF, or image stays on the device. The private pack stores the extracted text and its location.
 
 ## Lexicon and source data
 
@@ -15,4 +17,4 @@ Sign in, open **Library → Create a pack**, and select Song, Poem, Plain text, 
 2. Build Pages with `VITE_LUSOLEX_SOURCE_PACKS=true` and the normal publishable Supabase configuration. The feature starts disabled in unconfigured builds.
 3. From a signed-in device, create a pack containing a known complete entry and a new private draft. Verify that only the complete card is available in Study, both meanings are browseable, and a second device can open the same source.
 
-Photo OCR, EPUB and PDF parsing, audio transcription, and automatic enrichment are later steps. Each importer should return anchored source segments and keep the same authoring, review, and publishing flow.
+Audio and video transcription and automatic enrichment build on the same anchored source contract and review flow. For recordings and video, you can import an existing transcript or subtitles today.

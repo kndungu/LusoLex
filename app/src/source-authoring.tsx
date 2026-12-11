@@ -3,8 +3,9 @@ import { BookOpenText, FilePlus2 } from 'lucide-react';
 import type { Session } from '@supabase/supabase-js';
 import { loadSharedLexicon, saveSourcePack } from './cloud';
 import { hashSource, importSource, proposeSourceCards, SOURCE_MAX_BYTES, sourceLabels,
-  type Anchor, type SourceCandidate, type SourceCard, type SourceDocument, type SourceMap, type SourceType } from './source-pack';
+  type Anchor, type LexiconSense, type SourceCandidate, type SourceCard, type SourceDocument, type SourceMap, type SourceType } from './source-pack';
 import type { Locale, Pack } from './pack';
+import { importSourceFile, isFileSource } from './source-files';
 import { useStudyDatabase } from './study-database-context';
 
 type Picked = { id: string; meaning?: string };
@@ -13,6 +14,9 @@ const number = new Intl.NumberFormat('en');
 
 function locationLabel(location: SourceDocument['segments'][number]['location']) {
   if (location.type === 'line') return `Line ${location.number}`;
+  if (location.type === 'chapter') return `Section ${location.number}`;
+  if (location.type === 'page') return `Page ${location.number}`;
+  if (location.type === 'region') return `Image text · ${Math.round(location.confidence)}% OCR confidence`;
   function timestamp(ms: number) {
     const seconds = Math.floor(ms / 1000);
     return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
@@ -29,6 +33,13 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
   const [locale, setLocale] = useState<Locale>('pt-BR');
   const [type, setType] = useState<SourceType>('song');
   const [input, setInput] = useState('');
+  const [file, setFile] = useState<File>();
+  const [start, setStart] = useState(1);
+  const [end, setEnd] = useState<number>();
+  const [activity, setActivity] = useState('');
+  const [lexicon, setLexicon] = useState<LexiconSense[]>([]);
+  const [corrected, setCorrected] = useState<Record<number, string>>({});
+  const [correctionLimit, setCorrectionLimit] = useState(24);
   const [source, setSource] = useState<SourceDocument>();
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [picks, setPicks] = useState<Record<string, Picked>>({});
@@ -38,22 +49,53 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
 
   useEffect(() => { if (source) review.current?.focus(); }, [source]);
 
+  function reviewSource(document: SourceDocument, senses: LexiconSense[]) {
+    const suggested = proposeSourceCards(document, senses, locale);
+    if (!suggested.length) throw new Error('The source has no Portuguese word candidates.');
+    setCandidates(suggested.map((candidate) => {
+      const { segment, start, end } = candidate.anchors[0];
+      return { ...candidate, key: `${segment}:${start}:${end}` };
+    }));
+    setSource(document);
+    setPicks({});
+    setCorrected({});
+    setCorrectionLimit(24);
+    setQuery('');
+    setLimit(24);
+  }
+
   function analyze(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     perform(async () => {
-      if (!title.trim() || !input.trim()) throw new Error('Add a title and some Portuguese text.');
-      const document = importSource(type, input);
-      const lexicon = await loadSharedLexicon(database, account, locale);
-      const suggested = proposeSourceCards(document, lexicon, locale);
-      if (!suggested.length) throw new Error('The source has no Portuguese word candidates.');
-      setCandidates(suggested.map((candidate) => {
-        const { segment, start, end } = candidate.anchors[0];
-        return { ...candidate, key: `${segment}:${start}:${end}` };
+      if (!title.trim()) throw new Error('Add a title for this pack.');
+      try {
+        let document: SourceDocument;
+        if (isFileSource(type)) {
+          if (!file) throw new Error('Choose a file for the selected source type.');
+          document = await importSourceFile(type, file, start, end, setActivity);
+        } else {
+          if (!input.trim()) throw new Error('Add some Portuguese text.');
+          document = importSource(type, input);
+        }
+        setActivity('Matching vocabulary…');
+        const senses = await loadSharedLexicon(database, account, locale);
+        setLexicon(senses);
+        reviewSource(document, senses);
+      } finally { setActivity(''); }
+    });
+  }
+
+  function applyCorrections() {
+    if (!source) return;
+    perform(async () => {
+      const segments = source.segments.map((segment, index) => ({
+        ...segment, text: (corrected[index] ?? segment.text).normalize('NFC'),
       }));
-      setSource(document);
-      setPicks({});
-      setQuery('');
-      setLimit(24);
+      if (segments.some(({text}) => !text.trim())
+        || new TextEncoder().encode(segments.map(({text}) => text).join('\n')).byteLength > SOURCE_MAX_BYTES) {
+        throw new Error('Keep each corrected passage nonempty and the full source within 100 KB.');
+      }
+      reviewSource({ ...source, segments }, lexicon);
     });
   }
 
@@ -88,6 +130,7 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
     });
   }
 
+  const hasCorrections = Object.keys(corrected).length > 0;
   const selected = Object.values(picks).filter(({ id }) => id).length;
   const filtered = candidates.filter(({ word }) => word.toLocaleLowerCase('pt').includes(query.trim().toLocaleLowerCase('pt')));
   return <section className="panel section-panel source-creator" aria-labelledby="create-pack-heading">
@@ -101,7 +144,9 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
       </label>
       <div className="source-options">
         <label className="input-label">Source type
-          <select value={type} onChange={(event) => setType(event.target.value as SourceType)}>
+          <select value={type} onChange={(event) => {
+            setType(event.target.value as SourceType); setFile(undefined); setStart(1); setEnd(undefined);
+          }}>
             {Object.entries(sourceLabels).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
           </select>
         </label>
@@ -112,22 +157,41 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
           </select>
         </label>
       </div>
-      <label className="input-label">Portuguese source text
+      {!isFileSource(type) && <label className="input-label">Portuguese source text
         <textarea required rows={7} maxLength={SOURCE_MAX_BYTES} value={input} onChange={(event) => setInput(event.target.value)}
           placeholder={type === 'subtitles' ? 'Paste SRT or WebVTT subtitles' : 'Paste the lyrics, poem, or passage'} />
-      </label>
-      <label className="input-label">Or open a text or subtitle file
-        <input type="file" accept=".txt,.srt,.vtt,text/plain,text/vtt" onChange={(event) => {
-          const file = event.currentTarget.files?.[0];
+      </label>}
+      <label className="input-label">{isFileSource(type) ? 'Open a source file' : 'Or open a source file'}
+        <input type="file" accept=".txt,.srt,.vtt,.epub,.pdf,.png,.jpg,.jpeg,.webp" onChange={(event) => {
+          const picked = event.currentTarget.files?.[0];
           event.currentTarget.value = '';
-          if (!file) return;
-          perform(async () => {
-            if (file.size > SOURCE_MAX_BYTES) throw new Error('Choose a text file up to 100 KB.');
-            setInput(await file.text());
-            if (/\.(srt|vtt)$/i.test(file.name)) setType('subtitles');
+          if (!picked) return;
+          const name = picked.name;
+          setFile(picked);
+          setStart(1);
+          setEnd(undefined);
+          if (/\.pdf$/i.test(name)) setType('pdf');
+          else if (/\.epub$/i.test(name)) setType('epub');
+          else if (/\.(png|jpe?g|webp)$/i.test(name)) setType('image');
+          else perform(async () => {
+            if (picked.size > SOURCE_MAX_BYTES) throw new Error('Choose a text file up to 100 KB.');
+            setInput(await picked.text());
+            if (/\.(srt|vtt)$/i.test(name)) setType('subtitles');
+            else if (isFileSource(type)) setType('text');
           });
         }} />
       </label>
+      {file && isFileSource(type) && <p className="muted small">{file.name}</p>}
+      {(type === 'epub' || type === 'pdf') && <div className="source-options">
+        <label className="input-label">First {type === 'pdf' ? 'page' : 'section'}
+          <input type="number" min={1} value={start || ''} onChange={(event) => setStart(Number(event.target.value))} required />
+        </label>
+        <label className="input-label">Last {type === 'pdf' ? 'page' : 'section'}
+          <input type="number" min={start || 1} value={end ?? ''} placeholder="Up to 30"
+            onChange={(event) => setEnd(event.target.value ? Number(event.target.value) : undefined)} />
+        </label>
+      </div>}
+      {activity && <p className="muted small" role="status">{activity}</p>}
       <button type="submit" className="button primary" disabled={busy}>{busy ? 'Working…' : 'Find vocabulary'}</button>
     </form> : <>
       <div className="section-heading source-review-heading">
@@ -135,6 +199,21 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
         <button type="button" className="button subtle compact" onClick={() => setSource(undefined)} disabled={busy}>Edit source</button>
       </div>
       <p className="muted small">Choose the meaning used here. Private drafts are available to explore while their study media is in preparation.</p>
+      {isFileSource(type) && <details className="source-corrections">
+        <summary>Correct extracted text</summary>
+        {source.segments.slice(0,correctionLimit).map((segment,index) => <label className="input-label" key={index}>
+          {locationLabel(segment.location)} · passage {index + 1}
+          <textarea rows={2} maxLength={4000} value={corrected[index] ?? segment.text}
+            onChange={(event) => {
+              const text = event.target.value;
+              setCorrected((current) => ({...current, [index]: text}));
+            }} />
+        </label>)}
+        {source.segments.length > correctionLimit && <button type="button" className="button subtle compact"
+          onClick={() => setCorrectionLimit(correctionLimit + 24)}>Show more passages</button>}
+        <button type="button" className="button secondary compact" disabled={!hasCorrections || busy}
+          onClick={applyCorrections}>Rematch vocabulary</button>
+      </details>}
       <label className="search-field source-search"><span className="sr-only">Filter vocabulary candidates</span>
         <input value={query} onChange={(event) => { setQuery(event.target.value); setLimit(24); }} placeholder="Find a word or expression" />
       </label>
@@ -169,7 +248,7 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
         onClick={() => setLimit(limit + 24)}>Show more candidates</button>}
       <div className="section-heading source-save">
         <p className="muted small" role="status">{selected} selected</p>
-        <button type="button" className="button primary" disabled={busy || !selected} onClick={save}>
+        <button type="button" className="button primary" disabled={busy || !selected || hasCorrections} onClick={save}>
           {busy ? 'Saving…' : 'Save private pack'}
         </button>
       </div>

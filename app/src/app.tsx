@@ -254,7 +254,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
           {cloudAuth && <AvailablePacks account={Boolean(account)} online={online} state={cloud.catalogState}
             releases={cloud.catalog.filter((release) => !snapshot.packs.some((item) => item.id === release.collection_id))}
             busy={busy} downloading={downloading} onChoose={chooseOnlinePack} onRetry={cloud.syncNow} />}
-          {pack.kind === 'source' && <SourceExplorer key={pack.key} pack={pack} />}
+          {pack.kind === 'source' && <SourceExplorer key={'source:' + pack.key} pack={pack} />}
           <Library key={pack.key} pack={pack} snapshot={snapshot} voices={voices} />
         </>}
         {snapshot && pack && page === 'progress' && <Progress pack={pack} snapshot={snapshot} now={now} />}
