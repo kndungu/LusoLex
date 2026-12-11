@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Generated and verified three illustrations and twenty Brazilian Portuguese recordings for 11 December.",
+  "last_completed_unit": "Generated and verified the next media reservation dated 12 December, ahead of schedule.",
   "next_action": "Listen to the pending recordings in the media workbench. On the next media request, run python3 -m author.media_day start to resume or reserve that date.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
@@ -36,6 +36,8 @@
     "media/daily/2026-12-10/manifest.json",
     "media/daily/2026-12-11/README.md",
     "media/daily/2026-12-11/manifest.json",
+    "media/daily/2026-12-12/README.md",
+    "media/daily/2026-12-12/manifest.json",
     "reports/bootstrap.json",
     "reports/cidade-de-deus-baseline.json",
     "reports/cidade-de-deus-baseline.md",
@@ -126,6 +128,6 @@
     "supabase/migrations/20261211000100_source_packs.sql",
     "tests/test_media_day.py"
   ],
-  "updated_at": "2026-12-11T13:58:10.797016+00:00",
+  "updated_at": "2026-12-11T22:50:24.891856+00:00",
   "status": "running"
 }
