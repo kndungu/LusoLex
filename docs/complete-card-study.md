@@ -8,7 +8,7 @@
 ## What makes a preview card ready
 
 - An original example and translation, plus a verified Brazilian Portuguese IPA transcription.
-- Approved Brazilian Portuguese recordings of the word and example.
+- Brazilian Portuguese recordings of the word and example. The owner waived manual listening approval for technically validated clips. Use `--accept-validated-audio` for these releases. The builder still checks each candidate's technical receipt, exact bytes, locale, role, and match to the reviewed example. Rejected audio is excluded.
 - An approved illustration or a reviewed reason to use the written example as context.
 - Verified European Portuguese IPA and approved word and example recordings when European Portuguese production is enabled.
 
@@ -16,7 +16,7 @@
 
 Create a private JSON array of receipts. Each receipt has an `entry` object using the pack entry schema in [pack.ts](../app/src/pack.ts), `verdict` set to `"approved"`, a `reviewer`, and an evidence `note`. Include the stable sense ID, original example and translation, and verified pronunciation with its source. Record any illustration exemption in `entry.media.no_image_reason`. Supply approved European Portuguese language content for any comparison included in the receipt. Leave runtime media paths empty so the builder can attach the approved files.
 
-Approve each recording and illustration in the Daily Media workbench. From `app/`, use the latest verified pack as the input so previous additions carry forward.
+Visually review each illustration in the Daily Media workbench. Keep the listening verdict in the ledger as pending when the owner waives listening. From `app/`, use the latest verified pack as the input so previous additions carry forward.
 
 ```sh
 node tools/preview-pack.mjs \
@@ -24,7 +24,8 @@ node tools/preview-pack.mjs \
   --media-pack /path/to/current-preview.json \
   --reviewed-entries /path/to/linguistic-receipts.json \
   --production-root ../private/media-production \
-  --version 0.3.1 --created-at YYYY-MM-DDTHH:MM:SSZ
+  --accept-validated-audio \
+  --version NEXT_VERSION --created-at YYYY-MM-DDTHH:MM:SSZ
 ```
 
 The dry run reports the number of promoted cards and lists cards still awaiting media. Add `--output /path/to/new-preview.json --apply` to write the verified release. Keep private receipts and packs in the private production workflow.

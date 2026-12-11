@@ -16,6 +16,8 @@ At ten new cards a day, a two-day buffer is twenty approved, unstudied cards in 
 
 The earlier pilot and course are separate private releases. Publishing a new candidate does not change those packs or approve a production release.
 
+The project owner waived manual listening approval for technically validated clips in private study releases. Use the [complete-card release procedure](complete-card-study.md) and its explicit `--accept-validated-audio` option. Preserve the listening status in the ledger and keep the linguistic, visual, and checksum checks.
+
 ## Review in the workbench
 
 Open [Daily media](http://127.0.0.1:4173/media-today/) while LusoLex is running through `python3 serve.py`. The starter queue covers 32 reviewed Cidade de Deus senses outside the pilot, with 25 illustration prompts and 64 audio jobs.

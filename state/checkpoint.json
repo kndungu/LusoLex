@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Generated and verified the next media reservation dated 12 December, ahead of schedule.",
-  "next_action": "Listen to the pending recordings in the media workbench. On the next media request, run python3 -m author.media_day start to resume or reserve that date.",
+  "last_completed_unit": "Published private Cidade 0.3.1 with 60 ready cards under the owner\u2019s listening waiver.",
+  "next_action": "Use the verified 0.3.1 bundle as the base for the next private release. Run python3 -m author.media_day start for the next generation request.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
   "blockers": [],
@@ -25,6 +25,8 @@
     "app/src/style.css",
     "app/tests/browser.mjs",
     "app/tools/cloud-pack.mjs",
+    "app/tools/preview-pack.mjs",
+    "app/tools/reviewed-media.mjs",
     "author/media_day.py",
     "docs/complete-card-study.md",
     "docs/daily-media.md",
@@ -128,6 +130,6 @@
     "supabase/migrations/20261211000100_source_packs.sql",
     "tests/test_media_day.py"
   ],
-  "updated_at": "2026-12-11T22:50:24.891856+00:00",
+  "updated_at": "2026-12-11T22:57:48.895014+00:00",
   "status": "running"
 }

@@ -3,7 +3,7 @@ import { isAbsolute, relative, resolve } from 'node:path';
 import { entrySchema } from '../src/pack.ts';
 import { collectMedia, makeFile, readJson } from './pack-io.mjs';
 
-async function mediaRecord(root, job, attempt, extension) {
+async function mediaRecord(root, job, attempt, extension, validatedAudio) {
   const file = await realpath(resolve(root, attempt.file));
   const name = relative(root, file);
   if (!name || name === '..' || name.startsWith('../') || isAbsolute(name)) {
@@ -14,14 +14,16 @@ async function mediaRecord(root, job, attempt, extension) {
   const path = `media/${job}-${attempt.sha256}.${extension}`;
   const record = await makeFile(path, await readFile(file), {
     sha256: attempt.sha256,
-    provenance: 'Daily workbench candidate approved by the local reviewer for these exact bytes.',
+    provenance: validatedAudio
+      ? 'Daily workbench audio accepted by the project owner after technical validation. Listening review was waived.'
+      : 'Daily workbench candidate approved by the local reviewer for these exact bytes.',
     rights: 'Private study only.',
   });
   if (record.file.sha256 !== attempt.sha256) throw new Error(`Approved media checksum changed for ${job}`);
   return record;
 }
 
-export async function reviewedMedia(reviewsPath, productionPath, inventory) {
+export async function reviewedMedia(reviewsPath, productionPath, inventory, { acceptValidatedAudio = false } = {}) {
   const root = await realpath(productionPath);
   const [reviews, ledger] = await Promise.all([readJson(reviewsPath), readJson(resolve(root, 'ledger.json'))]);
   if (!Array.isArray(reviews)) throw new Error('Reviewed entries must be an array');
@@ -50,7 +52,11 @@ export async function reviewedMedia(reviewsPath, productionPath, inventory) {
       [`${id}-pt-example`, 'mp3', comparison.example.sentence, 'pt-PT', 'example_audio', 'comparison'],
     );
     const attempts = slots.map(([key]) => ledger.attempts[key]?.at(-1));
-    if (attempts.some((attempt) => attempt?.status !== 'approved' || !attempt.review?.reviewer)) {
+    const validatedAudio = attempts.map((attempt, index) => acceptValidatedAudio && slots[index][1] === 'mp3'
+      && attempt?.status === 'needs_review' && attempt.provenance?.technical_review === 'passed'
+      && attempt.provenance?.output_sha256 === attempt.sha256);
+    if (attempts.some((attempt, index) => !validatedAudio[index]
+        && (attempt?.status !== 'approved' || !attempt.review?.reviewer))) {
       withheld.push(id);
       continue;
     }
@@ -61,7 +67,7 @@ export async function reviewedMedia(reviewsPath, productionPath, inventory) {
       const attempt = attempts[index];
       if (text !== null && (attempt.provenance.text !== text || attempt.provenance.locale !== dialect
           || attempt.provenance.role !== role)) throw new Error(`Approved recording does not match the reviewed text for ${key}`);
-      const record = await mediaRecord(root, key, attempt, extension);
+      const record = await mediaRecord(root, key, attempt, extension, validatedAudio[index]);
       verified[owner][role] = record.file.path;
       files.push(record);
     }

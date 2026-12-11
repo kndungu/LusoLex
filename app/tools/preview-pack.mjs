@@ -6,7 +6,7 @@ import { reviewedMedia } from './reviewed-media.mjs';
 const help = `Usage:
   node tools/preview-pack.mjs --inventory INVENTORY --media-pack PACK
     --version VERSION --created-at UTC_TIMESTAMP [--output OUTPUT --apply]
-    [--reviewed-entries FILE --production-root DIRECTORY]
+    [--reviewed-entries FILE --production-root DIRECTORY [--accept-validated-audio]]
 `;
 
 async function main() {
@@ -15,11 +15,13 @@ async function main() {
       inventory: { type: 'string' }, 'media-pack': { type: 'string' }, version: { type: 'string' },
       'created-at': { type: 'string' }, output: { type: 'string' }, apply: { type: 'boolean' }, help: { type: 'boolean' },
       'reviewed-entries': { type: 'string' }, 'production-root': { type: 'string' },
+      'accept-validated-audio': { type: 'boolean' },
     },
   });
   if (values.help) return console.log(help);
   if (!values.inventory || !values['media-pack'] || !values.version || !values['created-at'] || (values.apply && !values.output)
-    || Boolean(values['reviewed-entries']) !== Boolean(values['production-root'])) {
+    || Boolean(values['reviewed-entries']) !== Boolean(values['production-root'])
+    || (values['accept-validated-audio'] && !values['production-root'])) {
     throw new Error(help);
   }
   const [inventory, source] = await Promise.all([readJson(values.inventory), readJson(values['media-pack'])]);
@@ -37,7 +39,8 @@ async function main() {
     lexical.set(entry.id, { ...entry, frequency, token_frequency, first_ms });
   }
   const additions = values['reviewed-entries']
-    ? await reviewedMedia(values['reviewed-entries'], values['production-root'], lexical)
+    ? await reviewedMedia(values['reviewed-entries'], values['production-root'], lexical,
+      { acceptValidatedAudio: values['accept-validated-audio'] })
     : { entries: [], files: [], withheld: [] };
   for (const entry of additions.entries) lexical.set(entry.id, entry);
   const encode = (data) => Buffer.from(JSON.stringify(canonical(data)), 'utf8');
