@@ -72,9 +72,15 @@ try {
     await page.getByText('QA snapshot is available offline.', { exact: true }).waitFor();
     await page.getByRole('link', { name: 'Library', exact: true }).click();
     await page.getByRole('button', { name: /café/ }).click();
-    await page.getByRole('button', { name: 'Word', exact: true }).click();
-    await page.waitForFunction(() => Array.from(document.querySelectorAll('audio')).some((audio) => audio.currentTime > 0.05));
-    console.log('PASS authoring bundle import and actual MP3 playback in offline Chrome');
+    const word = page.getByRole('button', { name: 'Word', exact: true });
+    const controls = word.locator('xpath=..');
+    await word.click();
+    await page.waitForFunction(() => Array.from(document.querySelectorAll('audio')).some((audio) => audio.ended));
+    await controls.getByRole('button', { name: 'Slow playback' }).click();
+    await word.click();
+    await page.waitForFunction(() => Array.from(document.querySelectorAll('audio'))
+      .some((audio) => audio.ended && audio.playbackRate === 0.8));
+    console.log('PASS authoring bundle import, MP3 playback, and slow replay in offline Chrome');
   }
 
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
