@@ -353,3 +353,11 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 10px; }
 .source-study-offer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px; margin-bottom: 16px; }
 .source-refresh { margin-bottom: 14px; }
 .session-panel blockquote.example-box { margin-inline: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pack-crest { object-fit: contain; flex: 0 0 auto; }
+.club-hero-cover { grid-column: 2; grid-row: 1; align-self: stretch; display: grid; place-items: center; padding: 18px; }
+.club-hero-cover .pack-crest { width: min(100%, 192px); height: auto; filter: drop-shadow(0 10px 24px #0005); }
+.pack-progress-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+@media (max-width: 480px) {
+  .hero.club-hero { grid-template-columns: minmax(0, 1fr) 32%; }
+  .club-hero-cover { padding: 8px; }
+}

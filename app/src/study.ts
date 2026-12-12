@@ -2,8 +2,11 @@ import { createEmptyCard, fsrs, Rating, State } from 'ts-fsrs';
 import type { Card, Grade } from 'ts-fsrs';
 import type { Entry, Locale, Pack } from './pack';
 
-export const skills = ['meaning', 'listening', 'context', 'production'] as const;
+export const skills = ['meaning', 'listening', 'listening-pt-PT', 'context', 'production'] as const;
 export type Skill = typeof skills[number];
+export function isListeningSkill(skill: Prompt['skill']): skill is 'listening' | 'listening-pt-PT' {
+  return skill === 'listening' || skill === 'listening-pt-PT';
+}
 export type Result = 'correct' | 'near_miss' | 'incorrect';
 export type Settings = { dailyNew: number; retention: number; timezone: string; spoilers: boolean };
 export type Progress = {
@@ -30,7 +33,8 @@ export const defaultSettings: Settings = { dailyNew: 40, retention: 0.9, timezon
 export const cardId = (entryId: string, skill: Skill) => `${entryId}:${skill}`;
 
 export const skillLabels: Record<Skill | 'introduce', string> = {
-  meaning: 'Meaning', listening: 'Listening', context: 'Context', production: 'PT-PT production', introduce: 'New word',
+  meaning: 'Meaning', listening: 'Listening', 'listening-pt-PT': 'PT-PT listening',
+  context: 'Context', production: 'PT-PT production', introduce: 'New word',
 };
 
 const dayFormats = new Map<string, Intl.DateTimeFormat>();
@@ -111,7 +115,8 @@ export function dailyPlan(pack: Pack, introductions: Introduction[], progress: P
     entries.sort((a, b) => (b.frequency ?? 0) - (a.frequency ?? 0) || a.id.localeCompare(b.id));
   }
   const due = entries.filter((entry) => introduced.has(entry.id)).flatMap((entry) => (
-    availableSkills(entry, pack.kind === 'practice' && practiceAudio, Boolean(pack.sourceContexts?.[entry.id])).flatMap((skill) => {
+    availableSkills(entry, pack.kind === 'practice' && practiceAudio,
+      Boolean(pack.sourceContexts?.[entry.id]), pack.sourceAudioLocales?.[entry.id]).flatMap((skill) => {
       const state = states.get(cardId(entry.id, skill));
       const due = state?.card.due ?? introduced.get(entry.id)!;
       return due <= now ? [{ entry, skill, due }] : [];
@@ -131,9 +136,10 @@ export function isStudyReady(entry: Entry, pack: Pick<Pack, 'kind'>): boolean {
     && (!comparison?.production || (comparison.pronunciation && comparison.word_audio && comparison.example_audio)));
 }
 
-export function availableSkills(entry: Entry, practiceAudio: boolean, sourceContext = false): Skill[] {
+export function availableSkills(entry: Entry, practiceAudio: boolean, sourceContext = false, audioLocale?: Locale): Skill[] {
   return skills.filter((skill) => {
-    if (skill === 'listening') return Boolean(practiceAudio || entry.media.word_audio);
+    if (skill === 'listening') return audioLocale !== 'pt-PT' && Boolean(practiceAudio || entry.media.word_audio);
+    if (skill === 'listening-pt-PT') return audioLocale === 'pt-PT' && Boolean(entry.media.word_audio);
     if (skill === 'context') return Boolean(entry.example || sourceContext);
     if (skill === 'production') return entry.comparison?.production === true;
     return true;
@@ -162,7 +168,9 @@ export function makePrompt(entry: Entry, skill: Prompt['skill'], pack: Pack): Pr
     case 'meaning':
       return { entryId, skill, locale: source ? pack.locale : locale, cue: observed, answers: [entry.gloss, ...(entry.gloss_variants ?? [])], choices: choices(entry, pack) };
     case 'listening':
-      return { entryId, skill, locale, cue: entry.lemma, answers: [...new Set([entry.lemma, ...entry.accepted])], audio: entry.media.word_audio };
+    case 'listening-pt-PT':
+      return { entryId, skill, locale: pack.sourceAudioLocales?.[entryId] ?? locale,
+        cue: entry.lemma, answers: [...new Set([entry.lemma, ...entry.accepted])], audio: entry.media.word_audio };
     case 'production':
       return { entryId, skill, locale: 'pt-PT', cue: entry.gloss, answers: [entry.comparison!.lemma, ...entry.comparison!.accepted] };
     case 'context': {

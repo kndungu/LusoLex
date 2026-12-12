@@ -5,7 +5,7 @@ import { advanceSession, saveDraft, submitAnswer } from './db';
 import { AssetImage, AudioButton, localeVoice } from './media';
 import type { Pack } from './pack';
 import { useStudyDatabase } from './study-database-context';
-import { skillLabels, type Session } from './study';
+import { isListeningSkill, skillLabels, type Session } from './study';
 
 const ratingOptions = [
   [Rating.Again, 'Again'],
@@ -49,11 +49,12 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
   }
 
   const intro = prompt.skill === 'introduce';
-  const audioReady = prompt.skill !== 'listening' || Boolean(heard);
-  const title = intro ? prompt.cue : prompt.skill === 'listening' ? 'Listen and type'
+  const listening = isListeningSkill(prompt.skill);
+  const audioReady = !listening || Boolean(heard);
+  const title = intro ? prompt.cue : listening ? 'Listen and type'
     : prompt.skill === 'meaning' ? 'Choose the meaning'
       : prompt.skill === 'context' ? 'Fill in the missing word' : 'Recall in European Portuguese';
-  const Icon = intro ? BookOpen : prompt.skill === 'listening' ? Ear : PencilLine;
+  const Icon = intro ? BookOpen : listening ? Ear : PencilLine;
 
   return <div className="session-container">
     <header className="session-header">
@@ -79,14 +80,16 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
         {entry.pronunciation && <p className="ipa">{entry.pronunciation.ipa}</p>}
         {entry.media.image && <AssetImage id={entry.media.image} label={entry.gloss} />}
         {entry.example && <div className="example-box">
-          <p lang={entry.locale}>{entry.example.sentence}</p>
+          <p lang={pack.sourceAudioLocales?.[entry.id] ?? entry.locale}>{entry.example.sentence}</p>
           <span>{entry.example.translation}</span>
         </div>}
         <AudioButton id={entry.media.word_audio} text={entry.lemma} label="Play word" voice={voice} />
+        {pack.sourceAudioLocales?.[entry.id] && entry.example && <AudioButton
+          id={entry.media.example_audio} text={entry.example.sentence} label="Play example" />}
       </>}
-      {prompt.skill === 'listening' && <AudioButton id={prompt.audio} text={prompt.cue} label="Play audio" voice={voice}
+      {listening && <AudioButton id={prompt.audio} text={prompt.cue} label="Play audio" voice={voice}
         onFailure={onAudioFailure} onPlayback={onPlayback} />}
-      {!intro && prompt.skill !== 'listening' && <p className={prompt.skill === 'context' ? 'prompt-word context-cue' : 'prompt-word'}
+      {!intro && !listening && <p className={prompt.skill === 'context' ? 'prompt-word context-cue' : 'prompt-word'}
         lang={prompt.skill === 'production' ? 'en' : prompt.locale}>{prompt.cue}</p>}
       {prompt.supporting && <p className="muted">{prompt.supporting}</p>}
       {!intro && !feedback && <form onSubmit={submit} className="answer-form">
@@ -108,7 +111,7 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
             }} />
         </label>}
         <button type="submit" className="button primary" disabled={!answer.trim() || busy || !audioReady}>Check answer</button>
-        {prompt.skill === 'listening' && audioFailed && <button type="button" className="button subtle" disabled={busy}
+        {listening && audioFailed && <button type="button" className="button subtle" disabled={busy}
           onClick={() => next(true)}>Skip unavailable audio</button>}
       </form>}
       {feedback && <>

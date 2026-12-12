@@ -111,6 +111,8 @@ export type Pack = {
   entries: Entry[];
   coverage: Coverage;
   sourceContexts?: Record<string, SourceStudyContext>;
+  sourceAudioLocales?: Record<string, Locale>;
+  cover?: 'vitoria-sc';
 };
 export type Asset = { id: string; mime: string; bytes: ArrayBuffer };
 

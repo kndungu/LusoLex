@@ -98,3 +98,23 @@ it('refreshes an older PT-PT pack and keeps shared meanings studyable without us
   });
   expect(await refreshSourceSelection({ document, cards: refreshed }, lexicon, 'pt-PT')).toEqual(refreshed);
 });
+
+it('keeps European recordings on their own review track without changing a shared meaning ID', async () => {
+  const document = { ...importSource('song', 'Banco.'), cover: 'vitoria-sc' as const };
+  const id = 'source-' + 'b'.repeat(64);
+  const release = { collection_id: id, pack_key: id + '@1.0.2', title: 'Song', locale: 'pt-PT' as const,
+    source_id: await hashSource(document), entry_count: 1, current_release: true };
+  const pack = await materializeSourcePack(release, document, [{
+    sense: { kind: 'canonical', id: ready.id, packKey: 'fixture@1.0.0', identityLocale: 'pt-BR' },
+    anchors: [{ segment: 0, start: 0, end: 5 }],
+  }], () => ({ ...ready, locale: 'pt-PT' }));
+  const entry = pack.entries[0];
+  expect(pack.cover).toBe('vitoria-sc');
+  expect(entry.locale).toBe('pt-BR');
+  expect(cardId(entry.id, 'meaning')).toBe(cardId(ready.id, 'meaning'));
+  expect(availableSkills(entry, false, true, pack.sourceAudioLocales?.[entry.id]))
+    .toEqual(['meaning', 'listening-pt-PT', 'context']);
+  const spoken = makePrompt(entry, 'listening-pt-PT', pack);
+  expect(spoken).toMatchObject({ locale: 'pt-PT', audio: ready.media.word_audio });
+  expect(cardId(entry.id, spoken.skill as 'listening-pt-PT')).not.toBe(cardId(ready.id, 'listening'));
+});

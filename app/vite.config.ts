@@ -43,6 +43,11 @@ export default defineConfig(({ mode }) => {
         workbox: {
           globPatterns: ['**/*.{html,js,css,svg,png,ico,webp,woff2,webmanifest}'],
           globIgnores: ['**/source-audio-worker-*.js'],
+          runtimeCaching: [{
+            urlPattern: /^https:\/\/vitoriasc\.pt\/wp-content\/uploads\/2021\/07\/Logo-512x512-1\.png$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'club-crests', cacheableResponse: { statuses: [0, 200] } },
+          }],
           navigateFallbackDenylist: [/^\/(?:LusoLex\/)?media-today(?:\/|$)/],
           cleanupOutdatedCaches: true,
           clientsClaim: true,

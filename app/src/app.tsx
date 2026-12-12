@@ -19,6 +19,7 @@ import { AssetImage, AudioButton, localeVoice, useVoices } from './media';
 import { syncPackCatalog } from './pack-catalog';
 import { verifyPackFile, type Entry, type Pack } from './pack';
 import { ProgressPage } from './progress-page';
+import { PackCrest } from './pack-cover';
 import { SessionView } from './session';
 import { dailyPlan, isStudyReady } from './study';
 
@@ -339,6 +340,7 @@ function Today({ pack, snapshot, now, busy, audio, onLearn, onLibrary }: {
   const session = snapshot.session;
   const sessionPack = snapshot.releases.find(({ key }) => key === session?.packKey);
   const filmActive = pack.id === filmId;
+  const clubCover = pack.cover === 'vitoria-sc';
   const next = plan.next[0];
   const due = plan.due.length;
   const ready = Boolean(due || next || session);
@@ -347,8 +349,9 @@ function Today({ pack, snapshot, now, busy, audio, onLearn, onLibrary }: {
   const packSize = `${number.format(pack.entries.length)} ${pack.entries.length === 1 ? 'entry' : 'entries'}`;
   const previewSize = pack.kind === 'preview' || pack.kind === 'source' ? `${number.format(plan.studyReady)} of ${number.format(pack.entries.length)} ready to study.` : undefined;
   return <>
-    <section className={filmActive ? 'hero film-hero' : 'hero'} aria-labelledby="daily-practice">
+    <section className={filmActive ? 'hero film-hero' : clubCover ? 'hero club-hero' : 'hero'} aria-labelledby="daily-practice">
       {filmActive && <div className="hero-cover"><img src={filmCover} alt="" width={768} height={768} /></div>}
+      {clubCover && <div className="club-hero-cover"><PackCrest pack={pack} size={192} /></div>}
       <div className="hero-copy">
         <p className="hero-kicker">{label} <span aria-hidden="true">·</span> {collectionKinds[pack.kind]}</p>
         <h2 id="daily-practice">{filmActive ? 'Cidade de Deus' : pack.title}</h2>
@@ -361,7 +364,7 @@ function Today({ pack, snapshot, now, busy, audio, onLearn, onLibrary }: {
           {action} <ArrowRight size={18} aria-hidden="true" />
         </button>
       </div>
-      {!filmActive && next && !session && !due && <div className="hero-word">
+      {!filmActive && !clubCover && next && !session && !due && <div className="hero-word">
         <span>Next word</span>
         <strong lang={next.locale}>{next.lemma}</strong>
         <small>{next.gloss}</small>
@@ -401,7 +404,7 @@ function Collections({ packs, selected, onSelect }: {
           const active = pack.id === selected;
           return <button type="button" className="panel collection-card" key={pack.id}
             aria-pressed={active} onClick={() => onSelect(pack.id)}>
-            <Icon size={18} aria-hidden="true" />
+            {pack.cover ? <PackCrest pack={pack} size={30} /> : <Icon size={18} aria-hidden="true" />}
             <span><strong>{pack.title}</strong><small>{number.format(pack.entries.length)} entries · {pack.locale}</small></span>
             {active && <Check size={18} aria-hidden="true" />}
           </button>;
@@ -499,6 +502,7 @@ function Library({ pack, snapshot, voices }: { pack: Pack; snapshot: StudySnapsh
         {filtered.length > limit && <button className="button secondary compact show-more" onClick={() => setLimit(limit + 60)}>Show more words</button>}
       </div>
       {active && <WordDetail key={active.id} entry={active} demo={pack.kind === 'practice'} voices={voices}
+        audioLocale={pack.sourceAudioLocales?.[active.id]}
         studyReady={pack.kind === 'preview' || pack.kind === 'source' ? isStudyReady(active, pack) : undefined}
         hideTiming={snapshot.config.spoilers || pack.kind === 'draft'} onClose={() => {
           setActive(undefined);
@@ -508,13 +512,14 @@ function Library({ pack, snapshot, voices }: { pack: Pack; snapshot: StudySnapsh
   </>;
 }
 
-function WordDetail({ entry, demo, voices, hideTiming, studyReady, onClose }: {
-  entry: Entry; demo: boolean; voices: SpeechSynthesisVoice[]; hideTiming: boolean; studyReady?: boolean; onClose: () => void;
+function WordDetail({ entry, demo, voices, hideTiming, studyReady, audioLocale, onClose }: {
+  entry: Entry; demo: boolean; voices: SpeechSynthesisVoice[]; hideTiming: boolean; studyReady?: boolean;
+  audioLocale?: Pack['locale']; onClose: () => void;
 }) {
   const [comparison, setComparison] = useState(false);
   const detailTitle = useRef<HTMLHeadingElement>(null);
   const selected = comparison ? entry.comparison : undefined;
-  const locale = selected ? 'pt-PT' : entry.locale;
+  const locale = selected ? 'pt-PT' : audioLocale ?? entry.locale;
   const pronunciation = selected ? selected.pronunciation : entry.pronunciation;
   const example = selected?.example ?? entry.example;
   const voice = demo ? localeVoice(voices, locale) : undefined;

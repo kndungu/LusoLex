@@ -7,6 +7,8 @@ const sourceType = z.enum(['song', 'poem', 'text', 'subtitles', 'epub', 'pdf', '
 const time = z.int().nonnegative();
 export const sourceDocumentSchema = z.object({
   type: sourceType,
+  cover: z.literal('vitoria-sc').optional(),
+  excludedTerms: z.array(z.string().trim().min(1).max(150)).max(100).optional(),
   extractor: z.string().max(200).optional(),
   segments: z.array(z.object({
     text: z.string().min(1).max(4000),
@@ -33,7 +35,8 @@ const anchorSchema = z.object({ segment: z.int().nonnegative(), start: z.int().n
 export const sourceCardsSchema = z.array(z.object({
   anchors: z.array(anchorSchema).min(1).max(3000),
   sense: z.discriminatedUnion('kind', [
-    z.object({ kind: z.literal('canonical'), id: identifier, packKey: z.string().max(145) }),
+    z.object({ kind: z.literal('canonical'), id: identifier, packKey: z.string().max(145),
+      identityLocale: localeSchema.optional() }),
     z.object({ kind: z.literal('draft'), id: identifier, word: z.string().min(1).max(150), meaning: z.string().min(1).max(150) }),
   ]),
 })).min(1).max(SOURCE_CARD_LIMIT);
@@ -106,6 +109,7 @@ const normalized = (word: string) => word.normalize('NFC').toLocaleLowerCase('pt
 const limit = 8;
 
 export function proposeSourceCards(source: SourceDocument, lexicon: LexiconSense[], locale: Locale): SourceCandidate[] {
+  const excluded = new Set(source.excludedTerms?.map(normalized));
   const forms = new Map<string, Map<string, LexiconSense>>();
   for (const sense of lexicon) {
     const { entry } = sense;
@@ -123,7 +127,7 @@ export function proposeSourceCards(source: SourceDocument, lexicon: LexiconSense
 
   const candidates = new Map<string, SourceCandidate>();
   function add(key: string, word: string, anchor: Anchor, matches?: Map<string, LexiconSense>) {
-    if (word.length > 150) return;
+    if (word.length > 150 || excluded.has(key)) return;
     const options = [...(matches?.values() ?? [])];
     const sameVariety = options.filter((sense) => !sense.general && sense.entry.locale === locale);
     const shared = options.filter((sense) => !sense.general && sense.entry.locale !== locale);
@@ -263,7 +267,7 @@ export async function refreshSourceSelection(map: SourceMap, lexicon: LexiconSen
   const updatedKeys = new Map(lexicon.map(({ entry, packKey }) => [entry.id, packKey]));
   const kept = map.cards.flatMap(({ sense, anchors }): SourceCard[] => {
     if (sense.kind === 'draft') return sense.meaning === pendingSourceMeaning ? [] : [{ sense, anchors }];
-    return [{ sense: { ...sense, packKey: updatedKeys.get(sense.id) ?? sense.packKey }, anchors }];
+    return [{ sense: sense.identityLocale ? sense : { ...sense, packKey: updatedKeys.get(sense.id) ?? sense.packKey }, anchors }];
   });
   const anchorKey = ({ segment, start, end }: Anchor) => `${segment}:${start}:${end}`;
   const locked = new Set(kept.flatMap(({ anchors }) => anchors.map(anchorKey)));
@@ -293,6 +297,7 @@ export async function materializeSourcePack(release: SourceRelease, source: Sour
     || await hashSource(source) !== release.source_id) throw new Error('Source pack verification failed.');
   const seen = new Set<string>();
   const sourceContexts: Record<string, SourceStudyContext> = {};
+  const sourceAudioLocales: Record<string, Locale> = {};
   const entries = cards.map(({ sense, anchors }): Entry => {
     if (seen.has(sense.id)) throw new Error('A pack cannot contain the same meaning twice.');
     seen.add(sense.id);
@@ -320,11 +325,14 @@ export async function materializeSourcePack(release: SourceRelease, source: Sour
       shared.media = { image: entry.media.image, no_image_reason: entry.media.no_image_reason };
       shared.pronunciation = undefined;
       shared.comparison = undefined;
+    } else if (sense.identityLocale && entry.media.word_audio) {
+      sourceAudioLocales[sense.id] = entry.locale;
     }
-    return { ...shared, frequency: anchors.length };
+    return { ...shared, locale: sense.identityLocale ?? entry.locale, frequency: anchors.length };
   });
   return { key: release.pack_key, id: release.collection_id, version: release.pack_key.split('@')[1], title: release.title,
     kind: 'source', locale: release.locale, edition: sourceLabels[source.type], entries, coverage: [], sourceContexts,
+    sourceAudioLocales, cover: source.cover,
     sourceHash: release.source_id, manifestHash: await hashSource({ release: release.pack_key, title:release.title,
       locale:release.locale, source:release.source_id, cards }),
   };

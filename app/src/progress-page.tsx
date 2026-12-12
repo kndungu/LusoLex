@@ -4,6 +4,7 @@ import type { StudySnapshot } from './db';
 import type { Pack } from './pack';
 import { summarizeProgress } from './progress-summary';
 import { SourceExplorer } from './source-authoring';
+import { PackCrest } from './pack-cover';
 import { coverage, skillLabels } from './study';
 
 const number = new Intl.NumberFormat('en');
@@ -88,7 +89,9 @@ export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPra
           return <section className="panel pack-progress" key={pack.id}>
             <h3><button className="pack-progress-toggle" aria-expanded={open} aria-controls={open ? detailId : undefined}
               type="button" onClick={() => setExpanded(open ? undefined : pack.id)}>
-              <span><strong>{pack.title}</strong><small>{pack.id === active.id ? 'Active pack · ' : ''}{label}</small></span>
+              <span className="pack-progress-title"><PackCrest pack={pack} size={30} />
+                <span><strong>{pack.title}</strong><small>{pack.id === active.id ? 'Active pack · ' : ''}{label}</small></span>
+              </span>
               <ChevronDown size={18} aria-hidden="true" />
             </button></h3>
             <dl className="pack-progress-counts">

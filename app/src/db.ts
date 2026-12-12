@@ -4,7 +4,7 @@ import type { Asset, Pack } from './pack';
 import type { SourceMap } from './source-pack';
 import { practice } from './practice';
 import {
-  availableSkills, cardId, dailyPlan, defaultSettings, gradeAnswer, isStudyReady, makePrompt, previewRating,
+  availableSkills, cardId, dailyPlan, defaultSettings, gradeAnswer, isListeningSkill, isStudyReady, makePrompt, previewRating,
   queueReviews, schedule, type Introduction, type Progress, type Review, type Session, type Settings,
 } from './study';
 
@@ -202,8 +202,10 @@ export async function startSession(packKey: string, intent: 'learn' | 'review', 
       : plan.next.slice(0, 10).flatMap((entry) => {
         const intro = [makePrompt(entry, 'introduce', pack), makePrompt(entry, 'meaning', pack)];
         if (pack.sourceContexts?.[entry.id]) intro.push(makePrompt(entry, 'context', pack));
-        if (availableSkills(entry, pack.kind === 'practice' && practiceAudio).includes('listening')) {
-          intro.push(makePrompt(entry, 'listening', pack));
+        const listening = availableSkills(entry, pack.kind === 'practice' && practiceAudio, false,
+          pack.sourceAudioLocales?.[entry.id]).find(isListeningSkill);
+        if (listening) {
+          intro.push(makePrompt(entry, listening, pack));
         }
         return intro;
       });
@@ -259,7 +261,7 @@ export async function advanceSession(
     const session = await database.sessions.get(activeId);
     if (!session || session.sessionId !== sessionId || session.cursor !== index) return false;
     const prompt = session.prompts[index];
-    const skipListening = options.skipListening && prompt.skill === 'listening';
+    const skipListening = options.skipListening && isListeningSkill(prompt.skill);
     if (prompt.skill !== 'introduce' && !session.feedback && !skipListening) return false;
     if (session.feedback) await recordReview(database, session.feedback, options.rating);
     const next = index + 1;
@@ -268,7 +270,8 @@ export async function advanceSession(
       const pack = await database.packs.get(session.packKey);
       const entry = pack?.entries.find((item) => item.id === prompt.entryId);
       if (!entry || !pack) throw new Error('The active entry is unavailable');
-      const enabled = availableSkills(entry, pack.kind === 'practice' && Boolean(options.practiceAudio), Boolean(pack.sourceContexts?.[entry.id]));
+      const enabled = availableSkills(entry, pack.kind === 'practice' && Boolean(options.practiceAudio),
+        Boolean(pack.sourceContexts?.[entry.id]), pack.sourceAudioLocales?.[entry.id]);
       for (const skill of enabled) {
         const id = cardId(entry.id, skill);
         if (!(await database.progress.get(id))) {
