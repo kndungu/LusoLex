@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest';
 import type { Entry } from './pack';
 import { automaticSourcePicks, buildSourceSelection, countSourcePicks, hashSource, importSource, materializeSourcePack,
-  pendingSourceMeaning, pendingSourcePick, proposeSourceCards, SOURCE_CARD_LIMIT } from './source-pack';
-import { cardId, dailyPlan, defaultSettings, isStudyReady } from './study';
+  pendingSourceMeaning, pendingSourcePick, proposeSourceCards, refreshSourceSelection, SOURCE_CARD_LIMIT } from './source-pack';
+import { availableSkills, cardId, dailyPlan, defaultSettings, isStudyReady, makePrompt } from './study';
 
 const ready: Entry = { id: 'canonical-banco-bench', lemma:'banco', gloss:'bench', pos:'noun',
   locale:'pt-BR', register:'standard', forms:['bancos'], accepted:['bench'],
@@ -76,4 +76,25 @@ it('keeps canonical matches when the source has more candidates than a pack can 
   expect(countSourcePicks(rows, picks)).toBe(SOURCE_CARD_LIMIT);
   expect(omitted).toBe(1);
   expect(picks[String(SOURCE_CARD_LIMIT)].id).toBe(ready.id);
+});
+
+it('refreshes an older PT-PT pack and keeps shared meanings studyable without using BR listening audio', async () => {
+  const document = importSource('song', 'O banco da praça. Uma palavra incerta.');
+  const sourceId = await hashSource(document);
+  const id = 'source-' + 'a'.repeat(64);
+  const prior = await buildSourceSelection(document,
+    [{ key: 'banco', word: 'banco', senses: [], anchors: [{ segment: 0, start: 2, end: 7 }] }],
+    { banco: { id: pendingSourcePick } }, 'pt-PT');
+  const lexicon = [{ entry: ready, packKey: 'fixture@2.0.0' }];
+  const refreshed = await refreshSourceSelection({ document, cards: prior }, lexicon, 'pt-PT');
+  const release = { collection_id: id, pack_key: id + '@1.0.1', title: 'Poem', locale: 'pt-PT' as const,
+    source_id: sourceId, entry_count: refreshed.length, current_release: true };
+  const pack = await materializeSourcePack(release, document, refreshed, (_key, sense) => sense === ready.id ? ready : undefined);
+  expect(pack.id).toBe(id);
+  expect(dailyPlan(pack, [], [], defaultSettings, new Date()).next.map((entry) => entry.id)).toEqual([ready.id]);
+  expect(availableSkills(pack.entries[0], false, true)).toEqual(['meaning', 'context']);
+  expect(makePrompt(pack.entries[0], 'context', pack)).toMatchObject({
+    entryId: ready.id, locale: 'pt-PT', cue: 'O ______ da praça. Uma palavra incerta.', answers: ['banco'],
+  });
+  expect(await refreshSourceSelection({ document, cards: refreshed }, lexicon, 'pt-PT')).toEqual(refreshed);
 });

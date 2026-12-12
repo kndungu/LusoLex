@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } 
 import { liveQuery } from 'dexie';
 import type { Session as AuthSession } from '@supabase/supabase-js';
 import { bringLocalProgress, CloudAccount, useCloudSession, useCloudSync } from './cloud-account';
-import { cloudAuth, cloudSourceAuthoring, installCloudPack, type CatalogPack } from './cloud';
+import { cloudAuth, cloudSourceAuthoring, installCloudPack, loadSharedLexicon, saveSourcePack, type CatalogPack } from './cloud';
 import { SourceCreator, SourceExplorer } from './source-authoring';
+import { refreshSourceSelection } from './source-pack';
 import { StudyDatabaseContext, useStudyDatabase } from './study-database-context';
 import brandSymbol from '../../reference/lusolex-icon-library-v1.0.0/masters/symbol-gradient.svg?no-inline';
 import filmCover from '../../pilot-media/illustrations/cdd-br-fotografo-v1.webp?no-inline';
@@ -109,6 +110,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
   const cloud = useCloudSync(database, snapshot ? account : undefined);
   const [downloading, setDownloading] = useState<string>();
   const [creatingSource, setCreatingSource] = useState(false);
+  const [studyOffer, setStudyOffer] = useState<Pack>();
 
   useEffect(() => {
     let disposed = false;
@@ -168,6 +170,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
     running.current = true;
     setError('');
     setNotice('');
+    setStudyOffer(undefined);
     setBusy(true);
     void action().then(() => setNow(new Date())).catch((problem: unknown) => {
       setError(problem instanceof Error ? problem.message : String(problem));
@@ -200,6 +203,24 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
       selectGuestCollection(target.id);
       go('library');
     }
+  }
+
+  function offerSourceStudy(target: Pack, message: string) {
+    setNotice(message);
+    setStudyOffer(target);
+    cloud.syncNow();
+  }
+
+  function refreshSource(target: Pack) {
+    if (!account || !online) return;
+    perform(async () => {
+      const map = await database.sourceMaps.get(target.key);
+      if (!map) throw new Error('Open the source while online before reprocessing it.');
+      const lexicon = await loadSharedLexicon(database, account);
+      const cards = await refreshSourceSelection(map, lexicon, target.locale);
+      const updated = await saveSourcePack(database, account, target.title, target.locale, map.document, cards, target.id);
+      offerSourceStudy(updated, `${updated.title} was reprocessed.`);
+    });
   }
 
   function chooseOnlinePack(release: CatalogPack) {
@@ -248,7 +269,10 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
         {fatal && <Blank icon={<CircleHelp size={24} />} title="Local storage is unavailable">{fatal}</Blank>}
         {!fatal && !snapshot && <p role="status" className="muted">Opening your library…</p>}
         {error && <div role="alert" className="message error"><span>{error}</span><button aria-label="Dismiss error" onClick={() => setError('')}><X size={17} /></button></div>}
-        {notice && <div role="status" className="message"><Check size={18} /><span>{notice}</span><button aria-label="Dismiss message" onClick={() => setNotice('')}><X size={17} /></button></div>}
+        {notice && <div role="status" className="message"><Check size={18} /><span>{notice}</span><button aria-label="Dismiss message"
+          onClick={() => { setNotice(''); setStudyOffer(undefined); }}><X size={17} /></button></div>}
+        {studyOffer && page === 'library' && <SourceStudyOffer pack={studyOffer} snapshot={snapshot}
+          busy={busy} onStudy={() => { learn('learn', studyOffer); setStudyOffer(undefined); }} />}
         {snapshot && pack && page === 'today' && <Today pack={pack} snapshot={snapshot} now={now}
           busy={busy} audio={practiceAudio} onLearn={learn} onLibrary={() => go('library')} />}
         {snapshot && pack && page === 'library' && <>
@@ -257,8 +281,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
               onSaved={async (created) => {
                 await selectCloudCollection(database, created.id);
                 setCreatingSource(false);
-                setNotice(`${created.title} was saved to your account.`);
-                cloud.syncNow();
+                offerSourceStudy(created, `${created.title} was saved to your account.`);
               }} />
             : <button type="button" className="button secondary source-create-button" disabled={!online || busy}
               onClick={() => setCreatingSource(true)}>Create a pack</button>)}
@@ -266,7 +289,11 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
           {cloudAuth && <AvailablePacks account={Boolean(account)} online={online} state={cloud.catalogState}
             releases={cloud.catalog.filter((release) => !snapshot.packs.some((item) => item.id === release.collection_id))}
             busy={busy} downloading={downloading} onChoose={chooseOnlinePack} onRetry={cloud.syncNow} />}
-          {pack.kind === 'source' && <SourceExplorer key={'source:' + pack.key} pack={pack} />}
+          {pack.kind === 'source' && <>
+            <SourceExplorer key={'source:' + pack.key} pack={pack} />
+            {account && cloudSourceAuthoring && <button className="button secondary compact source-refresh" type="button"
+              onClick={() => refreshSource(pack)} disabled={busy || !online}>Reprocess vocabulary</button>}
+          </>}
           <Library key={pack.key} pack={pack} snapshot={snapshot} voices={voices} />
         </>}
         {snapshot && pack && page === 'progress' && <ProgressPage active={pack} snapshot={snapshot} now={now}
@@ -290,6 +317,18 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
       </div>
     </main>
   </div>;
+}
+
+function SourceStudyOffer({ pack, snapshot, busy, onStudy }: {
+  pack: Pack; snapshot?: StudySnapshot; busy: boolean; onStudy: () => void;
+}) {
+  if (!snapshot) return null;
+  const plan = dailyPlan(pack, snapshot.introductions, snapshot.progress, snapshot.config, new Date());
+  return <section className="panel source-study-offer" aria-label="Pack ready">
+    <p>{number.format(plan.studyReady)} ready to study · {number.format(pack.entries.length - plan.studyReady)} in preparation</p>
+    {(plan.next.length > 0 || plan.due.length > 0 || snapshot.session) && <button type="button" className="button primary compact"
+      disabled={busy} onClick={onStudy}>{snapshot.session ? 'Resume session' : 'Start studying'}</button>}
+  </section>;
 }
 
 function Today({ pack, snapshot, now, busy, audio, onLearn, onLibrary }: {

@@ -13,7 +13,7 @@ it('counts shared senses and due skills once and keeps incomplete pack entries v
     pronunciation: { ipa: 'ʒaˈnɛlɐ', convention: 'phonemic', evidence: 'Test fixture', status: 'verified' },
     media: { word_audio: 'word.mp3', example_audio: 'example.mp3', no_image_reason: 'Text example' },
   };
-  const draft: Entry = { ...practice.entries[1], id: 'draft-fixture' };
+  const draft: Entry = { ...practice.entries[1], id: 'draft-fixture', pos: 'Unreviewed' };
   const installed: Pack = { ...practice, entries: [shared, practice.entries[2]] };
   const song: Pack = { ...practice, id: 'song', key: 'song@1.0.0', kind: 'source', entries: [shared, draft] };
   const learned = schedule(shared.id, 'meaning',

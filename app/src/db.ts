@@ -201,6 +201,7 @@ export async function startSession(packKey: string, intent: 'learn' | 'review', 
       ? queueReviews(plan.due, 20).map(({ entry, skill }) => makePrompt(entry, skill, pack))
       : plan.next.slice(0, 10).flatMap((entry) => {
         const intro = [makePrompt(entry, 'introduce', pack), makePrompt(entry, 'meaning', pack)];
+        if (pack.sourceContexts?.[entry.id]) intro.push(makePrompt(entry, 'context', pack));
         if (availableSkills(entry, pack.kind === 'practice' && practiceAudio).includes('listening')) {
           intro.push(makePrompt(entry, 'listening', pack));
         }
@@ -267,7 +268,7 @@ export async function advanceSession(
       const pack = await database.packs.get(session.packKey);
       const entry = pack?.entries.find((item) => item.id === prompt.entryId);
       if (!entry || !pack) throw new Error('The active entry is unavailable');
-      const enabled = availableSkills(entry, pack.kind === 'practice' && Boolean(options.practiceAudio));
+      const enabled = availableSkills(entry, pack.kind === 'practice' && Boolean(options.practiceAudio), Boolean(pack.sourceContexts?.[entry.id]));
       for (const skill of enabled) {
         const id = cardId(entry.id, skill);
         if (!(await database.progress.get(id))) {

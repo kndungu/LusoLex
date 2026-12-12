@@ -4,13 +4,15 @@ Sign in and open **Library → Create a pack**. Paste lyrics, poems, or plain te
 
 Choose **Preview import** if you want to check the extracted text or edit the automatic vocabulary choices before saving. The account makes the pack available on other devices.
 
+Start meaning and reading practice as soon as the import has matching definitions. The original source anchors supply the passages for reading exercises. Listening is available when the pack has a recording for its Portuguese variety. In the Library, open a previously saved pack and choose **Reprocess vocabulary** to match it against the current lexicon. Reprocessing creates a new revision in the same collection, keeps existing resolved selections, and preserves their progress. An in-progress session remains tied to the revision where it began.
+
 For a book or PDF, choose up to 30 pages or sections per import. PDFs need selectable text. For an image, the browser downloads the Portuguese OCR model and extracts text on the device. Expand **Correct extracted text** to edit recognition errors, then rematch vocabulary before saving. The original book, PDF, or image stays on the device. The private pack stores the extracted text and its location.
 
 For a recording, choose an audio or video file up to three minutes and 20 MB. The browser downloads the [Whisper Tiny speech model](https://huggingface.co/onnx-community/whisper-tiny) on the first import and transcribes the audio on the device. Review the transcript and fix recognition errors before saving. Codec support depends on the browser. For sung lyrics, noisy audio, unsupported formats, or longer recordings, paste a transcript or import a TXT, SRT, or WebVTT file. The original recording stays on the device. The account stores the reviewed transcript with timestamps where available.
 
 ## Lexicon and source data
 
-- The central lexicon starts with the verified catalog releases in `study_lexicon_sources`. The current seed is the authorized Cidade de Deus preview. The account gets the lexicon entries it can access. Each selected entry retains its canonical sense ID, approved media references, and review history.
+- The central lexicon combines a small, original general Portuguese glossary with the latest authorized release for each collection registered in `study_lexicon_sources`. Matching prefers the source's variety and reuses a shared meaning from the other variety when the form matches. Cross-variety study keeps the meaning ID and uses the form found in the source. It leaves out recordings and production for the other variety.
 - Private draft meanings use their own IDs and appear in Explore and the vocabulary list. A draft is excluded from new study and review until its required content is approved.
 - `study_source_documents` stores private source segments separately from the references in `study_source_releases`. Authenticated owner-only access applies to both. The device caches the source map separately in its account database for offline reading. Raw sources and private releases are excluded from the Pages build and from review backups.
 - Source releases pin the exact canonical lexicon release they use. Keep those canonical releases in Storage so saved packs and sessions remain reproducible. The existing verified film bundle format and timeline continue to work.
@@ -21,4 +23,4 @@ For a recording, choose an audio or video file up to three minutes and 20 MB. Th
 2. Build Pages with `VITE_LUSOLEX_SOURCE_PACKS=true` and the normal publishable Supabase configuration. The feature starts disabled in unconfigured builds.
 3. From a signed-in device, import a source containing a known complete entry and an unmatched word. Verify that only the complete card is available in Study, the unmatched term appears for later review, and a second device can open the same source.
 
-Automatic enrichment and promotion of private draft meanings into the shared lexicon are future steps. The existing study readiness rules apply to every source format.
+The next stages are a broader licensed dictionary with inflection and sense coverage, separately versioned dialect-specific exercises, and a shared lexicon release independent of film bundles. Add private pack export and restore once source revisions and their lexicon references have a portable format.

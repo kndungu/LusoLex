@@ -97,6 +97,7 @@ const bundleSchema = z.object({
 export type Locale = z.infer<typeof localeSchema>;
 export type Entry = z.infer<typeof entrySchema>;
 export type Coverage = z.infer<typeof coverageSchema>;
+export type SourceStudyContext = { text: string; start: number; end: number };
 export type Pack = {
   key: string;
   id: string;
@@ -109,6 +110,7 @@ export type Pack = {
   manifestHash?: string;
   entries: Entry[];
   coverage: Coverage;
+  sourceContexts?: Record<string, SourceStudyContext>;
 };
 export type Asset = { id: string; mime: string; bytes: ArrayBuffer };
 

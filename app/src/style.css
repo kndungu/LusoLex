@@ -350,3 +350,6 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 10px; }
   .pack-progress { padding-inline: 12px; }
   .pack-progress-counts dt { font-size: .73rem; }
 }
+.source-study-offer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px; margin-bottom: 16px; }
+.source-refresh { margin-bottom: 14px; }
+.session-panel blockquote.example-box { margin-inline: 0; white-space: pre-wrap; overflow-wrap: anywhere; }

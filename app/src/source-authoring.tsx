@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { BookOpenText, FilePlus2 } from 'lucide-react';
 import type { Session } from '@supabase/supabase-js';
 import { loadSharedLexicon, saveSourcePack } from './cloud';
-import { automaticSourcePicks, buildSourceSelection, countSourcePicks, importSource, pendingSourcePick, proposeSourceCards,
+import { automaticSourcePicks, buildSourceSelection, countSourcePicks, hashSource, importSource, pendingSourcePick, sourceCandidates,
   SOURCE_CARD_LIMIT, SOURCE_MAX_BYTES, sourceLabels, type Anchor, type KeyedSourceCandidate, type LexiconSense,
   type SourceDocument, type SourceMap, type SourcePick, type SourceType } from './source-pack';
 import type { Locale, Pack } from './pack';
@@ -46,16 +46,14 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
   const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(24);
   const review = useRef<HTMLHeadingElement>(null);
+  const collectionId = useRef<string>(undefined);
 
   useEffect(() => { if (source) review.current?.focus(); }, [source]);
 
   function suggest(document: SourceDocument, senses: LexiconSense[]) {
-    const suggested = proposeSourceCards(document, senses, locale);
+    const suggested = sourceCandidates(document, senses, locale);
     if (!suggested.length) throw new Error('The source has no Portuguese word candidates.');
-    return suggested.map((candidate) => {
-      const { segment, start, end } = candidate.anchors[0];
-      return { ...candidate, key: `${segment}:${start}:${end}` };
-    });
+    return suggested;
   }
 
   function reviewSource(document: SourceDocument, rows: KeyedSourceCandidate[], defaults = automaticSourcePicks(rows)) {
@@ -74,8 +72,9 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
     const cards = await buildSourceSelection(document, rows, choices, locale);
     const defaultTitle = file?.name.replace(/\.[^.]+$/, '')
       || document.segments[0].text.replace(/\s+/g, ' ').trim().slice(0, 70);
+    collectionId.current ??= 'source-' + await hashSource(crypto.randomUUID());
     await onSaved(await saveSourcePack(database, account, (title.trim() || defaultTitle || sourceLabels[type]).slice(0, 200),
-      locale, document, cards));
+      locale, document, cards, collectionId.current));
   }
 
   function analyze(event: FormEvent<HTMLFormElement>) {
@@ -92,7 +91,7 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
           document = importSource(type, input);
         }
         setActivity('Matching vocabulary…');
-        const senses = await loadSharedLexicon(database, account, locale);
+        const senses = await loadSharedLexicon(database, account);
         setLexicon(senses);
         const rows = suggest(document, senses);
         const defaults = automaticSourcePicks(rows);

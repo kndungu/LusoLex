@@ -1,6 +1,7 @@
 import { createClient, type Session as AuthSession } from '@supabase/supabase-js';
 import { z } from 'zod';
 import { MAX_BUNDLE_BYTES, verifyPackFile } from './pack';
+import { portugueseCore, portugueseCoreKey } from './portuguese-core';
 import { installPack, type CloudOperation, type StudyDatabase } from './db';
 import { defaultSettings } from './study';
 import { hashSource, materializeSourcePack, sourceCardsSchema, sourceDocumentSchema, sourceReleaseSchema,
@@ -109,15 +110,26 @@ async function loadLexiconPack(database: StudyDatabase, session: AuthSession, pa
   return pack;
 }
 
-export async function loadSharedLexicon(database: StudyDatabase, session: AuthSession, locale: Locale, signal?: AbortSignal) {
-  const result = await request('/rest/v1/study_lexicon_sources?select=pack_key&order=priority.asc', session, { signal });
+export async function loadSharedLexicon(database: StudyDatabase, session: AuthSession, signal?: AbortSignal) {
+  const [result, published] = await Promise.all([
+    request('/rest/v1/study_lexicon_sources?select=pack_key&order=priority.asc', session, { signal }),
+    listPublishedPacks(session, signal),
+  ]);
+  const current = new Map(published.map((row) => [row.collection_id, row.pack_key]));
   const rows = z.array(z.object({ pack_key: packKeySchema })).parse(await result.json());
   const senses = new Map<string, LexiconSense>();
   for (const { pack_key } of rows) {
-    const pack = await loadLexiconPack(database, session, pack_key, signal);
+    const newest = current.get(pack_key.split('@')[0]) ?? pack_key;
+    const pack = await loadLexiconPack(database, session, newest, signal);
     for (const entry of pack.entries) {
-      if (entry.locale === locale && !senses.has(entry.id)) senses.set(entry.id, { entry, packKey: pack.key });
+      if (!senses.has(entry.id)) senses.set(entry.id, { entry, packKey: pack.key });
     }
+  }
+  for (const entry of portugueseCore) {
+    const established = senses.get(entry.id);
+    if (established) {
+      established.entry = { ...established.entry, forms: [...new Set([...established.entry.forms, ...entry.forms])] };
+    } else senses.set(entry.id, { entry, packKey: portugueseCoreKey, general: true });
   }
   return [...senses.values()];
 }
@@ -135,11 +147,12 @@ async function installSourceRelease(database: StudyDatabase, session: AuthSessio
   const source = sourceDocumentSchema.parse(rawSource?.source);
   const shards = new Map<string, Pack>();
   for (const { sense } of cards) {
-    if (sense.kind === 'canonical' && !shards.has(sense.packKey)) {
+    if (sense.kind === 'canonical' && sense.packKey !== portugueseCoreKey && !shards.has(sense.packKey)) {
       shards.set(sense.packKey, await loadLexiconPack(database, session, sense.packKey, signal));
     }
   }
-  const pack = await materializeSourcePack(row, source, cards, (key, id) => shards.get(key)?.entries.find((entry) => entry.id === id));
+  const pack = await materializeSourcePack(row, source, cards,
+    (key, id) => (key === portugueseCoreKey ? portugueseCore : shards.get(key)?.entries)?.find((entry) => entry.id === id));
   signal?.throwIfAborted();
   await database.transaction('rw', [database.packs, database.assets, database.collections, database.sourceMaps], async () => {
     await installPack(pack, [], database);
@@ -159,9 +172,9 @@ export async function installCloudPack(database: StudyDatabase, session: AuthSes
 }
 
 export async function saveSourcePack(database: StudyDatabase, session: AuthSession,
-  title: string, locale: Locale, document: SourceDocument, cards: SourceCard[]) {
+  title: string, locale: Locale, document: SourceDocument, cards: SourceCard[], existingId?: string) {
   const sourceId = await hashSource(document);
-  const collectionId = 'source-' + await hashSource({ sourceId, title, locale });
+  const collectionId = existingId ?? 'source-' + await hashSource({ sourceId, title, locale });
   const response = await request('/rest/v1/rpc/save_lusolex_source_pack', session, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ source_key: sourceId, pack_id: collectionId, pack_title: title, pack_locale: locale,

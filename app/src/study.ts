@@ -111,7 +111,7 @@ export function dailyPlan(pack: Pack, introductions: Introduction[], progress: P
     entries.sort((a, b) => (b.frequency ?? 0) - (a.frequency ?? 0) || a.id.localeCompare(b.id));
   }
   const due = entries.filter((entry) => introduced.has(entry.id)).flatMap((entry) => (
-    availableSkills(entry, pack.kind === 'practice' && practiceAudio).flatMap((skill) => {
+    availableSkills(entry, pack.kind === 'practice' && practiceAudio, Boolean(pack.sourceContexts?.[entry.id])).flatMap((skill) => {
       const state = states.get(cardId(entry.id, skill));
       const due = state?.card.due ?? introduced.get(entry.id)!;
       return due <= now ? [{ entry, skill, due }] : [];
@@ -123,17 +123,18 @@ export function dailyPlan(pack: Pack, introductions: Introduction[], progress: P
 }
 
 export function isStudyReady(entry: Entry, pack: Pick<Pack, 'kind'>): boolean {
-  if (pack.kind !== 'preview' && pack.kind !== 'source') return true;
+  if (pack.kind === 'source') return entry.pos !== 'Unreviewed' && Boolean(entry.gloss.trim());
+  if (pack.kind !== 'preview') return true;
   const { comparison, example, pronunciation, media } = entry;
   return Boolean(example && pronunciation && media.word_audio && media.example_audio
     && (media.image || media.no_image_reason)
     && (!comparison?.production || (comparison.pronunciation && comparison.word_audio && comparison.example_audio)));
 }
 
-export function availableSkills(entry: Entry, practiceAudio: boolean): Skill[] {
+export function availableSkills(entry: Entry, practiceAudio: boolean, sourceContext = false): Skill[] {
   return skills.filter((skill) => {
     if (skill === 'listening') return Boolean(practiceAudio || entry.media.word_audio);
-    if (skill === 'context') return Boolean(entry.example);
+    if (skill === 'context') return Boolean(entry.example || sourceContext);
     if (skill === 'production') return entry.comparison?.production === true;
     return true;
   });
@@ -153,16 +154,23 @@ function choices(entry: Entry, pack: Pack) {
 
 export function makePrompt(entry: Entry, skill: Prompt['skill'], pack: Pack): Prompt {
   const { id: entryId, locale, example } = entry;
+  const source = pack.sourceContexts?.[entryId];
+  const observed = source ? source.text.slice(source.start, source.end) : entry.lemma;
   switch (skill) {
     case 'introduce':
-      return { entryId, skill, locale, cue: entry.lemma, answers: [entry.gloss] };
+      return { entryId, skill, locale: source ? pack.locale : locale, cue: observed, answers: [entry.gloss] };
     case 'meaning':
-      return { entryId, skill, locale, cue: entry.lemma, answers: [entry.gloss, ...(entry.gloss_variants ?? [])], choices: choices(entry, pack) };
+      return { entryId, skill, locale: source ? pack.locale : locale, cue: observed, answers: [entry.gloss, ...(entry.gloss_variants ?? [])], choices: choices(entry, pack) };
     case 'listening':
       return { entryId, skill, locale, cue: entry.lemma, answers: [...new Set([entry.lemma, ...entry.accepted])], audio: entry.media.word_audio };
     case 'production':
       return { entryId, skill, locale: 'pt-PT', cue: entry.gloss, answers: [entry.comparison!.lemma, ...entry.comparison!.accepted] };
     case 'context': {
+      if (source) {
+        return { entryId, skill, locale: pack.locale,
+          cue: source.text.slice(0, source.start) + '______' + source.text.slice(source.end),
+          supporting: entry.gloss, answers: [observed] };
+      }
       if (!example) throw new Error(`No study example for ${entryId}`);
       const pattern = example.answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const cloze = example.sentence.replace(new RegExp(`(?<![\\p{L}\\p{M}])${pattern}(?![\\p{L}\\p{M}])`, 'iu'), '______');

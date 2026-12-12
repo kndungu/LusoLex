@@ -73,6 +73,9 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
         lang={intro ? prompt.locale : undefined}>{title}</h1>
       {intro && entry && <>
         <p className="session-gloss">{entry.gloss} <span>· {entry.pos.toLowerCase()}</span></p>
+        {pack.sourceContexts?.[entry.id] && <blockquote className="example-box" lang={pack.locale}>
+          {pack.sourceContexts[entry.id].text}
+        </blockquote>}
         {entry.pronunciation && <p className="ipa">{entry.pronunciation.ipa}</p>}
         {entry.media.image && <AssetImage id={entry.media.image} label={entry.gloss} />}
         {entry.example && <div className="example-box">
