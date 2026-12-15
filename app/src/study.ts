@@ -48,7 +48,8 @@ export function dayKey(date: Date, zone: string): string {
 }
 
 function normalize(answer: string) {
-  return answer.normalize('NFC').trim().toLocaleLowerCase('pt').replace(/[.!?…]+$/u, '').trimEnd().replace(/\s+/gu, ' ');
+  return answer.normalize('NFC').trim().toLocaleLowerCase('pt')
+    .replace(/[‘’ʼ＇]/gu, "'").replace(/[.!?…]+$/u, '').trimEnd().replace(/\s+/gu, ' ');
 }
 const withoutMarks = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '');
 

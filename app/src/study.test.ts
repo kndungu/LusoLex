@@ -27,6 +27,15 @@ describe('grading and scheduling', () => {
     expect(gradeAnswer('xicaro', ['xícara'])).toBe('incorrect');
   });
 
+  it('accepts straight and smart apostrophes while keeping contractions distinct', () => {
+    expect(gradeAnswer("let's", ['let’s'])).toBe('correct');
+    expect(gradeAnswer('LET’S!', ["let's"])).toBe('correct');
+    expect(gradeAnswer('letʼs', ['let’s'])).toBe('correct');
+    expect(gradeAnswer('lets', ['let’s'])).toBe('incorrect');
+    expect(gradeAnswer('d’água', ["d'água"])).toBe('correct');
+    expect(gradeAnswer("d'agua", ['d’água'])).toBe('near_miss');
+  });
+
   it('respects local day boundaries and the daily quota', () => {
     const nearMidnight = new Date('2026-06-02T00:01:00Z');
     expect(dayKey(nearMidnight, 'Europe/Lisbon')).toBe('2026-06-02');
@@ -53,6 +62,24 @@ describe('grading and scheduling', () => {
 });
 
 describe('study storage', () => {
+  it('grades a typed vamos translation in a saved lesson', async () => {
+    const database = newDb();
+    await initialize(database);
+    const pack = {
+      ...practice, id: 'vamos-fixture', key: 'vamos-fixture@1.0.0', entries: [{
+        ...practice.entries[0], id: 'pt-vamos-exhortative', lemma: 'vamos', locale: 'pt-PT' as const,
+        gloss: 'let’s', gloss_variants: [],
+        distractors: undefined,
+      }],
+    };
+    await installPack(pack, [], database);
+    await expect(startSession(pack.key, 'learn', false, FIRST_DAY, database)).resolves.toBe(true);
+    const session = (await readStudy(database)).sessions[0]!;
+    await advanceSession(session.sessionId, 0, {}, FIRST_DAY, database);
+    await submitAnswer(session.sessionId, 1, "let's", FIRST_DAY, database);
+    expect((await readStudy(database)).sessions[0]?.feedback?.result).toBe('correct');
+  });
+
   it('saves draft and feedback, records a double submit once, and puts due review before learning', async () => {
     const database = newDb();
     await Promise.all([initialize(database), initialize(database)]);
