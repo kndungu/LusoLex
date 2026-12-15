@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-15",
+  "limits": {
+    "image": 10,
+    "audio": 20
+  },
+  "scope": "public",
+  "counts": {
+    "approved": 2,
+    "needs_review": 4
+  },
+  "jobs": [
+    {
+      "job_id": "cdd-br-aviao-aircraft-image",
+      "entry_id": "cdd-br-aviao-aircraft",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "sha256": "2ad2d23f484d1a89d4972f64ee7c1ddc76b7536ec5cb2fb1785bb6edbddd2aa4",
+      "asset": "cdd-br-aviao-aircraft-image/runtime.webp",
+      "master": "cdd-br-aviao-aircraft-image/master.png",
+      "clearance": {
+        "sha256": "2ad2d23f484d1a89d4972f64ee7c1ddc76b7536ec5cb2fb1785bb6edbddd2aa4",
+        "master_sha256": "34686365aac15f23ccbc5b5fd34ce604b9a8646d54e3df3e23c5af8162e5b2e0",
+        "rights": "Original OpenAI ImageGen illustration; project owner authorizes GitHub distribution.",
+        "evidence": "Actual master and runtime digests verified; OpenAI Europe Terms of Use https://openai.com/policies/eu-terms-of-use/."
+      }
+    },
+    {
+      "job_id": "cdd-br-aviao-aircraft-br-word",
+      "entry_id": "cdd-br-aviao-aircraft",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "70a1dd5ebfd43da9065a7ab316a7a43e07ab8f51f1f4ebb248c54f5f7331d126",
+      "asset": "cdd-br-aviao-aircraft-br-word/audio.mp3",
+      "clearance": {
+        "sha256": "70a1dd5ebfd43da9065a7ab316a7a43e07ab8f51f1f4ebb248c54f5f7331d126",
+        "rights": "Original writing recorded with the pinned Piper Cadu voice; its dataset and base training dataset are documented as CC0.",
+        "evidence": "Pinned model and config match reports/cidade-de-deus-voice-evaluation.json. https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "word_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-aviao-aircraft-br-example",
+      "entry_id": "cdd-br-aviao-aircraft",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "8523e333e5a479b8e579d650bb5eab5b4c14bc2242d1f092f10575e4f3e580d7",
+      "asset": "cdd-br-aviao-aircraft-br-example/audio.mp3",
+      "clearance": {
+        "sha256": "8523e333e5a479b8e579d650bb5eab5b4c14bc2242d1f092f10575e4f3e580d7",
+        "rights": "Original writing recorded with the pinned Piper Cadu voice; its dataset and base training dataset are documented as CC0.",
+        "evidence": "Pinned model and config match reports/cidade-de-deus-voice-evaluation.json. https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "example_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-braco-arm-image",
+      "entry_id": "cdd-br-braco-arm",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "sha256": "2e78c4a1137afa88539974a0075a3cb8b17042275116de32faba0a31dd3ca018",
+      "asset": "cdd-br-braco-arm-image/runtime.webp",
+      "master": "cdd-br-braco-arm-image/master.png",
+      "clearance": {
+        "sha256": "2e78c4a1137afa88539974a0075a3cb8b17042275116de32faba0a31dd3ca018",
+        "master_sha256": "db038fe37a773319575754323fb50f2651ed14dc6dbaa6b145114ca6be1ba959",
+        "rights": "Original OpenAI ImageGen illustration; project owner authorizes GitHub distribution.",
+        "evidence": "Actual master and runtime digests verified; OpenAI Europe Terms of Use https://openai.com/policies/eu-terms-of-use/."
+      }
+    },
+    {
+      "job_id": "cdd-br-braco-arm-br-word",
+      "entry_id": "cdd-br-braco-arm",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "b638f16184a336c99fac12cf03cdb4052e0c36f8bdf465d93c2b0af18fef5060",
+      "asset": "cdd-br-braco-arm-br-word/audio.mp3",
+      "clearance": {
+        "sha256": "b638f16184a336c99fac12cf03cdb4052e0c36f8bdf465d93c2b0af18fef5060",
+        "rights": "Original writing recorded with the pinned Piper Cadu voice; its dataset and base training dataset are documented as CC0.",
+        "evidence": "Pinned model and config match reports/cidade-de-deus-voice-evaluation.json. https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "word_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-braco-arm-br-example",
+      "entry_id": "cdd-br-braco-arm",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "435cb679bf343cd8ae98391722c909c2968429a9c43f24cf56d80eec36530381",
+      "asset": "cdd-br-braco-arm-br-example/audio.mp3",
+      "clearance": {
+        "sha256": "435cb679bf343cd8ae98391722c909c2968429a9c43f24cf56d80eec36530381",
+        "rights": "Original writing recorded with the pinned Piper Cadu voice; its dataset and base training dataset are documented as CC0.",
+        "evidence": "Pinned model and config match reports/cidade-de-deus-voice-evaluation.json. https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "example_audio",
+      "voice": "pt_BR-cadu-medium"
+    }
+  ]
+}
