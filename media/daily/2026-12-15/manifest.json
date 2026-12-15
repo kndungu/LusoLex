@@ -65,13 +65,13 @@
       "entry_id": "cdd-br-braco-arm",
       "kind": "image",
       "status": "approved",
-      "version": 1,
-      "sha256": "2e78c4a1137afa88539974a0075a3cb8b17042275116de32faba0a31dd3ca018",
+      "version": 2,
+      "sha256": "955dcb8884215aeb6f4463ee97b72e01fedad34526970a8d8687738eeee09987",
       "asset": "cdd-br-braco-arm-image/runtime.webp",
       "master": "cdd-br-braco-arm-image/master.png",
       "clearance": {
-        "sha256": "2e78c4a1137afa88539974a0075a3cb8b17042275116de32faba0a31dd3ca018",
-        "master_sha256": "db038fe37a773319575754323fb50f2651ed14dc6dbaa6b145114ca6be1ba959",
+        "sha256": "955dcb8884215aeb6f4463ee97b72e01fedad34526970a8d8687738eeee09987",
+        "master_sha256": "e48e2e5683c7a45304d9bf606c30144a11b9bac9c6f31aaaf96e9b0f8cce4ea3",
         "rights": "Original OpenAI ImageGen illustration; project owner authorizes GitHub distribution.",
         "evidence": "Actual master and runtime digests verified; OpenAI Europe Terms of Use https://openai.com/policies/eu-terms-of-use/."
       }
