@@ -11,7 +11,7 @@ import filmCover from '../../pilot-media/illustrations/cdd-br-fotografo-v1.webp?
 import {
   ArrowRight, BookOpenText, ChartNoAxesCombined, Check, ChevronDown,
   CircleHelp, Clapperboard, CloudDownload, DatabaseBackup, FolderInput, LayoutGrid, LibraryBig,
-  ListFilter, Plus, RotateCcw, Search, Settings2, WifiOff, X,
+  ListFilter, Search, Settings2, WifiOff, X,
 } from 'lucide-react';
 import { activatePack, db, endSession, initialize, installPack, readStudy, selectCloudCollection, startSession, StudyDatabase, updateSettings, type StudySnapshot } from './db';
 import { makeBackup, previewBackup, restoreBackup, settingsSchema, type Backup } from './backup';
@@ -22,6 +22,7 @@ import { ProgressPage } from './progress-page';
 import { PackCrest } from './pack-cover';
 import { SessionView } from './session';
 import { dailyPlan, isStudyReady } from './study';
+import { TodayPlanCards } from './today-plan-cards';
 
 const pages = [
   { id: 'today', label: 'Today', icon: LayoutGrid },
@@ -376,18 +377,7 @@ function Today({ pack, snapshot, now, busy, audio, onLearn, onLibrary }: {
         <p className="muted small">{number.format(plan.learnedToday)} of {number.format(snapshot.config.dailyNew)} new words studied today</p>
       </div>
       {previewSize && (session || due > 0 || !ready) && <p className="muted small">{previewSize}</p>}
-      <div className="plan-grid">
-        <div className="panel plan-row">
-          <span className="section-icon"><RotateCcw size={19} aria-hidden="true" /></span>
-          <div><strong>Due for review</strong><small>Spaced repetition</small></div>
-          <b>{number.format(due)}</b>
-        </div>
-        <div className="panel plan-row">
-          <span className="section-icon warm-icon"><Plus size={19} aria-hidden="true" /></span>
-          <div><strong>New words</strong><small>{due ? 'After reviews' : 'Available today'}</small></div>
-          <b>{number.format(plan.next.length)}</b>
-        </div>
-      </div>
+      <TodayPlanCards pack={pack} plan={plan} />
     </section>
   </>;
 }

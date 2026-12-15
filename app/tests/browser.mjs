@@ -23,6 +23,16 @@ try {
   await page.getByRole('heading', { name: 'Today', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Start learning' }).waitFor();
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 15_000 });
+  const newWords = page.getByRole('button', { name: /^New words/ });
+  await newWords.press('Enter');
+  const newPreview = page.getByRole('region', { name: 'New word preview' });
+  await newPreview.getByText('janela', { exact: true }).waitFor();
+  await newPreview.getByText('A janela está aberta.', { exact: false }).waitFor();
+  assert.equal(await newWords.getAttribute('aria-expanded'), 'true');
+  await page.getByRole('button', { name: /^Due for review/ }).click();
+  await page.getByText('No reviews due in this pack.', { exact: true }).waitFor();
+  assert.equal(await newWords.getAttribute('aria-expanded'), 'false');
+  assert.ok(!page.url().endsWith('#study'));
   if (screenshots) {
     await mkdir(screenshots, { recursive: true });
     await page.screenshot({ path: resolve(screenshots, 'desktop.png') });
@@ -61,6 +71,13 @@ try {
   await page.getByRole('button', { name: 'End current session' }).click();
   await page.getByRole('button', { name: 'End session', exact: true }).click();
   await page.getByText('Session ended.', { exact: true }).waitFor();
+  await page.getByRole('link', { name: 'Today', exact: true }).click();
+  await page.getByRole('button', { name: /^Due for review/ }).click();
+  const reviews = page.getByRole('region', { name: 'Review preview' });
+  await reviews.getByText('janela', { exact: true }).waitFor();
+  await reviews.getByText('Context', { exact: true }).waitFor();
+  assert.equal(await reviews.getByRole('listitem').count(), 1);
+  await page.getByRole('link', { name: 'Settings', exact: true }).click();
   await page.getByLabel('Select a backup').setInputFiles(backupPath);
   await page.getByRole('heading', { name: 'Backup contents' }).waitFor();
   await page.getByRole('button', { name: 'Merge backup' }).click();
@@ -88,6 +105,8 @@ try {
   small.on('pageerror', (error) => errors.push(error.message));
   await small.goto(url);
   await small.getByRole('button', { name: 'Start learning' }).waitFor();
+  await small.getByRole('button', { name: /^New words/ }).tap();
+  await small.getByRole('region', { name: 'New word preview' }).getByText('janela', { exact: true }).waitFor();
   assert.ok(await small.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   if (screenshots) await small.screenshot({ path: resolve(screenshots, 'mobile.png') });
   await small.getByRole('link', { name: 'Library', exact: true }).click();

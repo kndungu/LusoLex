@@ -122,11 +122,24 @@ h3 { font-size: 1.12rem; line-height: 1.2; }
 .daily-plan { margin-top: 19px; }
 .plan-grid, .collection-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .plan-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center; gap: 11px; padding: 11px 13px; min-height: 67px; }
+  align-items: center; gap: 11px; padding: 11px 13px; min-height: 67px; width: 100%; color: var(--ink); text-align: left; }
+.plan-row:hover { border-color: var(--control-edge); }
+.plan-row[aria-expanded=true] { border-color: var(--action); background: var(--soft-green); }
+.plan-row-count { display: flex; align-items: center; gap: 7px; }
+.plan-row-count svg { color: var(--action); }
+.plan-row[aria-expanded=true] .plan-row-count svg { transform: rotate(180deg); }
 .plan-row strong, .collection-card strong { display: block; line-height: 1.25; overflow-wrap: anywhere; }
 .plan-row small, .collection-card small { display: block; color: var(--muted); font-size: .8rem; }
 .plan-row b { font-size: 1.6rem; line-height: 1.12; font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
 .plan-row .section-icon { width: 40px; height: 40px; border-radius: 10px; }
+.plan-preview { margin-top: 12px; padding: 16px; }
+.plan-preview h3 + p { margin-top: 8px; }
+.plan-vocabulary { margin: 0; padding: 0; list-style: none; }
+.plan-vocabulary li { padding-block: 10px; overflow-wrap: anywhere; }
+.plan-vocabulary li + li { border-top: 1px solid var(--edge); }
+.plan-vocabulary li > div { display: flex; gap: 2px 10px; flex-wrap: wrap; align-items: baseline; }
+.plan-vocabulary li p { margin-top: 3px; white-space: pre-wrap; }
+.plan-vocabulary li small { display: block; }
 .collections { margin-bottom: 18px; }
 .collections h2 { margin-bottom: 8px; color: var(--muted); font-size: .9rem; }
 .collection-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;

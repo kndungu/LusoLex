@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Published and verified a private personal pack with 38 study cards, 76 recordings and a cover.",
+  "last_completed_unit": "Verified Today\u2019s read-ahead previews for new vocabulary and due reviews.",
   "next_action": "Use the verified 0.3.1 bundle as the base for the next private release. Run python3 -m author.media_day start for the next generation request.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
@@ -26,6 +26,7 @@
     "app/src/source-pack.ts",
     "app/src/study.ts",
     "app/src/style.css",
+    "app/src/today-plan-cards.tsx",
     "app/tests/browser.mjs",
     "app/tools/cloud-pack.mjs",
     "app/tools/preview-pack.mjs",
@@ -133,6 +134,6 @@
     "supabase/migrations/20261211000100_source_packs.sql",
     "tests/test_media_day.py"
   ],
-  "updated_at": "2026-12-15T05:18:29.638518+00:00",
+  "updated_at": "2026-12-15T05:28:53.178269+00:00",
   "status": "running"
 }
