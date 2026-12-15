@@ -51,11 +51,6 @@ export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
       try {
         await syncStudy(database, async (cursor, pending) => {
           const result = await exchangeStudy(auth, cursor, pending, abort.signal);
-          const pinned = result?.session?.packKey;
-          if (typeof pinned === 'string' && !await database.packs.get(pinned)) {
-            const [release] = await listCloudPacks(auth, abort.signal, pinned);
-            if (release) await installCloudPack(database, auth, release, abort.signal);
-          }
           return result;
         }, abort.signal);
         setHydrated(true);
@@ -67,12 +62,20 @@ export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
             setCatalogState('ready');
             lastCatalog = Date.now();
           }
-          const [installed, preferences] = await Promise.all([
-            database.collections.toArray(), database.cloudState.get('sync'),
+          const [installed, preferences, sessions] = await Promise.all([
+            database.collections.toArray(), database.cloudState.get('sync'), database.sessions.toArray(),
           ]);
           const chosen = new Set([...installed.map(({ id }) => id), preferences?.selection]);
-          for (const release of releases) {
-            if (chosen.has(release.collection_id)) await installCloudPack(database, auth, release, abort.signal);
+          for (const release of releases.filter(({ collection_id }) => chosen.has(collection_id))
+            .sort((a, b) => Number(b.collection_id === preferences?.selection) - Number(a.collection_id === preferences?.selection))) {
+            await installCloudPack(database, auth, release, abort.signal).catch(() => { /* Keep serving downloaded packs. */ });
+          }
+          for (const { packKey } of sessions) {
+            if (await database.packs.get(packKey)) continue;
+            try {
+              const release = (await listCloudPacks(auth, abort.signal, packKey)).find((row) => row.pack_key === packKey);
+              if (release) await installCloudPack(database, auth, release, abort.signal);
+            } catch { /* An unavailable release should not prevent syncing other collections. */ }
           }
         } catch {
           if (!abort.signal.aborted) setCatalogState('unavailable');
@@ -148,9 +151,10 @@ export async function bringLocalProgress(database: StudyDatabase, selection?: st
       const selected = source.packs.find((pack) => pack.id === selection) ?? source.packs.find((pack) => pack.kind !== 'practice');
       if (selected) await selectCloudCollection(database, selected.id);
     }
-    if (source.session && current.sessionVersion === null && !await database.sessions.get('active')) {
-      await database.sessions.put(source.session);
-      await queueCloud(database, 'session', 'active', source.session);
+    for (const session of source.sessions) {
+      if (await database.sessions.get(session.id)) continue;
+      await database.sessions.put(session);
+      await queueCloud(database, 'pack-session', session.id, session);
     }
     await database.cloudState.put({ ...(await database.cloudState.get('sync') ?? current), migrated: true });
   });
@@ -165,8 +169,8 @@ export function CloudAccount({ account, status, hydrated, syncNow, busy, migrate
   useEffect(() => {
     if (!userId || migrated) return;
     let active = true;
-    void readStudy(db).then(({ reviews, introductions, config, session, packs }) => {
-      if (active) setHasLocalProgress(Boolean(reviews.length || introductions.length || session
+    void readStudy(db).then(({ reviews, introductions, config, sessions, packs }) => {
+      if (active) setHasLocalProgress(Boolean(reviews.length || introductions.length || sessions.length
         || packs.some((pack) => pack.kind !== 'practice') || JSON.stringify(config) !== JSON.stringify(defaultSettings)));
     }).catch(() => { if (active) setHasLocalProgress(false); });
     return () => { active = false; };

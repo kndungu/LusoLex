@@ -37,7 +37,7 @@ async function request(path: string, session: AuthSession, options: RequestInit 
 }
 
 export async function exchangeStudy(session: AuthSession, cursor: number, pending: CloudOperation[], signal: AbortSignal) {
-  const response = await request('/rest/v1/rpc/sync_lusolex', session, {
+  const response = await request('/rest/v1/rpc/sync_lusolex_v2', session, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ account_id: session.user.id, after_sequence: cursor, pending, initial_settings: defaultSettings }), signal,
   });

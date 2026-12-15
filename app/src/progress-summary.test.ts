@@ -26,7 +26,7 @@ it('counts shared senses and due skills once and keeps incomplete pack entries v
     progress: [learned], introductions: [{ entryId: shared.id, introducedAt: startedAt.toISOString() }],
     reviews: [review('old', '2026-03-22T23:59:00Z', 'correct'), review('yesterday', '2026-03-28T23:45:00Z', 'incorrect'),
       review('today', '2026-03-29T23:45:00Z', 'correct')],
-    cloudState: undefined, session: undefined,
+    cloudState: undefined, sessions: [],
   };
   const summary = summarizeProgress(snapshot, now, false);
   expect(summary.started).toBe(1);

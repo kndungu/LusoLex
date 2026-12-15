@@ -11,12 +11,12 @@ import {
 type Setting = { key: 'settings'; value: Settings };
 type Collection = { id: string; packKey: string };
 export type CloudOperation = {
-  id: string; kind: 'review' | 'introduction' | 'seed' | 'setting' | 'selection' | 'session';
+  id: string; kind: 'review' | 'introduction' | 'seed' | 'setting' | 'selection' | 'session' | 'pack-session';
   key: string; value: unknown; base?: string | null;
 };
 export type PendingOperation = CloudOperation & { order?: number };
-type CloudState = { key: 'sync'; cursor: number; sessionVersion: string | null; selection: string | null; migrated?: boolean };
-export const initialCloudState: CloudState = { key: 'sync', cursor: 0, sessionVersion: null, selection: null };
+type CloudState = { key: 'sync'; cursor: number; sessionVersions?: Record<string, string>; selection: string | null; migrated?: boolean };
+export const initialCloudState: CloudState = { key: 'sync', cursor: 0, selection: null };
 
 export class StudyDatabase extends Dexie {
   packs!: EntityTable<Pack, 'key'>;
@@ -46,19 +46,36 @@ export class StudyDatabase extends Dexie {
     });
     this.version(2).stores({ outbox: '++order', cloudState: 'key' });
     this.version(3).stores({ lexiconPacks: 'key', sourceMaps: 'packKey' });
+    this.version(4).stores({ sessions: 'id, &sessionId' }).upgrade(async (transaction) => {
+      const sessions = transaction.table<Session, string>('sessions');
+      const legacy = await sessions.get('active');
+      if (legacy) {
+        await sessions.delete('active');
+        const id = collectionId(legacy.packKey);
+        await sessions.put({ ...legacy, id });
+        const states = transaction.table<CloudState & { sessionVersion?: string | null }, string>('cloudState');
+        const state = await states.get('sync');
+        if (state?.sessionVersion) {
+          const { sessionVersion, ...rest } = state;
+          await states.put({ ...rest, sessionVersions: { [id]: sessionVersion } });
+        }
+      }
+    });
   }
 }
 
 export const db = new StudyDatabase();
-const activeId = 'active';
+export const collectionId = (packKey: string) => packKey.split('@', 1)[0];
 
 export async function queueCloud(database: StudyDatabase, kind: CloudOperation['kind'], key: string, value: unknown) {
   if (!database.account) return;
   const id = crypto.randomUUID();
-  if (kind === 'session') {
+  if (kind === 'pack-session') {
     const state = await database.cloudState.get('sync') ?? initialCloudState;
-    await database.outbox.add({ id, kind, key, value, base: state.sessionVersion });
-    await database.cloudState.put({ ...state, sessionVersion: id });
+    const versions = state.sessionVersions ?? {};
+    const base = Object.hasOwn(versions, key) ? versions[key] : null;
+    await database.outbox.add({ id, kind, key, value, base });
+    await database.cloudState.put({ ...state, sessionVersions: { ...state.sessionVersions, [key]: id } });
   } else {
     await database.outbox.add({ id, kind, key, value });
   }
@@ -81,13 +98,11 @@ export async function initialize(database = db) {
     if (!(await database.packs.get(practice.key))) await database.packs.add(practice);
     if (!(await database.collections.get(practice.id))) await database.collections.add({ id: practice.id, packKey: practice.key });
     if (!(await database.settings.get('settings'))) await database.settings.add({ key: 'settings', value: defaultSettings });
-    await reconcilePreviewSession(database);
+    for (const session of await database.sessions.toArray()) await reconcilePreviewSession(database, session);
   });
 }
 
-async function reconcilePreviewSession(database: StudyDatabase) {
-  const session = await database.sessions.get(activeId);
-  if (!session) return;
+async function reconcilePreviewSession(database: StudyDatabase, session: Session) {
   const pack = await database.packs.get(session.packKey);
   if (pack?.kind !== 'preview' && pack?.kind !== 'source') return;
   const eligible = new Set(pack.entries.filter((entry) => isStudyReady(entry, pack)).map(({ id }) => id));
@@ -99,8 +114,8 @@ async function reconcilePreviewSession(database: StudyDatabase) {
   const graded = !keepCurrent ? session.feedback : undefined;
   if (graded) await recordReview(database, graded);
   if (!ready.length) {
-    await database.sessions.delete(activeId);
-    await queueCloud(database, 'session', activeId, null);
+    await database.sessions.delete(session.id);
+    await queueCloud(database, 'pack-session', session.id, null);
     return;
   }
   const cursor = session.cursor + (graded ? 1 : 0);
@@ -111,7 +126,7 @@ async function reconcilePreviewSession(database: StudyDatabase) {
     draft: keepCurrent ? session.draft : '',
   };
   await database.sessions.put(updated);
-  await queueCloud(database, 'session', activeId, updated);
+  await queueCloud(database, 'pack-session', session.id, updated);
 }
 
 export async function readStudy(database = db) {
@@ -119,15 +134,15 @@ export async function readStudy(database = db) {
     database.packs, database.collections, database.settings, database.progress,
     database.introductions, database.sessions, database.reviews, database.cloudState,
   ], async () => {
-    const [active, releases, config, progress, introductions, session, reviews, cloudState] = await Promise.all([
+    const [active, releases, config, progress, introductions, sessions, reviews, cloudState] = await Promise.all([
       database.collections.toArray(), database.packs.toArray(), database.settings.get('settings'),
-      database.progress.toArray(), database.introductions.toArray(), database.sessions.get(activeId),
+      database.progress.toArray(), database.introductions.toArray(), database.sessions.toArray(),
       database.reviews.toArray(), database.cloudState.get('sync'),
     ]);
     const activeKeys = new Set(active.map((record) => record.packKey));
     return {
       packs: releases.filter((pack) => activeKeys.has(pack.key)),
-      releases, config: config?.value ?? defaultSettings, progress, introductions, session, reviews, cloudState,
+      releases, config: config?.value ?? defaultSettings, progress, introductions, sessions, reviews, cloudState,
     };
   });
 }
@@ -191,9 +206,9 @@ export async function startSession(packKey: string, intent: 'learn' | 'review', 
     database.packs, database.settings, database.introductions, database.progress, database.sessions,
     database.outbox, database.cloudState,
   ], async () => {
-    if (await database.sessions.get(activeId)) throw new Error('Resume or end your current session first');
     const pack = await database.packs.get(packKey);
     if (!pack) throw new Error('This collection is unavailable');
+    if (await database.sessions.get(pack.id)) return true;
     const settings = (await database.settings.get('settings'))?.value ?? defaultSettings;
     const plan = dailyPlan(pack, await database.introductions.toArray(), await database.progress.toArray(), settings, now, practiceAudio);
     const type = plan.due.length ? 'review' : intent;
@@ -211,18 +226,18 @@ export async function startSession(packKey: string, intent: 'learn' | 'review', 
       });
     if (!prompts.length) return false;
     const session: Session = {
-      id: activeId, sessionId: crypto.randomUUID(), packKey, type,
+      id: pack.id, sessionId: crypto.randomUUID(), packKey, type,
       prompts, cursor: 0, draft: '', createdAt: now.toISOString(),
     };
     await database.sessions.put(session);
-    await queueCloud(database, 'session', activeId, session);
+    await queueCloud(database, 'pack-session', session.id, session);
     return true;
   });
 }
 
 export async function saveDraft(sessionId: string, index: number, draft: string, database = db) {
   await database.transaction('rw', database.sessions, async () => {
-    const session = await database.sessions.get(activeId);
+    const session = await database.sessions.where('sessionId').equals(sessionId).first();
     if (session?.sessionId === sessionId && session.cursor === index && !session.feedback) {
       await database.sessions.put({ ...session, draft });
     }
@@ -231,7 +246,7 @@ export async function saveDraft(sessionId: string, index: number, draft: string,
 
 export async function submitAnswer(sessionId: string, index: number, answer: string, now = new Date(), database = db) {
   return database.transaction('rw', [database.sessions, database.settings, database.outbox, database.cloudState], async () => {
-    const session = await database.sessions.get(activeId);
+    const session = await database.sessions.where('sessionId').equals(sessionId).first();
     if (!session || session.sessionId !== sessionId || session.cursor !== index || session.feedback) return false;
     const prompt = session.prompts[index];
     if (prompt.skill === 'introduce' || !answer.trim() || answer.length > 500) return false;
@@ -245,7 +260,7 @@ export async function submitAnswer(sessionId: string, index: number, answer: str
     };
     const updated = { ...session, feedback, draft: answer };
     await database.sessions.put(updated);
-    await queueCloud(database, 'session', activeId, updated);
+    await queueCloud(database, 'pack-session', session.id, updated);
     return true;
   });
 }
@@ -258,7 +273,7 @@ export async function advanceSession(
     database.sessions, database.packs, database.progress, database.reviews, database.introductions,
     database.outbox, database.cloudState,
   ], async () => {
-    const session = await database.sessions.get(activeId);
+    const session = await database.sessions.where('sessionId').equals(sessionId).first();
     if (!session || session.sessionId !== sessionId || session.cursor !== index) return false;
     const prompt = session.prompts[index];
     const skipListening = options.skipListening && isListeningSkill(prompt.skill);
@@ -287,13 +302,13 @@ export async function advanceSession(
       await queueCloud(database, 'introduction', entry.id, introduction);
     }
     if (next === session.prompts.length) {
-      await database.sessions.delete(activeId);
-      await queueCloud(database, 'session', activeId, null);
+      await database.sessions.delete(session.id);
+      await queueCloud(database, 'pack-session', session.id, null);
       return 'finished';
     }
     const updated = { ...session, cursor: next, draft: '', feedback: undefined };
     await database.sessions.put(updated);
-    await queueCloud(database, 'session', activeId, updated);
+    await queueCloud(database, 'pack-session', session.id, updated);
     return 'advanced';
   });
 }
@@ -313,11 +328,11 @@ export async function endSession(sessionId: string, database = db) {
   await database.transaction('rw', [
     database.sessions, database.outbox, database.cloudState, database.reviews, database.progress,
   ], async () => {
-    const session = await database.sessions.get(activeId);
+    const session = await database.sessions.where('sessionId').equals(sessionId).first();
     if (session?.sessionId === sessionId) {
-      if (database.account && session.feedback) await recordReview(database, session.feedback);
-      await database.sessions.delete(activeId);
-      await queueCloud(database, 'session', activeId, null);
+      if (session.feedback) await recordReview(database, session.feedback);
+      await database.sessions.delete(session.id);
+      await queueCloud(database, 'pack-session', session.id, null);
     }
   });
 }

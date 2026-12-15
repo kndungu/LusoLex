@@ -57,15 +57,15 @@ describe('study storage', () => {
     const database = newDb();
     await Promise.all([initialize(database), initialize(database)]);
     await expect(startSession(practice.key, 'learn', false, FIRST_DAY, database)).resolves.toBe(true);
-    const sessionId = (await readStudy(database)).session!.sessionId;
+    const sessionId = (await readStudy(database)).sessions[0]!.sessionId;
     await advanceSession(sessionId, 0, {}, FIRST_DAY, database);
     await saveDraft(sessionId, 1, 'window', database);
-    expect((await readStudy(database)).session?.draft).toBe('window');
+    expect((await readStudy(database)).sessions[0]?.draft).toBe('window');
     await Promise.all([
       submitAnswer(sessionId, 1, 'window', FIRST_DAY, database),
       submitAnswer(sessionId, 1, 'rain', FIRST_DAY, database),
     ]);
-    expect((await readStudy(database)).session?.feedback?.result).toBe('correct');
+    expect((await readStudy(database)).sessions[0]?.feedback?.result).toBe('correct');
     await Promise.all([
       advanceSession(sessionId, 1, {}, FIRST_DAY, database),
       advanceSession(sessionId, 1, {}, FIRST_DAY, database),
@@ -74,7 +74,7 @@ describe('study storage', () => {
     expect(result.reviews).toHaveLength(1);
     expect(result.introductions).toHaveLength(1);
     expect(result.progress).toHaveLength(2);
-    expect(result.session?.cursor).toBe(2);
+    expect(result.sessions[0]?.cursor).toBe(2);
 
     const other = newDb();
     await initialize(other);
@@ -85,7 +85,7 @@ describe('study storage', () => {
     await expect(restoreBackup(backup, false, other)).resolves.toBe(0);
     expect((await readStudy(other)).progress).toHaveLength(2);
     await expect(startSession(practice.key, 'learn', false, FIRST_DAY, other)).resolves.toBe(true);
-    expect((await readStudy(other)).session?.type).toBe('review');
+    expect((await readStudy(other)).sessions[0]?.type).toBe('review');
   });
 });
 
@@ -133,7 +133,7 @@ describe('pack integrity', () => {
     const initial = await verifyBundle(pilot);
     await installPack(initial.pack, initial.assets, database);
     await startSession(initial.pack.key, 'learn', false, FIRST_DAY, database);
-    const plan = (await readStudy(database)).session!;
+    const plan = (await readStudy(database)).sessions[0]!;
     await advanceSession(plan.sessionId, 0, {}, FIRST_DAY, database);
     await submitAnswer(plan.sessionId, 1, initial.pack.entries[0].gloss, FIRST_DAY, database);
     await advanceSession(plan.sessionId, 1, {}, FIRST_DAY, database);
@@ -158,7 +158,7 @@ describe('pack integrity', () => {
     const snapshot = await readStudy(database);
     expect(snapshot.packs.find(({ id }) => id === initial.pack.id)?.kind).toBe('preview');
     expect(snapshot.reviews).toEqual(reviewed);
-    expect(snapshot.session?.packKey).toBe(initial.pack.key);
+    expect(snapshot.sessions[0]?.packKey).toBe(initial.pack.key);
     expect(await database.assets.count()).toBe(1);
     const [ready, incomplete] = upgraded.pack.entries;
     expect(isStudyReady(ready, upgraded.pack)).toBe(true);
@@ -185,8 +185,8 @@ describe('pack integrity', () => {
     const resumed = await readStudy(database);
     expect(resumed.reviews).toHaveLength(2);
     expect(resumed.reviews.find(({ id }) => id === `${oldSession}:0`)?.result).toBe('correct');
-    expect(resumed.session?.prompts.slice(resumed.session.cursor).map(({ entryId }) => entryId)).toEqual([ready.id]);
-    expect(resumed.session?.feedback).toBeUndefined();
+    expect(resumed.sessions[0]?.prompts.slice(resumed.sessions[0].cursor).map(({ entryId }) => entryId)).toEqual([ready.id]);
+    expect(resumed.sessions[0]?.feedback).toBeUndefined();
     await expect(verifyBundle({ ...bundle, manifest: { ...bundle.manifest, status: 'complete' } }))
       .rejects.toThrow('Missing study example');
   });
@@ -303,7 +303,7 @@ it('syncs a film and course from a catalog, shares learning and keeps the previo
   const installedCourse = installed.packs.find(({ kind }) => kind === 'course')!;
   expect(installedCourse.coverage).toEqual([]);
   await startSession('course-check@1.0.0', 'learn', false, FIRST_DAY, database);
-  const sessionId = (await readStudy(database)).session!.sessionId;
+  const sessionId = (await readStudy(database)).sessions[0]!.sessionId;
   await advanceSession(sessionId, 0, {}, FIRST_DAY, database);
   await submitAnswer(sessionId, 1, entry.gloss, FIRST_DAY, database);
   await advanceSession(sessionId, 1, {}, FIRST_DAY, database);

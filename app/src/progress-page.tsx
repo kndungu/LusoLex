@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { ArrowRight, BookOpenText, Check, ChevronDown, RotateCcw } from 'lucide-react';
+import { BookOpenText, Check, ChevronDown, RotateCcw } from 'lucide-react';
 import type { StudySnapshot } from './db';
 import type { Pack } from './pack';
 import { summarizeProgress } from './progress-summary';
@@ -26,28 +26,24 @@ function timestamp(ms: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPractice, onBrowse, onResume }: {
-  active: Pack; snapshot: StudySnapshot; now: Date; practiceAudio: boolean; busy: boolean;
+export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPractice, onBrowse }: {
+  active?: Pack; snapshot: StudySnapshot; now: Date; practiceAudio: boolean; busy: boolean;
   onPractice: (pack: Pack, intent: 'learn' | 'review') => void;
-  onBrowse: (pack: Pack) => void; onResume: () => void;
+  onBrowse: (pack: Pack) => void;
 }) {
   const summary = useMemo(() => summarizeProgress(snapshot, now, practiceAudio), [snapshot, now, practiceAudio]);
   const [expanded, setExpanded] = useState<string>();
-  const packs = [...summary.packs].sort((a, b) => Number(b.pack.id === active.id) - Number(a.pack.id === active.id)
+  const packs = [...summary.packs].sort((a, b) => Number(b.pack.id === active?.id) - Number(a.pack.id === active?.id)
     || a.pack.title.localeCompare(b.pack.title));
   const maxAnswers = Math.max(1, ...summary.days.map(({ answers }) => answers));
   const totalAnswers = summary.days.reduce((total, { answers }) => total + answers, 0);
   const expandedPack = packs.find(({ pack }) => pack.id === expanded)?.pack;
   const film = expandedPack?.coverage.length ? coverage(expandedPack, snapshot.progress, now, summary.recall) : undefined;
-  const savedPack = snapshot.releases.find(({ key }) => key === snapshot.session?.packKey);
 
   return <div className="learner-progress">
     <section aria-labelledby="portuguese-progress">
       <div className="section-heading">
         <h2 id="portuguese-progress">Your Portuguese</h2>
-        {savedPack && <button className="button secondary compact" type="button" onClick={onResume}>
-          Resume session <ArrowRight size={16} aria-hidden="true" />
-        </button>}
       </div>
       <div className="metrics">
         <Metric icon={<BookOpenText size={20} />} label="Meanings started" value={summary.started} detail="Each meaning counted once" />
@@ -84,13 +80,14 @@ export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPra
       <div className="pack-progress-list">
         {packs.map(({ pack, recalled, learning, ready, preparing, due, next }) => {
           const open = expanded === pack.id;
+          const saved = snapshot.sessions.some(({ id }) => id === pack.id);
           const detailId = `progress-${pack.id}`;
           const label = pack.kind === 'source' ? pack.edition : pack.locale === 'pt-BR' ? 'Brazilian Portuguese' : 'European Portuguese';
           return <section className="panel pack-progress" key={pack.id}>
             <h3><button className="pack-progress-toggle" aria-expanded={open} aria-controls={open ? detailId : undefined}
               type="button" onClick={() => setExpanded(open ? undefined : pack.id)}>
               <span className="pack-progress-title"><PackCrest pack={pack} size={30} />
-                <span><strong>{pack.title}</strong><small>{pack.id === active.id ? 'Active pack · ' : ''}{label}</small></span>
+                <span><strong>{pack.title}</strong><small>{pack.id === active?.id ? 'Active pack · ' : ''}{label}</small></span>
               </span>
               <ChevronDown size={18} aria-hidden="true" />
             </button></h3>
@@ -102,9 +99,9 @@ export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPra
             </dl>
             {open && <div className="pack-progress-details" id={detailId}>
               <div className="pack-progress-actions">
-                {!snapshot.session && (due > 0 || next > 0) && <button className="button primary compact" type="button" disabled={busy}
+                {(saved || due > 0 || next > 0) && <button className="button primary compact" type="button" disabled={busy}
                   onClick={() => onPractice(pack, due ? 'review' : 'learn')}>
-                  {due ? `Review this pack · ${number.format(due)} due` : 'Study this pack'}
+                  {saved ? 'Resume session' : due ? `Review this pack · ${number.format(due)} due` : 'Study this pack'}
                 </button>}
                 <button className="button secondary compact" type="button" disabled={busy} onClick={() => onBrowse(pack)}>Browse this pack</button>
               </div>

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { introductionSchema, mergeStudyHistory, reviewSchema, seedSchema, settingsSchema } from './backup';
-import { initialCloudState, type CloudOperation, type StudyDatabase } from './db';
+import { collectionId, initialCloudState, type CloudOperation, type StudyDatabase } from './db';
 import { cardId, defaultSettings, skills, type Settings } from './study';
 
 const keySchema = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/);
@@ -11,7 +11,7 @@ const promptSchema = z.object({
   choices: z.array(text).max(100).optional(), audio: text.optional(),
 });
 const sessionSchema = z.object({
-  id: z.literal('active'), sessionId: z.uuid(), packKey: z.string().max(145),
+  id: keySchema, sessionId: z.uuid(), packKey: z.string().max(145),
   type: z.enum(['learn', 'review']), prompts: z.array(promptSchema).min(1).max(100),
   cursor: z.int().nonnegative(), draft: z.string().max(500), feedback: reviewSchema.optional(), createdAt: z.iso.datetime(),
 }).refine(({ prompts, cursor, feedback, sessionId }) => cursor < prompts.length && (!feedback ||
@@ -23,8 +23,10 @@ const pageSchema = z.object({
     sequence: z.int().positive(), kind: z.enum(['review', 'introduction', 'seed', 'setting', 'selection']),
     key: z.string(), value: z.unknown(),
   })).max(200),
-  sessionVersion: z.uuid().nullable(),
-  session: sessionSchema.nullable(),
+  sessions: z.array(z.object({
+    collection: keySchema, version: z.uuid(), session: sessionSchema.nullable(),
+  }).refine(({ collection, session }) => !session
+    || (session.id === collection && collectionId(session.packKey) === collection))),
 });
 
 export type Exchange = (cursor: number, pending: CloudOperation[]) => Promise<unknown>;
@@ -45,7 +47,7 @@ export async function syncStudy(database: StudyDatabase, exchange: Exchange, sig
     ], async () => {
       const current = await database.cloudState.get('sync') ?? { ...initialCloudState };
       // Another tab can have pulled a different page while the request was in flight.
-      if (current.cursor !== state.cursor || (!operations.length && current.sessionVersion !== state.sessionVersion)
+      if (current.cursor !== state.cursor || (!operations.length && JSON.stringify(current.sessionVersions) !== JSON.stringify(state.sessionVersions))
         || !(await Promise.all(operations.map((item) => database.outbox.get(item.order!))))
         .every((item, index) => item?.id === operations[index].id)) return false;
       await database.outbox.bulkDelete(operations.map((item) => item.order!));
@@ -94,20 +96,32 @@ export async function syncStudy(database: StudyDatabase, exchange: Exchange, sig
       }
       await mergeStudyHistory(database, { reviews, introductions, seeds });
 
-      if (!pending.some((op) => op.kind === 'session') && current.sessionVersion !== page.sessionVersion) {
-        if (!page.session) {
-          await database.sessions.delete('active');
-          current.sessionVersion = page.sessionVersion;
+      const versions = new Map(Object.entries(current.sessionVersions ?? {}));
+      for (const { collection, version, session } of page.sessions) {
+        if (pending.some((op) => op.kind === 'pack-session' && op.key === collection)) continue;
+        if (versions.get(collection) === version) continue;
+        if (!session) {
+          await database.sessions.delete(collection);
         } else {
-          const pack = await database.packs.get(page.session.packKey);
+          const pack = await database.packs.get(session.packKey);
           if (pack) {
             const entries = new Set(pack.entries.map((entry) => entry.id));
-            if (!page.session.prompts.every((prompt) => entries.has(prompt.entryId))) throw new Error('Invalid cloud session entries');
-            await database.sessions.put(page.session);
-            current.sessionVersion = page.sessionVersion;
+            if (!session.prompts.every((prompt) => entries.has(prompt.entryId))) throw new Error('Invalid cloud session entries');
           }
+          await database.sessions.put(session);
+        }
+        versions.set(collection, version);
+      }
+      if (!pending.some((op) => op.kind === 'session')) {
+        const reported = new Set(page.sessions.map(({ collection }) => collection));
+        // A pre-upgrade device may still have the legacy session after it ended on another device.
+        for (const { id } of await database.sessions.toArray()) {
+          if (reported.has(id) || pending.some((op) => op.kind === 'pack-session' && op.key === id)) continue;
+          await database.sessions.delete(id);
+          versions.delete(id);
         }
       }
+      current.sessionVersions = Object.fromEntries(versions);
       await database.cloudState.put(current);
       return true;
     });

@@ -42,10 +42,11 @@ const collectionKinds: Record<Pack['kind'], string> = {
   preview: 'Full-film preview', complete: 'Film collection', source: 'Personal pack',
 };
 
-function currentPage(): Page {
+function currentRoute(): { page: Page; studyCollection?: string } {
   const value = location.hash.slice(1);
-  if (value === 'study' || pages.some(({ id }) => id === value)) return value as Page;
-  return 'today';
+  const study = /^study(?:\/([A-Za-z0-9][A-Za-z0-9_.-]{0,99}))?$/.exec(value);
+  if (study) return { page: 'study', studyCollection: study[1] };
+  return { page: pages.find(({ id }) => id === value)?.id ?? 'today' };
 }
 
 function timestamp(ms: number) {
@@ -94,7 +95,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
   const database = useStudyDatabase();
   const [snapshot, setSnapshot] = useState<StudySnapshot>();
   const [fatal, setFatal] = useState('');
-  const [page, setPage] = useState<Page>(currentPage);
+  const [{ page, studyCollection }, setRoute] = useState(currentRoute);
   const [collection, setCollection] = useState<string | null>(() => {
     try { return localStorage.getItem(selectedCollectionKey); } catch { return null; }
   });
@@ -141,7 +142,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
         error: onError,
       });
     }).catch(onError);
-    const onHash = () => { setPage(currentPage()); window.scrollTo(0, 0); };
+    const onHash = () => { setRoute(currentRoute()); window.scrollTo(0, 0); };
     const timer = window.setInterval(() => setNow(new Date()), 30_000);
     window.addEventListener('hashchange', onHash);
     return () => {
@@ -152,9 +153,9 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
     };
   }, [database]);
 
-  function go(destination: Page) {
-    setPage(destination);
-    location.hash = destination;
+  function go(destination: Page, target?: string) {
+    location.hash = destination === 'study' && target ? `study/${target}` : destination;
+    setRoute(currentRoute());
   }
 
   function selectCollection(id: string) {
@@ -179,18 +180,24 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
     }).finally(() => { running.current = false; setBusy(false); });
   };
 
-  const pack = snapshot?.packs.find((candidate) => candidate.id === (account ? snapshot.cloudState?.selection : collection))
+  const selected = account ? snapshot?.cloudState?.selection : collection;
+  const selectedPack = snapshot?.packs.find((candidate) => candidate.id === selected);
+  const selectionUnavailable = Boolean(account && selected && !selectedPack);
+  const pack = selectedPack
     ?? snapshot?.packs.find((candidate) => !account && candidate.id === catalogDefault)
     ?? snapshot?.packs.find((candidate) => candidate.id === filmId && ['pilot', 'preview', 'complete'].includes(candidate.kind))
     ?? snapshot?.packs[0];
-  const session = snapshot?.session;
+  const session = snapshot?.sessions.find(({ id }) => id === (studyCollection ?? (selectionUnavailable ? selected : pack?.id)));
   const sessionPack = snapshot?.releases.find((candidate) => candidate.key === session?.packKey);
   const practiceAudio = Boolean(localeVoice(voices, 'pt-BR'));
   function learn(intent: 'learn' | 'review', target = pack) {
-    if (session) return go('study');
     if (!target) return;
     perform(async () => {
-      if (await startSession(target.key, intent, practiceAudio, new Date(), database)) go('study');
+      if (target.id !== pack?.id || selectionUnavailable) {
+        if (account) await selectCloudCollection(database, target.id);
+        else selectGuestCollection(target.id);
+      }
+      if (await startSession(target.key, intent, practiceAudio, new Date(), database)) go('study', target.id);
       else setNotice('There is nothing due in this collection.');
     });
   }
@@ -275,7 +282,11 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
           onClick={() => { setNotice(''); setStudyOffer(undefined); }}><X size={17} /></button></div>}
         {studyOffer && page === 'library' && <SourceStudyOffer pack={studyOffer} snapshot={snapshot}
           busy={busy} onStudy={() => { learn('learn', studyOffer); setStudyOffer(undefined); }} />}
-        {snapshot && pack && page === 'today' && <Today pack={pack} snapshot={snapshot} now={now}
+        {snapshot && selectionUnavailable && page === 'today' && <Blank icon={<BookOpenText size={24} />} title="Your selected pack isn’t on this device yet">
+          {online ? 'Open the Library to check its availability. ' : 'Connect to download your selected pack. '}
+          <a href="#library">Open Library</a>
+        </Blank>}
+        {snapshot && pack && !selectionUnavailable && page === 'today' && <Today pack={pack} snapshot={snapshot} now={now}
           busy={busy} audio={practiceAudio} onLearn={learn} onLibrary={() => go('library')} />}
         {snapshot && pack && page === 'library' && <>
           {account && cloudSourceAuthoring && (creatingSource
@@ -287,20 +298,20 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
               }} />
             : <button type="button" className="button secondary source-create-button" disabled={!online || busy}
               onClick={() => setCreatingSource(true)}>Create a pack</button>)}
-          {snapshot.packs.length > 1 && <Collections packs={snapshot.packs} selected={pack.id} onSelect={selectCollection} />}
+          {(snapshot.packs.length > 1 || selectionUnavailable) && <Collections packs={snapshot.packs} selected={selectionUnavailable ? selected ?? '' : pack.id} busy={busy} onSelect={selectCollection} />}
           {cloudAuth && <AvailablePacks account={Boolean(account)} online={online} state={cloud.catalogState}
             releases={cloud.catalog.filter((release) => !snapshot.packs.some((item) => item.id === release.collection_id))}
             busy={busy} downloading={downloading} onChoose={chooseOnlinePack} onRetry={cloud.syncNow} />}
-          {pack.kind === 'source' && <>
+          {!selectionUnavailable && pack.kind === 'source' && <>
             <SourceExplorer key={'source:' + pack.key} pack={pack} />
             {account && cloudSourceAuthoring && <button className="button secondary compact source-refresh" type="button"
               onClick={() => refreshSource(pack)} disabled={busy || !online}>Reprocess vocabulary</button>}
           </>}
-          <Library key={pack.key} pack={pack} snapshot={snapshot} voices={voices} />
+          {!selectionUnavailable && <Library key={pack.key} pack={pack} snapshot={snapshot} voices={voices} />}
         </>}
-        {snapshot && pack && page === 'progress' && <ProgressPage active={pack} snapshot={snapshot} now={now}
+        {snapshot && pack && page === 'progress' && <ProgressPage active={selectionUnavailable ? undefined : pack} snapshot={snapshot} now={now}
           practiceAudio={practiceAudio} busy={busy} onPractice={(target, intent) => learn(intent, target)}
-          onBrowse={browsePack} onResume={() => go('study')} />}
+          onBrowse={browsePack} />}
         {snapshot && pack && page === 'settings' && <Preferences key={JSON.stringify(snapshot.config)}
           snapshot={snapshot} busy={busy} perform={perform} notify={setNotice}
           select={(id) => account ? selectCloudCollection(database, id) : selectGuestCollection(id)}
@@ -313,7 +324,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
         {snapshot && page === 'study' && session && sessionPack && <SessionView key={`${session.sessionId}:${session.cursor}`}
           session={session} pack={sessionPack} voices={voices} busy={busy} perform={perform}
           onBack={() => go('today')} onFinish={() => { go('today'); setNotice('Session complete. Your progress is saved.'); }} />}
-        {snapshot && page === 'study' && (!session || !sessionPack) && !busy && <Blank icon={<BookOpenText size={24} />} title="No session in progress">
+        {snapshot && page === 'study' && (!session || !sessionPack) && !busy && <Blank icon={<BookOpenText size={24} />} title={session ? 'Session download needed' : 'No session in progress for this pack'}>
           <a href="#today">Go to today’s practice</a>
         </Blank>}
       </div>
@@ -326,10 +337,11 @@ function SourceStudyOffer({ pack, snapshot, busy, onStudy }: {
 }) {
   if (!snapshot) return null;
   const plan = dailyPlan(pack, snapshot.introductions, snapshot.progress, snapshot.config, new Date());
+  const saved = snapshot.sessions.some(({ id }) => id === pack.id);
   return <section className="panel source-study-offer" aria-label="Pack ready">
     <p>{number.format(plan.studyReady)} ready to study · {number.format(pack.entries.length - plan.studyReady)} in preparation</p>
-    {(plan.next.length > 0 || plan.due.length > 0 || snapshot.session) && <button type="button" className="button primary compact"
-      disabled={busy} onClick={onStudy}>{snapshot.session ? 'Resume session' : 'Start studying'}</button>}
+    {(plan.next.length > 0 || plan.due.length > 0 || saved) && <button type="button" className="button primary compact"
+      disabled={busy} onClick={onStudy}>{saved ? 'Resume session' : 'Start studying'}</button>}
   </section>;
 }
 
@@ -338,7 +350,7 @@ function Today({ pack, snapshot, now, busy, audio, onLearn, onLibrary }: {
   onLearn: (intent: 'learn' | 'review') => void; onLibrary: () => void;
 }) {
   const plan = dailyPlan(pack, snapshot.introductions, snapshot.progress, snapshot.config, now, audio);
-  const session = snapshot.session;
+  const session = snapshot.sessions.find(({ id }) => id === pack.id);
   const sessionPack = snapshot.releases.find(({ key }) => key === session?.packKey);
   const filmActive = pack.id === filmId;
   const clubCover = pack.cover === 'vitoria-sc';
@@ -382,8 +394,8 @@ function Today({ pack, snapshot, now, busy, audio, onLearn, onLibrary }: {
   </>;
 }
 
-function Collections({ packs, selected, onSelect }: {
-  packs: Pack[]; selected: string; onSelect: (id: string) => void;
+function Collections({ packs, selected, busy, onSelect }: {
+  packs: Pack[]; selected: string; busy: boolean; onSelect: (id: string) => void;
 }) {
   return <section className="collections" aria-labelledby="collection-title">
       <h2 id="collection-title">Collections</h2>
@@ -393,7 +405,7 @@ function Collections({ packs, selected, onSelect }: {
           const Icon = film ? Clapperboard : BookOpenText;
           const active = pack.id === selected;
           return <button type="button" className="panel collection-card" key={pack.id}
-            aria-pressed={active} onClick={() => onSelect(pack.id)}>
+            aria-pressed={active} disabled={busy} onClick={() => onSelect(pack.id)}>
             {pack.cover ? <PackCrest pack={pack} size={30} /> : <Icon size={18} aria-hidden="true" />}
             <span><strong>{pack.title}</strong><small>{number.format(pack.entries.length)} entries · {pack.locale}</small></span>
             {active && <Check size={18} aria-hidden="true" />}
@@ -544,7 +556,7 @@ function Preferences({ snapshot, busy, perform, notify, select, accountPanel }: 
   const [form, setForm] = useState(snapshot.config);
   const [preview, setPreview] = useState<Backup>();
   const [restoreSettings, setRestoreSettings] = useState(false);
-  const [confirmEnd, setConfirmEnd] = useState(false);
+  const [confirmEnd, setConfirmEnd] = useState<string>();
   const importRef = useRef<HTMLInputElement>(null);
   const backupRef = useRef<HTMLInputElement>(null);
 
@@ -638,17 +650,21 @@ function Preferences({ snapshot, busy, perform, notify, select, accountPanel }: 
           <button className="button subtle compact" onClick={() => setPreview(undefined)}>Cancel</button>
         </div>
       </div>}
-      {snapshot.session && <div className="restore-preview">
-        {confirmEnd ? <>
-          <p>End the current session? Saved answers will remain in your history.</p>
-          <div className="button-group">
-            <button type="button" className="button secondary compact" disabled={busy} onClick={() => perform(async () => {
-              await endSession(snapshot.session!.sessionId, database); setConfirmEnd(false); notify('Session ended.');
-            })}>End session</button>
-            <button type="button" className="button subtle compact" onClick={() => setConfirmEnd(false)}>Cancel</button>
-          </div>
-        </> : <button className="button subtle compact" onClick={() => setConfirmEnd(true)}>End current session</button>}
-      </div>}
+      {snapshot.sessions.map((session) => {
+        const name = snapshot.releases.find(({ key }) => key === session.packKey)?.title
+          ?? snapshot.packs.find(({ id }) => id === session.id)?.title ?? session.id;
+        return <div className="restore-preview" key={session.sessionId}>
+          {confirmEnd === session.sessionId ? <>
+            <p>End your session in {name}? Saved answers will remain in your history.</p>
+            <div className="button-group">
+              <button type="button" className="button secondary compact" disabled={busy} onClick={() => perform(async () => {
+                await endSession(session.sessionId, database); setConfirmEnd(undefined); notify('Session ended.');
+              })}>End session</button>
+              <button type="button" className="button subtle compact" onClick={() => setConfirmEnd(undefined)}>Cancel</button>
+            </div>
+          </> : <button className="button subtle compact" onClick={() => setConfirmEnd(session.sessionId)}>End session in {name}</button>}
+        </div>;
+      })}
     </section>
   </div>;
 }

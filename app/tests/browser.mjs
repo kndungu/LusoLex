@@ -32,7 +32,7 @@ try {
   await page.getByRole('button', { name: /^Due for review/ }).click();
   await page.getByText('No reviews due in this pack.', { exact: true }).waitFor();
   assert.equal(await newWords.getAttribute('aria-expanded'), 'false');
-  assert.ok(!page.url().endsWith('#study'));
+  assert.ok(!page.url().includes('#study'));
   if (screenshots) {
     await mkdir(screenshots, { recursive: true });
     await page.screenshot({ path: resolve(screenshots, 'desktop.png') });
@@ -68,7 +68,7 @@ try {
   const contents = JSON.parse(await readFile(backupPath, 'utf8'));
   assert.equal(contents.reviews.length, 1);
   assert.equal(contents.introductions.length, 1);
-  await page.getByRole('button', { name: 'End current session' }).click();
+  await page.getByRole('button', { name: 'End session in Everyday Portuguese' }).click();
   await page.getByRole('button', { name: 'End session', exact: true }).click();
   await page.getByText('Session ended.', { exact: true }).waitFor();
   await page.getByRole('link', { name: 'Today', exact: true }).click();
