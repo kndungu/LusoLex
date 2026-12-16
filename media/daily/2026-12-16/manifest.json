@@ -1,0 +1,434 @@
+{
+  "date": "2026-12-16",
+  "limits": {
+    "image": 10,
+    "audio": 20
+  },
+  "scope": "public",
+  "counts": {
+    "needs_review": 20,
+    "approved": 5
+  },
+  "jobs": [
+    {
+      "job_id": "cdd-br-de-affiliation-br-word",
+      "entry_id": "cdd-br-de-affiliation",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "ec3c64ecf01b51380596190e393f7eb99889e24172f23bce82475c513610c090",
+      "asset": "cdd-br-de-affiliation-br-word/audio.mp3",
+      "clearance": {
+        "sha256": "ec3c64ecf01b51380596190e393f7eb99889e24172f23bce82475c513610c090",
+        "rights": "Original writing recorded with the pinned Piper Cadu voice; its dataset and base training dataset are documented as CC0.",
+        "evidence": "Pinned model and config match reports/cidade-de-deus-voice-evaluation.json. https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "word_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-de-affiliation-br-example",
+      "entry_id": "cdd-br-de-affiliation",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "59a181eadae9c2ec5205455972e04517a59f57db7f033a07abafe163d5718d15",
+      "asset": "cdd-br-de-affiliation-br-example/audio.mp3",
+      "clearance": {
+        "sha256": "59a181eadae9c2ec5205455972e04517a59f57db7f033a07abafe163d5718d15",
+        "rights": "Original writing recorded with the pinned Piper Cadu voice; its dataset and base training dataset are documented as CC0.",
+        "evidence": "Pinned model and config match reports/cidade-de-deus-voice-evaluation.json. https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "example_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-expr-filho-da-puta-br-word",
+      "entry_id": "cdd-expr-filho-da-puta",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "5d68de549670048e16f4ce4f574f481a29e97a42a1cd4336a2088627e9d990c7",
+      "asset": "cdd-expr-filho-da-puta-br-word/audio.mp3",
+      "clearance": {
+        "sha256": "5d68de549670048e16f4ce4f574f481a29e97a42a1cd4336a2088627e9d990c7",
+        "rights": "Original writing recorded with the pinned Piper Cadu voice; its dataset and base training dataset are documented as CC0.",
+        "evidence": "Pinned model and config match reports/cidade-de-deus-voice-evaluation.json. https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "word_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-expr-filho-da-puta-br-example",
+      "entry_id": "cdd-expr-filho-da-puta",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "7c94672df571c6fb97fe5b952fbc1cb2dca5fb30193b87396c2efc4cd1c1dbe6",
+      "asset": "cdd-expr-filho-da-puta-br-example/audio.mp3",
+      "clearance": {
+        "sha256": "7c94672df571c6fb97fe5b952fbc1cb2dca5fb30193b87396c2efc4cd1c1dbe6",
+        "rights": "Original writing recorded with the pinned Piper Cadu voice; its dataset and base training dataset are documented as CC0.",
+        "evidence": "Pinned model and config match reports/cidade-de-deus-voice-evaluation.json. https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "example_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-em-place-image",
+      "entry_id": "cdd-br-em-place",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "sha256": "1a206bd8c8bb99d2c4f41c2c3a0d5531516b665054f0384f40da138835bd1f5e",
+      "asset": "cdd-br-em-place-image/runtime.webp",
+      "master": "cdd-br-em-place-image/master.png",
+      "clearance": {
+        "sha256": "1a206bd8c8bb99d2c4f41c2c3a0d5531516b665054f0384f40da138835bd1f5e",
+        "master_sha256": "8f2132a9b22839b64cf868c0808d1594d513e1690a4aad6b1f87059322289311",
+        "rights": "Original OpenAI ImageGen illustration; project owner authorizes GitHub distribution.",
+        "evidence": "Actual master and runtime digests verified; OpenAI Europe Terms of Use https://openai.com/policies/eu-terms-of-use/."
+      }
+    },
+    {
+      "job_id": "cdd-br-em-place-br-word",
+      "entry_id": "cdd-br-em-place",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "5d7ceb3b4f8fe8a183de65a81fe2eb0f713facab468aacf295f03a009007547d",
+      "asset": "cdd-br-em-place-br-word/audio.mp3",
+      "clearance": {
+        "sha256": "5d7ceb3b4f8fe8a183de65a81fe2eb0f713facab468aacf295f03a009007547d",
+        "rights": "Original writing recorded with the pinned Piper Cadu voice; its dataset and base training dataset are documented as CC0.",
+        "evidence": "Pinned model and config match reports/cidade-de-deus-voice-evaluation.json. https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "word_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-em-place-br-example",
+      "entry_id": "cdd-br-em-place",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "a66e29857b4aab939a9a117afb33384657865fb401cfa578140c898cc7ad5766",
+      "asset": "cdd-br-em-place-br-example/audio.mp3",
+      "clearance": {
+        "sha256": "a66e29857b4aab939a9a117afb33384657865fb401cfa578140c898cc7ad5766",
+        "rights": "Original writing recorded with the pinned Piper Cadu voice; its dataset and base training dataset are documented as CC0.",
+        "evidence": "Pinned model and config match reports/cidade-de-deus-voice-evaluation.json. https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "example_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-e-addition-image",
+      "entry_id": "cdd-br-e-addition",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "sha256": "bce1a3b6167d5c54dd82d63c7efb4921c1dd54f5e20efb33c5a6f4e62573a6c9",
+      "asset": "cdd-br-e-addition-image/runtime.webp",
+      "master": "cdd-br-e-addition-image/master.png",
+      "clearance": {
+        "sha256": "bce1a3b6167d5c54dd82d63c7efb4921c1dd54f5e20efb33c5a6f4e62573a6c9",
+        "master_sha256": "34b2a6e7a30d28031ea3662b5f289c00dd46c2f8ae509b41bc80d28576e031be",
+        "rights": "Original OpenAI ImageGen illustration; project owner authorizes GitHub distribution.",
+        "evidence": "Actual master and runtime digests verified; OpenAI Europe Terms of Use https://openai.com/policies/eu-terms-of-use/."
+      }
+    },
+    {
+      "job_id": "cdd-br-e-addition-br-word",
+      "entry_id": "cdd-br-e-addition",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "687206d75112f6793198f7770d5fd23c557347471ae59e06ed1506e14705fd79",
+      "asset": "cdd-br-e-addition-br-word/audio.mp3",
+      "clearance": {
+        "sha256": "687206d75112f6793198f7770d5fd23c557347471ae59e06ed1506e14705fd79",
+        "rights": "Original writing recorded with the pinned Piper Cadu voice; its dataset and base training dataset are documented as CC0.",
+        "evidence": "Pinned model and config match reports/cidade-de-deus-voice-evaluation.json. https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "word_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-e-addition-br-example",
+      "entry_id": "cdd-br-e-addition",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "27590d68c02b96465941a469ea04cff1e97dcfc2457747968f15f0f0f4551aa7",
+      "asset": "cdd-br-e-addition-br-example/audio.mp3",
+      "clearance": {
+        "sha256": "27590d68c02b96465941a469ea04cff1e97dcfc2457747968f15f0f0f4551aa7",
+        "rights": "Original writing recorded with the pinned Piper Cadu voice; its dataset and base training dataset are documented as CC0.",
+        "evidence": "Pinned model and config match reports/cidade-de-deus-voice-evaluation.json. https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "example_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-esse-image",
+      "entry_id": "cdd-br-esse",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "sha256": "c4a511aeaeaa0644401f4753097a73c0d2f1146ba321014d4dc30546068cd06f",
+      "asset": "cdd-br-esse-image/runtime.webp",
+      "master": "cdd-br-esse-image/master.png",
+      "clearance": {
+        "sha256": "c4a511aeaeaa0644401f4753097a73c0d2f1146ba321014d4dc30546068cd06f",
+        "master_sha256": "e8a825c7032f213199c0a90ae52a0406e18644222ee61d1a5a1f48b40898dd02",
+        "rights": "Original OpenAI ImageGen illustration; project owner authorizes GitHub distribution.",
+        "evidence": "Actual master and runtime digests verified; OpenAI Europe Terms of Use https://openai.com/policies/eu-terms-of-use/."
+      }
+    },
+    {
+      "job_id": "cdd-br-esse-br-word",
+      "entry_id": "cdd-br-esse",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "9a0a992b7dfa8599ebfb77eee7729287687576e7a4028cb572465a9c634bdd78",
+      "asset": "cdd-br-esse-br-word/audio.mp3",
+      "clearance": {
+        "sha256": "9a0a992b7dfa8599ebfb77eee7729287687576e7a4028cb572465a9c634bdd78",
+        "rights": "Original writing recorded with the pinned Piper Cadu voice; its dataset and base training dataset are documented as CC0.",
+        "evidence": "Pinned model and config match reports/cidade-de-deus-voice-evaluation.json. https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "word_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-esse-br-example",
+      "entry_id": "cdd-br-esse",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "26d669ef326ef879a27af178f38d1bf4adf7adda5034d69d6a901999d604aad7",
+      "asset": "cdd-br-esse-br-example/audio.mp3",
+      "clearance": {
+        "sha256": "26d669ef326ef879a27af178f38d1bf4adf7adda5034d69d6a901999d604aad7",
+        "rights": "Original writing recorded with the pinned Piper Cadu voice; its dataset and base training dataset are documented as CC0.",
+        "evidence": "Pinned model and config match reports/cidade-de-deus-voice-evaluation.json. https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "example_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-que-complement-br-word",
+      "entry_id": "cdd-br-que-complement",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "13b909b715b879897bd9983497fd2f522be8ed4c92c9b494535bff1dec99cd8e",
+      "asset": "cdd-br-que-complement-br-word/audio.mp3",
+      "clearance": {
+        "sha256": "13b909b715b879897bd9983497fd2f522be8ed4c92c9b494535bff1dec99cd8e",
+        "rights": "Original writing recorded with the pinned Piper Cadu voice; its dataset and base training dataset are documented as CC0.",
+        "evidence": "Pinned model and config match reports/cidade-de-deus-voice-evaluation.json. https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "word_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-que-complement-br-example",
+      "entry_id": "cdd-br-que-complement",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "4eb1da99cb61a8382d27a3e2c2912606c5bb3415a98b71d81b594cd4843f0463",
+      "asset": "cdd-br-que-complement-br-example/audio.mp3",
+      "clearance": {
+        "sha256": "4eb1da99cb61a8382d27a3e2c2912606c5bb3415a98b71d81b594cd4843f0463",
+        "rights": "Original writing recorded with the pinned Piper Cadu voice; its dataset and base training dataset are documented as CC0.",
+        "evidence": "Pinned model and config match reports/cidade-de-deus-voice-evaluation.json. https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "example_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-meu-br-word",
+      "entry_id": "cdd-br-meu",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "7eaf55540796bb2a92a2b530f9d51434eb59b95889a1ce179f66ae07ee8b829d",
+      "asset": "cdd-br-meu-br-word/audio.mp3",
+      "clearance": {
+        "sha256": "7eaf55540796bb2a92a2b530f9d51434eb59b95889a1ce179f66ae07ee8b829d",
+        "rights": "Original writing recorded with the pinned Piper Cadu voice; its dataset and base training dataset are documented as CC0.",
+        "evidence": "Pinned model and config match reports/cidade-de-deus-voice-evaluation.json. https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "word_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-meu-br-example",
+      "entry_id": "cdd-br-meu",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "feab6837325357c2a289b2f40b4771259c77df12de41f616c8a3fb98294e61a8",
+      "asset": "cdd-br-meu-br-example/audio.mp3",
+      "clearance": {
+        "sha256": "feab6837325357c2a289b2f40b4771259c77df12de41f616c8a3fb98294e61a8",
+        "rights": "Original writing recorded with the pinned Piper Cadu voice; its dataset and base training dataset are documented as CC0.",
+        "evidence": "Pinned model and config match reports/cidade-de-deus-voice-evaluation.json. https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "example_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-estar-progressive-image",
+      "entry_id": "cdd-br-estar-progressive",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "sha256": "da5036a4d53f1510c0d87010704aa7b458fbbfea196e6dbd791333cb51d321e6",
+      "asset": "cdd-br-estar-progressive-image/runtime.webp",
+      "master": "cdd-br-estar-progressive-image/master.png",
+      "clearance": {
+        "sha256": "da5036a4d53f1510c0d87010704aa7b458fbbfea196e6dbd791333cb51d321e6",
+        "master_sha256": "b5a11aec1fadd11aa1e69738645a2872a2ad44960d718614032e4ba49985082d",
+        "rights": "Original OpenAI ImageGen illustration; project owner authorizes GitHub distribution.",
+        "evidence": "Actual master and runtime digests verified; OpenAI Europe Terms of Use https://openai.com/policies/eu-terms-of-use/."
+      }
+    },
+    {
+      "job_id": "cdd-br-estar-progressive-br-word",
+      "entry_id": "cdd-br-estar-progressive",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "c89cac09c474f5fe4fed58d85d0ed1ed3fe5a5b2712617f2cd6d3fdcba0e31e5",
+      "asset": "cdd-br-estar-progressive-br-word/audio.mp3",
+      "clearance": {
+        "sha256": "c89cac09c474f5fe4fed58d85d0ed1ed3fe5a5b2712617f2cd6d3fdcba0e31e5",
+        "rights": "Original writing recorded with the pinned Piper Cadu voice; its dataset and base training dataset are documented as CC0.",
+        "evidence": "Pinned model and config match reports/cidade-de-deus-voice-evaluation.json. https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "word_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-estar-progressive-br-example",
+      "entry_id": "cdd-br-estar-progressive",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "684b1d23e98c1838fc5a643c984fe64851defd3a2e13ecbc7f903d1895729213",
+      "asset": "cdd-br-estar-progressive-br-example/audio.mp3",
+      "clearance": {
+        "sha256": "684b1d23e98c1838fc5a643c984fe64851defd3a2e13ecbc7f903d1895729213",
+        "rights": "Original writing recorded with the pinned Piper Cadu voice; its dataset and base training dataset are documented as CC0.",
+        "evidence": "Pinned model and config match reports/cidade-de-deus-voice-evaluation.json. https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "example_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-ai-intro-br-word",
+      "entry_id": "cdd-br-ai-intro",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "ecffa348a24cc79863e30394d2efaa2061b0e74ec79a8360339117653d51081c",
+      "asset": "cdd-br-ai-intro-br-word/audio.mp3",
+      "clearance": {
+        "sha256": "ecffa348a24cc79863e30394d2efaa2061b0e74ec79a8360339117653d51081c",
+        "rights": "Original writing recorded with the pinned Piper Cadu voice; its dataset and base training dataset are documented as CC0.",
+        "evidence": "Pinned model and config match reports/cidade-de-deus-voice-evaluation.json. https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "word_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-ai-intro-br-example",
+      "entry_id": "cdd-br-ai-intro",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "20bc3752aa2e9b13c1498c850e78300f92369e09ea2dab7a35c58455d874a62d",
+      "asset": "cdd-br-ai-intro-br-example/audio.mp3",
+      "clearance": {
+        "sha256": "20bc3752aa2e9b13c1498c850e78300f92369e09ea2dab7a35c58455d874a62d",
+        "rights": "Original writing recorded with the pinned Piper Cadu voice; its dataset and base training dataset are documented as CC0.",
+        "evidence": "Pinned model and config match reports/cidade-de-deus-voice-evaluation.json. https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "example_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-ai-place-image",
+      "entry_id": "cdd-br-ai-place",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "sha256": "49880b1a0053c871e8824ad6cad02c9c03ec137531c3b80660fa5d2303312fc3",
+      "asset": "cdd-br-ai-place-image/runtime.webp",
+      "master": "cdd-br-ai-place-image/master.png",
+      "clearance": {
+        "sha256": "49880b1a0053c871e8824ad6cad02c9c03ec137531c3b80660fa5d2303312fc3",
+        "master_sha256": "204a41741f0ce760236c41bce388b9bf0af9d29e3e1c954185aa7d9c00208fd2",
+        "rights": "Original OpenAI ImageGen illustration; project owner authorizes GitHub distribution.",
+        "evidence": "Actual master and runtime digests verified; OpenAI Europe Terms of Use https://openai.com/policies/eu-terms-of-use/."
+      }
+    },
+    {
+      "job_id": "cdd-br-ai-place-br-word",
+      "entry_id": "cdd-br-ai-place",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "3bd8306d0447c10796ca7cbb1eda64b859918393000ea14730119e2b261ec214",
+      "asset": "cdd-br-ai-place-br-word/audio.mp3",
+      "clearance": {
+        "sha256": "3bd8306d0447c10796ca7cbb1eda64b859918393000ea14730119e2b261ec214",
+        "rights": "Original writing recorded with the pinned Piper Cadu voice; its dataset and base training dataset are documented as CC0.",
+        "evidence": "Pinned model and config match reports/cidade-de-deus-voice-evaluation.json. https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "word_audio",
+      "voice": "pt_BR-cadu-medium"
+    },
+    {
+      "job_id": "cdd-br-ai-place-br-example",
+      "entry_id": "cdd-br-ai-place",
+      "kind": "audio",
+      "status": "needs_review",
+      "version": 1,
+      "sha256": "7d6ab598dc3fe16f9ec31e4e7899670613c34aeba342dc26a22c5e3692de2e3d",
+      "asset": "cdd-br-ai-place-br-example/audio.mp3",
+      "clearance": {
+        "sha256": "7d6ab598dc3fe16f9ec31e4e7899670613c34aeba342dc26a22c5e3692de2e3d",
+        "rights": "Original writing recorded with the pinned Piper Cadu voice; its dataset and base training dataset are documented as CC0.",
+        "evidence": "Pinned model and config match reports/cidade-de-deus-voice-evaluation.json. https://huggingface.co/rhasspy/piper-voices/raw/main/pt/pt_BR/cadu/medium/MODEL_CARD and https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md"
+      },
+      "locale": "pt-BR",
+      "role": "example_audio",
+      "voice": "pt_BR-cadu-medium"
+    }
+  ]
+}
