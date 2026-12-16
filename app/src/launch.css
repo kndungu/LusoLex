@@ -1,0 +1,95 @@
+@import "../../reference/lusolex-icon-library-v1.0.0/brand/tokens.css";
+
+body:has(#root:empty) { margin: 0; }
+#root:not(:empty) + .launch-screen { display: none; }
+
+.launch-screen {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(16px, 5vw, 48px);
+  box-sizing: border-box;
+  color: #f0fff9;
+  background: radial-gradient(ellipse at 50% 10%, #123a40, transparent 70%), var(--lusolex-ink);
+}
+
+.launch-frame {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: min(100%, 520px);
+  min-height: min(330px, max(215px, 78dvh));
+  box-sizing: border-box;
+  padding: clamp(24px, 8vh, 60px) 36px;
+  overflow: hidden;
+  border: 1px solid #78bab62f;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 50% 32%, #115052, transparent 65%), #09262d;
+  box-shadow: 0 24px 70px #0005;
+  text-align: center;
+}
+
+.launch-frame::before,
+.launch-frame::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: 23px;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 13px, #52918c69 13px 20px, transparent 20px 30px)
+      center / 7px 100% no-repeat,
+    #061e258f;
+}
+
+.launch-frame::before { left: 0; border-right: 1px solid #78bab626; }
+.launch-frame::after { right: 0; border-left: 1px solid #78bab626; }
+.launch-content { position: relative; z-index: 1; }
+.launch-symbol {
+  display: block;
+  width: clamp(66px, 19vw, 92px);
+  height: auto;
+  margin-inline: auto;
+  filter: drop-shadow(0 8px 26px #10bdbb56);
+}
+.launch-content h1 {
+  margin: 10px 0 0;
+  font: normal clamp(2.6rem, 11vw, 4.1rem)/1 Georgia, ui-serif, serif;
+  letter-spacing: -.075em;
+}
+.launch-track {
+  width: min(116px, 60%);
+  height: 3px;
+  margin: 25px auto 0;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #79bfb93d;
+}
+.launch-track::before {
+  content: "";
+  display: block;
+  width: 46%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--lusolex-teal), #99f5dc, var(--lusolex-green));
+  animation: launch-sweep 1.65s ease-in-out infinite alternate;
+}
+.launch-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.launch-content noscript p { margin: 15px 0 0; font: .9rem/1.5 system-ui, sans-serif; }
+
+@keyframes launch-sweep {
+  from { transform: translateX(0); }
+  to { transform: translateX(117%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launch-track::before { margin-inline: auto; animation: none; }
+}

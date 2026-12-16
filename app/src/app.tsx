@@ -85,7 +85,7 @@ export function App() {
   const { session, error } = useCloudSession();
   const userId = session?.user.id;
   const database = useMemo(() => userId ? new StudyDatabase(`lusolex-account-${userId}`, userId) : db, [userId]);
-  if (session === undefined) return <main className="page"><p role="status">Opening your library…</p></main>;
+  if (session === undefined) return null;
   return <StudyDatabaseContext.Provider value={database}>
     <StudyWorkspace key={userId ?? 'guest'} account={session ?? undefined} authError={error} />
   </StudyDatabaseContext.Provider>;
@@ -247,6 +247,8 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
     });
   }
 
+  if (!snapshot && !fatal) return null;
+
   const title = page === 'library' ? 'Library' : page === 'progress' ? 'Progress' : page === 'settings' ? 'Settings' : 'Today';
   return <div className="app-shell">
     <a className="skip-link" href="#main-content" onClick={(event) => {
@@ -276,7 +278,6 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
           {page === 'today' && <p className="today-date">{dateLabel.format(now)}</p>}
         </header>}
         {fatal && <Blank icon={<CircleHelp size={24} />} title="Local storage is unavailable">{fatal}</Blank>}
-        {!fatal && !snapshot && <p role="status" className="muted">Opening your library…</p>}
         {error && <div role="alert" className="message error"><span>{error}</span><button aria-label="Dismiss error" onClick={() => setError('')}><X size={17} /></button></div>}
         {notice && <div role="status" className="message"><Check size={18} /><span>{notice}</span><button aria-label="Dismiss message"
           onClick={() => { setNotice(''); setStudyOffer(undefined); }}><X size={17} /></button></div>}

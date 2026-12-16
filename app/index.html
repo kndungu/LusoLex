@@ -12,10 +12,23 @@
     <link rel="apple-touch-icon" sizes="152x152" href="%BASE_URL%icons/apple-touch-icon-152.png" />
     <link rel="apple-touch-icon" sizes="167x167" href="%BASE_URL%icons/apple-touch-icon-167.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%icons/apple-touch-icon-180.png" />
+    <link rel="stylesheet" href="/src/launch.css" />
     <title>LusoLex</title>
   </head>
   <body>
     <div id="root"></div>
+    <main class="launch-screen" aria-label="LusoLex">
+      <div class="launch-frame">
+        <div class="launch-content">
+          <img class="launch-symbol" src="../reference/lusolex-icon-library-v1.0.0/masters/symbol-gradient.svg?no-inline"
+            width="92" height="92" alt="" />
+          <h1>LusoLex</h1>
+          <div class="launch-track" aria-hidden="true"></div>
+          <span class="launch-status" role="status">Loading LusoLex</span>
+          <noscript><p>Enable JavaScript to open LusoLex.</p></noscript>
+        </div>
+      </div>
+    </main>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
