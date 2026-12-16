@@ -351,9 +351,6 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 10px; }
 .pack-progress-toggle > svg { flex: 0 0 auto; color: var(--action); }
 .pack-progress-toggle[aria-expanded=true] > svg { transform: rotate(180deg); }
 .pack-progress-counts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 10px 0 0; }
-.pack-progress-counts > div { display: flex; flex-direction: column-reverse; gap: 2px; min-width: 0; }
-.pack-progress-counts dt { font-size: .78rem; color: var(--muted); }
-.pack-progress-counts dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
 .pack-progress-details { border-top: 1px solid var(--edge); margin-top: 12px; padding-top: 12px; }
 .pack-progress-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .film-progress { margin-top: 15px; }
@@ -361,7 +358,6 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 10px; }
 .film-progress-segments summary { color: var(--action); }
 @media (max-width: 480px) {
   .pack-progress { padding-inline: 12px; }
-  .pack-progress-counts dt { font-size: .73rem; }
 }
 .source-study-offer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px; margin-bottom: 16px; }
 .source-refresh { margin-bottom: 14px; }
@@ -373,4 +369,42 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 10px; }
 @media (max-width: 480px) {
   .hero.club-hero { grid-template-columns: minmax(0, 1fr) 32%; }
   .club-hero-cover { padding: 8px; }
+}
+
+.progress-active { padding: clamp(14px, 3vw, 25px); background: linear-gradient(150deg, var(--soft-green), var(--paper) 73%); }
+.progress-active-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.progress-active-heading h2 { overflow-wrap: anywhere; }
+.progress-active-heading .pack-progress-title { flex: 1 1 220px; }
+.progress-active-heading .pack-progress-title .small { margin-bottom: 3px; }
+.progress-active .plan-grid { margin-top: 15px; }
+.progress-buffer { margin-top: 12px; color: var(--muted); font-size: .86rem; }
+.progress-buffer strong { color: var(--ink); }
+.learner-progress .progress-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.progress-metric { color: var(--ink); text-align: left; }
+.progress-metric .metric-label { display: flex; flex-wrap: wrap; }
+.progress-metric .metric-label > svg:last-child { margin-left: auto; }
+.progress-metric .metric-value { display: block; }
+.progress-metric:hover, .pack-count:hover { border-color: var(--control-edge); }
+.progress-metric[aria-expanded=true], .pack-count[aria-expanded=true] { border-color: var(--action); background: var(--soft-green); }
+.pack-count { min-width: 0; min-height: 48px; display: grid; align-content: center; justify-items: start; gap: 2px;
+  padding: 5px 8px; border: 1px solid var(--edge); border-radius: 9px; background: var(--paper); color: var(--ink); text-align: left; }
+.pack-count strong { font-variant-numeric: tabular-nums; }
+.pack-count span { color: var(--muted); font-size: .75rem; overflow-wrap: anywhere; }
+.progress-word-list { margin-top: 9px; padding: 11px 13px; border: 1px solid var(--edge); border-radius: 9px; background: var(--paper); }
+.progress-word-list h4 { margin: 0 0 6px; font-size: .95rem; }
+.progress-word-list ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; padding: 0; margin: 0; list-style: none; }
+.progress-word-list li { display: flex; flex-wrap: wrap; gap: 2px 6px; padding: 6px 0; border-top: 1px solid var(--edge); overflow-wrap: anywhere; }
+.progress-word-list li span { color: var(--muted); }
+.pack-progress-details .progress-word-list { margin: 0 0 11px; }
+.source-line-progress { margin: 13px 0 0; }
+.source-line-progress h4 { margin: 0; }
+.source-line-progress .source-explorer { margin: 12px 0 0; }
+.source-segment-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+.progress-accuracy summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; font-weight: 700; }
+.progress-accuracy summary svg { color: var(--action); }
+.progress-accuracy[open] summary svg { transform: rotate(180deg); }
+.progress-accuracy[open] summary { margin-bottom: 10px; }
+@media (max-width: 520px) {
+  .pack-progress-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .progress-word-list ul { grid-template-columns: minmax(0, 1fr); }
 }

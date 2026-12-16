@@ -58,6 +58,11 @@ try {
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await page.getByRole('heading', { name: 'chuva' }).waitFor();
   await page.getByRole('link', { name: 'Progress', exact: true }).click();
+  const activePack = page.getByRole('region', { name: 'Everyday Portuguese', exact: true });
+  await activePack.getByRole('button', { name: 'Resume lesson' }).waitFor();
+  await page.getByRole('button', { name: /Meanings started/ }).click();
+  await page.getByRole('region', { name: 'Started meanings' }).getByText('janela', { exact: true }).waitFor();
+  await page.getByText('Accuracy by skill', { exact: true }).click();
   await page.getByText('100%', { exact: true }).waitFor();
 
   await page.getByRole('link', { name: 'Settings', exact: true }).click();

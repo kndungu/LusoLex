@@ -259,7 +259,7 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
   </section>;
 }
 
-export function SourceExplorer({ pack }: { pack: Pack }) {
+export function SourceExplorer({ pack, recalled }: { pack: Pack; recalled?: ReadonlySet<string> }) {
   const database = useStudyDatabase();
   const [map, setMap] = useState<SourceMap>();
   const [limit, setLimit] = useState(24);
@@ -270,25 +270,48 @@ export function SourceExplorer({ pack }: { pack: Pack }) {
     return () => { active = false; };
   }, [database, pack.key]);
   if (!map) return null;
+  const lineRecall = recalled !== undefined && (map.document.type === 'song' || map.document.type === 'poem');
   const bySegment = new Map<number, Map<string, Anchor>>();
   for (const { sense, anchors } of map.cards) {
     for (const anchor of anchors) {
-      if (anchor.segment >= limit) continue;
+      if (!lineRecall && anchor.segment >= limit) continue;
       const group = bySegment.get(anchor.segment) ?? new Map<string, Anchor>();
       group.set(sense.id, anchor);
       bySegment.set(anchor.segment, group);
     }
   }
-  return <details className="panel section-panel source-explorer">
-    <summary><BookOpenText size={18} aria-hidden="true" /> Explore source</summary>
-    {map.document.segments.slice(0, limit).map((segment, index) => <div className="source-segment" key={index}>
-      <small className="muted">{locationLabel(segment.location)}</small>
-      <p lang={pack.locale}>{segment.text}</p>
-      {[...(bySegment.get(index)?.entries() ?? [])].map(([id, anchor]) => <small className="source-gloss" key={id}>
-        <strong lang={pack.locale}>{segment.text.slice(anchor.start, anchor.end)}</strong> {entries.get(id)?.gloss}
-      </small>)}
-    </div>)}
-    {map.document.segments.length > limit && <button type="button" className="button subtle compact"
-      onClick={() => setLimit(limit + 24)}>Show more source</button>}
-  </details>;
+  const lines = lineRecall ? map.document.segments.map((_, index) => {
+    const ids = [...(bySegment.get(index)?.keys() ?? [])];
+    return { total: ids.length, recalled: ids.filter((id) => recalled.has(id)).length };
+  }) : undefined;
+  const complete = lines?.filter((line) => line.total > 0 && line.total === line.recalled).length ?? 0;
+
+  return <section className={lineRecall ? 'source-line-progress' : undefined}>
+    {lines && <div className="stat-line">
+      <div><h4>Line recall</h4><b>{number.format(complete)} of {number.format(lines.length)} lines</b></div>
+      <progress value={complete} max={lines.length} aria-label="Lines with all mapped meanings recalled" />
+      <small>A line counts when you recall all its mapped study meanings.</small>
+    </div>}
+    <details className="panel section-panel source-explorer">
+      <summary><BookOpenText size={18} aria-hidden="true" /> {lines ? 'Read lines and meanings' : 'Explore source'}</summary>
+      {map.document.segments.slice(0, limit).map((segment, index) => {
+        const line = lines?.[index];
+        return <div className="source-segment" key={index}>
+          <div className="source-segment-caption">
+            <small className="muted">{locationLabel(segment.location)}</small>
+            {line && <small className="muted">{line.total
+              ? `${number.format(line.recalled)} of ${number.format(line.total)} meanings recalled`
+              : 'No study meanings mapped'}</small>}
+          </div>
+          <p lang={pack.locale}>{segment.text}</p>
+          {[...(bySegment.get(index)?.entries() ?? [])].map(([id, anchor]) => <small className="source-gloss" key={id}>
+            {lines && <span className="sr-only">{recalled?.has(id) ? 'Recalled: ' : 'In study: '}</span>}
+            <strong lang={pack.locale}>{segment.text.slice(anchor.start, anchor.end)}</strong> {entries.get(id)?.gloss}
+          </small>)}
+        </div>;
+      })}
+      {map.document.segments.length > limit && <button type="button" className="button subtle compact"
+        onClick={() => setLimit(limit + 24)}>Show more source</button>}
+    </details>
+  </section>;
 }

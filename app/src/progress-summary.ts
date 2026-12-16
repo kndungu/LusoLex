@@ -12,18 +12,18 @@ export function summarizeProgress(snapshot: StudySnapshot, now: Date, practiceAu
     const plan = dailyPlan(pack, introductions, progress, config, now, practiceAudio);
     for (const { entry, skill } of plan.due) dueIds.add(cardId(entry.id, skill));
 
-    let recalled = 0;
-    let learning = 0;
-    let ready = 0;
-    let preparing = 0;
+    const words = { recalled: [], learning: [], ready: [], preparing: [] } as Record<
+      'recalled' | 'learning' | 'ready' | 'preparing', typeof pack.entries
+    >;
     for (const entry of pack.entries) {
-      if (!isStudyReady(entry, pack)) preparing++;
-      else if (recall.has(entry.id)) recalled++;
-      else if (started.has(entry.id)) learning++;
-      else ready++;
+      if (!isStudyReady(entry, pack)) words.preparing.push(entry);
+      else if (recall.has(entry.id)) words.recalled.push(entry);
+      else if (started.has(entry.id)) words.learning.push(entry);
+      else words.ready.push(entry);
     }
 
-    return { pack, recalled, learning, ready, preparing, due: plan.due.length, next: plan.next.length };
+    return { pack, words, plan, recalled: words.recalled.length, learning: words.learning.length,
+      ready: words.ready.length, preparing: words.preparing.length, due: plan.due.length, next: plan.next.length };
   });
 
   // Use calendar dates in the account's timezone, including weeks with a DST change.
@@ -44,8 +44,10 @@ export function summarizeProgress(snapshot: StudySnapshot, now: Date, practiceAu
     bySkill.set(review.skill, skill);
   }
 
+  const startedIds = new Set([...started, ...recall]);
   return {
-    started: new Set([...started, ...recall]).size,
+    started: startedIds.size,
+    startedIds,
     recall,
     due: dueIds.size,
     packs,
