@@ -354,7 +354,8 @@ function Today({ pack, snapshot, now, busy, audio, onLearn, onLibrary }: {
   const session = snapshot.sessions.find(({ id }) => id === pack.id);
   const sessionPack = snapshot.releases.find(({ key }) => key === session?.packKey);
   const filmActive = pack.id === filmId;
-  const clubCover = pack.cover === 'vitoria-sc';
+  const clubCover = Boolean(pack.cover);
+  const illustratedCover = pack.cover === 'sporting-chant' || pack.cover === 'sporting-march';
   const next = plan.next[0];
   const due = plan.due.length;
   const ready = Boolean(due || next || session);
@@ -363,7 +364,7 @@ function Today({ pack, snapshot, now, busy, audio, onLearn, onLibrary }: {
   const packSize = `${number.format(pack.entries.length)} ${pack.entries.length === 1 ? 'entry' : 'entries'}`;
   const previewSize = pack.kind === 'preview' || pack.kind === 'source' ? `${number.format(plan.studyReady)} of ${number.format(pack.entries.length)} ready to study.` : undefined;
   return <>
-    <section className={filmActive ? 'hero film-hero' : clubCover ? 'hero club-hero' : 'hero'} aria-labelledby="daily-practice">
+    <section className={filmActive ? 'hero film-hero' : clubCover ? (illustratedCover ? 'hero club-hero illustrated-pack-hero' : 'hero club-hero') : 'hero'} aria-labelledby="daily-practice">
       {filmActive && <div className="hero-cover"><img src={filmCover} alt="" width={768} height={768} /></div>}
       {clubCover && <div className="club-hero-cover"><PackCrest pack={pack} size={192} /></div>}
       <div className="hero-copy">
@@ -437,7 +438,8 @@ function AvailablePacks({ account, online, state, releases, busy, downloading, o
         const info = [locale, release.entry_count && `${number.format(release.entry_count)} entries`].filter(Boolean).join(' · ');
         return <button type="button" className="panel collection-card" key={release.pack_key}
           disabled={!online || busy} onClick={() => onChoose(release)}>
-          <CloudDownload size={18} aria-hidden="true" />
+          {'source_id' in release && release.cover ? <PackCrest pack={{ cover: release.cover }} size={30} />
+            : <CloudDownload size={18} aria-hidden="true" />}
           <span><strong>{title}</strong>{info && <small>{info}</small>}</span>
           <small>{downloading === release.pack_key ? 'Downloading…' : 'Choose pack'}</small>
         </button>;

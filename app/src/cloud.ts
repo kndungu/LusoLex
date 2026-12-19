@@ -83,7 +83,7 @@ async function listPublishedPacks(session: AuthSession, signal?: AbortSignal, pi
   return z.array(releaseSchema).max(500).parse(await response.json());
 }
 
-const sourceCatalogFields = 'collection_id,pack_key,source_id,title,locale,entry_count,current_release';
+const sourceCatalogFields = 'collection_id,pack_key,source_id,title,locale,entry_count,current_release,cover';
 
 async function listSourceReleases(session: AuthSession, signal?: AbortSignal, pinned?: string) {
   const params = new URLSearchParams({ select: sourceCatalogFields, ...(pinned
@@ -152,7 +152,15 @@ export async function loadSharedLexicon(database: StudyDatabase, session: AuthSe
 
 async function installSourceRelease(database: StudyDatabase, session: AuthSession, row: SourceRelease, signal?: AbortSignal) {
   const current = await database.packs.get(row.pack_key);
-  if (current && await database.sourceMaps.get(row.pack_key)) return current;
+  if (current && await database.sourceMaps.get(row.pack_key)) {
+    if (row.cover && current.cover !== row.cover) {
+      // Cover art is presentation metadata; an installed lesson keeps its original release identity.
+      const updated = { ...current, cover: row.cover };
+      await database.packs.put(updated);
+      return updated;
+    }
+    return current;
+  }
   const [definition, document] = await Promise.all([
     request(`/rest/v1/study_source_releases?select=definition&pack_key=eq.${encodeURIComponent(row.pack_key)}`, session, { signal }),
     request(`/rest/v1/study_source_documents?select=source&source_id=eq.${row.source_id}`, session, { signal }),

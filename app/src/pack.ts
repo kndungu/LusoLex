@@ -6,6 +6,8 @@ const edition = z.string().trim().min(1).max(200);
 const term = z.string().trim().min(1).max(150);
 const prose = z.string().trim().min(1).max(500);
 export const localeSchema = z.enum(['pt-BR', 'pt-PT']);
+export const packCoverSchema = z.enum(['vitoria-sc', 'sporting-chant', 'sporting-march']);
+export type PackCover = z.infer<typeof packCoverSchema>;
 const path = z.string().max(180).regex(/^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*$/)
   .refine((value) => value.split('/').every((part) => part !== '.' && part !== '..'));
 const example = z.object({
@@ -112,7 +114,7 @@ export type Pack = {
   coverage: Coverage;
   sourceContexts?: Record<string, SourceStudyContext>;
   sourceAudioLocales?: Record<string, Locale>;
-  cover?: 'vitoria-sc';
+  cover?: PackCover;
 };
 export type Asset = { id: string; mime: string; bytes: ArrayBuffer };
 

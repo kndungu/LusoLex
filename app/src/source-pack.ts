@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { digest, localeSchema, type Entry, type Locale, type Pack, type SourceStudyContext } from './pack';
+import { digest, localeSchema, packCoverSchema, type Entry, type Locale, type Pack, type SourceStudyContext } from './pack';
 import { isStudyReady } from './study';
 
 const identifier = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/);
@@ -7,7 +7,7 @@ const sourceType = z.enum(['song', 'poem', 'text', 'subtitles', 'epub', 'pdf', '
 const time = z.int().nonnegative();
 export const sourceDocumentSchema = z.object({
   type: sourceType,
-  cover: z.literal('vitoria-sc').optional(),
+  cover: packCoverSchema.optional(),
   excludedTerms: z.array(z.string().trim().min(1).max(150)).max(100).optional(),
   extractor: z.string().max(200).optional(),
   segments: z.array(z.object({
@@ -54,6 +54,7 @@ export const sourceReleaseSchema = z.object({
   locale: localeSchema,
   entry_count: z.int().min(1).max(SOURCE_CARD_LIMIT),
   current_release: z.boolean(),
+  cover: packCoverSchema.nullish().catch(undefined),
 });
 export type SourceRelease = z.infer<typeof sourceReleaseSchema>;
 
@@ -332,7 +333,7 @@ export async function materializeSourcePack(release: SourceRelease, source: Sour
   });
   return { key: release.pack_key, id: release.collection_id, version: release.pack_key.split('@')[1], title: release.title,
     kind: 'source', locale: release.locale, edition: sourceLabels[source.type], entries, coverage: [], sourceContexts,
-    sourceAudioLocales, cover: source.cover,
+    sourceAudioLocales, cover: release.cover ?? source.cover,
     sourceHash: release.source_id, manifestHash: await hashSource({ release: release.pack_key, title:release.title,
       locale:release.locale, source:release.source_id, cards }),
   };

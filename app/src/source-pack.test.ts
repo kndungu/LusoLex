@@ -108,6 +108,13 @@ it('keeps European recordings on their own review track without changing a share
     sense: { kind: 'canonical', id: ready.id, packKey: 'fixture@1.0.0', identityLocale: 'pt-BR' },
     anchors: [{ segment: 0, start: 0, end: 5 }],
   }], () => ({ ...ready, locale: 'pt-PT' }));
+  const updated = await materializeSourcePack({ ...release, cover: 'sporting-chant' }, document, [{
+    sense: { kind: 'canonical', id: ready.id, packKey: 'fixture@1.0.0', identityLocale: 'pt-BR' },
+    anchors: [{ segment: 0, start: 0, end: 5 }],
+  }], () => ({ ...ready, locale: 'pt-PT' }));
+  expect(updated.cover).toBe('sporting-chant');
+  expect(updated.key).toBe(pack.key);
+  expect(updated.manifestHash).toBe(pack.manifestHash);
   const entry = pack.entries[0];
   expect(pack.cover).toBe('vitoria-sc');
   expect(entry.locale).toBe('pt-BR');

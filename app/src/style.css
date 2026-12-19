@@ -408,3 +408,15 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 10px; }
   .pack-progress-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .progress-word-list ul { grid-template-columns: minmax(0, 1fr); }
 }
+
+.pack-cover-art { border-radius: 6px; object-fit: cover; }
+.illustrated-pack-hero .club-hero-cover { padding: clamp(8px, 3vw, 24px); }
+.illustrated-pack-hero .pack-cover-art {
+  width: min(100%, 300px);
+  aspect-ratio: 1;
+  border-radius: 14px;
+}
+@media (max-width: 480px) {
+  .illustrated-pack-hero .pack-cover-art { border-radius: 9px; }
+  .illustrated-pack-hero .hero-copy { padding-right: 4px; }
+}
