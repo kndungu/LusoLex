@@ -12,7 +12,7 @@ From `app/`, use the pinned toolchain from the [README](../README.md#develop-and
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm typecheck
 pnpm test
-pnpm exec vite build --mode pages
+VITE_LUSOLEX_SOURCE_PACKS=true pnpm exec vite build --mode pages
 ```
 
 The Pages build uses `/LusoLex/` for the app, collection downloads, and service worker. Publish the contents of `app/dist/` plus an empty `.nojekyll` file to the root of `gh-pages`. In GitHub, the publishing source is **Deploy from a branch → gh-pages → / (root)**. Publish only this artifact. The public catalog is `app/public/pack-catalog.json`. Any listed pack must be cleared for public use and available under `app/public/collection-packs/`. Local pack data and the media workbench are served separately by `serve.py`.
@@ -29,7 +29,7 @@ Keep the Email provider enabled and disable public signups in **Authentication �
 
 Use **Settings → LusoLex account → Bring this device’s progress** from the browser that already has the guest history. Existing backup files can also be merged in Settings. A signed-in browser keeps a dedicated IndexedDB database with its offline media and unsent actions. The guest database stays separate. Reviews sync on saves, reconnects and app foregrounding. Sync status appears under the LusoLex account.
 
-Open **Library → Available packs** to see uninstalled packs the account can access. Choose a pack to download it for offline use and make it your active collection. The account remembers the choice, so another device downloads that pack when it syncs. Downloaded packs appear under **Collections**.
+Open **Library → Available packs** to see uninstalled packs the account can access. Choose a pack to download it for offline use and make it your current learning focus. The account remembers current and previous choices, so another device downloads those packs when it syncs. Downloaded packs appear under **Your collections**. Today reviews due vocabulary across downloaded collections and introduces new words from the current focus.
 
 ## Publish a pack to the cloud catalog
 

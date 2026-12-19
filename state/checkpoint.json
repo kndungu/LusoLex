@@ -2,12 +2,13 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Verified optional bracketed answer annotations in grading, distractors and normal lesson submission.",
+  "last_completed_unit": "Rebuilt and validated the public README product showcase with live app screenshots and preserved film authoring documentation.",
   "next_action": "On the next daily generation request, run python3 -m author.media_day start. Build on the private Cidade de Deus 0.3.4 bundle and use the exact reserved IDs to retrieve original examples in private/media-production/next-entry-examples.json.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
   "blockers": [],
   "test_evidence": [
+    "README.md",
     "app/index.html",
     "app/src/app.tsx",
     "app/src/cloud-account.tsx",
@@ -42,7 +43,14 @@
     "author/media_day.py",
     "docs/complete-card-study.md",
     "docs/daily-media.md",
+    "docs/film-authoring.md",
     "docs/hosting.md",
+    "docs/screenshots/illustrated-word.png",
+    "docs/screenshots/library.png",
+    "docs/screenshots/progress.png",
+    "docs/screenshots/study.png",
+    "docs/screenshots/today-dark.png",
+    "docs/screenshots/today-light.png",
     "docs/source-packs.md",
     "media/collection-covers/masters/sporting-chant.png",
     "media/collection-covers/masters/sporting-march.png",
@@ -152,6 +160,6 @@
     "supabase/migrations/20261219000100_source_pack_covers.sql",
     "tests/test_media_day.py"
   ],
-  "updated_at": "2026-12-19T17:25:28.646507+00:00",
+  "updated_at": "2026-12-19T17:45:38.795580+00:00",
   "status": "running"
 }
