@@ -9,7 +9,7 @@ import {
 import { digest, verifyBundle } from './pack';
 import { syncPackCatalog } from './pack-catalog';
 import { practice } from './practice';
-import { availableSkills, coverage, dailyPlan, dayKey, defaultSettings, gradeAnswer, isStudyReady, makePrompt, schedule } from './study';
+import { availableSkills, coverage, dailyPlan, dayKey, defaultSettings, globalDailyPlan, gradeAnswer, isStudyReady, makePrompt, schedule } from './study';
 
 const FIRST_DAY = new Date('2026-02-25T13:00:00.000Z');
 const databases: StudyDatabase[] = [];
@@ -45,6 +45,22 @@ describe('grading and scheduling', () => {
       expect(plan.next.length).toBe(quota === 0 ? 0 : 8);
       expect(plan.allowance).toBe(quota);
     }
+  });
+
+  it('reduces new introductions during review backlogs while keeping the daily quota account-wide', () => {
+    const older = { ...practice, id: 'older', key: 'older@1.0.0', entries: Array.from({ length: 60 }, (_, index) => ({
+      ...practice.entries[0], id: `older-${index}`, example: undefined,
+    })) };
+    const introductions = older.entries.map(({ id }) => ({ entryId: id, introducedAt: '2026-02-24T13:00:00Z' }));
+    const settings = { ...defaultSettings, dailyNew: 10 };
+    const backlog = globalDailyPlan([older, practice], practice, introductions, [], settings, FIRST_DAY);
+    expect(backlog.due.length).toBe(60);
+    expect(backlog.target).toBe(3);
+    expect(backlog.next).toHaveLength(3);
+    const today = { entryId: practice.entries[0].id, introducedAt: FIRST_DAY.toISOString() };
+    const continued = globalDailyPlan([older, practice], practice, [...introductions, today], [], settings, FIRST_DAY);
+    expect(continued.next).toHaveLength(2);
+    expect(continued.next.every(({ id }) => id !== today.entryId)).toBe(true);
   });
 
   it('requires all mapped senses and keeps unresolved tokens in the denominator', () => {

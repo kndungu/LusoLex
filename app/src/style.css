@@ -107,6 +107,24 @@ h3 { font-size: 1.12rem; line-height: 1.2; }
 .hero-kicker span { margin-inline: 3px; }
 .hero-button { margin-top: 19px; }
 .hero-button:focus-visible { outline-color: #b7ffe0; }
+.weekly-hero { min-height: 225px; }
+.weekly-hero h2 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.02; margin: 8px 0 10px; }
+.focus-progress { display: grid; gap: 6px; max-width: 290px; margin: 15px 0 5px; }
+.focus-progress progress { display: block; width: 100%; height: 7px; accent-color: var(--hero-teal); }
+.focus-progress small { color: var(--hero-muted); font-size: .82rem; }
+.hero-link { padding-inline: 0; color: var(--hero-teal); background: transparent; }
+.weekly-plan .plan-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.daily-start { width: 100%; justify-content: space-between; margin-top: 15px; }
+.daily-secondary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 14px; margin-top: 5px; }
+.collection-group { margin-top: 14px; }
+.collection-group h3 { margin-bottom: 8px; font-size: .96rem; color: var(--muted); }
+.organized-collection { overflow: hidden; }
+.organized-collection .collection-card { width: 100%; padding: 14px; border: 0; border-radius: 0; background: transparent; color: var(--ink); text-align: left; }
+.organized-collection .collection-card[aria-pressed=true] { background: var(--soft-green); }
+.organized-collection .collection-focus { margin: 0 10px 6px; }
+.collection-film-art { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; }
+.global-review-progress { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 18px; margin-top: 12px; }
+.global-review-progress strong { display: block; font-size: 1.3rem; margin-top: 7px; }
 .hero-cover { grid-column: 2; grid-row: 1; align-self: stretch; position: relative; overflow: hidden; min-height: 100%; }
 .hero-cover img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 54% 37%; }
 .hero-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--lusolex-ink), transparent 34%); }

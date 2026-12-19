@@ -4,7 +4,7 @@ import type { Asset, Pack } from './pack';
 import type { SourceMap } from './source-pack';
 import { practice } from './practice';
 import {
-  availableSkills, cardId, dailyPlan, defaultSettings, gradeAnswer, isListeningSkill, isStudyReady, makePrompt, previewRating,
+  availableSkills, cardId, dailyPlan, defaultSettings, globalDailyPlan, gradeAnswer, isListeningSkill, isStudyReady, makePrompt, mixedReviewId, mixedReviewKey, previewRating,
   queueReviews, schedule, type Introduction, type Progress, type Review, type Session, type Settings,
 } from './study';
 
@@ -15,7 +15,7 @@ export type CloudOperation = {
   key: string; value: unknown; base?: string | null;
 };
 export type PendingOperation = CloudOperation & { order?: number };
-type CloudState = { key: 'sync'; cursor: number; sessionVersions?: Record<string, string>; selection: string | null; migrated?: boolean };
+type CloudState = { key: 'sync'; cursor: number; sessionVersions?: Record<string, string>; selection: string | null; enrolled?: string[]; enrollmentBackfilled?: boolean; migrated?: boolean };
 export const initialCloudState: CloudState = { key: 'sync', cursor: 0, selection: null };
 
 export class StudyDatabase extends Dexie {
@@ -85,7 +85,7 @@ export async function selectCloudCollection(database: StudyDatabase, selection: 
   await database.transaction('rw', database.cloudState, database.outbox, async () => {
     const state = await database.cloudState.get('sync') ?? initialCloudState;
     if (state.selection === selection) return;
-    await database.cloudState.put({ ...state, selection });
+    await database.cloudState.put({ ...state, selection, enrolled: [...new Set([...(state.enrolled ?? []), selection])] });
     await queueCloud(database, 'selection', 'collection', selection);
   });
 }
@@ -201,20 +201,24 @@ export async function activatePack(key: string, database = db) {
   });
 }
 
-export async function startSession(packKey: string, intent: 'learn' | 'review', practiceAudio: boolean, now = new Date(), database = db) {
+export async function startSession(packKey: string, intent: 'learn' | 'review', practiceAudio: boolean, now = new Date(), database = db, focused = false) {
   return database.transaction('rw', [
-    database.packs, database.settings, database.introductions, database.progress, database.sessions,
+    database.packs, database.collections, database.settings, database.introductions, database.progress, database.sessions,
     database.outbox, database.cloudState,
   ], async () => {
     const pack = await database.packs.get(packKey);
     if (!pack) throw new Error('This collection is unavailable');
     if (await database.sessions.get(pack.id)) return true;
     const settings = (await database.settings.get('settings'))?.value ?? defaultSettings;
-    const plan = dailyPlan(pack, await database.introductions.toArray(), await database.progress.toArray(), settings, now, practiceAudio);
-    const type = plan.due.length ? 'review' : intent;
+    const introductions = await database.introductions.toArray();
+    const progress = await database.progress.toArray();
+    const plan = dailyPlan(pack, introductions, progress, settings, now, practiceAudio);
+    const type = !focused && plan.due.length ? 'review' : intent;
+    const newWords = focused && type === 'learn'
+      ? globalDailyPlan(await activePacks(database), pack, introductions, progress, settings, now, practiceAudio).next : plan.next;
     const prompts = type === 'review'
       ? queueReviews(plan.due, 20).map(({ entry, skill }) => makePrompt(entry, skill, pack))
-      : plan.next.slice(0, 10).flatMap((entry) => {
+      : newWords.slice(0, 10).flatMap((entry) => {
         const intro = [makePrompt(entry, 'introduce', pack), makePrompt(entry, 'meaning', pack)];
         if (pack.sourceContexts?.[entry.id]) intro.push(makePrompt(entry, 'context', pack));
         const listening = availableSkills(entry, pack.kind === 'practice' && practiceAudio, false,
@@ -232,6 +236,32 @@ export async function startSession(packKey: string, intent: 'learn' | 'review', 
     await database.sessions.put(session);
     await queueCloud(database, 'pack-session', session.id, session);
     return true;
+  });
+}
+
+async function activePacks(database: StudyDatabase) {
+  const keys = (await database.collections.toArray()).map(({ packKey }) => packKey);
+  return (await database.packs.bulkGet(keys)).filter((pack): pack is Pack => Boolean(pack));
+}
+
+export async function startMixedReview(focusId: string | undefined, practiceAudio: boolean, now = new Date(), database = db) {
+  return database.transaction('rw', [database.packs, database.collections, database.settings, database.introductions,
+    database.progress, database.sessions, database.outbox, database.cloudState], async () => {
+    const sessions = await database.sessions.toArray();
+    const saved = sessions.find(({ id }) => id === mixedReviewId)
+      ?? sessions.filter(({ type }) => type === 'review').sort((a, b) => a.createdAt.localeCompare(b.createdAt))[0];
+    if (saved) return saved.id;
+    const packs = await activePacks(database);
+    const settings = (await database.settings.get('settings'))?.value ?? defaultSettings;
+    const plan = globalDailyPlan(packs, packs.find(({ id }) => id === focusId), await database.introductions.toArray(),
+      await database.progress.toArray(), settings, now, practiceAudio);
+    const prompts = queueReviews(plan.due, 20).map(({ entry, skill, pack }) => ({ ...makePrompt(entry, skill, pack), packKey: pack.key }));
+    if (!prompts.length) return undefined;
+    const session: Session = { id: mixedReviewId, sessionId: crypto.randomUUID(), packKey: mixedReviewKey, type: 'review',
+      prompts, cursor: 0, draft: '', createdAt: now.toISOString() };
+    await database.sessions.put(session);
+    await queueCloud(database, 'pack-session', session.id, session);
+    return session.id;
   });
 }
 

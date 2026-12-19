@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowDown, ArrowRight, BookOpenText, Check, ChevronDown } from 'lucide-react';
+import { ArrowDown, ArrowRight, BookOpenText, Check, ChevronDown, RotateCcw } from 'lucide-react';
 import type { StudySnapshot } from './db';
 import type { Entry, Pack } from './pack';
 import { summarizeProgress } from './progress-summary';
@@ -49,10 +49,11 @@ function timestamp(ms: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPractice, onBrowse }: {
+export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPractice, onBrowse, onReview }: {
   active?: Pack; snapshot: StudySnapshot; now: Date; practiceAudio: boolean; busy: boolean;
   onPractice: (pack: Pack, intent: 'learn' | 'review') => void;
   onBrowse: (pack: Pack) => void;
+  onReview: () => void;
 }) {
   const summary = useMemo(() => summarizeProgress(snapshot, now, practiceAudio), [snapshot, now, practiceAudio]);
   const [expanded, setExpanded] = useState<string>();
@@ -87,7 +88,7 @@ export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPra
       <div className="progress-active-heading">
         <div className="pack-progress-title">
           <PackCrest pack={activeProgress.pack} size={48} />
-          <div><p className="small muted">Active pack</p><h2 id="progress-active-title">{activeProgress.pack.title}</h2></div>
+          <div><p className="small muted">Current focus</p><h2 id="progress-active-title">{activeProgress.pack.title}</h2></div>
         </div>
         {action(activeProgress)}
       </div>
@@ -117,6 +118,11 @@ export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPra
         label={libraryWords === 'recalled' ? 'Recalled meanings' : 'Started meanings'}
         total={libraryWords === 'recalled' ? summary.recall.size : summary.started}
         entries={allWords.filter(({ id }) => (libraryWords === 'recalled' ? summary.recall : summary.startedIds).has(id))} />}
+      <section className="panel global-review-progress" aria-label="Review workload">
+        <div><span className="metric-label"><RotateCcw size={18} aria-hidden="true" /> Review workload</span>
+          <strong>{number.format(summary.due)} due now</strong><p className="small muted">{number.format(summary.upcoming)} more scheduled in the next 7 days</p></div>
+        <button className="button secondary compact" type="button" disabled={busy || (!summary.due && !snapshot.sessions.some(({ type }) => type === 'review'))} onClick={onReview}>Review all packs <ArrowRight size={16} /></button>
+      </section>
     </section>
 
     <section aria-labelledby="progress-packs">
@@ -133,7 +139,7 @@ export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPra
             <h3 id={`${detailId}-heading`}><button className="pack-progress-toggle" aria-expanded={open} aria-controls={open ? detailId : undefined}
               type="button" onClick={() => { setExpanded(open ? undefined : pack.id); setPackWords(undefined); }}>
               <span className="pack-progress-title"><PackCrest pack={pack} size={32} />
-                <span><strong>{pack.title}</strong><small>{pack.id === active?.id ? 'Active pack · ' : ''}{label}</small></span>
+                <span><strong>{pack.title}</strong><small>{pack.id === active?.id ? 'Current focus · ' : ''}{label}</small></span>
               </span>
               <ChevronDown size={18} aria-hidden="true" />
             </button></h3>

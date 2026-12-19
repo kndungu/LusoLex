@@ -3,9 +3,9 @@ import { afterEach, expect, it } from 'vitest';
 import { Rating } from 'ts-fsrs';
 import { previewBackup, makeBackup } from './backup';
 import { syncStudy, type Exchange } from './cloud-sync';
-import { advanceSession, endSession, initialize, installPack, readStudy, saveDraft, selectCloudCollection, startSession, StudyDatabase, submitAnswer, updateSettings, type CloudOperation } from './db';
+import { advanceSession, endSession, initialize, installPack, readStudy, saveDraft, selectCloudCollection, startMixedReview, startSession, StudyDatabase, submitAnswer, updateSettings, type CloudOperation } from './db';
 import { practice } from './practice';
-import { defaultSettings } from './study';
+import { defaultSettings, globalDailyPlan, mixedReviewId } from './study';
 
 const databases: StudyDatabase[] = [];
 const now = new Date('2026-12-10T10:00:00Z');
@@ -116,4 +116,56 @@ it('switches collections without replacing a paused lesson or clearing it when a
   await syncStudy(tablet, exchange);
   await syncStudy(laptop, exchange);
   expect((await readStudy(laptop)).sessions).toMatchObject([{ id: practice.id, cursor: 1, draft: 'win' }]);
+});
+
+it('deduplicates mixed reviews, resumes with the originating packs, and retains the weekly focus on both devices', async () => {
+  const [laptop, tablet] = await Promise.all([device(), device()]);
+  const exchange = server();
+  const unique = { ...practice.entries[1], id: 'song-unique' };
+  const song = { ...practice, id: 'weekly-song', key: 'weekly-song@1.0.0', title: 'Weekly song', entries: [practice.entries[0], unique, practice.entries[2]] };
+  await installPack(song, [], laptop);
+  await installPack(song, [], tablet);
+  await selectCloudCollection(laptop, practice.id);
+  await selectCloudCollection(laptop, song.id);
+  for (const entry of [practice.entries[0], practice.entries[3], unique]) {
+    await laptop.introductions.add({ entryId: entry.id, introducedAt: new Date(now.getTime() - 86_400_000).toISOString() });
+  }
+  const snapshot = await readStudy(laptop);
+  const plan = globalDailyPlan(snapshot.packs, song, snapshot.introductions, snapshot.progress, snapshot.config, now, false);
+  expect(new Set(plan.due.map(({ entry, skill }) => `${entry.id}:${skill}`)).size).toBe(plan.due.length);
+  expect(plan.next.map(({ id }) => id)).toEqual([practice.entries[2].id]);
+  await startMixedReview(song.id, false, now, laptop);
+  const session = await laptop.sessions.get(mixedReviewId);
+  expect(new Set(session?.prompts.map(({ packKey }) => packKey))).toEqual(new Set([song.key, practice.key]));
+  await submitAnswer(session!.sessionId, 0, session!.prompts[0].answers[0], now, laptop);
+  await syncStudy(laptop, exchange);
+  await syncStudy(tablet, exchange);
+  const handoff = await tablet.sessions.get(mixedReviewId);
+  expect(handoff).toEqual(session && { ...session, draft: session.prompts[0].answers[0], feedback: handoff?.feedback });
+  expect(handoff?.feedback?.result).toBe('correct');
+  expect((await tablet.cloudState.get('sync'))?.selection).toBe(song.id);
+  expect((await tablet.cloudState.get('sync'))?.enrolled).toEqual([practice.id, song.id]);
+  await tablet.sessions.put({ ...handoff!, prompts: handoff!.prompts.map(({ packKey: _key, ...prompt }) => prompt) });
+  await syncStudy(tablet, exchange);
+  expect((await tablet.sessions.get(mixedReviewId))?.prompts).toEqual(handoff?.prompts);
+  await advanceSession(handoff!.sessionId, 0, {}, now, tablet);
+  await syncStudy(tablet, exchange);
+  await syncStudy(laptop, exchange);
+  expect((await laptop.sessions.get(mixedReviewId))?.cursor).toBe(1);
+  expect((await laptop.cloudState.get('sync'))?.selection).toBe(song.id);
+  expect(await startSession(song.key, 'learn', false, now, laptop, true)).toBe(true);
+  expect((await laptop.sessions.get(song.id))?.type).toBe('learn');
+});
+
+it('recovers historic selections for a device that previously synced only the most recent focus', async () => {
+  const laptop = await device();
+  const exchange = server();
+  await selectCloudCollection(laptop, 'old-song');
+  await selectCloudCollection(laptop, 'new-song');
+  await syncStudy(laptop, exchange);
+  const state = (await laptop.cloudState.get('sync'))!;
+  await laptop.cloudState.put({ ...state, enrolled: undefined, enrollmentBackfilled: undefined });
+  await syncStudy(laptop, exchange);
+  expect((await laptop.cloudState.get('sync'))?.enrolled).toEqual(['old-song', 'new-song']);
+  expect((await laptop.cloudState.get('sync'))?.selection).toBe('new-song');
 });

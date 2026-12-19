@@ -1,20 +1,23 @@
 import { z } from 'zod';
 import { introductionSchema, mergeStudyHistory, reviewSchema, seedSchema, settingsSchema } from './backup';
 import { collectionId, initialCloudState, type CloudOperation, type StudyDatabase } from './db';
-import { cardId, defaultSettings, skills, type Settings } from './study';
+import { cardId, defaultSettings, mixedReviewId, mixedReviewKey, skills, type Settings } from './study';
 
 const keySchema = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/);
 const text = z.string().max(1000);
 const promptSchema = z.object({
   entryId: keySchema, skill: z.enum(['introduce', ...skills]), locale: z.enum(['pt-BR', 'pt-PT']),
   cue: text, supporting: text.optional(), answers: z.array(text).max(100),
-  choices: z.array(text).max(100).optional(), audio: text.optional(),
+  choices: z.array(text).max(100).optional(), audio: text.optional(), packKey: z.string().max(145).optional(),
 });
 const sessionSchema = z.object({
   id: keySchema, sessionId: z.uuid(), packKey: z.string().max(145),
   type: z.enum(['learn', 'review']), prompts: z.array(promptSchema).min(1).max(100),
   cursor: z.int().nonnegative(), draft: z.string().max(500), feedback: reviewSchema.optional(), createdAt: z.iso.datetime(),
-}).refine(({ prompts, cursor, feedback, sessionId }) => cursor < prompts.length && (!feedback ||
+}).refine(({ id, type, packKey, prompts }) => id === mixedReviewId
+  ? type === 'review' && packKey === mixedReviewKey && prompts.every((prompt) => prompt.skill !== 'introduce' && prompt.packKey && prompt.packKey !== mixedReviewKey)
+  : prompts.every((prompt) => !prompt.packKey || prompt.packKey === packKey))
+  .refine(({ prompts, cursor, feedback, sessionId }) => cursor < prompts.length && (!feedback ||
   (feedback.sessionId === sessionId && feedback.id.startsWith(`${sessionId}:${cursor}`)
     && feedback.entryId === prompts[cursor].entryId && feedback.skill === prompts[cursor].skill)));
 
@@ -33,6 +36,26 @@ export type Exchange = (cursor: number, pending: CloudOperation[]) => Promise<un
 const batchSize = 100;
 
 export async function syncStudy(database: StudyDatabase, exchange: Exchange, signal?: AbortSignal) {
+  const initial = await database.cloudState.get('sync');
+  if (initial?.cursor && !initial.enrollmentBackfilled) {
+    // Older clients saved only the most recent selection. Recover previously chosen packs once.
+    let cursor = 0;
+    const enrolled = new Set(initial.enrolled ?? []);
+    while (cursor < initial.cursor) {
+      signal?.throwIfAborted();
+      const page = pageSchema.parse(await exchange(cursor, []));
+      for (const change of page.changes) if (change.kind === 'selection') enrolled.add(keySchema.parse(change.value));
+      if (!page.changes.length) break;
+      const next = page.changes.at(-1)!.sequence;
+      if (next <= cursor) throw new Error('Cloud history is out of order');
+      cursor = next;
+    }
+    await database.transaction('rw', database.cloudState, async () => {
+      const current = await database.cloudState.get('sync') ?? initialCloudState;
+      await database.cloudState.put({ ...current, enrollmentBackfilled: true,
+        enrolled: [...new Set([...(current.enrolled ?? []), ...enrolled])] });
+    });
+  }
   for (;;) {
     signal?.throwIfAborted();
     const [state, operations] = await database.transaction('r', database.cloudState, database.outbox, async () => [
@@ -85,7 +108,9 @@ export async function syncStudy(database: StudyDatabase, exchange: Exchange, sig
             }
             break;
           case 'selection':
-            if (!pending.some((op) => op.kind === kind)) current.selection = keySchema.parse(value);
+            const selected = keySchema.parse(value);
+            current.enrolled = [...new Set([...(current.enrolled ?? []), selected])];
+            if (!pending.some((op) => op.kind === kind)) current.selection = selected;
             break;
         }
       }
@@ -99,15 +124,20 @@ export async function syncStudy(database: StudyDatabase, exchange: Exchange, sig
       const versions = new Map(Object.entries(current.sessionVersions ?? {}));
       for (const { collection, version, session } of page.sessions) {
         if (pending.some((op) => op.kind === 'pack-session' && op.key === collection)) continue;
-        if (versions.get(collection) === version) continue;
+        if (versions.get(collection) === version) {
+          if (collection !== mixedReviewId || !session) continue;
+          const local = await database.sessions.get(collection);
+          // A previous app build may have cached this version without the mixed prompt source keys.
+          if (local?.prompts.every((prompt) => Boolean(prompt.packKey))) continue;
+        }
         if (!session) {
           await database.sessions.delete(collection);
         } else {
-          const pack = await database.packs.get(session.packKey);
-          if (pack) {
-            const entries = new Set(pack.entries.map((entry) => entry.id));
-            if (!session.prompts.every((prompt) => entries.has(prompt.entryId))) throw new Error('Invalid cloud session entries');
-          }
+          const keys = [...new Set(session.prompts.map((prompt) => prompt.packKey ?? session.packKey))];
+          const packs = await database.packs.bulkGet(keys);
+          const entries = new Map(packs.filter((pack) => Boolean(pack)).map((pack) => [pack!.key, new Set(pack!.entries.map((entry) => entry.id))]));
+          if (session.prompts.some((prompt) => entries.has(prompt.packKey ?? session.packKey)
+            && !entries.get(prompt.packKey ?? session.packKey)!.has(prompt.entryId))) throw new Error('Invalid cloud session entries');
           await database.sessions.put(session);
         }
         versions.set(collection, version);
@@ -122,6 +152,7 @@ export async function syncStudy(database: StudyDatabase, exchange: Exchange, sig
         }
       }
       current.sessionVersions = Object.fromEntries(versions);
+      current.enrollmentBackfilled = true;
       await database.cloudState.put(current);
       return true;
     });

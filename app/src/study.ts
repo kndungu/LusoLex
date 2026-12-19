@@ -20,7 +20,7 @@ export type Review = {
 };
 export type Prompt = {
   entryId: string; skill: Skill | 'introduce'; locale: Locale;
-  cue: string; supporting?: string; answers: string[]; choices?: string[]; audio?: string;
+  cue: string; supporting?: string; answers: string[]; choices?: string[]; audio?: string; packKey?: string;
 };
 export type Session = {
   id: string; sessionId: string; packKey: string; type: 'learn' | 'review'; prompts: Prompt[]; cursor: number;
@@ -28,6 +28,8 @@ export type Session = {
 };
 
 const DAY = 24 * 60 * 60 * 1000;
+export const mixedReviewId = 'lusolex-daily-review';
+export const mixedReviewKey = `${mixedReviewId}@1.0.0`;
 const fallbackZone = new Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
 export const defaultSettings: Settings = { dailyNew: 40, retention: 0.9, timezone: fallbackZone, spoilers: false };
 export const cardId = (entryId: string, skill: Skill) => `${entryId}:${skill}`;
@@ -128,6 +130,32 @@ export function dailyPlan(pack: Pack, introductions: Introduction[], progress: P
     next: entries.filter((entry) => !introduced.has(entry.id)).slice(0, allowance) };
 }
 
+export type DueReview = ReturnType<typeof dailyPlan>['due'][number] & { pack: Pack };
+
+export function globalDailyPlan(packs: Pack[], focus: Pack | undefined, introductions: Introduction[], progress: Progress[],
+  settings: Settings, now: Date, practiceAudio = false) {
+  const plans = packs.map((pack) => ({ pack, plan: dailyPlan(pack, introductions, progress, settings, now, practiceAudio) }));
+  const unique = new Map<string, DueReview>();
+  // Prefer the weekly focus for shared cards, then use a stable source order on every device.
+  for (const { pack, plan } of [...plans].sort((a, b) => Number(b.pack.id === focus?.id) - Number(a.pack.id === focus?.id)
+    || a.pack.id.localeCompare(b.pack.id))) {
+    for (const item of plan.due) {
+      const id = cardId(item.entry.id, item.skill);
+      if (!unique.has(id)) unique.set(id, { ...item, pack });
+    }
+  }
+  const due = [...unique.values()].sort((a, b) => a.due.getTime() - b.due.getTime()
+    || a.entry.id.localeCompare(b.entry.id) || skills.indexOf(a.skill) - skills.indexOf(b.skill));
+  const focusPlan = plans.find(({ pack }) => pack.id === focus?.id)?.plan;
+  const learnedToday = introductions.filter(({ introducedAt }) => dayKey(new Date(introducedAt), settings.timezone) === dayKey(now, settings.timezone)).length;
+  const allowance = Math.max(0, settings.dailyNew - learnedToday);
+  // High review workloads slow introductions while still making space for the new song.
+  const target = due.length >= 60 ? Math.ceil(settings.dailyNew / 4)
+    : due.length >= 30 ? Math.ceil(settings.dailyNew / 2) : settings.dailyNew;
+  const next = (focusPlan?.next ?? []).slice(0, Math.min(allowance, Math.max(0, target - learnedToday)));
+  return { due, next, allowance, learnedToday, target, studyReady: focusPlan?.studyReady ?? 0 };
+}
+
 export function isStudyReady(entry: Entry, pack: Pick<Pack, 'kind'>): boolean {
   if (pack.kind === 'source') return entry.pos !== 'Unreviewed' && Boolean(entry.gloss.trim());
   if (pack.kind !== 'preview') return true;
@@ -188,7 +216,7 @@ export function makePrompt(entry: Entry, skill: Prompt['skill'], pack: Pack): Pr
   }
 }
 
-export function queueReviews(due: ReturnType<typeof dailyPlan>['due'], limit: number) {
+export function queueReviews<T extends ReturnType<typeof dailyPlan>['due'][number]>(due: T[], limit: number) {
   const remaining = [...due];
   const result: typeof remaining = [];
   while (remaining.length && result.length < limit) {

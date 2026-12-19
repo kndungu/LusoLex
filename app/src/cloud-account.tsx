@@ -83,12 +83,13 @@ export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
         const [installed, preferences, sessions] = await Promise.all([
           database.collections.toArray(), database.cloudState.get('sync'), database.sessions.toArray(),
         ]);
-        const chosen = new Set([...installed.map(({ id }) => id), preferences?.selection]);
+        const chosen = new Set([...installed.map(({ id }) => id), ...(preferences?.enrolled ?? []), preferences?.selection]);
         for (const release of releases.filter(({ collection_id }) => chosen.has(collection_id))
           .sort((a, b) => Number(b.collection_id === preferences?.selection) - Number(a.collection_id === preferences?.selection))) {
           await installCloudPack(database, activeAuth, release, abort.signal).catch(() => { /* Keep serving downloaded packs. */ });
         }
-        for (const { packKey } of sessions) {
+        const sessionKeys = new Set(sessions.flatMap(({ packKey, prompts }) => prompts.map((prompt) => prompt.packKey ?? packKey)));
+        for (const packKey of sessionKeys) {
           if (await database.packs.get(packKey)) continue;
           try {
             const release = (await listCloudPacks(activeAuth, abort.signal, packKey)).find((row) => row.pack_key === packKey);

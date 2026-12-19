@@ -5,7 +5,7 @@ import { advanceSession, saveDraft, submitAnswer } from './db';
 import { AssetImage, AudioButton, localeVoice } from './media';
 import type { Pack } from './pack';
 import { useStudyDatabase } from './study-database-context';
-import { isListeningSkill, skillLabels, type Session } from './study';
+import { isListeningSkill, mixedReviewId, skillLabels, type Session } from './study';
 
 const ratingOptions = [
   [Rating.Again, 'Again'],
@@ -16,7 +16,7 @@ const ratingOptions = [
 
 export function SessionView({ session, pack, voices, busy, perform, onBack, onFinish }: {
   session: Session; pack: Pack; voices: SpeechSynthesisVoice[]; busy: boolean;
-  perform: (action: () => Promise<void>) => void; onBack: () => void; onFinish: () => void;
+  perform: (action: () => Promise<void>) => void; onBack: () => void; onFinish: () => void | Promise<void>;
 }) {
   const database = useStudyDatabase();
   const { cursor, feedback, sessionId } = session;
@@ -39,7 +39,7 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
       const result = await advanceSession(sessionId, cursor, {
         rating, skipListening, practiceAudio: Boolean(localeVoice(voices, pack.locale)),
       }, new Date(), database);
-      if (result === 'finished') onFinish();
+      if (result === 'finished') await onFinish();
     });
   }
 
@@ -61,7 +61,7 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
       <button className="button subtle back-link" type="button" onClick={onBack}>
         <ChevronLeft size={18} aria-hidden="true" /> Today
       </button>
-      <span className="muted small">{session.type === 'learn' ? 'Learn' : 'Review'}</span>
+      <span className="muted small">{session.id === mixedReviewId ? 'Review · all collections' : session.type === 'learn' ? 'Learn' : 'Review'}</span>
     </header>
     <div className="session-progress">
       <span>{pack.title}</span>

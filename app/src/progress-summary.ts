@@ -1,5 +1,5 @@
 import type { StudySnapshot } from './db';
-import { cardId, dailyPlan, dayKey, isStudyReady, recalledMeanings, skills, type Skill } from './study';
+import { dailyPlan, dayKey, globalDailyPlan, isStudyReady, recalledMeanings, skills, type Skill } from './study';
 
 const dayMs = 86_400_000;
 
@@ -7,10 +7,10 @@ export function summarizeProgress(snapshot: StudySnapshot, now: Date, practiceAu
   const { introductions, progress, reviews, config } = snapshot;
   const started = new Set(introductions.map(({ entryId }) => entryId));
   const recall = recalledMeanings(progress, now);
-  const dueIds = new Set<string>();
+  const global = globalDailyPlan(snapshot.packs, undefined, introductions, progress, config, now, practiceAudio);
+  const nextWeek = globalDailyPlan(snapshot.packs, undefined, introductions, progress, config, new Date(now.getTime() + 7 * dayMs), practiceAudio);
   const packs = snapshot.packs.map((pack) => {
     const plan = dailyPlan(pack, introductions, progress, config, now, practiceAudio);
-    for (const { entry, skill } of plan.due) dueIds.add(cardId(entry.id, skill));
 
     const words = { recalled: [], learning: [], ready: [], preparing: [] } as Record<
       'recalled' | 'learning' | 'ready' | 'preparing', typeof pack.entries
@@ -49,7 +49,8 @@ export function summarizeProgress(snapshot: StudySnapshot, now: Date, practiceAu
     started: startedIds.size,
     startedIds,
     recall,
-    due: dueIds.size,
+    due: global.due.length,
+    upcoming: nextWeek.due.length - global.due.length,
     packs,
     days,
     accuracy: skills.flatMap((skill) => {
