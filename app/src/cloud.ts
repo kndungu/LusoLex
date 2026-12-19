@@ -29,9 +29,25 @@ export async function signIn(email: string, password: string) {
 async function request(path: string, session: AuthSession, options: RequestInit = {}) {
   const headers = new Headers(options.headers);
   headers.set('apikey', publishableKey!);
-  headers.set('Authorization', `Bearer ${session.access_token}`);
   const signal = options.signal ? AbortSignal.any([options.signal, AbortSignal.timeout(20000)]) : AbortSignal.timeout(20000);
-  const response = await fetch(new URL(path, endpoint!), { ...options, headers, signal, cache: 'no-store' });
+  const send = (token: string) => {
+    headers.set('Authorization', `Bearer ${token}`);
+    return fetch(new URL(path, endpoint!), { ...options, headers, signal, cache: 'no-store' });
+  };
+
+  let response = await send(session.access_token);
+  if (response.status === 401 && cloudAuth) {
+    // The device may have resumed with an expired token, or another tab may just have refreshed it.
+    const { data } = await cloudAuth.getSession();
+    let current = data.session;
+    if (current?.user.id === session.user.id && current.access_token === session.access_token) {
+      current = (await cloudAuth.refreshSession()).data.session;
+    }
+    if (current?.user.id === session.user.id && current.access_token !== session.access_token) {
+      signal.throwIfAborted();
+      response = await send(current.access_token);
+    }
+  }
   if (!response.ok) throw new Error(`Cloud request failed (HTTP ${response.status}).`);
   return response;
 }

@@ -426,7 +426,7 @@ function AvailablePacks({ account, online, state, releases, busy, downloading, o
       : !online ? <p className="muted small">Connect to the internet to choose an online pack.</p>
         : state === 'loading' ? <p className="muted small" role="status">Checking for packs…</p>
           : state === 'unavailable' ? <div className="button-group">
-            <p className="muted small">Online packs are temporarily unavailable.</p>
+            <p className="muted small">{releases.length ? 'Could not refresh the catalog. Showing your last available packs.' : 'Online packs are temporarily unavailable.'}</p>
             <button type="button" className="button subtle compact" onClick={onRetry}>Try again</button>
           </div>
             : !releases.length && <p className="muted small">No additional packs are available to your account.</p>}

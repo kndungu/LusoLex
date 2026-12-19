@@ -36,59 +36,75 @@ export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
     const abort = new AbortController();
     let running = false;
     let rerun = false;
+    let forceCatalog = false;
     let timer: ReturnType<typeof setTimeout>;
     let lastCatalog = 0;
     let releases: CatalogPack[] = [];
+
+    async function refreshCatalog(auth: AuthSession) {
+      try {
+        releases = await listCloudPacks(auth, abort.signal);
+        if (abort.signal.aborted) return;
+        setCatalog(releases);
+        setCatalogState('ready');
+        lastCatalog = Date.now();
+      } catch {
+        lastCatalog = 0;
+        if (!abort.signal.aborted) setCatalogState('unavailable');
+      }
+    }
 
     async function synchronize(force = false) {
       if (abort.signal.aborted) return;
       const auth = latest.current;
       if (!auth || auth.user.id !== userId) return;
       if (!navigator.onLine) { setStatus('Offline · changes will sync when you reconnect'); return; }
-      if (running) { rerun = true; return; }
+      if (running) { rerun = true; forceCatalog ||= force; return; }
       running = true;
       setStatus('Syncing…');
+
+      // Fetch the catalog even if the device has pending or incompatible study history.
+      const catalog = force || Date.now() - lastCatalog > 60_000
+        ? refreshCatalog(auth) : Promise.resolve();
       try {
-        await syncStudy(database, async (cursor, pending) => {
-          const result = await exchangeStudy(auth, cursor, pending, abort.signal);
-          return result;
-        }, abort.signal);
-        setHydrated(true);
         try {
-          if (force || Date.now() - lastCatalog > 60_000) {
-            releases = await listCloudPacks(auth, abort.signal);
-            if (abort.signal.aborted) return;
-            setCatalog(releases);
-            setCatalogState('ready');
-            lastCatalog = Date.now();
-          }
-          const [installed, preferences, sessions] = await Promise.all([
-            database.collections.toArray(), database.cloudState.get('sync'), database.sessions.toArray(),
-          ]);
-          const chosen = new Set([...installed.map(({ id }) => id), preferences?.selection]);
-          for (const release of releases.filter(({ collection_id }) => chosen.has(collection_id))
-            .sort((a, b) => Number(b.collection_id === preferences?.selection) - Number(a.collection_id === preferences?.selection))) {
-            await installCloudPack(database, auth, release, abort.signal).catch(() => { /* Keep serving downloaded packs. */ });
-          }
-          for (const { packKey } of sessions) {
-            if (await database.packs.get(packKey)) continue;
-            try {
-              const release = (await listCloudPacks(auth, abort.signal, packKey)).find((row) => row.pack_key === packKey);
-              if (release) await installCloudPack(database, auth, release, abort.signal);
-            } catch { /* An unavailable release should not prevent syncing other collections. */ }
+          await syncStudy(database, (cursor, pending) => exchangeStudy(auth, cursor, pending, abort.signal), abort.signal);
+          if (!abort.signal.aborted) {
+            setHydrated(true);
+            setStatus('Synced');
           }
         } catch {
-          if (!abort.signal.aborted) setCatalogState('unavailable');
+          if (!abort.signal.aborted) setStatus('Sync paused · changes are saved on this device');
         }
-        if (!abort.signal.aborted) setStatus('Synced');
+        await catalog;
+        abort.signal.throwIfAborted();
+        const activeAuth = latest.current;
+        if (!activeAuth || activeAuth.user.id !== userId) return;
+        const [installed, preferences, sessions] = await Promise.all([
+          database.collections.toArray(), database.cloudState.get('sync'), database.sessions.toArray(),
+        ]);
+        const chosen = new Set([...installed.map(({ id }) => id), preferences?.selection]);
+        for (const release of releases.filter(({ collection_id }) => chosen.has(collection_id))
+          .sort((a, b) => Number(b.collection_id === preferences?.selection) - Number(a.collection_id === preferences?.selection))) {
+          await installCloudPack(database, activeAuth, release, abort.signal).catch(() => { /* Keep serving downloaded packs. */ });
+        }
+        for (const { packKey } of sessions) {
+          if (await database.packs.get(packKey)) continue;
+          try {
+            const release = (await listCloudPacks(activeAuth, abort.signal, packKey)).find((row) => row.pack_key === packKey);
+            if (release) await installCloudPack(database, activeAuth, release, abort.signal);
+          } catch { /* An unavailable release should not prevent syncing other collections. */ }
+        }
       } catch {
-        if (!abort.signal.aborted) {
-          setStatus('Sync paused · changes are saved on this device');
-          setCatalogState((previous) => previous === 'loading' ? 'unavailable' : previous);
-        }
+        if (!abort.signal.aborted) setStatus('Sync paused · changes are saved on this device');
       } finally {
         running = false;
-        if (rerun && !abort.signal.aborted) { rerun = false; void synchronize(); }
+        if (rerun && !abort.signal.aborted) {
+          const force = forceCatalog;
+          rerun = false;
+          forceCatalog = false;
+          void synchronize(force);
+        }
       }
     }
 
