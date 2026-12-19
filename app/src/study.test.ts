@@ -36,6 +36,28 @@ describe('grading and scheduling', () => {
     expect(gradeAnswer("d'agua", ['d’água'])).toBe('near_miss');
   });
 
+  it('accepts omitted bracketed annotations and keeps the main answer and any supplied notes accurate', () => {
+    expect(gradeAnswer('the', ['the (feminine singular)'])).toBe('correct');
+    expect(gradeAnswer('THE (feminine singular)', ['the (feminine singular)'])).toBe('correct');
+    expect(gradeAnswer('the (masculine singular)', ['the (feminine singular)'])).toBe('incorrect');
+    expect(gradeAnswer('the (feminine)', ['the (feminine) [singular]'])).toBe('correct');
+    expect(gradeAnswer('the', ['the (article [feminine singular])'])).toBe('correct');
+    expect(gradeAnswer('to speak', ['to (informally) speak'])).toBe('correct');
+    expect(gradeAnswer('xicara', ['xícara [noun]'])).toBe('near_miss');
+    expect(gradeAnswer('a', ['the (feminine singular)'])).toBe('incorrect');
+    expect(gradeAnswer('', ['(feminine singular)'])).toBe('incorrect');
+    expect(gradeAnswer('the (anything)', ['the'])).toBe('incorrect');
+  });
+
+  it('does not present an accepted short translation as a distractor', () => {
+    const [base] = practice.entries;
+    const correct = { ...base, id: 'annotated', lemma: 'a', gloss: 'the (feminine singular)', gloss_variants: [], distractors: ['short', 'wrong'] };
+    const short = { ...base, id: 'short', lemma: 'o', gloss: 'the', gloss_variants: [] };
+    const wrong = { ...base, id: 'wrong', lemma: 'um', gloss: 'a', gloss_variants: [] };
+    const prompt = makePrompt(correct, 'meaning', { ...practice, entries: [correct, short, wrong] });
+    expect(prompt.choices).toEqual(['a', 'the (feminine singular)']);
+  });
+
   it('respects local day boundaries and the daily quota', () => {
     const nearMidnight = new Date('2026-06-02T00:01:00Z');
     expect(dayKey(nearMidnight, 'Europe/Lisbon')).toBe('2026-06-02');
@@ -78,6 +100,23 @@ describe('grading and scheduling', () => {
 });
 
 describe('study storage', () => {
+  it('credits a meaning answer with a grammatical annotation omitted in a normal lesson', async () => {
+    const database = newDb();
+    await initialize(database);
+    const pack = {
+      ...practice, id: 'article-fixture', key: 'article-fixture@1.0.0', entries: [{
+        ...practice.entries[0], id: 'pt-article-definite-fsg', lemma: 'a', gloss: 'the (feminine singular)',
+        gloss_variants: [], distractors: undefined,
+      }],
+    };
+    await installPack(pack, [], database);
+    await startSession(pack.key, 'learn', false, FIRST_DAY, database);
+    const session = (await readStudy(database)).sessions[0]!;
+    await advanceSession(session.sessionId, 0, {}, FIRST_DAY, database);
+    await submitAnswer(session.sessionId, 1, 'the', FIRST_DAY, database);
+    expect((await readStudy(database)).sessions[0]?.feedback?.result).toBe('correct');
+  });
+
   it('grades a typed vamos translation in a saved lesson', async () => {
     const database = newDb();
     await initialize(database);

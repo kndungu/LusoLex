@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Verified weekly learning focus, cumulative cross-pack reviews, automatic history hydration and mixed session handoff across devices.",
+  "last_completed_unit": "Verified optional bracketed answer annotations in grading, distractors and normal lesson submission.",
   "next_action": "On the next daily generation request, run python3 -m author.media_day start. Build on the private Cidade de Deus 0.3.4 bundle and use the exact reserved IDs to retrieve original examples in private/media-production/next-entry-examples.json.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
@@ -152,6 +152,6 @@
     "supabase/migrations/20261219000100_source_pack_covers.sql",
     "tests/test_media_day.py"
   ],
-  "updated_at": "2026-12-19T17:04:07.493301+00:00",
+  "updated_at": "2026-12-19T17:25:28.646507+00:00",
   "status": "running"
 }

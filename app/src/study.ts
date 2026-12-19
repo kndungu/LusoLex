@@ -55,10 +55,50 @@ function normalize(answer: string) {
 }
 const withoutMarks = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '');
 
+function annotationParts(answer: string) {
+  const annotations: string[] = [];
+  const closing: string[] = [];
+  let start = 0;
+  let cursor = 0;
+  let bare = '';
+  for (let index = 0; index < answer.length; index++) {
+    const character = answer[index];
+    if (character === '(' || character === '[') {
+      if (!closing.length) start = index;
+      closing.push(character === '(' ? ')' : ']');
+    } else if (character === closing.at(-1)) {
+      closing.pop();
+      if (!closing.length) {
+        bare += answer.slice(cursor, start) + ' ';
+        annotations.push(answer.slice(start, index + 1));
+        cursor = index + 1;
+      }
+    }
+  }
+  return { bare: normalize(bare + answer.slice(cursor)), annotations };
+}
+
+function matchesAnswer(input: string, expected: string) {
+  if (input === expected) return true;
+  if (!expected.includes('(') && !expected.includes('[')) return false;
+  const actual = annotationParts(input);
+  const target = annotationParts(expected);
+  if (!target.bare || actual.bare !== target.bare || !target.annotations.length) return false;
+  let position = 0;
+  // A learner may omit notes, but any notes they include must agree with the accepted answer.
+  return actual.annotations.every((annotation) => {
+    const match = target.annotations.indexOf(annotation, position);
+    if (match < 0) return false;
+    position = match + 1;
+    return true;
+  });
+}
+
 export function gradeAnswer(input: string, accepted: string[]): Result {
   const normalized = normalize(input);
-  if (accepted.some((variant) => normalize(variant) === normalized)) return 'correct';
-  if (accepted.some((variant) => withoutMarks(normalize(variant)) === withoutMarks(normalized))) return 'near_miss';
+  const variants = accepted.map(normalize);
+  if (variants.some((variant) => matchesAnswer(normalized, variant))) return 'correct';
+  if (variants.some((variant) => matchesAnswer(withoutMarks(normalized), withoutMarks(variant)))) return 'near_miss';
   return 'incorrect';
 }
 
@@ -176,11 +216,11 @@ export function availableSkills(entry: Entry, practiceAudio: boolean, sourceCont
 }
 
 function choices(entry: Entry, pack: Pack) {
-  const answers = [entry.gloss, ...(entry.gloss_variants ?? [])].map(normalize);
+  const answers = [entry.gloss, ...(entry.gloss_variants ?? [])];
   const variants = (entry.distractors ?? []).flatMap((id) => {
     const other = pack.entries.find((candidate) => candidate.id === id);
     if (!other || other.id === entry.id || other.pos !== entry.pos || other.lemma === entry.lemma) return [];
-    return [other.gloss, ...(other.gloss_variants ?? [])].some((gloss) => answers.includes(normalize(gloss)))
+    return [other.gloss, ...(other.gloss_variants ?? [])].some((gloss) => gradeAnswer(gloss, answers) === 'correct')
       ? [] : [other.gloss];
   });
   const result = Array.from(new Map([entry.gloss, ...variants].map((gloss) => [normalize(gloss), gloss])).values());
