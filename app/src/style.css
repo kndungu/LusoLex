@@ -438,3 +438,69 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 10px; }
   .illustrated-pack-hero .pack-cover-art { border-radius: 9px; }
   .illustrated-pack-hero .hero-copy { padding-right: 4px; }
 }
+
+/* Study cards share a generous stage and a separate response area. */
+.study-card { overflow: hidden; padding: 0 0 clamp(20px, 4vw, 36px); border-radius: 22px; box-shadow: 0 14px 36px #092b3010; }
+.study-stage { display: grid; justify-items: center; gap: 12px; padding: clamp(24px, 5vw, 44px); border-bottom: 1px solid var(--edge); background: var(--soft-neutral); }
+.study-stage h1 { margin: 0; }
+.study-card-listening .study-stage { background: radial-gradient(ellipse at 30% 0%, #235953, transparent 70%), var(--lusolex-ink); color: var(--hero-ink); min-height: 225px; align-content: center; }
+.study-card-listening .study-stage .muted, .study-card-listening .study-stage .prompt-icon { color: var(--hero-muted); }
+.study-card-listening .study-stage .audio-controls .button { border-color: #9acac2; }
+.study-card-listening .study-stage .audio-controls .button.secondary { background: #d7f9f0; color: #123631; min-height: 54px; padding-inline: 25px; }
+.study-card-listening .study-stage .audio-controls .button.subtle { color: #e6fff6; }
+.study-card-production .study-stage { background: linear-gradient(140deg, var(--soft-green), var(--paper)); }
+.study-card .study-stage .prompt-word { margin: 5px 0 0; }
+.study-card .study-stage .prompt-icon { margin: 0; }
+.study-card .study-stage > .word-image { max-height: 260px; width: min(100%, 310px); object-fit: cover; border-radius: 16px; }
+.study-introduction { width: 100%; display: grid; align-items: start; gap: 16px; text-align: left; }
+.study-introduction .word-image { border-radius: 14px; object-fit: cover; max-height: 300px; }
+.study-introduction:has(> .word-image) { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); align-items: center; }
+.study-intro-details { min-width: 0; display: grid; gap: 9px; }
+.study-intro-details .session-gloss { font-size: 1.25rem; }
+.study-intro-details .example-box { margin: 0; background: var(--paper); }
+.study-card .answer-form, .study-card .feedback, .study-card .rating-options, .study-card .self-assessment { width: min(calc(100% - 40px), 500px); margin-inline: auto; }
+.study-card .answer-form { margin-top: 24px; }
+.study-card .answer-form input[type=text], .self-assessment textarea { min-height: 54px; font-size: 1.05rem; width: 100%; padding: 12px; border: 1px solid var(--control-edge); border-radius: 11px; background: var(--paper); color: var(--ink); }
+.study-card .button.study-check { min-height: 50px; width: min(calc(100% - 40px), 500px); margin-inline: auto; }
+.study-card .answer-form .study-check, .study-card .self-assessment .study-check { width: 100%; }
+.study-card .answer-form .button.subtle { justify-self: center; }
+.self-assessment { display: grid; gap: 16px; text-align: left; margin-top: 22px; }
+.study-reference { display: grid; gap: 7px; padding: 18px; border-radius: 12px; background: var(--soft-green); }
+.recording-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.recording-controls audio { width: 100%; }
+.recording-controls small { width: 100%; }
+@media (max-width: 580px) {
+  .study-card { border-radius: 15px; }
+  .study-stage { padding: 22px 18px; gap: 9px; }
+  .study-introduction:has(> .word-image) { grid-template-columns: 1fr; }
+  .study-introduction .word-image { max-height: 220px; width: auto; }
+  .study-card .answer-form, .study-card .feedback, .study-card .rating-options, .study-card .self-assessment { width: calc(100% - 32px); }
+  .study-card .answer-form input[type=text], .self-assessment textarea { font-size: 16px; }
+}
+.image-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.image-choices label { position: relative; display: grid; padding: 8px; gap: 5px; }
+.image-choices .word-image { margin: 0; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 9px; }
+.source-practice-controls { display: grid; gap: 8px; margin-block: 10px 16px; }
+.skill-section-heading { margin-top: 21px; }
+.competency-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(156px, 1fr)); gap: 12px; }
+.competency-card { padding: 18px; display: grid; gap: 9px; text-align: left; color: var(--ink); }
+.competency-card[aria-expanded=true] { border-color: var(--action); background: var(--soft-green); }
+.competency-title { display: flex; justify-content: space-between; align-items: center; gap: 5px; font-size: .9rem; }
+.competency-count strong { font-family: var(--display-type); font-size: 2rem; font-weight: 500; letter-spacing: -.05em; }
+.competency-count small { color: var(--muted); }
+.competency-card progress { width: 100%; }
+.skill-detail { padding: 19px; margin-block: 10px; }
+.practice-opportunity { margin-top: 15px; padding: 18px 22px; background: var(--soft-green); display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+.practice-opportunity h3 { margin: 4px 0; }
+.pack-comprehension { display: grid; gap: 11px; }
+.pack-comprehension h4 { margin: 0; }
+.retention-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 17px; }
+.retention-stat { padding: 15px; border-radius: 12px; background: var(--soft-neutral); display: grid; gap: 4px; }
+.retention-stat strong { font-size: clamp(1.05rem, 3vw, 1.65rem); letter-spacing: -.035em; }
+.retention-stat small { color: var(--muted); }
+@media (max-width: 420px) { .competency-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; } .competency-card { padding: 13px; } .retention-grid { gap: 8px; } }
+.app-update { position: fixed; z-index: 40; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); max-width: min(calc(100vw - 32px), 480px); display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--control-edge); border-radius: 14px; background: var(--paper); color: var(--ink); box-shadow: 0 8px 26px #001c2440; }
+.app-update small { display: block; color: var(--muted); }
+.transfer-stat { margin-top: 12px; }
+@media (max-width: 580px) { .progress-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } .progress-metrics > :last-child { grid-column: 1 / -1; } }
+@media (max-width: 700px) { .app-update { bottom: max(86px, calc(env(safe-area-inset-bottom) + 70px)); } }

@@ -2,10 +2,10 @@ import { useMemo, useState } from 'react';
 import { ArrowDown, ArrowRight, BookOpenText, Check, ChevronDown, RotateCcw } from 'lucide-react';
 import type { StudySnapshot } from './db';
 import type { Entry, Pack } from './pack';
-import { summarizeProgress } from './progress-summary';
+import { summarizeProgress, type LearningDimension } from './progress-summary';
 import { SourceExplorer } from './source-authoring';
 import { PackCrest } from './pack-cover';
-import { coverage, skillLabels } from './study';
+import { coverage, skillLabels, type Skill } from './study';
 import { TodayPlanCards } from './today-plan-cards';
 
 const number = new Intl.NumberFormat('en');
@@ -53,12 +53,14 @@ export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPra
   active?: Pack; snapshot: StudySnapshot; now: Date; practiceAudio: boolean; busy: boolean;
   onPractice: (pack: Pack, intent: 'learn' | 'review') => void;
   onBrowse: (pack: Pack) => void;
-  onReview: () => void;
+  onReview: (skills?: readonly Skill[]) => void;
 }) {
   const summary = useMemo(() => summarizeProgress(snapshot, now, practiceAudio), [snapshot, now, practiceAudio]);
   const [expanded, setExpanded] = useState<string>();
   const [packWords, setPackWords] = useState<PackStatus>();
-  const [libraryWords, setLibraryWords] = useState<'started' | 'recalled'>();
+  const savedReview = snapshot.sessions.some(({ type }) => type === 'review');
+  const [selectedDimension, setSelectedDimension] = useState<LearningDimension>();
+  const [libraryWords, setLibraryWords] = useState<'started' | 'recalled' | 'established'>();
   const activeProgress = summary.packs.find(({ pack }) => pack.id === active?.id);
   const packs = [...summary.packs].sort((a, b) => Number(b.pack.id === active?.id) - Number(a.pack.id === active?.id)
     || a.pack.title.localeCompare(b.pack.title));
@@ -106,6 +108,7 @@ export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPra
         {([
           { id: 'started', label: 'Meanings started', value: summary.started, detail: 'Across all your packs', Icon: BookOpenText },
           { id: 'recalled', label: 'Recalled now', value: summary.recall.size, detail: 'Based on spaced review', Icon: Check },
+          { id: 'established', label: 'Established', value: summary.established.size, detail: 'Retained across available core skills', Icon: Check },
         ] as const).map(({ id, label, value, detail, Icon }) => <button key={id} type="button" className="panel metric progress-metric"
           aria-expanded={libraryWords === id} aria-controls={libraryWords === id ? 'progress-library-words' : undefined}
           onClick={() => setLibraryWords(libraryWords === id ? undefined : id)}>
@@ -115,13 +118,42 @@ export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPra
         </button>)}
       </div>
       {libraryWords && <WordList key={libraryWords} id="progress-library-words"
-        label={libraryWords === 'recalled' ? 'Recalled meanings' : 'Started meanings'}
-        total={libraryWords === 'recalled' ? summary.recall.size : summary.started}
-        entries={allWords.filter(({ id }) => (libraryWords === 'recalled' ? summary.recall : summary.startedIds).has(id))} />}
+        label={libraryWords === 'established' ? 'Established meanings' : libraryWords === 'recalled' ? 'Recalled meanings' : 'Started meanings'}
+        total={libraryWords === 'established' ? summary.established.size : libraryWords === 'recalled' ? summary.recall.size : summary.started}
+        entries={allWords.filter(({ id }) => (libraryWords === 'established' ? summary.established : libraryWords === 'recalled' ? summary.recall : summary.startedIds).has(id))} />}
+      <div className="section-heading skill-section-heading"><h3>Your vocabulary skills</h3><span className="small muted">Across downloaded packs</span></div>
+      <div className="competency-grid">
+        {summary.dimensions.map((dimension) => <button className="panel competency-card" key={dimension.id} type="button"
+          aria-expanded={selectedDimension === dimension.id}
+          onClick={() => setSelectedDimension(selectedDimension === dimension.id ? undefined : dimension.id)}>
+          <div className="competency-title"><strong>{dimension.label}</strong><ChevronDown size={16} aria-hidden="true" /></div>
+          <div className="competency-count"><strong>{number.format(dimension.known.size)}</strong><small> of {number.format(dimension.eligible.size)}</small></div>
+          <progress value={dimension.known.size} max={Math.max(1, dimension.eligible.size)}
+            aria-label={dimension.label + ' ' + (dimension.self ? 'self-assessed practice' : 'retained vocabulary')} />
+          <span className="muted small">{dimension.self ? 'Self-assessed practice' : 'Delayed recall at your target retention'}</span>
+        </button>)}
+      </div>
+      {selectedDimension && (() => {
+        const dimension = summary.dimensions.find(({ id }) => id === selectedDimension)!;
+        const remaining = allWords.filter(({ id }) => dimension.eligible.has(id) && !dimension.known.has(id));
+        return <section className="panel skill-detail">
+          <div className="section-heading"><h3>{dimension.label}</h3>
+            {dimension.due > 0 && <button className="button secondary compact" disabled={busy}
+              onClick={() => onReview(savedReview ? undefined : dimension.skills)}>{savedReview ? 'Resume review' : 'Practise due cards'} <ArrowRight size={16} /></button>}</div>
+          <p className="muted small">{dimension.self ? 'These words are available for self-assessed practice.' : 'These words can benefit from more practice in this skill.'}</p>
+          <WordList id="skill-words" key={dimension.id} label="Words to strengthen" entries={remaining} />
+        </section>;
+      })()}
+      {summary.opportunity && <section className="panel practice-opportunity">
+        <div><p className="muted small">Practice recommendation</p><h3>{summary.opportunity.label}</h3>
+          <p>{number.format(summary.opportunity.due)} due {summary.opportunity.due === 1 ? 'exercise' : 'exercises'} to strengthen this skill.</p></div>
+        <button className="button primary compact" type="button" disabled={busy} onClick={() => onReview(savedReview ? undefined : summary.opportunity!.skills)}>
+          {savedReview ? 'Resume review' : 'Practise this skill'} <ArrowRight size={16} /></button>
+      </section>}
       <section className="panel global-review-progress" aria-label="Review workload">
         <div><span className="metric-label"><RotateCcw size={18} aria-hidden="true" /> Review workload</span>
           <strong>{number.format(summary.due)} due now</strong><p className="small muted">{number.format(summary.upcoming)} more scheduled in the next 7 days</p></div>
-        <button className="button secondary compact" type="button" disabled={busy || (!summary.due && !snapshot.sessions.some(({ type }) => type === 'review'))} onClick={onReview}>Review all packs <ArrowRight size={16} /></button>
+        <button className="button secondary compact" type="button" disabled={busy || (!summary.due && !snapshot.sessions.some(({ type }) => type === 'review'))} onClick={() => onReview()}>Review all packs <ArrowRight size={16} /></button>
       </section>
     </section>
 
@@ -157,14 +189,33 @@ export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPra
                 {pack.id !== active?.id && action(item)}
                 <button className="button secondary compact" type="button" disabled={busy} onClick={() => onBrowse(pack)}>Browse this pack</button>
               </div>
+              {item.comprehension.total > 0 && <section className="pack-comprehension">
+                <h4>Vocabulary coverage</h4>
+                {([['Reading', item.comprehension.reading], ['Listening', item.comprehension.listening],
+                  ['Active vocabulary', item.comprehension.production]] as const).map(([label, count]) => <div className="stat-line" key={label}>
+                  <div><span>{label}</span><b>{percent.format(count / item.comprehension.total)}</b></div>
+                  <progress value={count} max={item.comprehension.total} aria-label={label + ' vocabulary coverage'} />
+                  <small>{number.format(count)} of {number.format(item.comprehension.total)} mapped meanings</small>
+                </div>)}
+                <p className="muted small">Estimates use demonstrated vocabulary recall and include meanings still in preparation.</p>
+              </section>}
               {pack.kind === 'source' && <SourceExplorer key={pack.key} pack={pack} recalled={summary.recall} />}
               {film && film.fraction !== null && <section className="film-progress">
                 <h4>Subtitle coverage</h4>
                 <div className="stat-line">
                   <div><span>{number.format(film.familiar)} of {number.format(film.total)} eligible subtitle tokens</span><b>{percent.format(film.fraction)}</b></div>
                   <progress value={film.familiar} max={film.total} aria-label="Subtitle coverage" />
-                  <small>Based on delayed meaning recall and an estimated recall of at least 90%.</small>
+                  <small>Based on delayed meaning recall and the configured recall target.</small>
                 </div>
+                {!snapshot.config.spoilers && (() => {
+                  const practiceSegment = [...film.segments].filter(([, segment]) => segment.mastered > 0)
+                    .sort((a, b) => b[1].mastered / b[1].total - a[1].mastered / a[1].total || a[0] - b[0])[0];
+                  return practiceSegment && <div className="study-reference">
+                    <strong>Return to the film</strong>
+                    <p>Rewatch {timestamp(practiceSegment[0])}–{timestamp(practiceSegment[0] + 300_000)} using your own copy.
+                      Listen for familiar words before turning on subtitles.</p>
+                  </div>;
+                })()}
                 {!snapshot.config.spoilers && <details className="film-progress-segments">
                   <summary>Coverage by film segment</summary>
                   {[...film.segments].sort(([a], [b]) => a - b).map(([time, segment]) => <div className="stat-line" key={time}>
@@ -179,6 +230,22 @@ export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPra
       </div>
     </section>
 
+    <section className="panel section-panel retention-panel" aria-label="Delayed retention">
+      <h3>Long-term recall</h3>
+      <p className="muted small">Independent answers after a gap of at least 7 or 30 days since the previous practice of that skill.</p>
+      <div className="retention-grid">
+        {summary.delayed.map(({ interval, total, correct }) => <div key={interval} className="retention-stat">
+          <span className="muted">{interval}-day recall</span>
+          <strong>{total ? percent.format(correct / total) : 'Awaiting evidence'}</strong>
+          <small>{total ? `${number.format(correct)} of ${number.format(total)} delayed recalls` : 'Available after spaced reviews'}</small>
+        </div>)}
+      </div>
+      <div className="retention-stat transfer-stat">
+        <span className="muted">Recall in a new context</span>
+        <strong>{summary.transfer.total ? percent.format(summary.transfer.correct / summary.transfer.total) : 'Awaiting evidence'}</strong>
+        <small>{summary.transfer.total ? `${summary.transfer.correct} of ${summary.transfer.total} first recorded attempts at additional examples` : 'Independent first attempts at additional examples will appear here.'}</small>
+      </div>
+    </section>
     <section aria-labelledby="recent-practice">
       <div className="section-heading"><h2 id="recent-practice">Recent practice</h2><p className="small muted">Last 7 days</p></div>
       <div className="progress-grid">

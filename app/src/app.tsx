@@ -21,7 +21,7 @@ import { verifyPackFile, type Entry, type Pack } from './pack';
 import { ProgressPage } from './progress-page';
 import { PackCrest } from './pack-cover';
 import { SessionView } from './session';
-import { dailyPlan, globalDailyPlan, isStudyReady, mixedReviewId } from './study';
+import { dailyPlan, globalDailyPlan, isStudyReady, mixedReviewId, type Skill } from './study';
 import { TodayPlanCards } from './today-plan-cards';
 
 const pages = [
@@ -208,13 +208,13 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
     });
   }
 
-  function startDaily(intent: 'review' | 'learn' | 'daily') {
+  function startDaily(intent: 'review' | 'learn' | 'daily', selectedSkills?: readonly Skill[]) {
     dailyContinuation.current = intent === 'daily';
     perform(async () => {
       const current = await readStudy(database);
       const target = current.packs.find(({ id }) => id === focus?.id);
       if (intent !== 'learn') {
-        const review = await startMixedReview(target?.id, practiceAudio, new Date(), database);
+        const review = await startMixedReview(target?.id, practiceAudio, new Date(), database, selectedSkills);
         if (review) { go('study', review); return; }
         if (intent === 'review') { setNotice('You’re caught up on reviews.'); return; }
       }
@@ -338,7 +338,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
         </>}
         {snapshot && pack && page === 'progress' && <ProgressPage active={selectionUnavailable ? undefined : pack} snapshot={snapshot} now={now}
           practiceAudio={practiceAudio} busy={busy} onPractice={(target, intent) => learn(intent, target)}
-          onBrowse={browsePack} onReview={() => startDaily('review')} />}
+          onBrowse={browsePack} onReview={(selectedSkills) => startDaily('review', selectedSkills)} />}
         {snapshot && pack && page === 'settings' && <Preferences key={JSON.stringify(snapshot.config)}
           snapshot={snapshot} busy={busy} perform={perform} notify={setNotice}
           select={(id) => account ? selectCloudCollection(database, id) : selectGuestCollection(id)}

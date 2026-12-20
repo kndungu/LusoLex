@@ -4,8 +4,8 @@ import type { Asset, Pack } from './pack';
 import type { SourceMap } from './source-pack';
 import { practice } from './practice';
 import {
-  cardId, dailyPlan, defaultSettings, globalDailyPlan, gradeAnswer, isListeningSkill, isStudyReady, makeLearningPrompts, makeReviewPrompt, mixedReviewId, mixedReviewKey, previewRating,
-  queueReviews, schedule, type Introduction, type Progress, type Review, type Session, type Settings,
+  cardId, dailyPlan, defaultSettings, globalDailyPlan, gradeAnswer, isListeningSkill, isSelfAssessment, isStudyReady, makeLearningPrompts, makeReviewPrompt, mixedReviewId, mixedReviewKey, previewRating,
+  queueReviews, schedule, type Introduction, type Progress, type Review, type Session, type Settings, type Skill,
 } from './study';
 
 type Setting = { key: 'settings'; value: Settings };
@@ -235,7 +235,7 @@ async function activePacks(database: StudyDatabase) {
   return (await database.packs.bulkGet(keys)).filter((pack): pack is Pack => Boolean(pack));
 }
 
-export async function startMixedReview(focusId: string | undefined, practiceAudio: boolean, now = new Date(), database = db) {
+export async function startMixedReview(focusId: string | undefined, practiceAudio: boolean, now = new Date(), database = db, selectedSkills?: readonly Skill[]) {
   return database.transaction('rw', [database.packs, database.collections, database.settings, database.introductions,
     database.progress, database.sessions, database.outbox, database.cloudState], async () => {
     const sessions = await database.sessions.toArray();
@@ -246,7 +246,7 @@ export async function startMixedReview(focusId: string | undefined, practiceAudi
     const settings = (await database.settings.get('settings'))?.value ?? defaultSettings;
     const plan = globalDailyPlan(packs, packs.find(({ id }) => id === focusId), await database.introductions.toArray(),
       await database.progress.toArray(), settings, now, practiceAudio);
-    const prompts = queueReviews(plan.due, 20).map((item) => ({ ...makeReviewPrompt(item, item.pack), packKey: item.pack.key }));
+    const prompts = queueReviews(selectedSkills ? plan.due.filter(({ skill }) => selectedSkills.includes(skill)) : plan.due, 20).map((item) => ({ ...makeReviewPrompt(item, item.pack), packKey: item.pack.key }));
     if (!prompts.length) return undefined;
     const session: Session = { id: mixedReviewId, sessionId: crypto.randomUUID(), packKey: mixedReviewKey, type: 'review',
       prompts, cursor: 0, draft: '', createdAt: now.toISOString() };
@@ -265,19 +265,21 @@ export async function saveDraft(sessionId: string, index: number, draft: string,
   });
 }
 
-export async function submitAnswer(sessionId: string, index: number, answer: string, now = new Date(), database = db, reveal = false) {
+export async function submitAnswer(sessionId: string, index: number, answer: string, now = new Date(), database = db, reveal = false, selfRating?: Grade) {
   return database.transaction('rw', [database.sessions, database.settings, database.outbox, database.cloudState], async () => {
     const session = await database.sessions.where('sessionId').equals(sessionId).first();
     if (!session || session.sessionId !== sessionId || session.cursor !== index || session.feedback) return false;
     const prompt = session.prompts[index];
-    if (prompt.skill === 'introduce' || (!reveal && !answer.trim()) || answer.length > 500) return false;
-    const result = reveal ? 'incorrect' : gradeAnswer(answer, prompt.answers);
+    const self = isSelfAssessment(prompt.skill);
+    if (prompt.skill === 'introduce' || (!self && !reveal && !answer.trim()) || answer.length > 500
+      || self !== (selfRating !== undefined) || (selfRating !== undefined && ![1, 2, 3, 4].includes(selfRating))) return false;
+    const result = self ? selfRating === Rating.Again ? 'incorrect' : 'correct' : reveal ? 'incorrect' : gradeAnswer(answer, prompt.answers);
     const config = (await database.settings.get('settings'))?.value ?? defaultSettings;
     const feedback: Review = {
       id: `${session.sessionId}:${index}${database.account ? `:${crypto.randomUUID()}` : ''}`,
       entryId: prompt.entryId, skill: prompt.skill,
-      at: now.toISOString(), sessionId: session.sessionId, answer, result, rating: prompt.choices && result === 'correct' ? Rating.Hard : previewRating(result),
-      retention: config.retention, ...(prompt.choices ? { assisted: true } : {}),
+      at: now.toISOString(), sessionId: session.sessionId, answer, result, rating: selfRating ?? (prompt.choices && result === 'correct' ? Rating.Hard : previewRating(result)),
+      retention: config.retention, ...(prompt.contextKind ? { contextKind: prompt.contextKind } : {}), ...(!self ? { assisted: Boolean(prompt.choices) } : { selfAssessed: true }),
     };
     const updated = { ...session, feedback, draft: answer };
     await database.sessions.put(updated);
@@ -287,7 +289,7 @@ export async function submitAnswer(sessionId: string, index: number, answer: str
 }
 
 export async function advanceSession(
-  sessionId: string, index: number, options: { rating?: Grade; skipListening?: boolean; practiceAudio?: boolean },
+  sessionId: string, index: number, options: { rating?: Grade; skipListening?: boolean; deferExercise?: boolean; practiceAudio?: boolean },
   now = new Date(), database = db,
 ) {
   return database.transaction('rw', [
@@ -298,7 +300,7 @@ export async function advanceSession(
     if (!session || session.sessionId !== sessionId || session.cursor !== index) return false;
     const prompt = session.prompts[index];
     const skipListening = options.skipListening && isListeningSkill(prompt.skill);
-    if (prompt.skill !== 'introduce' && !session.feedback && !skipListening) return false;
+    if (prompt.skill !== 'introduce' && !session.feedback && !skipListening && !(options.deferExercise && (isSelfAssessment(prompt.skill) || (prompt.format === 'picture' || prompt.format === 'picture-recognition')))) return false;
     if (session.feedback) await recordReview(database, prompt.choices ? { ...session.feedback, assisted: true } : session.feedback, options.rating);
     const next = index + 1;
     if (session.type === 'learn' && (prompt.skill === 'introduce' || session.prompts[next]?.entryId !== prompt.entryId)
@@ -336,7 +338,7 @@ async function recordReview(database: StudyDatabase, review: Review, desired = r
   await database.reviews.add({ ...review, rating });
   await queueCloud(database, 'review', review.id, { ...review, rating });
   await database.progress.put(schedule(review.entryId, review.skill, old, review.result, rating,
-    new Date(review.at), review.retention, review.assisted));
+    new Date(review.at), review.retention, review.assisted || review.selfAssessed));
 }
 
 export async function endSession(sessionId: string, database = db) {

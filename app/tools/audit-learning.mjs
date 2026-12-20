@@ -2,7 +2,7 @@
 // Usage: node tools/audit-learning.mjs bundle.json [source-content.json]
 import { readFile } from 'node:fs/promises';
 import { verifyBundle } from '../src/pack.ts';
-import { additionalExample, availableSkills, isStudyReady, makePrompt, skills } from '../src/study.ts';
+import { additionalExample, availableSkills, exerciseFormats, isStudyReady, makePrompt, pictureGlosses, skills } from '../src/study.ts';
 
 const [bundlePath, sourcePath] = process.argv.slice(2);
 if (!bundlePath) throw new Error('Provide a vocabulary bundle and optionally a source selection file.');
@@ -34,20 +34,33 @@ const result = collections.map((collection) => {
   const ready = collection.entries.filter((entry) => isStudyReady(entry, collection));
   const counts = Object.fromEntries(skills.map((skill) => [skill, 0]));
   const enrichment = [];
+  const enhancements = [];
+  const formats = Object.fromEntries(exerciseFormats.map((format) => [format, 0]));
   let scaffolding = 0;
   let illustrated = 0;
   let extraContexts = 0;
   for (const entry of ready) {
     const applicable = availableSkills(entry, false, Boolean(collection.sourceContexts?.[entry.id]),
       collection.sourceAudioLocales?.[entry.id]);
+    const supportedFormats = new Set();
     for (const skill of applicable) {
       const prompt = makePrompt(entry, skill, collection);
       if (!prompt.answers.length || !prompt.answers[0]) throw new Error('Missing answer for ' + entry.id);
       counts[skill]++;
+      for (const repetition of [0, 1, 2, 3]) {
+        const variation = makePrompt(entry, skill, collection, { repetition, contextVariant: repetition, scaffold: true, spelling: true });
+        if (variation.format) supportedFormats.add(variation.format);
+      }
     }
+    for (const format of supportedFormats) formats[format]++;
     if (makePrompt(entry, 'meaning', collection, { scaffold: true }).choices) scaffolding++;
     if (entry.media.image) illustrated++;
     if (additionalExample(entry)) extraContexts++;
+    const optional = [];
+    if (!entry.media.image && pictureGlosses.has(entry.gloss.toLowerCase().trim())) optional.push('concrete-word-illustration');
+    if (!additionalExample(entry)) optional.push('additional-original-example');
+    if (applicable.includes('production-native') && !supportedFormats.has('definition')) optional.push('portuguese-definition');
+    if (optional.length) enhancements.push({ id: entry.id, frequency: entry.frequency ?? 0, needs: optional });
   }
   for (const entry of collection.entries) {
     const needs = [];
@@ -59,7 +72,8 @@ const result = collections.map((collection) => {
     if (needs.length) enrichment.push({ id: entry.id, frequency: entry.frequency ?? 0, needs });
   }
   enrichment.sort((a, b) => b.frequency - a.frequency || a.id.localeCompare(b.id));
+  enhancements.sort((a, b) => b.frequency - a.frequency || a.id.localeCompare(b.id));
   return { title: collection.title, total: collection.entries.length, ready: ready.length, counts,
-    scaffolding, illustrated, extraContexts, enrichment };
+    scaffolding, illustrated, extraContexts, formats, enhancementCounts: Object.fromEntries([...new Set(enhancements.flatMap(({ needs }) => needs))].map((need) => [need, enhancements.filter(({ needs }) => needs.includes(need)).length])), enhancements, enrichment };
 });
 console.log(JSON.stringify(result, null, 2));

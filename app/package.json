@@ -16,7 +16,8 @@
     "test:browser": "node tests/browser.mjs",
     "pack:build": "node tools/pack.mjs build",
     "pack:verify": "node tools/pack.mjs verify",
-    "test:draft-browser": "node tests/draft-browser.mjs"
+    "test:draft-browser": "node tests/draft-browser.mjs",
+    "test:advanced-browser": "node tests/advanced-browser.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "3.8.1",

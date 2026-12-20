@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { createEmptyCard } from 'ts-fsrs';
 import { db, queueCloud, readStudy, updateSettings, type StudyDatabase } from './db';
-import { cardId, schedule, skills, type Review, type Settings } from './study';
+import { cardId, contextKinds, schedule, skills, type Review, type Settings } from './study';
 
 const timePeriod = z.string().refine((value) => {
   try {
@@ -27,13 +27,13 @@ export const reviewSchema = z.object({
   id: z.string().regex(/^[a-f0-9-]{36}:\d{1,5}(?::[a-f0-9-]{36})?$/),
   entryId: id, skill, at: instant, sessionId: z.uuid(),
   answer: z.string().max(500), result, rating: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
-  retention: z.number().min(0.7).max(0.99), assisted: z.boolean().optional(),
+  retention: z.number().min(0.7).max(0.99), assisted: z.boolean().optional(), selfAssessed: z.boolean().optional(), contextKind: z.enum(contextKinds).optional(),
 }).strict();
 export const introductionSchema = z.object({ entryId: id, introducedAt: instant }).strict();
 export const seedSchema = z.object({ entryId: id, skill, due: instant }).strict();
 const backupSchema = z.object({
   format: z.literal('lusolex-backup'),
-  version: z.union([z.literal(1), z.literal(2)]),
+  version: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   exportedAt: instant,
   settings: settingsSchema,
   releases: z.array(z.string().max(145)).max(5000),
@@ -46,7 +46,7 @@ export type Backup = z.infer<typeof backupSchema>;
 export async function makeBackup(database = db): Promise<Backup> {
   const { config, introductions, reviews, releases, progress } = await readStudy(database);
   return {
-    format: 'lusolex-backup', version: 2, exportedAt: new Date().toISOString(),
+    format: 'lusolex-backup', version: 3, exportedAt: new Date().toISOString(),
     settings: config, introductions, reviews, releases: releases.map((pack) => pack.key),
     seeds: progress.filter(({ card }) => card.reps === 0)
       .map((state) => ({ entryId: state.entryId, skill: state.skill, due: state.card.due.toISOString() })),
@@ -67,7 +67,7 @@ export function previewBackup(input: unknown): Backup {
 function sameReview(left: Review, right: Review) {
   return left.entryId === right.entryId && left.skill === right.skill && left.sessionId === right.sessionId
     && left.at === right.at && left.answer === right.answer && left.result === right.result
-    && left.rating === right.rating && left.retention === right.retention && left.assisted === right.assisted;
+    && left.rating === right.rating && left.retention === right.retention && left.assisted === right.assisted && left.selfAssessed === right.selfAssessed && left.contextKind === right.contextKind;
 }
 
 export async function restoreBackup(input: Backup, restoreSettings: boolean, database: StudyDatabase = db) {
@@ -113,7 +113,7 @@ export async function mergeStudyHistory(database: StudyDatabase,
     const id = cardId(review.entryId, review.skill);
     if (!affected.has(id)) continue;
     states.set(id, schedule(review.entryId, review.skill, states.get(id), review.result, review.rating,
-      new Date(review.at), review.retention, review.assisted));
+      new Date(review.at), review.retention, review.assisted || review.selfAssessed));
   }
   const seedCards = [];
   for (const seed of backup.seeds) {

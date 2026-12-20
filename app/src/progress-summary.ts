@@ -1,14 +1,94 @@
 import type { StudySnapshot } from './db';
-import { dailyPlan, dayKey, globalDailyPlan, isStudyReady, recalledMeanings, skills, type Skill } from './study';
+import { availableSkills, cardId, dailyPlan, dayKey, globalDailyPlan, isStudyReady, isSelfAssessment, recalledMeanings, recalledSkills, skills, type Skill } from './study';
 
 const dayMs = 86_400_000;
+
+export const learningDimensions = [
+  { id: 'reading', label: 'Reading', skills: ['meaning'], self: false },
+  { id: 'listening', label: 'Listening', skills: ['listening-meaning', 'listening-meaning-pt-PT'], self: false },
+  { id: 'production', label: 'Active vocabulary', skills: ['production-native', 'production'], self: false },
+  { id: 'spelling', label: 'Spelling', skills: ['listening', 'listening-pt-PT'], self: false },
+  { id: 'context', label: 'Context', skills: ['context'], self: false },
+  { id: 'pronunciation', label: 'Pronunciation', skills: ['pronunciation', 'pronunciation-pt-PT'], self: true },
+  { id: 'sentences', label: 'Sentence practice', skills: ['sentence-production', 'sentence-listening', 'sentence-listening-pt-PT'], self: true },
+] as const satisfies readonly { id: string; label: string; skills: readonly Skill[]; self: boolean }[];
+
+export type LearningDimension = typeof learningDimensions[number]['id'];
+
+function delayedChecks(reviews: StudySnapshot['reviews'], interval: number) {
+  const prior = new Map<string, number>();
+  let total = 0;
+  let correct = 0;
+  for (const review of [...reviews].sort((a, b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id))) {
+    const key = review.entryId + ':' + review.skill;
+    const time = Date.parse(review.at);
+    const previous = prior.get(key);
+    if (previous !== undefined && time - previous >= interval * dayMs && review.assisted === false && !review.selfAssessed) {
+      total++;
+      if (review.result === 'correct') correct++;
+    }
+    prior.set(key, time);
+  }
+  return { interval, total, correct };
+}
+
 
 export function summarizeProgress(snapshot: StudySnapshot, now: Date, practiceAudio: boolean) {
   const { introductions, progress, reviews, config } = snapshot;
   const started = new Set(introductions.map(({ entryId }) => entryId));
-  const recall = recalledMeanings(progress, now);
+  const recall = recalledMeanings(progress, now, config.retention);
   const global = globalDailyPlan(snapshot.packs, undefined, introductions, progress, config, now, practiceAudio);
-  const nextWeek = globalDailyPlan(snapshot.packs, undefined, introductions, progress, config, new Date(now.getTime() + 7 * dayMs), practiceAudio);
+
+  const evidence = new Map(learningDimensions.map((dimension) => {
+    const selected: readonly Skill[] = dimension.skills;
+    const ids = dimension.self
+      ? new Set(reviews.filter((review) => review.selfAssessed && selected.includes(review.skill)).map(({ entryId }) => entryId))
+      : recalledSkills(progress, now, selected, config.retention);
+    return [dimension.id, ids] as const;
+  }));
+  const activeReviewIds = new Set<string>();
+  const requiredBySense = new Map<string, Set<Skill>>();
+  const eligible = new Map(learningDimensions.map(({ id }) => [id, new Set<string>()] as const));
+  for (const pack of snapshot.packs) {
+    for (const entry of pack.entries) {
+      if (!started.has(entry.id) || !isStudyReady(entry, pack)) continue;
+      const available = availableSkills(entry, pack.kind === 'practice' && practiceAudio,
+        Boolean(pack.sourceContexts?.[entry.id]), pack.sourceAudioLocales?.[entry.id]);
+      for (const skill of available) activeReviewIds.add(cardId(entry.id, skill));
+      const required = requiredBySense.get(entry.id) ?? new Set<Skill>();
+      for (const skill of available) if (!isSelfAssessment(skill) && skill !== 'production') required.add(skill);
+      requiredBySense.set(entry.id, required);
+      for (const dimension of learningDimensions) {
+        const selected: readonly Skill[] = dimension.skills;
+        if (available.some((skill) => selected.includes(skill))) eligible.get(dimension.id)!.add(entry.id);
+      }
+    }
+  }
+  const dimensions = learningDimensions.map((dimension) => {
+    const selected: readonly Skill[] = dimension.skills;
+    const known = evidence.get(dimension.id)!;
+    const available = eligible.get(dimension.id)!;
+    const due = global.due.filter((item) => selected.includes(item.skill)).length;
+    const confirmed = new Set([...known].filter((id) => available.has(id)));
+    return { ...dimension, known: confirmed, eligible: available, due };
+  });
+  const confirmedBySkill = new Map(skills.map((skill) => [skill, recalledSkills(progress, now, [skill], config.retention)]));
+  const established = new Set([...requiredBySense].filter(([id, required]) =>
+    required.size > 1 && [...required].every((skill) => confirmedBySkill.get(skill)?.has(id))).map(([id]) => id));
+  const transferSeen = new Set<string>();
+  const transfer = { total: 0, correct: 0 };
+  for (const review of [...reviews].sort((a, b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id))) {
+    if (review.contextKind !== 'additional' || transferSeen.has(review.entryId)) continue;
+    transferSeen.add(review.entryId);
+    if (review.skill === 'context' && review.assisted === false && !review.selfAssessed) {
+      transfer.total++;
+      if (review.result === 'correct') transfer.correct++;
+    }
+  }
+  const scheduledNext = progress.filter((state) => activeReviewIds.has(state.id) &&
+    state.card.due > now && state.card.due.getTime() <= now.getTime() + 7 * dayMs).length;
+  const opportunity = dimensions.filter((dimension) => !dimension.self && dimension.due > 0)
+    .sort((a, b) => (b.eligible.size - b.known.size) - (a.eligible.size - a.known.size) || b.due - a.due)[0];
   const packs = snapshot.packs.map((pack) => {
     const plan = dailyPlan(pack, introductions, progress, config, now, practiceAudio);
 
@@ -22,7 +102,14 @@ export function summarizeProgress(snapshot: StudySnapshot, now: Date, practiceAu
       else words.ready.push(entry);
     }
 
-    return { pack, words, plan, recalled: words.recalled.length, learning: words.learning.length,
+    const locale = pack.locale;
+    const listeningSkill = locale === 'pt-PT' ? 'listening-meaning-pt-PT' : 'listening-meaning';
+    const hearing = recalledSkills(progress, now, [listeningSkill], config.retention);
+    const production = recalledSkills(progress, now, locale === 'pt-PT' ? ['production-native', 'production'] : ['production-native'], config.retention);
+    const comprehension = { total: pack.entries.length, reading: pack.entries.filter((entry) => recall.has(entry.id)).length,
+      listening: pack.entries.filter((entry) => hearing.has(entry.id)).length,
+      production: pack.entries.filter((entry) => production.has(entry.id)).length };
+    return { pack, words, plan, comprehension, recalled: words.recalled.length, learning: words.learning.length,
       ready: words.ready.length, preparing: words.preparing.length, due: plan.due.length, next: plan.next.length };
   });
 
@@ -38,6 +125,7 @@ export function summarizeProgress(snapshot: StudySnapshot, now: Date, practiceAu
     const day = byDay.get(dayKey(new Date(review.at), config.timezone));
     if (!day) continue;
     day.answers++;
+    if (review.selfAssessed || isSelfAssessment(review.skill)) continue;
     const skill = bySkill.get(review.skill) ?? { answers: 0, correct: 0 };
     skill.answers++;
     if (review.result === 'correct') skill.correct++;
@@ -50,7 +138,8 @@ export function summarizeProgress(snapshot: StudySnapshot, now: Date, practiceAu
     startedIds,
     recall,
     due: global.due.length,
-    upcoming: nextWeek.due.length - global.due.length,
+    upcoming: scheduledNext,
+    established, transfer, dimensions, opportunity, delayed: [delayedChecks(reviews, 7), delayedChecks(reviews, 30)],
     packs,
     days,
     accuracy: skills.flatMap((skill) => {

@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto';
 import { afterEach, expect, it } from 'vitest';
 import { Rating } from 'ts-fsrs';
-import { previewBackup, makeBackup } from './backup';
+import { previewBackup, makeBackup, restoreBackup } from './backup';
 import { syncStudy, type Exchange } from './cloud-sync';
 import { advanceSession, endSession, initialize, installPack, readStudy, saveDraft, selectCloudCollection, startMixedReview, startSession, StudyDatabase, submitAnswer, updateSettings, type CloudOperation } from './db';
 import { practice } from './practice';
@@ -193,5 +193,29 @@ it('syncs and replays the separate auditory comprehension track with the origina
   expect(restored.progress.map(({ id }) => id)).toEqual(expect.arrayContaining([
     entry.id + ':meaning', entry.id + ':listening-meaning',
   ]));
-  expect(previewBackup(await makeBackup(tablet)).version).toBe(2);
+  expect(previewBackup(await makeBackup(tablet)).version).toBe(3);
+});
+
+it('resumes advanced self-assessment on a second device without claiming objectively retained recall', async () => {
+  const [laptop, tablet] = await Promise.all([device(), device()]);
+  const exchange = server();
+  const entry = practice.entries[0];
+  const introducedAt = new Date(now.getTime() - 30 * 86400000).toISOString();
+  const backup = await makeBackup(laptop);
+  await restoreBackup({ ...backup, introductions: [{ entryId: entry.id, introducedAt }],
+    seeds: [{ entryId: entry.id, skill: 'sentence-production', due: introducedAt }] }, false, laptop);
+  expect(await startMixedReview(practice.id, false, now, laptop, ['sentence-production'])).toBe(mixedReviewId);
+  const started = (await readStudy(laptop)).sessions[0]!;
+  expect(started.prompts[0].skill).toBe('sentence-production');
+  await submitAnswer(started.sessionId, 0, 'A minha janela é grande.', now, laptop, false, Rating.Good);
+  await syncStudy(laptop, exchange);
+  await syncStudy(tablet, exchange);
+  const session = (await readStudy(tablet)).sessions[0]!;
+  expect(session.prompts[0].reference).toBe(entry.example?.translation);
+  expect(session.feedback?.selfAssessed).toBe(true);
+  await advanceSession(started.sessionId, 0, {}, now, tablet);
+  await syncStudy(tablet, exchange);
+  await syncStudy(laptop, exchange);
+  expect((await readStudy(laptop)).reviews[0]).toMatchObject({ skill: 'sentence-production', selfAssessed: true });
+  expect((await readStudy(laptop)).progress[0].delayedRecall).toBe(false);
 });

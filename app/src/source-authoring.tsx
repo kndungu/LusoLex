@@ -263,6 +263,8 @@ export function SourceExplorer({ pack, recalled }: { pack: Pack; recalled?: Read
   const database = useStudyDatabase();
   const [map, setMap] = useState<SourceMap>();
   const [limit, setLimit] = useState(24);
+  const [practice, setPractice] = useState(false);
+  const [revealedLines, setRevealedLines] = useState<Set<number>>(new Set());
   const entries = new Map(pack.entries.map((entry) => [entry.id, entry]));
   useEffect(() => {
     let active = true;
@@ -294,6 +296,11 @@ export function SourceExplorer({ pack, recalled }: { pack: Pack; recalled?: Read
     </div>}
     <details className="panel section-panel source-explorer">
       <summary><BookOpenText size={18} aria-hidden="true" /> {lines ? 'Read lines and meanings' : 'Explore source'}</summary>
+      <div className="source-practice-controls">
+        <button type="button" className="button secondary compact" aria-pressed={practice}
+          onClick={() => { setPractice(!practice); setRevealedLines(new Set()); }}>{practice ? 'Show all meanings' : 'Practise the source'}</button>
+        {practice && <p className="muted small">Read each passage, or play the original on your own player, then recall its meaning before revealing vocabulary.</p>}
+      </div>
       {map.document.segments.slice(0, limit).map((segment, index) => {
         const line = lines?.[index];
         return <div className="source-segment" key={index}>
@@ -304,7 +311,9 @@ export function SourceExplorer({ pack, recalled }: { pack: Pack; recalled?: Read
               : 'No study meanings mapped'}</small>}
           </div>
           <p lang={pack.locale}>{segment.text}</p>
-          {[...(bySegment.get(index)?.entries() ?? [])].map(([id, anchor]) => <small className="source-gloss" key={id}>
+          {practice && !revealedLines.has(index) && <button className="button subtle compact" type="button"
+            onClick={() => setRevealedLines((previous) => new Set([...previous, index]))}>Reveal meanings</button>}
+          {(!practice || revealedLines.has(index)) && [...(bySegment.get(index)?.entries() ?? [])].map(([id, anchor]) => <small className="source-gloss" key={id}>
             {lines && <span className="sr-only">{recalled?.has(id) ? 'Recalled: ' : 'In study: '}</span>}
             <strong lang={pack.locale}>{segment.text.slice(anchor.start, anchor.end)}</strong> {entries.get(id)?.gloss}
           </small>)}

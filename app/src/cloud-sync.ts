@@ -1,14 +1,15 @@
 import { z } from 'zod';
 import { introductionSchema, mergeStudyHistory, reviewSchema, seedSchema, settingsSchema } from './backup';
 import { collectionId, initialCloudState, type CloudOperation, type StudyDatabase } from './db';
-import { cardId, defaultSettings, mixedReviewId, mixedReviewKey, skills, type Settings } from './study';
+import { cardId, defaultSettings, mixedReviewId, mixedReviewKey, contextKinds, exerciseFormats, skills, type Settings } from './study';
 
 const keySchema = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/);
 const text = z.string().max(1000);
 const promptSchema = z.object({
   entryId: keySchema, skill: z.enum(['introduce', ...skills]), locale: z.enum(['pt-BR', 'pt-PT']),
   cue: text, supporting: text.optional(), answers: z.array(text).max(100),
-  choices: z.array(text).max(100).optional(), audio: text.optional(), packKey: z.string().max(145).optional(),
+  choices: z.array(text).max(100).optional(), audio: text.optional(), format: z.enum(exerciseFormats).optional(), contextKind: z.enum(contextKinds).optional(),
+  image: text.optional(), imageChoices: z.array(z.object({ label: text, image: text })).max(4).optional(), reference: text.optional(), packKey: z.string().max(145).optional(),
 });
 const sessionSchema = z.object({
   id: keySchema, sessionId: z.uuid(), packKey: z.string().max(145),

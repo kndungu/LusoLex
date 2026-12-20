@@ -10,7 +10,13 @@ The application derives exercises centrally from the shared sense ID, the entry'
 | Dictation | listening / listening-pt-PT | Recording or supported device voice for practice |
 | Active vocabulary | production-native | Suitable lexical word or expression |
 | Regional comparison | production | Existing reviewed European Portuguese comparison |
-| Context | context | Source occurrence, original example or added example |
+| Context, grammar and collocations | context | Source occurrence, original example or added example |
+| Image naming and picture recognition | production-native / meaning | Concrete sense with suitable verified illustration or contrasting illustrations |
+| Portuguese definitions and situational cues | production-native | Curated sense-specific prompts |
+| Spelling discrimination | listening / listening-pt-PT | Accented forms with an available recording |
+| Connected-speech comprehension | sentence-listening / sentence-listening-pt-PT | Original sentence and matching spoken recording |
+| Pronunciation and shadowing | pronunciation / pronunciation-pt-PT | Word recording, and example recording for shadowing |
+| Open sentence production | sentence-production | Original example or added example |
 
 Learning histories remain attached to sense and skill IDs. Existing dictation, reading, context and comparison-production IDs are retained. The new listening-comprehension and primary-production tracks start independently. A correct assisted answer receives at most FSRS Hard and cannot establish delayed recall. Historic answers remain in the learner's history. Earlier records do not distinguish typed from multiple-choice answers, so their previous recall estimates remain historical evidence.
 
@@ -34,6 +40,18 @@ Use the output to prioritise missing original examples, verified IPA, word and s
 
 Backup format 2 includes the new skills and assisted-review evidence. The updated reader also accepts format 1 without altering its saved IDs. The cloud transport uses the existing JSON event feed, which accepts the extra skill identifiers and fields. Runtime regression tests exercise history replay and a second-device handoff with the new listening skill.
 
-An earlier app build has a strict reader for the original skill enum. Deploy the updated client and refresh installed devices before recording new skill reviews. The local implementation has not been published to GitHub Pages as part of this change.
+Backup format 3 adds the advanced exercise tracks, self-assessment and context provenance. Both formats 1 and 2 remain readable. The updated client checks for a waiting service worker when returning to the foreground and offers an update action. Clients running the earlier strict enum reader must close and reopen the app once to receive the new client before syncing newly introduced skills.
 
-Pronunciation assessment, stand-alone speaking exercises, connected-speech drills, picture naming, advanced sentence production, source replay sessions and a comprehensive mastery dashboard are later phases. The existing original-audio and examples remain available during learning.
+## Advanced practice
+
+Advanced exercises become due after the learner establishes delayed written recall and the word has aged at least seven days. The source and recording determine which options are available. Picture and definition prompts vary the productive or reading exercise rather than introducing a separate review schedule for each cue. Recorded sentence comprehension, pronunciation and open sentence production have their own tracks and are explicitly self-assessed. The optional microphone control plays a temporary local recording and never includes it in sync or an exported backup.
+
+The study interface distinguishes audio, recognition, production and introduction cards and is designed for keyboard and touch use. Source collections offer an ungraded passage practice mode that hides glosses until the learner reveals them. Film coverage can suggest a segment to rewatch using the learner's own copy.
+
+## Progress
+
+The Progress dashboard counts eligible, started senses once across installed packs. Reading, spoken meaning recall, active vocabulary, spelling and context display delayed recall at the configured retention target. A word becomes established when all its available core tracks have retained recall. Pronunciation and sentence practice display self-assessed participation separately.
+
+A targeted practice button can open due exercises for a selected skill, using the existing account-wide queue. Pack coverage estimates use reading, dialect-appropriate listening, and active vocabulary recall. They describe mapped vocabulary evidence. Long-term recall is calculated from documented independent answers following at least seven or thirty days without practice of that skill. The new-context statistic measures first recorded independent attempts at additional examples. These statistics accumulate from tagged reviews as learners study.
+
+The audit returns both required enrichment and optional advanced-content improvements such as concrete vocabulary illustrations, definitions and additional original examples. It records applicability by exercise format per collection. Future daily media reservations can use those queues when selecting new reviewed senses. Advanced imagery and curated cues will expand as the central library grows.

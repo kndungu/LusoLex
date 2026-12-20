@@ -1,5 +1,5 @@
 {
-  "scope": "Local verified vocabulary bundles and linked source selections, counts are per collection and may overlap.",
+  "scope": "Local verified vocabulary bundles and linked source selections, counts are per collection and may overlap. Required and enhancement queues are private.",
   "collections": [
     {
       "title": "Cidade de Deus (full-film preview)",
@@ -13,11 +13,30 @@
         "production": 13,
         "listening-meaning": 82,
         "listening-meaning-pt-PT": 0,
-        "production-native": 59
+        "production-native": 59,
+        "sentence-listening": 82,
+        "sentence-listening-pt-PT": 0,
+        "pronunciation": 82,
+        "pronunciation-pt-PT": 0,
+        "sentence-production": 59
       },
-      "scaffolding": 26,
+      "scaffolding": 49,
       "illustrated": 36,
-      "extraContexts": 4,
+      "extraContexts": 9,
+      "formats": {
+        "picture": 29,
+        "picture-recognition": 29,
+        "definition": 30,
+        "situation": 1,
+        "spelling": 23,
+        "grammar": 7,
+        "collocation": 1,
+        "shadowing": 82
+      },
+      "enhancementCounts": {
+        "additional-original-example": 73,
+        "portuguese-definition": 29
+      },
       "pendingRequiredEnrichment": 1733
     },
     {
@@ -32,11 +51,31 @@
         "production": 0,
         "listening-meaning": 0,
         "listening-meaning-pt-PT": 38,
-        "production-native": 28
+        "production-native": 28,
+        "sentence-listening": 0,
+        "sentence-listening-pt-PT": 38,
+        "pronunciation": 0,
+        "pronunciation-pt-PT": 38,
+        "sentence-production": 28
       },
       "scaffolding": 19,
       "illustrated": 0,
-      "extraContexts": 9,
+      "extraContexts": 10,
+      "formats": {
+        "picture": 0,
+        "picture-recognition": 0,
+        "definition": 3,
+        "situation": 2,
+        "spelling": 6,
+        "grammar": 2,
+        "collocation": 2,
+        "shadowing": 38
+      },
+      "enhancementCounts": {
+        "portuguese-definition": 25,
+        "additional-original-example": 28,
+        "concrete-word-illustration": 3
+      },
       "pendingRequiredEnrichment": 0
     },
     {
@@ -51,11 +90,31 @@
         "production": 0,
         "listening-meaning": 0,
         "listening-meaning-pt-PT": 30,
-        "production-native": 17
+        "production-native": 17,
+        "sentence-listening": 0,
+        "sentence-listening-pt-PT": 30,
+        "pronunciation": 0,
+        "pronunciation-pt-PT": 30,
+        "sentence-production": 17
       },
       "scaffolding": 13,
       "illustrated": 0,
-      "extraContexts": 10,
+      "extraContexts": 13,
+      "formats": {
+        "picture": 0,
+        "picture-recognition": 0,
+        "definition": 1,
+        "situation": 1,
+        "spelling": 1,
+        "grammar": 7,
+        "collocation": 0,
+        "shadowing": 30
+      },
+      "enhancementCounts": {
+        "portuguese-definition": 16,
+        "concrete-word-illustration": 1,
+        "additional-original-example": 17
+      },
       "pendingRequiredEnrichment": 0
     },
     {
@@ -70,11 +129,31 @@
         "production": 0,
         "listening-meaning": 0,
         "listening-meaning-pt-PT": 58,
-        "production-native": 32
+        "production-native": 32,
+        "sentence-listening": 0,
+        "sentence-listening-pt-PT": 58,
+        "pronunciation": 0,
+        "pronunciation-pt-PT": 58,
+        "sentence-production": 32
       },
       "scaffolding": 18,
       "illustrated": 0,
-      "extraContexts": 16,
+      "extraContexts": 18,
+      "formats": {
+        "picture": 0,
+        "picture-recognition": 0,
+        "definition": 8,
+        "situation": 4,
+        "spelling": 10,
+        "grammar": 13,
+        "collocation": 2,
+        "shadowing": 58
+      },
+      "enhancementCounts": {
+        "additional-original-example": 40,
+        "portuguese-definition": 24,
+        "concrete-word-illustration": 3
+      },
       "pendingRequiredEnrichment": 0
     }
   ]

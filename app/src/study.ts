@@ -2,15 +2,22 @@ import { createEmptyCard, fsrs, Rating, State } from 'ts-fsrs';
 import type { Card, Grade } from 'ts-fsrs';
 import type { Entry, Locale, Pack } from './pack';
 
-export const skills = ['meaning', 'listening', 'listening-pt-PT', 'context', 'production', 'listening-meaning', 'listening-meaning-pt-PT', 'production-native'] as const;
+export const skills = ['meaning', 'listening', 'listening-pt-PT', 'context', 'production', 'listening-meaning', 'listening-meaning-pt-PT', 'production-native', 'sentence-listening', 'sentence-listening-pt-PT', 'pronunciation', 'pronunciation-pt-PT', 'sentence-production'] as const;
 export type Skill = typeof skills[number];
-export function isListeningSkill(skill: Prompt['skill']): skill is 'listening' | 'listening-pt-PT' | 'listening-meaning' | 'listening-meaning-pt-PT' {
-  return skill === 'listening' || skill === 'listening-pt-PT' || isListeningMeaning(skill);
+export function isListeningSkill(skill: Prompt['skill']) {
+  return skill === 'listening' || skill === 'listening-pt-PT' || isListeningMeaning(skill) || isSentenceListening(skill);
 }
 export function isListeningMeaning(skill: Prompt['skill']) {
   return skill === 'listening-meaning' || skill === 'listening-meaning-pt-PT';
 }
-export const isEnglishAnswer = (skill: Prompt['skill']) => skill === 'meaning' || isListeningMeaning(skill);
+export const isSentenceListening = (skill: Prompt['skill']) => skill === 'sentence-listening' || skill === 'sentence-listening-pt-PT';
+export const isPronunciation = (skill: Prompt['skill']) => skill === 'pronunciation' || skill === 'pronunciation-pt-PT';
+export const isSelfAssessment = (skill: Prompt['skill']) => isSentenceListening(skill) || isPronunciation(skill) || skill === 'sentence-production';
+export const exerciseFormats = ['picture', 'picture-recognition', 'definition', 'situation', 'spelling', 'grammar', 'collocation', 'shadowing'] as const;
+export type ExerciseFormat = typeof exerciseFormats[number];
+export const contextKinds = ['source', 'original', 'additional'] as const;
+export type ContextKind = typeof contextKinds[number];
+export const isEnglishAnswer = (skill: Prompt['skill']) => skill === 'meaning' || isListeningMeaning(skill) || isSentenceListening(skill);
 export const isProduction = (skill: Prompt['skill']) => skill === 'production' || skill === 'production-native';
 export type Result = 'correct' | 'near_miss' | 'incorrect';
 export type Settings = { dailyNew: number; retention: number; timezone: string; spoilers: boolean };
@@ -22,11 +29,11 @@ export type Progress = {
 export type Introduction = { entryId: string; introducedAt: string };
 export type Review = {
   id: string; entryId: string; skill: Skill; at: string; sessionId: string;
-  answer: string; result: Result; rating: Grade; retention: number; assisted?: boolean;
+  answer: string; result: Result; rating: Grade; retention: number; assisted?: boolean; selfAssessed?: boolean; contextKind?: ContextKind;
 };
 export type Prompt = {
   entryId: string; skill: Skill | 'introduce'; locale: Locale;
-  cue: string; supporting?: string; answers: string[]; choices?: string[]; audio?: string; packKey?: string;
+  cue: string; supporting?: string; answers: string[]; choices?: string[]; audio?: string; packKey?: string; format?: ExerciseFormat; contextKind?: ContextKind; image?: string; imageChoices?: { label: string; image: string }[]; reference?: string;
 };
 export type Session = {
   id: string; sessionId: string; packKey: string; type: 'learn' | 'review'; prompts: Prompt[]; cursor: number;
@@ -45,6 +52,9 @@ export const skillLabels: Record<Skill | 'introduce', string> = {
   context: 'Context', production: 'PT-PT production', introduce: 'New word',
   'listening-meaning': 'Listening comprehension', 'listening-meaning-pt-PT': 'PT-PT listening comprehension',
   'production-native': 'Active vocabulary',
+  'sentence-listening': 'Sentence listening', 'sentence-listening-pt-PT': 'PT-PT sentence listening',
+  pronunciation: 'Pronunciation practice', 'pronunciation-pt-PT': 'PT-PT pronunciation practice',
+  'sentence-production': 'Sentence production',
 };
 
 const dayFormats = new Map<string, Intl.DateTimeFormat>();
@@ -135,12 +145,17 @@ export function schedule(entryId: string, skill: Skill, old: Progress | undefine
   };
 }
 
-export function recalledMeanings(states: Progress[], now: Date) {
-  const retention = scheduler(0.9);
-  return new Set(states.filter((state) => state.skill === 'meaning'
+export function recalledSkills(states: Progress[], now: Date, selected: readonly Skill[], target = 0.9) {
+  const retention = scheduler(target);
+  return new Set(states.filter((state) => selected.includes(state.skill) && !isSelfAssessment(state.skill)
     && state.delayedRecall && state.card.state === State.Review
-    && retention.get_retrievability(state.card, now, false) >= 0.9).map((state) => state.entryId));
+    && retention.get_retrievability(state.card, now, false) >= target).map((state) => state.entryId));
 }
+
+export function recalledMeanings(states: Progress[], now: Date, target = 0.9) {
+  return recalledSkills(states, now, ['meaning'], target);
+}
+
 
 export function coverage(pack: Pack, states: Progress[], now: Date, mastered = recalledMeanings(states, now)) {
   const segments = new Map<number, { total: number; mastered: number }>();
@@ -173,8 +188,9 @@ export function dailyPlan(pack: Pack, introductions: Introduction[], progress: P
       Boolean(pack.sourceContexts?.[entry.id]), pack.sourceAudioLocales?.[entry.id]).flatMap((skill) => {
       const state = states.get(cardId(entry.id, skill));
       const introducedAt = introduced.get(entry.id)!;
+      if (isSelfAssessment(skill) && !state && !states.get(cardId(entry.id, 'meaning'))?.delayedRecall) return [];
       const delay = skill === 'meaning' ? 0 : isListeningMeaning(skill) ? 1 :
-        isProduction(skill) ? 2 : 3;
+        isProduction(skill) ? 2 : isSelfAssessment(skill) ? 7 : 3;
       const due = state?.card.due ?? new Date(introducedAt.getTime() + delay * DAY);
       return due <= now ? [{ entry, skill, due, newSkill: !state || state.card.reps === 0,
         repetitions: state?.card.reps ?? 0, lapses: state?.card.lapses ?? 0,
@@ -255,6 +271,11 @@ export function availableSkills(entry: Entry, practiceAudio: boolean, sourceCont
     if (skill === 'context') return Boolean(entry.example || sourceContext || additionalExample(entry));
     if (skill === 'production') return entry.comparison?.production === true;
     if (skill === 'production-native') return canProduce(entry);
+    if (isSentenceListening(skill)) return Boolean(entry.example && (entry.media.example_audio || practiceAudio)) &&
+      (skill === 'sentence-listening-pt-PT' ? spokenLocale === 'pt-PT' : spokenLocale === 'pt-BR');
+    if (isPronunciation(skill)) return audio &&
+      (skill === 'pronunciation-pt-PT' ? spokenLocale === 'pt-PT' : spokenLocale === 'pt-BR');
+    if (skill === 'sentence-production') return canProduce(entry) && Boolean(entry.example || additionalExample(entry));
     return true;
   });
 }
@@ -326,19 +347,19 @@ function choices(entry: Entry, pack: Pack) {
 const addedExamples: [string, string, string, string, string][] = [
   ['coração', 'heart', 'O coração bate depressa.', 'The heart beats fast.', 'coração'],
   ['amor', 'love', 'Ela fala com amor.', 'She speaks with love.', 'amor'],
-  ['bandeira', 'flag', 'A bandeira está no mastro.', 'The flag is on the flagpole.', 'bandeira'],
+  ['bandeira', 'flag', 'As bandeiras estão no mastro.', 'The flags are on the flagpole.', 'bandeiras'],
   ['mundo', 'world', 'Quero conhecer o mundo.', 'I want to see the world.', 'mundo'],
   ['verdade', 'truth', 'Ele disse a verdade.', 'He told the truth.', 'verdade'],
   ['esperança', 'hope', 'Ainda temos esperança.', 'We still have hope.', 'esperança'],
   ['fé', 'faith', 'Ela tem muita fé.', 'She has a lot of faith.', 'fé'],
-  ['vitória', 'victory', 'Todos celebraram a vitória.', 'Everyone celebrated the victory.', 'vitória'],
+  ['vitória', 'victory', 'Todos celebraram duas vitórias.', 'Everyone celebrated two victories.', 'vitórias'],
   ['gritar', 'to shout', 'Não é preciso gritar.', 'There is no need to shout.', 'gritar'],
   ['cantar', 'to sing', 'Gostamos de cantar juntos.', 'We like to sing together.', 'cantar'],
   ['aprender', 'to learn', 'Quero aprender mais.', 'I want to learn more.', 'aprender'],
-  ['ouvir', 'to hear', 'Consigo ouvir a música.', 'I can hear the music.', 'ouvir'],
-  ['ver', 'to see', 'Quero ver o mar.', 'I want to see the sea.', 'ver'],
-  ['fazer', 'to do', 'O que vamos fazer hoje?', 'What are we going to do today?', 'fazer'],
-  ['dizer', 'to say', 'Preciso de dizer uma coisa.', 'I need to say something.', 'dizer'],
+  ['ouvir', 'to hear', 'Ontem ouvi a música.', 'I heard the music yesterday.', 'ouvi'],
+  ['ver', 'to see', 'Ontem vi o mar.', 'I saw the sea yesterday.', 'vi'],
+  ['fazer', 'to do', 'Ontem fiz o trabalho.', 'I did the work yesterday.', 'fiz'],
+  ['dizer', 'to say', 'Ela disse a verdade.', 'She told the truth.', 'disse'],
   ['sempre', 'always', 'Chego sempre cedo.', 'I always arrive early.', 'sempre'],
   ['praia', 'beach', 'A praia fica perto daqui.', 'The beach is near here.', 'praia'],
   ['dia', 'day', 'Foi um dia longo.', 'It was a long day.', 'dia'],
@@ -353,7 +374,19 @@ const addedExamples: [string, string, string, string, string][] = [
   ['o', 'the', 'O livro está fechado.', 'The book is closed.', 'O'],
   ['sem', 'without', 'Saí sem o casaco.', 'I left without the jacket.', 'sem'],
   ['em frente', 'forward', 'Segue em frente.', 'Keep going forward.', 'em frente'],
+  ['ser', 'to be', 'O jogo foi difícil.', 'The game was difficult.', 'foi'],
+  ['ir', 'to go', 'Ontem fomos ao estádio.', 'We went to the stadium yesterday.', 'fomos'],
+  ['poder', 'can', 'Ela pode vir amanhã.', 'She can come tomorrow.', 'pode'],
+  ['fazer', 'to do or perform', 'Ontem fiz o trabalho.', 'I did the work yesterday.', 'fiz'],
+  ['querer', 'to want', 'Eles querem jogar.', 'They want to play.', 'querem'],
+  ['falar', 'to talk; to speak', 'Eles falam muito.', 'They talk a lot.', 'falam'],
+  ['dar um jeito', 'to sort it out; find a way', 'Vou dar um jeito nisso.', 'I will find a way to sort that out.', 'dar um jeito'],
   ['dar um jeito', 'find a way', 'Vou dar um jeito nisso.', 'I will find a way to sort that out.', 'dar um jeito'],
+  ['atenção', 'attention', 'Presta atenção ao aviso.', 'Pay attention to the warning.', 'atenção'],
+  ['decisão', 'decision', 'Temos de tomar uma decisão.', 'We need to make a decision.', 'decisão'],
+  ['medo', 'fear', 'Ela tem medo do escuro.', 'She is afraid of the dark.', 'medo'],
+  ['saudade', 'longing', 'Sinto saudade de casa.', 'I miss home.', 'saudade'],
+  ['jeito', 'way', 'Vamos encontrar um jeito de resolver isso.', 'We will find a way to solve it.', 'jeito'],
 ];
 
 export function additionalExample(entry: Entry): Entry['example'] {
@@ -363,31 +396,132 @@ export function additionalExample(entry: Entry): Entry['example'] {
   return { sentence, translation, answer };
 }
 
-export function makePrompt(entry: Entry, skill: Prompt['skill'], pack: Pack, options: { scaffold?: boolean; contextVariant?: number } = {}): Prompt {
+const definitions: Record<string, [string, string, string?]> = {
+  'praia': ['beach', 'Lugar junto ao mar onde as pessoas podem nadar.', 'You want to spend a sunny afternoon by the sea. Name the place.'],
+  'coração': ['heart', 'Órgão que faz circular o sangue pelo corpo.', 'You feel it beating faster after a run. Name the organ.'],
+  'bandeira': ['flag', 'Pano com cores ou símbolos que representa um país ou um grupo.', 'Supporters wave a cloth with their club colours. Name that object.'],
+  'janela': ['window', 'Abertura na parede que deixa entrar luz e ar.', 'The room is hot. Open the glass-covered opening in the wall. Name it.'],
+  'chuva': ['rain', 'Água que cai das nuvens.'],
+  'mercado': ['market', 'Lugar onde se compram e vendem produtos.'],
+  'leão': ['lion', 'Grande felino que vive em África.'],
+  'escola': ['school', 'Lugar onde as pessoas vão para aprender.'],
+  'cantar': ['to sing', 'Fazer música com a voz.'],
+  'gritar': ['to shout', 'Falar ou chamar alguém com a voz muito alta.', 'Someone is far away and cannot hear you. What do you do with your voice?'],
+  'aprender': ['to learn', 'Adquirir um conhecimento ou uma habilidade nova.'],
+  'verdade': ['truth', 'Aquilo que corresponde aos factos ou fatos.'],
+  'dar um jeito': ['find a way', 'Encontrar uma solução para um problema.', 'A problem has come up. Recall the informal expression for finding a way to solve it.'],
+  'esperança': ['hope', 'Sentimento de que algo bom pode acontecer.'],
+  'água': ['water', 'Líquido que bebemos quando temos sede.'],
+  'ano': ['year', 'Período de doze meses.'],
+  'avião': ['airplane', 'Meio de transporte que voa e tem asas.'],
+  'banana': ['banana', 'Fruta comprida, geralmente amarela quando madura.'],
+  'boca': ['mouth', 'Parte do rosto por onde comemos e falamos.'],
+  'bola': ['ball used in play', 'Objeto redondo usado em muitos jogos.'],
+  'braço': ['arm', 'Membro superior entre o ombro e a mão.'],
+  'caminhão': ['truck', 'Veículo grande utilizado para transportar cargas.'],
+  'camisa': ['shirt', 'Peça de roupa que cobre o tronco, normalmente com mangas.'],
+  'carro': ['car', 'Veículo de quatro rodas usado para transportar pessoas.'],
+  'casa': ['house or home', 'Edifício ou lugar onde alguém vive.'],
+  'dedo': ['finger', 'Uma das cinco partes da mão.'],
+  'dinheiro': ['money', 'Aquilo que usamos para pagar produtos e serviços.'],
+  'foto': ['photograph', 'Imagem captada por uma câmara ou câmera.'],
+  'fotógrafo': ['photographer', 'Pessoa cujo trabalho é tirar fotografias.'],
+  'galinha': ['hen', 'Ave doméstica que põe ovos.'],
+  'hospital': ['hospital', 'Lugar onde pessoas doentes recebem cuidados médicos.'],
+  'mão': ['hand', 'Parte do corpo na extremidade do braço.'],
+  'máquina': ['camera', 'Aparelho usado para tirar fotografias.'],
+  'ônibus': ['bus', 'Veículo grande de transporte coletivo.'],
+  'padaria': ['bakery', 'Estabelecimento onde se faz ou vende pão.'],
+  'pé': ['foot', 'Parte inferior do corpo que apoia o peso ao andar.'],
+  'peixe': ['fish', 'Animal que vive na água e respira geralmente por brânquias.'],
+  'porta': ['door', 'Parte móvel que permite entrar ou sair de um espaço.'],
+  'presente': ['gift', 'Objeto oferecido a outra pessoa.'],
+  'relógio': ['watch', 'Objeto usado no pulso para ver as horas.'],
+  'roupa': ['clothing', 'Conjunto de peças que usamos para vestir o corpo.'],
+  'rua': ['street', 'Via pública por onde circulam pessoas e veículos.'],
+  'vitória': ['victory', 'Resultado de quem vence uma competição.', 'Your team wins the final. Name the result.'],
+};
+
+function semanticCue(entry: Entry, repetition: number): Pick<Prompt, 'cue' | 'format'> | undefined {
+  const match = definitions[entry.lemma];
+  if (!match || normalize(entry.gloss) !== normalize(match[0])) return undefined;
+  if (repetition % 4 === 3 && match[2]) return { cue: match[2], format: 'situation' };
+  if (repetition % 4 === 2) return { cue: match[1], format: 'definition' };
+  return undefined;
+}
+
+export const pictureGlosses = new Set(['beach', 'heart', 'flag', 'window', 'market', 'lion', 'horse', 'dog', 'cat', 'car', 'bus', 'book', 'house', 'cup', 'door', 'photographer', 'water', 'airplane', 'banana', 'mouth', 'ball used in play', 'arm', 'truck', 'shirt', 'house or home', 'finger', 'money', 'school', 'photograph', 'hen', 'hospital', 'hand', 'camera', 'bakery', 'foot', 'fish', 'gift', 'watch', 'clothing', 'street', 'sword', 'emblem']);
+
+export function makePrompt(entry: Entry, skill: Prompt['skill'], pack: Pack, options: { scaffold?: boolean; contextVariant?: number; repetition?: number; spelling?: boolean } = {}): Prompt {
   const { id: entryId, locale, example } = entry;
   const source = pack.sourceContexts?.[entryId];
   const observed = source ? source.text.slice(source.start, source.end) : entry.lemma;
   switch (skill) {
     case 'introduce':
       return { entryId, skill, locale: source ? pack.locale : locale, cue: observed, answers: [entry.gloss] };
-    case 'meaning':
-      return { entryId, skill, locale: source ? pack.locale : locale, cue: observed, answers: meaningAnswers(entry), choices: options.scaffold ? choices(entry, pack) : undefined };
+    case 'meaning': {
+      const result: Prompt = { entryId, skill, locale: source ? pack.locale : locale, cue: observed,
+        answers: meaningAnswers(entry), choices: options.scaffold ? choices(entry, pack) : undefined };
+      if (options.scaffold && entry.media.image && pictureGlosses.has(normalize(entry.gloss))) {
+        const distinct = new Map<string, { label: string; image: string }>();
+        distinct.set(normalize(entry.gloss), { label: entry.gloss, image: entry.media.image });
+        for (const other of pack.entries) {
+          if (other.id === entryId || !other.media.image || !pictureGlosses.has(normalize(other.gloss)) ||
+            gradeAnswer(other.gloss, result.answers) === 'correct' || [...distinct.values()].some(({ image }) => image === other.media.image)) continue;
+          distinct.set(normalize(other.gloss), { label: other.gloss, image: other.media.image });
+          if (distinct.size === 4) break;
+        }
+        if (distinct.size >= 3) {
+          const imageChoices = [...distinct.values()].sort((a, b) => a.label.localeCompare(b.label));
+          return { ...result, choices: imageChoices.map(({ label }) => label), imageChoices, format: 'picture-recognition' };
+        }
+      }
+      return result;
+    }
     case 'listening-meaning':
     case 'listening-meaning-pt-PT':
       return { entryId, skill, locale: pack.sourceAudioLocales?.[entryId] ?? locale,
         cue: entry.lemma, answers: meaningAnswers(entry), audio: entry.media.word_audio };
     case 'listening':
     case 'listening-pt-PT':
+      const spelling = withoutMarks(entry.lemma);
+      const answers = [...new Set([entry.lemma, ...entry.accepted])];
+      const contrast = options.spelling && spelling !== entry.lemma && gradeAnswer(spelling, answers) !== 'correct';
       return { entryId, skill, locale: pack.sourceAudioLocales?.[entryId] ?? locale,
-        cue: entry.lemma, answers: [...new Set([entry.lemma, ...entry.accepted])], audio: entry.media.word_audio };
+        cue: entry.lemma, answers, audio: entry.media.word_audio,
+        ...(contrast ? { format: 'spelling' as const, choices: [entry.lemma, spelling].sort((a, b) => a.localeCompare(b, 'pt')) } : {}) };
     case 'production-native': {
       const dialect = pack.sourceAudioLocales?.[entryId] ?? locale;
       const supporting = entry.example?.translation ? entry.pos + ' · ' + entry.example.translation : entry.pos;
-      return { entryId, skill, locale: dialect, cue: entry.gloss, supporting,
-        answers: [...new Set([entry.lemma, ...entry.accepted])] };
+      const repetition = options.repetition ?? 0;
+      const base = { entryId, skill, locale: dialect, cue: entry.gloss, supporting, answers: [...new Set([entry.lemma, ...entry.accepted])] };
+      if (repetition % 4 === 1 && entry.media.image && pictureGlosses.has(normalize(entry.gloss))) {
+        return { ...base, cue: '', supporting: entry.pos, format: 'picture', image: entry.media.image };
+      }
+      const variant = semanticCue(entry, repetition);
+      return variant ? { ...base, ...variant, supporting: entry.pos } : base;
     }
     case 'production':
       return { entryId, skill, locale: 'pt-PT', cue: entry.gloss, answers: [entry.comparison!.lemma, ...entry.comparison!.accepted] };
+    case 'sentence-listening':
+    case 'sentence-listening-pt-PT':
+      if (!example) throw new Error('Missing spoken example for ' + entryId);
+      return { entryId, skill, locale: pack.sourceAudioLocales?.[entryId] ?? locale,
+        cue: example.sentence, audio: entry.media.example_audio, answers: [example.translation], reference: example.sentence };
+    case 'pronunciation':
+    case 'pronunciation-pt-PT': {
+      const shadowing = (options.repetition ?? 0) % 2 === 1 && example && entry.media.example_audio;
+      return { entryId, skill, locale: pack.sourceAudioLocales?.[entryId] ?? locale,
+        cue: shadowing ? example.sentence : entry.lemma, audio: shadowing ? entry.media.example_audio : entry.media.word_audio,
+        answers: [shadowing ? example.sentence : entry.lemma], supporting: shadowing ? example.translation : entry.pronunciation?.ipa,
+        ...(shadowing ? { format: 'shadowing' as const } : {}) };
+    }
+    case 'sentence-production': {
+      const model = additionalExample(entry) ?? example;
+      if (!model) throw new Error('Missing model example for ' + entryId);
+      return { entryId, skill, locale: pack.sourceAudioLocales?.[entryId] ?? locale,
+        cue: entry.lemma, supporting: entry.gloss, answers: [model.sentence], reference: model.translation, contextKind: additionalExample(entry) ? 'additional' : 'original' };
+    }
     case 'context': {
       const extra = additionalExample(entry);
       const contexts = [source ? 'source' : undefined, example, extra].filter(Boolean);
@@ -395,13 +529,18 @@ export function makePrompt(entry: Entry, skill: Prompt['skill'], pack: Pack, opt
       if (selected === 'source' && source) {
         return { entryId, skill, locale: pack.locale,
           cue: source.text.slice(0, source.start) + '______' + source.text.slice(source.end),
-          supporting: entry.gloss, answers: [observed] };
+          supporting: entry.gloss, answers: [observed], contextKind: 'source', ...(normalize(observed) !== normalize(entry.lemma) ? { format: 'grammar' as const } : {}) };
       }
       const chosen = typeof selected === 'object' ? selected : example;
       if (!chosen) throw new Error(`No study example for ${entryId}`);
       const pattern = chosen.answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const cloze = chosen.sentence.replace(new RegExp(`(?<![\\p{L}\\p{M}])${pattern}(?![\\p{L}\\p{M}])`, 'giu'), '______');
-      return { entryId, skill, locale: pack.sourceAudioLocales?.[entryId] ?? locale, cue: cloze, supporting: chosen.translation, answers: [chosen.answer] };
+      const collocation = selected === extra && (entry.pos.toLowerCase() === 'expression' ||
+        ['atenção', 'decisão', 'medo', 'saudade', 'jeito', 'verdade', 'esperança', 'fé'].includes(entry.lemma));
+      const format: ExerciseFormat | undefined = normalize(chosen.answer) !== normalize(entry.lemma) ? 'grammar'
+        : collocation ? 'collocation' : undefined;
+      return { entryId, skill, locale: pack.sourceAudioLocales?.[entryId] ?? locale, cue: cloze,
+        supporting: chosen.translation, answers: [chosen.answer], contextKind: selected === extra ? 'additional' : 'original', format };
     }
   }
 }
@@ -410,7 +549,7 @@ export function makeReviewPrompt(item: SkillReview, pack: Pack) {
   return makePrompt(item.entry, item.skill, pack, {
     // After a lapse, offer vetted recognition support occasionally. Independent recall remains primary.
     scaffold: item.skill === 'meaning' && (item.lapses > 0 || item.learning) && item.repetitions > 1 && item.repetitions % 3 === 0,
-    contextVariant: item.repetitions,
+    contextVariant: item.repetitions, repetition: item.repetitions, spelling: item.lapses > 0 && item.repetitions % 2 === 0,
   });
 }
 

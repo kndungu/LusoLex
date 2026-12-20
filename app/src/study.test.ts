@@ -447,3 +447,43 @@ describe('shared exercise model', () => {
     expect(due.filter(({ skill }) => skill !== 'meaning')).toHaveLength(1);
   });
 });
+
+describe('advanced exercise formats', () => {
+  it('uses a picture, Portuguese definition and full spoken sentence only with applicable evidence', () => {
+    const entry = { ...practice.entries[0], media: { image: 'window', word_audio: 'word', example_audio: 'sentence' } };
+    const pack = { ...practice, entries: [entry] };
+    expect(makePrompt(entry, 'production-native', pack, { repetition: 1 })).toMatchObject({
+      format: 'picture', cue: '', image: 'window', answers: ['janela'],
+    });
+    expect(makePrompt(entry, 'production-native', pack, { repetition: 2 })).toMatchObject({
+      format: 'definition', cue: 'Abertura na parede que deixa entrar luz e ar.', answers: ['janela'],
+    });
+    expect(makePrompt(entry, 'sentence-listening', pack)).toMatchObject({
+      cue: entry.example!.sentence, audio: 'sentence', answers: [entry.example!.translation],
+    });
+    expect(makePrompt(entry, 'pronunciation', pack, { repetition: 1 })).toMatchObject({
+      format: 'shadowing', audio: 'sentence',
+    });
+    expect(makePrompt(practice.entries[3], 'listening', practice, { spelling: true })).toMatchObject({
+      format: 'spelling', choices: expect.arrayContaining(['xícara', 'xicara']),
+    });
+  });
+  it('records self-assessed production independently and never creates objective mastery evidence', async () => {
+    const database = newDb();
+    await initialize(database);
+    const entry = practice.entries[0];
+    const sessionId = crypto.randomUUID();
+    await database.sessions.put({ id: practice.id, sessionId, packKey: practice.key, type: 'review',
+      prompts: [makePrompt(entry, 'sentence-production', practice)], cursor: 0, draft: '', createdAt: FIRST_DAY.toISOString() });
+    expect(await submitAnswer(sessionId, 0, 'A minha janela é grande.', FIRST_DAY, database)).toBe(false);
+    expect(await submitAnswer(sessionId, 0, 'A minha janela é grande.', FIRST_DAY, database, false, Rating.Good)).toBe(true);
+    await advanceSession(sessionId, 0, {}, FIRST_DAY, database);
+    const stored = await readStudy(database);
+    expect(stored.reviews[0]).toMatchObject({ skill: 'sentence-production', selfAssessed: true, rating: Rating.Good });
+    expect(stored.progress[0].delayedRecall).toBe(false);
+    const imported = newDb();
+    await initialize(imported);
+    await restoreBackup(previewBackup(await makeBackup(database)), false, imported);
+    expect((await readStudy(imported)).reviews).toEqual(stored.reviews);
+  });
+});

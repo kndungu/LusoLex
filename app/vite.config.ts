@@ -27,7 +27,7 @@ export default defineConfig(({ mode }) => {
       },
       VitePWA({
         registerType: 'prompt',
-        injectRegister: 'auto',
+        injectRegister: false,
         includeManifestIcons: false,
         manifest: {
           name: 'LusoLex',

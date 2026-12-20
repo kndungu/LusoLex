@@ -92,7 +92,7 @@ it('refreshes an older PT-PT pack and keeps shared meanings studyable without us
   const pack = await materializeSourcePack(release, document, refreshed, (_key, sense) => sense === ready.id ? ready : undefined);
   expect(pack.id).toBe(id);
   expect(dailyPlan(pack, [], [], defaultSettings, new Date()).next.map((entry) => entry.id)).toEqual([ready.id]);
-  expect(availableSkills(pack.entries[0], false, true)).toEqual(['meaning', 'context', 'production-native']);
+  expect(availableSkills(pack.entries[0], false, true)).toEqual(['meaning', 'context', 'production-native', 'sentence-production']);
   expect(makePrompt(pack.entries[0], 'context', pack)).toMatchObject({
     entryId: ready.id, locale: 'pt-PT', cue: 'O ______ da praça. Uma palavra incerta.', answers: ['banco'],
   });
@@ -120,7 +120,7 @@ it('keeps European recordings on their own review track without changing a share
   expect(entry.locale).toBe('pt-BR');
   expect(cardId(entry.id, 'meaning')).toBe(cardId(ready.id, 'meaning'));
   expect(availableSkills(entry, false, true, pack.sourceAudioLocales?.[entry.id]))
-    .toEqual(['meaning', 'listening-pt-PT', 'context', 'listening-meaning-pt-PT', 'production-native']);
+    .toEqual(['meaning', 'listening-pt-PT', 'context', 'listening-meaning-pt-PT', 'production-native', 'sentence-listening-pt-PT', 'pronunciation-pt-PT', 'sentence-production']);
   const spoken = makePrompt(entry, 'listening-pt-PT', pack);
   expect(spoken).toMatchObject({ locale: 'pt-PT', audio: ready.media.word_audio });
   expect(cardId(entry.id, spoken.skill as 'listening-pt-PT')).not.toBe(cardId(ready.id, 'listening'));
