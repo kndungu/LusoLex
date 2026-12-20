@@ -1,0 +1,20 @@
+{
+  "verified_at": "2026-12-20T23:56:46.086015+00:00",
+  "url": "https://kndungu.github.io/LusoLex/",
+  "source_commit": "c873313c5f511ceba8ab4114bdcf5898bdfe20c8",
+  "pages_commit": "7817ec0370344a5a2440885c20fa8dae9d2b8616",
+  "checks": {
+    "github_pages_status": "built",
+    "public_javascript_asset": "assets/index-DJjOSGN9.js",
+    "public_stylesheet_asset": "assets/index-B5s5hDSK.css",
+    "live_mobile_guest_advanced_study": "passed",
+    "live_offline_completion_after_service_worker_activation": "passed",
+    "desktop_mobile_local_regression": "passed",
+    "runtime_tests": 40,
+    "python_authoring_tests": 24,
+    "cross_device_review_replay_with_test_accounts": "passed",
+    "production_sql_migrations_in_memory": "passed",
+    "physical_ipad_android_and_real_learner_account": "not tested during this release"
+  },
+  "notes": "The live guest smoke test waits for service worker activation before testing offline navigation. An earlier run went offline before caching completed. No changes were made to the learner account."
+}

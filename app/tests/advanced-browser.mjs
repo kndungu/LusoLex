@@ -13,6 +13,7 @@ try {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto(url);
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 30000 });
   await page.getByRole('link', { name: 'Settings', exact: true }).click();
   const introducedAt = new Date(Date.now() - 30 * 86400000).toISOString();
   const backup = {
