@@ -5,7 +5,7 @@ import { advanceSession, saveDraft, submitAnswer } from './db';
 import { AssetImage, AudioButton, localeVoice } from './media';
 import type { Pack } from './pack';
 import { useStudyDatabase } from './study-database-context';
-import { isListeningSkill, mixedReviewId, skillLabels, type Session } from './study';
+import { isEnglishAnswer, isListeningMeaning, isListeningSkill, isProduction, mixedReviewId, skillLabels, type Session } from './study';
 
 const ratingOptions = [
   [Rating.Again, 'Again'],
@@ -51,9 +51,9 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
   const intro = prompt.skill === 'introduce';
   const listening = isListeningSkill(prompt.skill);
   const audioReady = !listening || Boolean(heard);
-  const title = intro ? prompt.cue : listening ? 'Listen and type'
-    : prompt.skill === 'meaning' ? 'Choose the meaning'
-      : prompt.skill === 'context' ? 'Fill in the missing word' : 'Recall in European Portuguese';
+  const title = intro ? prompt.cue : listening ? isListeningMeaning(prompt.skill) ? 'Listen and give the meaning' : 'Listen and type in Portuguese'
+    : prompt.skill === 'meaning' ? prompt.choices ? 'Choose the meaning' : 'Recall the meaning'
+      : prompt.skill === 'context' ? 'Fill in the missing word' : 'Recall in Portuguese';
   const Icon = intro ? BookOpen : listening ? Ear : PencilLine;
 
   return <div className="session-container">
@@ -84,13 +84,13 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
           <span>{entry.example.translation}</span>
         </div>}
         <AudioButton id={entry.media.word_audio} text={entry.lemma} label="Play word" voice={voice} />
-        {pack.sourceAudioLocales?.[entry.id] && entry.example && <AudioButton
-          id={entry.media.example_audio} text={entry.example.sentence} label="Play example" />}
+        {(entry.media.example_audio || voice) && entry.example && <AudioButton
+          id={entry.media.example_audio} text={entry.example.sentence} label="Play example" voice={voice} />}
       </>}
       {listening && <AudioButton id={prompt.audio} text={prompt.cue} label="Play audio" voice={voice}
         onFailure={onAudioFailure} onPlayback={onPlayback} />}
       {!intro && !listening && <p className={prompt.skill === 'context' ? 'prompt-word context-cue' : 'prompt-word'}
-        lang={prompt.skill === 'production' ? 'en' : prompt.locale}>{prompt.cue}</p>}
+        lang={isProduction(prompt.skill) ? 'en' : prompt.locale}>{prompt.cue}</p>}
       {prompt.supporting && <p className="muted">{prompt.supporting}</p>}
       {!intro && !feedback && <form onSubmit={submit} className="answer-form">
         {prompt.choices ? <fieldset className="choices" disabled={busy}>
@@ -104,25 +104,28 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
           </label>)}
         </fieldset> : <label className="input-label">Your answer
           <input value={answer} type="text" maxLength={500}
-            lang={prompt.skill === 'meaning' ? 'en' : prompt.locale} autoCapitalize="none" spellCheck={false}
+            lang={isEnglishAnswer(prompt.skill) ? 'en' : prompt.locale} autoCapitalize="none" spellCheck={false}
             disabled={busy || !audioReady} onChange={(event) => {
               setAnswer(event.target.value);
               void saveDraft(sessionId, cursor, event.target.value, database);
             }} />
         </label>}
         <button type="submit" className="button primary" disabled={!answer.trim() || busy || !audioReady}>Check answer</button>
-        {listening && audioFailed && <button type="button" className="button subtle" disabled={busy}
-          onClick={() => next(true)}>Skip unavailable audio</button>}
+        <button type="button" className="button subtle" disabled={busy || !audioReady}
+          onClick={() => perform(async () => { await submitAnswer(sessionId, cursor, '', new Date(), database, true); })}>Reveal answer</button>
+        {listening && <button type="button" className="button subtle" disabled={busy}
+          onClick={() => next(true)}>{audioFailed ? 'Skip unavailable audio' : 'Defer audio'}</button>}
       </form>}
       {feedback && <>
         <div role="status" className={`feedback ${feedback.result}`}>
           {feedback.result === 'correct' ? <Check size={19} /> : <X size={19} />}
-          <div><strong>{feedback.result === 'correct' ? 'Correct' : feedback.result === 'near_miss' ? 'Check the accents' : 'Try this answer'}</strong>
-            <span lang={prompt.skill === 'meaning' ? 'en' : prompt.locale}>{prompt.answers[0]}</span></div>
+          <div><strong>{feedback.result === 'correct' ? feedback.assisted ? 'Correct with choices' : 'Correct' : feedback.result === 'near_miss' ? 'Check the accents' : 'Try this answer'}</strong>
+            <span lang={isEnglishAnswer(prompt.skill) ? 'en' : prompt.locale}>{prompt.answers[0]}</span></div>
         </div>
+        {isListeningMeaning(prompt.skill) && <p className="muted" lang={prompt.locale}>{prompt.cue}</p>}
         {feedback.result !== 'incorrect' && <fieldset className="rating-options">
           <legend>How well did you remember?</legend>
-          {ratingOptions.filter(([value]) => feedback.result === 'correct' || value <= Rating.Hard).map(([value, label]) => (
+          {ratingOptions.filter(([value]) => (feedback.result === 'correct' && !feedback.assisted) || value <= Rating.Hard).map(([value, label]) => (
             <button type="button" className="button secondary compact" key={value}
               aria-pressed={(rating ?? feedback.rating) === value} onClick={() => setRating(value)}>{label}</button>
           ))}

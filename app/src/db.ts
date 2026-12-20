@@ -4,7 +4,7 @@ import type { Asset, Pack } from './pack';
 import type { SourceMap } from './source-pack';
 import { practice } from './practice';
 import {
-  availableSkills, cardId, dailyPlan, defaultSettings, globalDailyPlan, gradeAnswer, isListeningSkill, isStudyReady, makePrompt, mixedReviewId, mixedReviewKey, previewRating,
+  cardId, dailyPlan, defaultSettings, globalDailyPlan, gradeAnswer, isListeningSkill, isStudyReady, makeLearningPrompts, makeReviewPrompt, mixedReviewId, mixedReviewKey, previewRating,
   queueReviews, schedule, type Introduction, type Progress, type Review, type Session, type Settings,
 } from './study';
 
@@ -112,7 +112,7 @@ async function reconcilePreviewSession(database: StudyDatabase, session: Session
   const keepCurrent = pending[0] === ready[0];
   // A graded answer retains its original prompt index, including when its card is deferred.
   const graded = !keepCurrent ? session.feedback : undefined;
-  if (graded) await recordReview(database, graded);
+  if (graded) await recordReview(database, pending[0]?.choices ? { ...graded, assisted: true } : graded);
   if (!ready.length) {
     await database.sessions.delete(session.id);
     await queueCloud(database, 'pack-session', session.id, null);
@@ -217,17 +217,8 @@ export async function startSession(packKey: string, intent: 'learn' | 'review', 
     const newWords = focused && type === 'learn'
       ? globalDailyPlan(await activePacks(database), pack, introductions, progress, settings, now, practiceAudio).next : plan.next;
     const prompts = type === 'review'
-      ? queueReviews(plan.due, 20).map(({ entry, skill }) => makePrompt(entry, skill, pack))
-      : newWords.slice(0, 10).flatMap((entry) => {
-        const intro = [makePrompt(entry, 'introduce', pack), makePrompt(entry, 'meaning', pack)];
-        if (pack.sourceContexts?.[entry.id]) intro.push(makePrompt(entry, 'context', pack));
-        const listening = availableSkills(entry, pack.kind === 'practice' && practiceAudio, false,
-          pack.sourceAudioLocales?.[entry.id]).find(isListeningSkill);
-        if (listening) {
-          intro.push(makePrompt(entry, listening, pack));
-        }
-        return intro;
-      });
+      ? queueReviews(plan.due, 20).map((item) => makeReviewPrompt(item, pack))
+      : makeLearningPrompts(newWords.slice(0, 10), pack, pack.kind === 'practice' && practiceAudio);
     if (!prompts.length) return false;
     const session: Session = {
       id: pack.id, sessionId: crypto.randomUUID(), packKey, type,
@@ -255,7 +246,7 @@ export async function startMixedReview(focusId: string | undefined, practiceAudi
     const settings = (await database.settings.get('settings'))?.value ?? defaultSettings;
     const plan = globalDailyPlan(packs, packs.find(({ id }) => id === focusId), await database.introductions.toArray(),
       await database.progress.toArray(), settings, now, practiceAudio);
-    const prompts = queueReviews(plan.due, 20).map(({ entry, skill, pack }) => ({ ...makePrompt(entry, skill, pack), packKey: pack.key }));
+    const prompts = queueReviews(plan.due, 20).map((item) => ({ ...makeReviewPrompt(item, item.pack), packKey: item.pack.key }));
     if (!prompts.length) return undefined;
     const session: Session = { id: mixedReviewId, sessionId: crypto.randomUUID(), packKey: mixedReviewKey, type: 'review',
       prompts, cursor: 0, draft: '', createdAt: now.toISOString() };
@@ -274,19 +265,19 @@ export async function saveDraft(sessionId: string, index: number, draft: string,
   });
 }
 
-export async function submitAnswer(sessionId: string, index: number, answer: string, now = new Date(), database = db) {
+export async function submitAnswer(sessionId: string, index: number, answer: string, now = new Date(), database = db, reveal = false) {
   return database.transaction('rw', [database.sessions, database.settings, database.outbox, database.cloudState], async () => {
     const session = await database.sessions.where('sessionId').equals(sessionId).first();
     if (!session || session.sessionId !== sessionId || session.cursor !== index || session.feedback) return false;
     const prompt = session.prompts[index];
-    if (prompt.skill === 'introduce' || !answer.trim() || answer.length > 500) return false;
-    const result = gradeAnswer(answer, prompt.answers);
+    if (prompt.skill === 'introduce' || (!reveal && !answer.trim()) || answer.length > 500) return false;
+    const result = reveal ? 'incorrect' : gradeAnswer(answer, prompt.answers);
     const config = (await database.settings.get('settings'))?.value ?? defaultSettings;
     const feedback: Review = {
       id: `${session.sessionId}:${index}${database.account ? `:${crypto.randomUUID()}` : ''}`,
       entryId: prompt.entryId, skill: prompt.skill,
-      at: now.toISOString(), sessionId: session.sessionId, answer, result, rating: previewRating(result),
-      retention: config.retention,
+      at: now.toISOString(), sessionId: session.sessionId, answer, result, rating: prompt.choices && result === 'correct' ? Rating.Hard : previewRating(result),
+      retention: config.retention, ...(prompt.choices ? { assisted: true } : {}),
     };
     const updated = { ...session, feedback, draft: answer };
     await database.sessions.put(updated);
@@ -308,24 +299,18 @@ export async function advanceSession(
     const prompt = session.prompts[index];
     const skipListening = options.skipListening && isListeningSkill(prompt.skill);
     if (prompt.skill !== 'introduce' && !session.feedback && !skipListening) return false;
-    if (session.feedback) await recordReview(database, session.feedback, options.rating);
+    if (session.feedback) await recordReview(database, prompt.choices ? { ...session.feedback, assisted: true } : session.feedback, options.rating);
     const next = index + 1;
-    if (session.type === 'learn' && session.prompts[next]?.entryId !== prompt.entryId
+    if (session.type === 'learn' && (prompt.skill === 'introduce' || session.prompts[next]?.entryId !== prompt.entryId)
       && !(await database.introductions.get(prompt.entryId))) {
       const pack = await database.packs.get(session.packKey);
       const entry = pack?.entries.find((item) => item.id === prompt.entryId);
       if (!entry || !pack) throw new Error('The active entry is unavailable');
-      const enabled = availableSkills(entry, pack.kind === 'practice' && Boolean(options.practiceAudio),
-        Boolean(pack.sourceContexts?.[entry.id]), pack.sourceAudioLocales?.[entry.id]);
-      for (const skill of enabled) {
-        const id = cardId(entry.id, skill);
-        if (!(await database.progress.get(id))) {
-          await database.progress.add({
-            id, entryId: entry.id, skill, algorithm: 'ts-fsrs/5.4.2',
-            card: createEmptyCard(now), delayedRecall: false,
-          });
-          await queueCloud(database, 'seed', id, { entryId: entry.id, skill, due: now.toISOString() });
-        }
+      const id = cardId(entry.id, 'meaning');
+      if (!(await database.progress.get(id))) {
+        await database.progress.add({ id, entryId: entry.id, skill: 'meaning', algorithm: 'ts-fsrs/5.4.2',
+          card: createEmptyCard(now), delayedRecall: false });
+        await queueCloud(database, 'seed', id, { entryId: entry.id, skill: 'meaning', due: now.toISOString() });
       }
       const introduction = { entryId: entry.id, introducedAt: now.toISOString() };
       await database.introductions.add(introduction);
@@ -346,12 +331,12 @@ export async function advanceSession(
 async function recordReview(database: StudyDatabase, review: Review, desired = review.rating) {
   if (await database.reviews.get(review.id)) return;
   const rating = review.result === 'incorrect' ? Rating.Again
-    : review.result === 'near_miss' ? Math.min(Rating.Hard, desired) as Grade : desired;
+    : (review.result === 'near_miss' || review.assisted) ? Math.min(Rating.Hard, desired) as Grade : desired;
   const old = await database.progress.get(cardId(review.entryId, review.skill));
   await database.reviews.add({ ...review, rating });
   await queueCloud(database, 'review', review.id, { ...review, rating });
   await database.progress.put(schedule(review.entryId, review.skill, old, review.result, rating,
-    new Date(review.at), review.retention));
+    new Date(review.at), review.retention, review.assisted));
 }
 
 export async function endSession(sessionId: string, database = db) {
@@ -360,7 +345,7 @@ export async function endSession(sessionId: string, database = db) {
   ], async () => {
     const session = await database.sessions.where('sessionId').equals(sessionId).first();
     if (session?.sessionId === sessionId) {
-      if (session.feedback) await recordReview(database, session.feedback);
+      if (session.feedback) await recordReview(database, session.prompts[session.cursor]?.choices ? { ...session.feedback, assisted: true } : session.feedback);
       await database.sessions.delete(session.id);
       await queueCloud(database, 'pack-session', session.id, null);
     }

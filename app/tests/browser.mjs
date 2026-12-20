@@ -48,7 +48,11 @@ try {
   await page.getByRole('button', { name: 'Start today’s practice' }).click();
   await page.getByRole('heading', { name: 'janela' }).waitFor();
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
-  await page.getByRole('radio', { name: 'window', exact: true }).check();
+  await page.getByRole('heading', { name: 'chuva' }).waitFor();
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByRole('heading', { name: 'cedo' }).waitFor();
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByRole('textbox', { name: 'Your answer' }).fill('window');
   await page.getByRole('button', { name: 'Check answer' }).click();
   await page.getByText('Correct', { exact: true }).waitFor();
 
@@ -56,7 +60,7 @@ try {
   await page.reload();
   await page.getByText('Correct', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
-  await page.getByRole('heading', { name: 'chuva' }).waitFor();
+  await page.getByRole('heading', { name: 'Recall the meaning' }).waitFor();
   await page.getByRole('link', { name: 'Progress', exact: true }).click();
   const activePack = page.getByRole('region', { name: 'Everyday Portuguese', exact: true });
   await activePack.getByRole('button', { name: 'Resume lesson' }).waitFor();
@@ -72,16 +76,16 @@ try {
   const backupPath = await download.path();
   const contents = JSON.parse(await readFile(backupPath, 'utf8'));
   assert.equal(contents.reviews.length, 1);
-  assert.equal(contents.introductions.length, 1);
+  assert.equal(contents.introductions.length, 3);
   await page.getByRole('button', { name: 'End session in Everyday Portuguese' }).click();
   await page.getByRole('button', { name: 'End session', exact: true }).click();
   await page.getByText('Session ended.', { exact: true }).waitFor();
   await page.getByRole('link', { name: 'Today', exact: true }).click();
   await page.getByRole('button', { name: /^Due for review/ }).click();
   const reviews = page.getByRole('region', { name: 'Review preview' });
-  await reviews.getByText('janela', { exact: true }).waitFor();
-  await reviews.getByText('Context', { exact: true }).waitFor();
-  assert.equal(await reviews.getByRole('listitem').count(), 1);
+  await reviews.getByText('chuva', { exact: true }).waitFor();
+  await reviews.getByText('cedo', { exact: true }).waitFor();
+  assert.equal(await reviews.getByRole('listitem').count(), 2);
   await page.getByRole('link', { name: 'Settings', exact: true }).click();
   await page.getByLabel('Select a backup').setInputFiles(backupPath);
   await page.getByRole('heading', { name: 'Backup contents' }).waitFor();

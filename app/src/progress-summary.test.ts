@@ -32,10 +32,10 @@ it('counts shared senses and due skills once and keeps incomplete pack entries v
   expect(summary.started).toBe(1);
   expect([...summary.startedIds]).toEqual([shared.id]);
   expect(summary.recall).toEqual(new Set([shared.id]));
-  expect(summary.due).toBe(2); // Listening and context are each due in both packs.
+  expect(summary.due).toBe(1); // One additional skill activates for a shared entry at a time.
   expect(summary.packs).toMatchObject([
-    { recalled: 1, ready: 1, preparing: 0, due: 2 },
-    { recalled: 1, ready: 0, preparing: 1, due: 2 },
+    { recalled: 1, ready: 1, preparing: 0, due: 1 },
+    { recalled: 1, ready: 0, preparing: 1, due: 1 },
   ]);
   expect(summary.packs[0].words.ready).toEqual([practice.entries[2]]);
   expect(summary.packs[1].words.preparing).toEqual([draft]);

@@ -36,6 +36,8 @@ The dated batch ledger, review receipts, MP3s, PNG masters, and WebP files live 
 
 ## Extend the queue
 
+Use the [learning coverage audit](learning-engine.md#audit-and-enrichment-workflow) on the current vocabulary release to find senses missing original examples, IPA, recordings or a visual-context decision, ordered by collection frequency. Use its private output when selecting the next reviewed entries for the workbench. The audit also covers the source collections and identifies which skills the newly prepared entries will unlock.
+
 Add reviewed entries to `private/media-production/plan-extra.json`. Use the same array of records as [the starter queue](../author/media-starter.json). Each record supplies its existing sense ID, word, gloss, original example, and either the illustration brief or a reviewed reason to use the example. For a relevant European Portuguese comparison, add a `comparison` object with its own `word` and `example`. It defaults to the locally configured Dii voice and can specify a verified alternate model. Preserve the recipes of jobs that already have a daily assignment. Source subtitles and dialogue stay in the private authoring registry.
 
 To requeue flagged audio, add the job ID as a key in `private/media-production/audio-retries.json`. Its value supplies a different checked `voice` for the same locale or checked Piper `phonemes` with an optional exact `override_target`. The next batch records that revised recipe with the new candidate.

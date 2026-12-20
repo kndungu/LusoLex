@@ -1,0 +1,81 @@
+{
+  "scope": "Local verified vocabulary bundles and linked source selections, counts are per collection and may overlap.",
+  "collections": [
+    {
+      "title": "Cidade de Deus (full-film preview)",
+      "total": 1815,
+      "ready": 82,
+      "counts": {
+        "meaning": 82,
+        "listening": 82,
+        "listening-pt-PT": 0,
+        "context": 82,
+        "production": 13,
+        "listening-meaning": 82,
+        "listening-meaning-pt-PT": 0,
+        "production-native": 59
+      },
+      "scaffolding": 26,
+      "illustrated": 36,
+      "extraContexts": 4,
+      "pendingRequiredEnrichment": 1733
+    },
+    {
+      "title": "Vitória Anthem",
+      "total": 38,
+      "ready": 38,
+      "counts": {
+        "meaning": 38,
+        "listening": 0,
+        "listening-pt-PT": 38,
+        "context": 38,
+        "production": 0,
+        "listening-meaning": 0,
+        "listening-meaning-pt-PT": 38,
+        "production-native": 28
+      },
+      "scaffolding": 19,
+      "illustrated": 0,
+      "extraContexts": 9,
+      "pendingRequiredEnrichment": 0
+    },
+    {
+      "title": "Sporting CP · O Mundo Sabe Que",
+      "total": 30,
+      "ready": 30,
+      "counts": {
+        "meaning": 30,
+        "listening": 0,
+        "listening-pt-PT": 30,
+        "context": 30,
+        "production": 0,
+        "listening-meaning": 0,
+        "listening-meaning-pt-PT": 30,
+        "production-native": 17
+      },
+      "scaffolding": 13,
+      "illustrated": 0,
+      "extraContexts": 10,
+      "pendingRequiredEnrichment": 0
+    },
+    {
+      "title": "Sporting CP · A Marcha do Sporting",
+      "total": 58,
+      "ready": 58,
+      "counts": {
+        "meaning": 58,
+        "listening": 0,
+        "listening-pt-PT": 58,
+        "context": 58,
+        "production": 0,
+        "listening-meaning": 0,
+        "listening-meaning-pt-PT": 58,
+        "production-native": 32
+      },
+      "scaffolding": 18,
+      "illustrated": 0,
+      "extraContexts": 16,
+      "pendingRequiredEnrichment": 0
+    }
+  ]
+}

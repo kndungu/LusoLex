@@ -39,7 +39,7 @@ function server() {
 it('resumes at the graded prompt on a second device and retries accepted history exactly once', async () => {
   const [laptop, tablet] = await Promise.all([device(), device()]);
   const exchange = server();
-  await updateSettings({ ...defaultSettings, dailyNew: 10 }, laptop);
+  await updateSettings({ ...defaultSettings, dailyNew: 1 }, laptop);
   await selectCloudCollection(laptop, practice.id);
   await startSession(practice.key, 'learn', false, now, laptop);
   const started = (await readStudy(laptop)).sessions[0]!;
@@ -48,7 +48,7 @@ it('resumes at the graded prompt on a second device and retries accepted history
   await syncStudy(laptop, exchange);
   await syncStudy(tablet, exchange);
   const handoff = await readStudy(tablet);
-  expect(handoff.config.dailyNew).toBe(10);
+  expect(handoff.config.dailyNew).toBe(1);
   expect(handoff.cloudState?.selection).toBe(practice.id);
   expect(handoff.sessions[0]?.cursor).toBe(1);
   expect(handoff.sessions[0]?.feedback?.result).toBe('correct');
@@ -69,6 +69,7 @@ it('resumes at the graded prompt on a second device and retries accepted history
 it('keeps independently completed answers from two offline devices and converges on one session', async () => {
   const [a, b] = await Promise.all([device(), device()]);
   const exchange = server();
+  await updateSettings({ ...defaultSettings, dailyNew: 1 }, a);
   await startSession(practice.key, 'learn', false, now, a);
   const started = (await readStudy(a)).sessions[0]!;
   await advanceSession(started.sessionId, 0, {}, now, a);
@@ -168,4 +169,29 @@ it('recovers historic selections for a device that previously synced only the mo
   await syncStudy(laptop, exchange);
   expect((await laptop.cloudState.get('sync'))?.enrolled).toEqual(['old-song', 'new-song']);
   expect((await laptop.cloudState.get('sync'))?.selection).toBe('new-song');
+});
+
+it('syncs and replays the separate auditory comprehension track with the original sense ID', async () => {
+  const [laptop, tablet] = await Promise.all([device(), device()]);
+  const exchange = server();
+  const entry = { ...practice.entries[0], media: { word_audio: 'fixture-audio' } };
+  const pack = { ...practice, id: 'listening-fixture', key: 'listening-fixture@1.0.0', entries: [entry] };
+  await installPack(pack, [], laptop);
+  await installPack(pack, [], tablet);
+  await startSession(pack.key, 'learn', false, now, laptop);
+  const started = (await readStudy(laptop)).sessions[0]!;
+  expect(started.prompts[2].skill).toBe('listening-meaning');
+  await advanceSession(started.sessionId, 0, {}, now, laptop);
+  await submitAnswer(started.sessionId, 1, entry.gloss, now, laptop);
+  await advanceSession(started.sessionId, 1, {}, now, laptop);
+  await submitAnswer(started.sessionId, 2, entry.gloss, now, laptop);
+  await advanceSession(started.sessionId, 2, {}, now, laptop);
+  await syncStudy(laptop, exchange);
+  await syncStudy(tablet, exchange);
+  const restored = await readStudy(tablet);
+  expect(restored.reviews.map(({ skill }) => skill)).toEqual(expect.arrayContaining(['meaning', 'listening-meaning']));
+  expect(restored.progress.map(({ id }) => id)).toEqual(expect.arrayContaining([
+    entry.id + ':meaning', entry.id + ':listening-meaning',
+  ]));
+  expect(previewBackup(await makeBackup(tablet)).version).toBe(2);
 });

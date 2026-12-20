@@ -320,13 +320,13 @@ export async function materializeSourcePack(release: SourceRelease, source: Sour
     const suffix = end + 150 < line.length ? '…' : '';
     sourceContexts[sense.id] = { text: prefix + line.slice(offset, end + 150) + suffix,
       start: start - offset + prefix.length, end: end - offset + prefix.length };
-    const { distractors: _distractors, first_ms: _first, token_frequency: _tokens, ...shared } = entry;
+    const { first_ms: _first, token_frequency: _tokens, ...shared } = entry;
     if (entry.locale !== release.locale) {
       // Meaning is shared. Keep dialect-specific recordings and production out of this pack’s queue.
       shared.media = { image: entry.media.image, no_image_reason: entry.media.no_image_reason };
       shared.pronunciation = undefined;
       shared.comparison = undefined;
-    } else if (sense.identityLocale && entry.media.word_audio) {
+    } else if (entry.media.word_audio) {
       sourceAudioLocales[sense.id] = entry.locale;
     }
     return { ...shared, locale: sense.identityLocale ?? entry.locale, frequency: anchors.length };

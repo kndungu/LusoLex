@@ -54,7 +54,7 @@ describe('grading and scheduling', () => {
     const correct = { ...base, id: 'annotated', lemma: 'a', gloss: 'the (feminine singular)', gloss_variants: [], distractors: ['short', 'wrong'] };
     const short = { ...base, id: 'short', lemma: 'o', gloss: 'the', gloss_variants: [] };
     const wrong = { ...base, id: 'wrong', lemma: 'um', gloss: 'a', gloss_variants: [] };
-    const prompt = makePrompt(correct, 'meaning', { ...practice, entries: [correct, short, wrong] });
+    const prompt = makePrompt(correct, 'meaning', { ...practice, entries: [correct, short, wrong] }, { scaffold: true });
     expect(prompt.choices).toEqual(['a', 'the (feminine singular)']);
   });
 
@@ -141,22 +141,24 @@ describe('study storage', () => {
     await expect(startSession(practice.key, 'learn', false, FIRST_DAY, database)).resolves.toBe(true);
     const sessionId = (await readStudy(database)).sessions[0]!.sessionId;
     await advanceSession(sessionId, 0, {}, FIRST_DAY, database);
-    await saveDraft(sessionId, 1, 'window', database);
+    await advanceSession(sessionId, 1, {}, FIRST_DAY, database);
+    await advanceSession(sessionId, 2, {}, FIRST_DAY, database);
+    await saveDraft(sessionId, 3, 'window', database);
     expect((await readStudy(database)).sessions[0]?.draft).toBe('window');
     await Promise.all([
-      submitAnswer(sessionId, 1, 'window', FIRST_DAY, database),
-      submitAnswer(sessionId, 1, 'rain', FIRST_DAY, database),
+      submitAnswer(sessionId, 3, 'window', FIRST_DAY, database),
+      submitAnswer(sessionId, 3, 'rain', FIRST_DAY, database),
     ]);
     expect((await readStudy(database)).sessions[0]?.feedback?.result).toBe('correct');
     await Promise.all([
-      advanceSession(sessionId, 1, {}, FIRST_DAY, database),
-      advanceSession(sessionId, 1, {}, FIRST_DAY, database),
+      advanceSession(sessionId, 3, {}, FIRST_DAY, database),
+      advanceSession(sessionId, 3, {}, FIRST_DAY, database),
     ]);
     const result = await readStudy(database);
     expect(result.reviews).toHaveLength(1);
-    expect(result.introductions).toHaveLength(1);
-    expect(result.progress).toHaveLength(2);
-    expect(result.sessions[0]?.cursor).toBe(2);
+    expect(result.introductions).toHaveLength(3);
+    expect(result.progress).toHaveLength(3);
+    expect(result.sessions[0]?.cursor).toBe(4);
 
     const other = newDb();
     await initialize(other);
@@ -165,7 +167,7 @@ describe('study storage', () => {
     const backup = previewBackup(JSON.parse(JSON.stringify(await makeBackup(database))));
     await expect(restoreBackup(backup, false, other)).resolves.toBe(1);
     await expect(restoreBackup(backup, false, other)).resolves.toBe(0);
-    expect((await readStudy(other)).progress).toHaveLength(2);
+    expect((await readStudy(other)).progress).toHaveLength(3);
     await expect(startSession(practice.key, 'learn', false, FIRST_DAY, other)).resolves.toBe(true);
     expect((await readStudy(other)).sessions[0]?.type).toBe('review');
   });
@@ -235,7 +237,7 @@ describe('pack integrity', () => {
     };
     const upgraded = await verifyBundle(bundle);
     expect(upgraded.assets).toEqual(initial.assets);
-    expect(availableSkills(upgraded.pack.entries[1], false)).toEqual(['meaning']);
+    expect(availableSkills(upgraded.pack.entries[1], false)).toEqual(['meaning', 'production-native']);
     await installPack(upgraded.pack, upgraded.assets, database);
     const snapshot = await readStudy(database);
     expect(snapshot.packs.find(({ id }) => id === initial.pack.id)?.kind).toBe('preview');
@@ -394,8 +396,8 @@ it('syncs a film and course from a catalog, shares learning and keeps the previo
   const installedFilm = learned.packs.find(({ id }) => id === 'pack-check')!;
   expect(dailyPlan(installedFilm, learned.introductions, learned.progress, learned.config, FIRST_DAY).next).toEqual([]);
   expect(learned.reviews).toMatchObject([{ entryId: entry.id, skill: 'meaning', result: 'correct' }]);
-  expect(learned.progress.map(({ skill }) => skill)).toEqual(expect.arrayContaining(['meaning', 'listening', 'production']));
-  expect(learned.progress.find(({ skill }) => skill === 'production')?.card.reps).toBe(0);
+  expect(learned.progress.map(({ skill }) => skill)).toEqual(['meaning']);
+  expect(dailyPlan(installedFilm, learned.introductions, learned.progress, learned.config, new Date(FIRST_DAY.getTime() + 3 * 86400000)).due.some(({ skill }) => skill !== 'meaning')).toBe(true);
 
   requests.length = 0;
   await syncPackCatalog(database, fetchPack);
@@ -405,4 +407,43 @@ it('syncs a film and course from a catalog, shares learning and keeps the previo
   expect(update?.failures).toEqual(['pack-check@2.0.0: The download differs from the catalog manifest.']);
   expect((await readStudy(database)).packs.find(({ id }) => id === 'pack-check')?.key).toBe('pack-check@1.0.0');
   expect((await readStudy(database)).reviews).toEqual(learned.reviews);
+});
+
+describe('shared exercise model', () => {
+  it('separates auditory comprehension, dictation and productive recall', () => {
+    const entry = { ...practice.entries[0], media: { word_audio: 'word' } };
+    const pack = { ...practice, entries: [entry] };
+    expect(makePrompt(entry, 'meaning', pack).choices).toBeUndefined();
+    expect(makePrompt(entry, 'listening-meaning', pack)).toMatchObject({ answers: ['window'], audio: 'word' });
+    expect(makePrompt(entry, 'listening', pack)).toMatchObject({ answers: ['janela'], audio: 'word' });
+    expect(makePrompt(entry, 'production-native', pack)).toMatchObject({ cue: 'window', answers: ['janela'] });
+    expect(availableSkills({ ...entry, pos: 'determiner' }, false)).not.toContain('production-native');
+    expect(gradeAnswer('avó', ['avô'])).toBe('incorrect');
+    expect(gradeAnswer('coracao', ['coração'])).toBe('near_miss');
+  });
+
+  it('does not establish delayed recall from assisted recognition', () => {
+    const first = schedule('word', 'meaning', undefined, 'correct', Rating.Hard, FIRST_DAY, .9, true);
+    const later = new Date(FIRST_DAY.getTime() + 2 * 86400000);
+    const second = schedule('word', 'meaning', first, 'correct', Rating.Hard, later, .9, true);
+    expect(second.delayedRecall).toBe(false);
+    const third = schedule('word', 'meaning', second, 'correct', Rating.Good, new Date(later.getTime() + 86400000), .9);
+    expect(third.delayedRecall).toBe(true);
+  });
+
+  it('interleaves introduction and independent recall and gradually exposes new skills', async () => {
+    const database = newDb();
+    await initialize(database);
+    await startSession(practice.key, 'learn', false, FIRST_DAY, database);
+    const session = (await readStudy(database)).sessions[0]!;
+    expect(session.prompts.slice(0, 6).map(({ skill }) => skill)).toEqual([
+      'introduce', 'introduce', 'introduce', 'meaning', 'meaning', 'meaning',
+    ]);
+    expect(session.prompts[3].entryId).toBe(session.prompts[0].entryId);
+    const intro = { entryId: practice.entries[0].id, introducedAt: FIRST_DAY.toISOString() };
+    expect(dailyPlan(practice, [intro], [], defaultSettings, FIRST_DAY).due.map(({ skill }) => skill)).toEqual(['meaning']);
+    const future = new Date(FIRST_DAY.getTime() + 5 * 86400000);
+    const due = globalDailyPlan([practice], practice, [intro], [], defaultSettings, future).due;
+    expect(due.filter(({ skill }) => skill !== 'meaning')).toHaveLength(1);
+  });
 });
