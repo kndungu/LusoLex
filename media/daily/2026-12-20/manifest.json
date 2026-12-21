@@ -1,0 +1,268 @@
+{
+  "date": "2026-12-20",
+  "limits": {
+    "image": 10,
+    "audio": 20
+  },
+  "scope": "public",
+  "counts": {
+    "approved": 10
+  },
+  "priority": "smallest source pack first",
+  "audio": {
+    "generated": 0,
+    "reason": "Source packs have complete reviewed word and example recording pairs."
+  },
+  "jobs": [
+    {
+      "job_id": "cdd-br-coracao-heart-image",
+      "entry_id": "cdd-br-coracao-heart",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Sporting CP · O Mundo Sabe Que",
+      "sha256": "9288cccfe83ccec144c3f243ef02dfab3faec96473e17e0c7b8e243150beef6a",
+      "asset": "cdd-br-coracao-heart-image/runtime.webp",
+      "master": "cdd-br-coracao-heart-image/master.png",
+      "master_sha256": "1fe7de762747f3e3dd145b38810c0bbdb7063299e81045acdaef0b7a2b89c4f9",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. An anatomically believable human heart model, warm terracotta red, sits as the unmistakable central object on a clean medical student's wooden desk. A simplified but accurate heart silhouette and major vessels, no gore, no diagram labels, no surrounding objects competing for attention. The concept is the physical heart.",
+      "clearance": {
+        "sha256": "9288cccfe83ccec144c3f243ef02dfab3faec96473e17e0c7b8e243150beef6a",
+        "master_sha256": "1fe7de762747f3e3dd145b38810c0bbdb7063299e81045acdaef0b7a2b89c4f9",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "cdd-br-mundo-world-image",
+      "entry_id": "cdd-br-mundo-world",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Sporting CP · O Mundo Sabe Que",
+      "sha256": "d1c71efe4a99c07b28f857a515f5d477e15e647c29b6677f43356a7e13544da6",
+      "asset": "cdd-br-mundo-world-image/runtime.webp",
+      "master": "cdd-br-mundo-world-image/master.png",
+      "master_sha256": "41378b25edebe0c8f77ba6bc2668b75ca822e80bec64f2bd6a3beac378d2f250",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. A richly detailed terrestrial globe with recognizable continents and deep blue oceans, centered on a study table next to a softly lit window, a suggestion of exploration and the whole world. No text, labels, maps printed with words, no flags. The globe is the clear main object.",
+      "clearance": {
+        "sha256": "d1c71efe4a99c07b28f857a515f5d477e15e647c29b6677f43356a7e13544da6",
+        "master_sha256": "41378b25edebe0c8f77ba6bc2668b75ca822e80bec64f2bd6a3beac378d2f250",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "pt-doente-adjective-image",
+      "entry_id": "pt-doente-adjective",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Sporting CP · O Mundo Sabe Que",
+      "sha256": "33d230af40b9cbce90f21cec1746e0c4ad9359704257dc0c7b42442247963a58",
+      "asset": "pt-doente-adjective-image/runtime.webp",
+      "master": "pt-doente-adjective-image/master.png",
+      "master_sha256": "f165904ebe6c0d18fd6e0ea8fc9e375a8686f1144740be2b6daf4672ebe3fb3a",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. A clearly unwell young adult sitting up in bed in loose pyjamas looking pale and tired, a thermometer beside the bed, gentle doctor in the background checking their health. Focus on the sick person's visible expression, comfortable treatment setting, no graphic symptoms.",
+      "clearance": {
+        "sha256": "33d230af40b9cbce90f21cec1746e0c4ad9359704257dc0c7b42442247963a58",
+        "master_sha256": "f165904ebe6c0d18fd6e0ea8fc9e375a8686f1144740be2b6daf4672ebe3fb3a",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "cdd-br-frente-front-image",
+      "entry_id": "cdd-br-frente-front",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Sporting CP · O Mundo Sabe Que",
+      "sha256": "c035f67c35e292742dcf48bc63a4c82e42dbcb273e08ccd299f64c44146257ad",
+      "asset": "cdd-br-frente-front-image/runtime.webp",
+      "master": "cdd-br-frente-front-image/master.png",
+      "master_sha256": "dcef07f6fb3dbb9e1fe9711db532544eb24c1d1f30022993b581daa6422217bb",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. A short orderly queue of people beside a doorway, shown from an elevated three-quarter side view. The person at the very front is visibly highlighted by warm light, the others line up behind in a clear direction, no arrows or text. The sense is the front of the queue.",
+      "clearance": {
+        "sha256": "c035f67c35e292742dcf48bc63a4c82e42dbcb273e08ccd299f64c44146257ad",
+        "master_sha256": "dcef07f6fb3dbb9e1fe9711db532544eb24c1d1f30022993b581daa6422217bb",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "cdd-br-ir-movement-image",
+      "entry_id": "cdd-br-ir-movement",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Sporting CP · O Mundo Sabe Que",
+      "sha256": "8141b9940a52719a02a088263bb5e8d8dabe1b6af450b04de96b169b234a0f97",
+      "asset": "cdd-br-ir-movement-image/runtime.webp",
+      "master": "cdd-br-ir-movement-image/master.png",
+      "master_sha256": "a549a9a80d0b780fe3ded8a33cbc62bcf527895c59d27cdb14e4ef0c015f68ef",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. A traveler leaving their home on foot and walking toward a small neighborhood market visible ahead; dynamic side view with clear forward movement, a tote bag and warm sunlight, coherent natural anatomy. Show the act of going somewhere, no signs or text.",
+      "clearance": {
+        "sha256": "8141b9940a52719a02a088263bb5e8d8dabe1b6af450b04de96b169b234a0f97",
+        "master_sha256": "a549a9a80d0b780fe3ded8a33cbc62bcf527895c59d27cdb14e4ef0c015f68ef",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "cdd-br-levar-carry-image",
+      "entry_id": "cdd-br-levar-carry",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Sporting CP · O Mundo Sabe Que",
+      "sha256": "d7eae723f654d50160b3d5199160f4c7901e80be4ff90659d943cbcd21a0e8a5",
+      "asset": "cdd-br-levar-carry-image/runtime.webp",
+      "master": "cdd-br-levar-carry-image/master.png",
+      "master_sha256": "84f86cd72a62e2799a0f21d44e82f5dfde4c10090aa08ac3a82e4a79522b613b",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. A person carrying a cloth shopping bag toward an open car trunk in a Lisbon residential street, in mid-action, unmistakably taking the bag to the car. Natural single arm grip, no extra limbs, no logos or text.",
+      "clearance": {
+        "sha256": "d7eae723f654d50160b3d5199160f4c7901e80be4ff90659d943cbcd21a0e8a5",
+        "master_sha256": "84f86cd72a62e2799a0f21d44e82f5dfde4c10090aa08ac3a82e4a79522b613b",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "cdd-br-ver-sight-image",
+      "entry_id": "cdd-br-ver-sight",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Sporting CP · O Mundo Sabe Que",
+      "sha256": "8f1670033060eff316d73a08068013984ae120e44c4116c8a8ca38f558601d6a",
+      "asset": "cdd-br-ver-sight-image/runtime.webp",
+      "master": "cdd-br-ver-sight-image/master.png",
+      "master_sha256": "ad736a7242f9ef5003bd49f43a456262b5b569a4226a30739093b7efe6cbe3d9",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. A young adult on a coastal overlook, gazing out at the sea, profile with clear open eyes following the view, sunlight and clear horizon. Convey seeing and looking with an unmistakable normal human face, no optical device, no text.",
+      "clearance": {
+        "sha256": "8f1670033060eff316d73a08068013984ae120e44c4116c8a8ca38f558601d6a",
+        "master_sha256": "ad736a7242f9ef5003bd49f43a456262b5b569a4226a30739093b7efe6cbe3d9",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "cdd-br-amor-feeling-image",
+      "entry_id": "cdd-br-amor-feeling",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Sporting CP · O Mundo Sabe Que",
+      "sha256": "23a2a8e59e1c84ff382d069d8679da2b609cd39f059386787562a7aa869b2ba2",
+      "asset": "cdd-br-amor-feeling-image/runtime.webp",
+      "master": "cdd-br-amor-feeling-image/master.png",
+      "master_sha256": "4437cc3640f081015ce0626259493b6a999614626929df94908f65dae9c63914",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. A young artist gently drawing an affectionate portrait of a beloved pet at a home studio, pet beside them, tender expression, emotional warmth and care, no hearts floating, no symbolic typography. Convey love and affection as a feeling.",
+      "clearance": {
+        "sha256": "23a2a8e59e1c84ff382d069d8679da2b609cd39f059386787562a7aa869b2ba2",
+        "master_sha256": "4437cc3640f081015ce0626259493b6a999614626929df94908f65dae9c63914",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "pt-receio-fear-image",
+      "entry_id": "pt-receio-fear",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Sporting CP · O Mundo Sabe Que",
+      "sha256": "96c67efb3c1a60f343ebd2046cb4ddc506a47dbc9fd82de2f413316a1043f3b2",
+      "asset": "pt-receio-fear-image/runtime.webp",
+      "master": "pt-receio-fear-image/master.png",
+      "master_sha256": "11c481802f2e99b1a84c872fb471ce617f141e64235c31d58aa0423e7ef9cf0b",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. A young adult hesitating safely behind a sturdy railing of a high overlook, visibly nervous about the height with restrained body language, looking cautiously down, safe position, sweeping perspective conveys fear of heights. No danger, injury, text or exaggerated horror.",
+      "clearance": {
+        "sha256": "96c67efb3c1a60f343ebd2046cb4ddc506a47dbc9fd82de2f413316a1043f3b2",
+        "master_sha256": "11c481802f2e99b1a84c872fb471ce617f141e64235c31d58aa0423e7ef9cf0b",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "pt-core-bandeira-image",
+      "entry_id": "pt-core-bandeira",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Vitória Anthem",
+      "sha256": "4ad3bb09800c0f9a7f25953983beb2913e315867f3940443d92c0769c4ac68a8",
+      "asset": "pt-core-bandeira-image/runtime.webp",
+      "master": "pt-core-bandeira-image/master.png",
+      "master_sha256": "0b67aebdf55d50658c32debae4483c2f2f58c65baff759f6737c6922098fd513",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. A single plain, green-and-white simple fabric flag fluttering in the breeze from a traditional Portuguese apartment balcony, central unmistakable fabric and flagpole, no badges, letters, crests, team logos or text. Quiet sunny surroundings, focus on the flag.",
+      "clearance": {
+        "sha256": "4ad3bb09800c0f9a7f25953983beb2913e315867f3940443d92c0769c4ac68a8",
+        "master_sha256": "0b67aebdf55d50658c32debae4483c2f2f58c65baff759f6737c6922098fd513",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  ]
+}

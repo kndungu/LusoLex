@@ -487,3 +487,12 @@ describe('advanced exercise formats', () => {
     expect((await readStudy(imported)).reviews).toEqual(stored.reviews);
   });
 });
+
+it('reuses a canonical shared illustration across collections and preserves existing bundle images', () => {
+  const entry = { ...practice.entries[0], id: 'cdd-br-coracao-heart', lemma: 'coração', gloss: 'heart', accepted: ['coração'] };
+  const shared = makePrompt(entry, 'production-native', { ...practice, entries: [entry] }, { repetition: 1 });
+  expect(shared.image).toMatch(/^shared-visual:[a-f0-9]{64}$/);
+  expect(makePrompt(entry, 'production-native', { ...practice, id: 'another-pack', entries: [entry] }, { repetition: 1 }).image).toBe(shared.image);
+  expect(makePrompt({ ...entry, media: { image: 'approved-bundle-image' } }, 'production-native', practice, { repetition: 1 }).image).toBe('approved-bundle-image');
+  expect(makePrompt(entry, 'meaning', { ...practice, entries: [entry] }, { scaffold: true }).imageChoices?.length).toBeGreaterThanOrEqual(3);
+});

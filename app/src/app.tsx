@@ -21,7 +21,7 @@ import { verifyPackFile, type Entry, type Pack } from './pack';
 import { ProgressPage } from './progress-page';
 import { PackCrest } from './pack-cover';
 import { SessionView } from './session';
-import { dailyPlan, globalDailyPlan, isStudyReady, mixedReviewId, type Skill } from './study';
+import { dailyPlan, globalDailyPlan, imageForEntry, isStudyReady, mixedReviewId, type Skill } from './study';
 import { TodayPlanCards } from './today-plan-cards';
 
 const pages = [
@@ -571,7 +571,7 @@ function WordDetail({ entry, demo, voices, hideTiming, studyReady, audioLocale, 
       {studyReady !== undefined && <span>{studyReady ? 'Ready to study' : 'In preparation'}</span>}</div>
     <h2 ref={detailTitle} tabIndex={-1} lang={locale}>{selected?.lemma ?? entry.lemma}</h2><p>{entry.gloss}</p>
     {pronunciation && <p className="ipa">{pronunciation.ipa}</p>}
-    {entry.media.image && <AssetImage id={entry.media.image} label={entry.gloss} />}
+    {imageForEntry(entry) && <AssetImage id={imageForEntry(entry)!} label={entry.gloss} />}
     {entry.comparison && <button type="button" className="button secondary compact" aria-pressed={comparison}
       onClick={() => setComparison(!comparison)}>{comparison ? 'Brazilian Portuguese' : 'European Portuguese'}</button>}
     {entry.usage_note && <p className="muted">{entry.usage_note}</p>}

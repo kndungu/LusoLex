@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "entries": {
+    "cdd-br-coracao-heart": {
+      "sha256": "9288cccfe83ccec144c3f243ef02dfab3faec96473e17e0c7b8e243150beef6a",
+      "path": "media/daily/2026-12-20/cdd-br-coracao-heart-image/runtime.webp",
+      "master_sha256": "1fe7de762747f3e3dd145b38810c0bbdb7063299e81045acdaef0b7a2b89c4f9",
+      "batch": "2026-12-20",
+      "word": "coração",
+      "gloss": "heart"
+    },
+    "cdd-br-mundo-world": {
+      "sha256": "d1c71efe4a99c07b28f857a515f5d477e15e647c29b6677f43356a7e13544da6",
+      "path": "media/daily/2026-12-20/cdd-br-mundo-world-image/runtime.webp",
+      "master_sha256": "41378b25edebe0c8f77ba6bc2668b75ca822e80bec64f2bd6a3beac378d2f250",
+      "batch": "2026-12-20",
+      "word": "mundo",
+      "gloss": "world"
+    },
+    "pt-doente-adjective": {
+      "sha256": "33d230af40b9cbce90f21cec1746e0c4ad9359704257dc0c7b42442247963a58",
+      "path": "media/daily/2026-12-20/pt-doente-adjective-image/runtime.webp",
+      "master_sha256": "f165904ebe6c0d18fd6e0ea8fc9e375a8686f1144740be2b6daf4672ebe3fb3a",
+      "batch": "2026-12-20",
+      "word": "doente",
+      "gloss": "ill"
+    },
+    "cdd-br-frente-front": {
+      "sha256": "c035f67c35e292742dcf48bc63a4c82e42dbcb273e08ccd299f64c44146257ad",
+      "path": "media/daily/2026-12-20/cdd-br-frente-front-image/runtime.webp",
+      "master_sha256": "dcef07f6fb3dbb9e1fe9711db532544eb24c1d1f30022993b581daa6422217bb",
+      "batch": "2026-12-20",
+      "word": "frente",
+      "gloss": "front"
+    },
+    "cdd-br-ir-movement": {
+      "sha256": "8141b9940a52719a02a088263bb5e8d8dabe1b6af450b04de96b169b234a0f97",
+      "path": "media/daily/2026-12-20/cdd-br-ir-movement-image/runtime.webp",
+      "master_sha256": "a549a9a80d0b780fe3ded8a33cbc62bcf527895c59d27cdb14e4ef0c015f68ef",
+      "batch": "2026-12-20",
+      "word": "ir",
+      "gloss": "to go"
+    },
+    "cdd-br-levar-carry": {
+      "sha256": "d7eae723f654d50160b3d5199160f4c7901e80be4ff90659d943cbcd21a0e8a5",
+      "path": "media/daily/2026-12-20/cdd-br-levar-carry-image/runtime.webp",
+      "master_sha256": "84f86cd72a62e2799a0f21d44e82f5dfde4c10090aa08ac3a82e4a79522b613b",
+      "batch": "2026-12-20",
+      "word": "levar",
+      "gloss": "to take"
+    },
+    "cdd-br-ver-sight": {
+      "sha256": "8f1670033060eff316d73a08068013984ae120e44c4116c8a8ca38f558601d6a",
+      "path": "media/daily/2026-12-20/cdd-br-ver-sight-image/runtime.webp",
+      "master_sha256": "ad736a7242f9ef5003bd49f43a456262b5b569a4226a30739093b7efe6cbe3d9",
+      "batch": "2026-12-20",
+      "word": "ver",
+      "gloss": "to see"
+    },
+    "cdd-br-amor-feeling": {
+      "sha256": "23a2a8e59e1c84ff382d069d8679da2b609cd39f059386787562a7aa869b2ba2",
+      "path": "media/daily/2026-12-20/cdd-br-amor-feeling-image/runtime.webp",
+      "master_sha256": "4437cc3640f081015ce0626259493b6a999614626929df94908f65dae9c63914",
+      "batch": "2026-12-20",
+      "word": "amor",
+      "gloss": "love"
+    },
+    "pt-receio-fear": {
+      "sha256": "96c67efb3c1a60f343ebd2046cb4ddc506a47dbc9fd82de2f413316a1043f3b2",
+      "path": "media/daily/2026-12-20/pt-receio-fear-image/runtime.webp",
+      "master_sha256": "11c481802f2e99b1a84c872fb471ce617f141e64235c31d58aa0423e7ef9cf0b",
+      "batch": "2026-12-20",
+      "word": "receio",
+      "gloss": "fear"
+    },
+    "pt-core-bandeira": {
+      "sha256": "4ad3bb09800c0f9a7f25953983beb2913e315867f3940443d92c0769c4ac68a8",
+      "path": "media/daily/2026-12-20/pt-core-bandeira-image/runtime.webp",
+      "master_sha256": "0b67aebdf55d50658c32debae4483c2f2f58c65baff759f6737c6922098fd513",
+      "batch": "2026-12-20",
+      "word": "bandeira",
+      "gloss": "flag"
+    }
+  }
+}

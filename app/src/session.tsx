@@ -5,7 +5,7 @@ import { advanceSession, saveDraft, submitAnswer } from './db';
 import { AssetImage, AudioButton, localeVoice } from './media';
 import type { Pack } from './pack';
 import { useStudyDatabase } from './study-database-context';
-import { isEnglishAnswer, isListeningMeaning, isListeningSkill, isProduction, isPronunciation, isSelfAssessment, isSentenceListening, mixedReviewId, skillLabels, type Session } from './study';
+import { imageForEntry, isEnglishAnswer, isListeningMeaning, isListeningSkill, isProduction, isPronunciation, isSelfAssessment, isSentenceListening, mixedReviewId, skillLabels, type Session } from './study';
 
 const ratingOptions = [
   [Rating.Again, 'Again'],
@@ -22,6 +22,7 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
   const { cursor, feedback, sessionId } = session;
   const prompt = session.prompts[cursor];
   const entry = pack.entries.find(({ id }) => id === prompt.entryId);
+  const illustration = entry ? imageForEntry(entry) : undefined;
   const [answer, setAnswer] = useState(session.draft);
   const [rating, setRating] = useState<Grade | undefined>(feedback?.rating);
   const [audioFailed, setAudioFailed] = useState(false);
@@ -96,7 +97,7 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
       <h1 ref={promptHeading} tabIndex={-1} className={intro ? 'study-term' : undefined}
         lang={intro ? prompt.locale : undefined}>{title}</h1>
       {intro && entry && <div className="study-introduction">
-        {entry.media.image && <AssetImage id={entry.media.image} label={entry.gloss} />}
+        {illustration && <AssetImage id={illustration} label={entry.gloss} />}
         <div className="study-intro-details">
         <p className="session-gloss">{entry.gloss} <span>· {entry.pos.toLowerCase()}</span></p>
         {pack.sourceContexts?.[entry.id] && <blockquote className="example-box" lang={pack.locale}>

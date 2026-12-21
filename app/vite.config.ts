@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA, type ManifestOptions } from 'vite-plugin-pwa';
@@ -8,6 +9,22 @@ const iconManifest = JSON.parse(readFileSync(
   'utf8',
 )) as Pick<ManifestOptions, 'background_color' | 'theme_color' | 'icons'>;
 
+function sharedVisualFiles() {
+  const catalog = JSON.parse(readFileSync(new URL('../media/shared-visuals.json', import.meta.url), 'utf8')) as {
+    entries: Record<string, { sha256: string; path: string }>;
+  };
+  const assets = new Map<string, Buffer>();
+  for (const { sha256, path } of Object.values(catalog.entries)) {
+    if (!/^[a-f0-9]{64}$/.test(sha256) || !/^media\/daily\/\d{4}-\d{2}-\d{2}\/[a-z0-9-]+\/runtime\.webp$/.test(path)) {
+      throw new Error('Invalid shared vocabulary illustration path');
+    }
+    const bytes = readFileSync(new URL('../' + path, import.meta.url));
+    if (createHash('sha256').update(bytes).digest('hex') !== sha256) throw new Error('Shared visual digest mismatch');
+    assets.set('shared-media/' + sha256 + '.webp', bytes);
+  }
+  return assets;
+}
+
 export default defineConfig(({ mode }) => {
   const base = mode === 'pages' ? '/LusoLex/' : '/';
   return {
@@ -15,6 +32,21 @@ export default defineConfig(({ mode }) => {
     worker: { format: 'es' },
     plugins: [
       react(),
+      {
+        name: 'shared-vocabulary-visuals',
+        configureServer(server) {
+          const assets = sharedVisualFiles();
+          server.middlewares.use((request, response, next) => {
+            const asset = assets.get((request.url ?? '').split('?')[0].replace(/^\//, ''));
+            if (!asset) return next();
+            response.setHeader('Content-Type', 'image/webp');
+            response.end(asset);
+          });
+        },
+        generateBundle() {
+          for (const [fileName, source] of sharedVisualFiles()) this.emitFile({ type: 'asset', fileName, source });
+        },
+      },
       {
         name: 'source-importer-notices',
         apply: 'build',

@@ -2,12 +2,13 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "All learning redesign phases have been implemented and published to GitHub Pages; live guest advanced study, offline completion after caching, targeted review and mobile dashboard verified.",
-  "next_action": "Continue daily media production with python3 -m author.media_day start. Use the private coverage audit to select required enrichment and optional concrete-word illustrations, additional examples and Portuguese definitions. Existing installed clients should be reopened once to obtain the updated skill reader.",
+  "last_completed_unit": "Ten new shared illustrations for 2026-12-20 in smallest-source-pack order, with central catalog resolution and updated visual audit. All three source packs already have approved/technically validated word and example recordings.",
+  "next_action": "Finish publishing the shared visuals Pages build. For the next daily generation request, refresh source inventory and run python3 -m author.source_media reserve; the next incomplete source collection is Vitória.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
   "blockers": [],
   "test_evidence": [
+    "AGENTS.md",
     "README.md",
     "app/index.html",
     "app/src/app.tsx",
@@ -47,6 +48,7 @@
     "app/tools/reviewed-media.mjs",
     "app/vite.config.ts",
     "author/media_day.py",
+    "author/source_media.py",
     "docs/complete-card-study.md",
     "docs/daily-media.md",
     "docs/film-authoring.md",
@@ -75,6 +77,9 @@
     "media/daily/2026-12-15/manifest.json",
     "media/daily/2026-12-16/README.md",
     "media/daily/2026-12-16/manifest.json",
+    "media/daily/2026-12-20/manifest.json",
+    "media/shared-visuals.json",
+    "media/source-pack-visual-plan.json",
     "reports/bootstrap.json",
     "reports/cidade-de-deus-baseline.json",
     "reports/cidade-de-deus-baseline.md",
@@ -167,8 +172,9 @@
     "supabase/migrations/20261211000100_source_packs.sql",
     "supabase/migrations/20261215000100_collection_sessions.sql",
     "supabase/migrations/20261219000100_source_pack_covers.sql",
-    "tests/test_media_day.py"
+    "tests/test_media_day.py",
+    "tests/test_source_media.py"
   ],
-  "updated_at": "2026-12-20T23:56:46.086015+00:00",
+  "updated_at": "2026-12-21T00:09:49.123132+00:00",
   "status": "running"
 }

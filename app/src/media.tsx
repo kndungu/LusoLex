@@ -41,8 +41,12 @@ function useAsset(id: string | undefined) {
 }
 
 export function AssetImage({ id, label }: { id: string; label: string }) {
-  const { url, loading } = useAsset(id);
+  const shared = /^shared-visual:([a-f0-9]{64})$/.exec(id);
+  const local = useAsset(shared ? undefined : id);
+  const url = shared ? import.meta.env.BASE_URL + 'shared-media/' + shared[1] + '.webp' : local.url;
+  const loading = !shared && local.loading;
   const [bad, setBad] = useState(false);
+  useEffect(() => setBad(false), [id]);
   return url && !bad ? <img className="word-image" src={url} alt={label} onError={() => setBad(true)} />
     : loading ? null : <p className="muted small">Image unavailable.</p>;
 }

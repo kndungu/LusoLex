@@ -1,5 +1,5 @@
 {
-  "scope": "Local verified vocabulary bundles and linked source selections, counts are per collection and may overlap. Required and enhancement queues are private.",
+  "scope": "Local verified vocabulary bundles and linked source selections, counts are per collection and may overlap. Required and enhancement queues are private; shared catalog illustrations are included.",
   "collections": [
     {
       "title": "Cidade de Deus (full-film preview)",
@@ -21,7 +21,7 @@
         "sentence-production": 59
       },
       "scaffolding": 49,
-      "illustrated": 36,
+      "illustrated": 37,
       "extraContexts": 9,
       "formats": {
         "picture": 29,
@@ -59,11 +59,11 @@
         "sentence-production": 28
       },
       "scaffolding": 19,
-      "illustrated": 0,
+      "illustrated": 3,
       "extraContexts": 10,
       "formats": {
-        "picture": 0,
-        "picture-recognition": 0,
+        "picture": 1,
+        "picture-recognition": 1,
         "definition": 3,
         "situation": 2,
         "spelling": 6,
@@ -74,7 +74,7 @@
       "enhancementCounts": {
         "portuguese-definition": 25,
         "additional-original-example": 28,
-        "concrete-word-illustration": 3
+        "concrete-word-illustration": 2
       },
       "pendingRequiredEnrichment": 0
     },
@@ -98,11 +98,11 @@
         "sentence-production": 17
       },
       "scaffolding": 13,
-      "illustrated": 0,
+      "illustrated": 9,
       "extraContexts": 13,
       "formats": {
-        "picture": 0,
-        "picture-recognition": 0,
+        "picture": 2,
+        "picture-recognition": 2,
         "definition": 1,
         "situation": 1,
         "spelling": 1,
@@ -112,7 +112,6 @@
       },
       "enhancementCounts": {
         "portuguese-definition": 16,
-        "concrete-word-illustration": 1,
         "additional-original-example": 17
       },
       "pendingRequiredEnrichment": 0
@@ -137,11 +136,11 @@
         "sentence-production": 32
       },
       "scaffolding": 18,
-      "illustrated": 0,
+      "illustrated": 2,
       "extraContexts": 18,
       "formats": {
-        "picture": 0,
-        "picture-recognition": 0,
+        "picture": 2,
+        "picture-recognition": 2,
         "definition": 8,
         "situation": 4,
         "spelling": 10,
@@ -152,7 +151,7 @@
       "enhancementCounts": {
         "additional-original-example": 40,
         "portuguese-definition": 24,
-        "concrete-word-illustration": 3
+        "concrete-word-illustration": 1
       },
       "pendingRequiredEnrichment": 0
     }

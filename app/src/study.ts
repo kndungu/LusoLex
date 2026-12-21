@@ -1,6 +1,13 @@
 import { createEmptyCard, fsrs, Rating, State } from 'ts-fsrs';
 import type { Card, Grade } from 'ts-fsrs';
 import type { Entry, Locale, Pack } from './pack';
+import sharedVisualCatalog from '../../media/shared-visuals.json' with { type: 'json' };
+
+const sharedVisuals: Record<string, { sha256: string; gloss: string; word: string }> = sharedVisualCatalog.entries;
+export function imageForEntry(entry: Entry) {
+  const visual = sharedVisuals[entry.id];
+  return entry.media.image ?? (visual ? 'shared-visual:' + visual.sha256 : undefined);
+}
 
 export const skills = ['meaning', 'listening', 'listening-pt-PT', 'context', 'production', 'listening-meaning', 'listening-meaning-pt-PT', 'production-native', 'sentence-listening', 'sentence-listening-pt-PT', 'pronunciation', 'pronunciation-pt-PT', 'sentence-production'] as const;
 export type Skill = typeof skills[number];
@@ -253,7 +260,7 @@ export function isStudyReady(entry: Entry, pack: Pick<Pack, 'kind'>): boolean {
   if (pack.kind !== 'preview') return true;
   const { comparison, example, pronunciation, media } = entry;
   return Boolean(example && pronunciation && media.word_audio && media.example_audio
-    && (media.image || media.no_image_reason)
+    && (imageForEntry(entry) || media.no_image_reason)
     && (!comparison?.production || (comparison.pronunciation && comparison.word_audio && comparison.example_audio)));
 }
 
@@ -450,7 +457,7 @@ function semanticCue(entry: Entry, repetition: number): Pick<Prompt, 'cue' | 'fo
   return undefined;
 }
 
-export const pictureGlosses = new Set(['beach', 'heart', 'flag', 'window', 'market', 'lion', 'horse', 'dog', 'cat', 'car', 'bus', 'book', 'house', 'cup', 'door', 'photographer', 'water', 'airplane', 'banana', 'mouth', 'ball used in play', 'arm', 'truck', 'shirt', 'house or home', 'finger', 'money', 'school', 'photograph', 'hen', 'hospital', 'hand', 'camera', 'bakery', 'foot', 'fish', 'gift', 'watch', 'clothing', 'street', 'sword', 'emblem']);
+export const pictureGlosses = new Set(['beach', 'heart', 'flag', 'window', 'market', 'lion', 'horse', 'dog', 'cat', 'car', 'bus', 'book', 'house', 'cup', 'door', 'photographer', 'world', 'water', 'airplane', 'banana', 'mouth', 'ball used in play', 'arm', 'truck', 'shirt', 'house or home', 'finger', 'money', 'school', 'photograph', 'hen', 'hospital', 'hand', 'camera', 'bakery', 'foot', 'fish', 'gift', 'watch', 'clothing', 'street', 'sword', 'emblem']);
 
 export function makePrompt(entry: Entry, skill: Prompt['skill'], pack: Pack, options: { scaffold?: boolean; contextVariant?: number; repetition?: number; spelling?: boolean } = {}): Prompt {
   const { id: entryId, locale, example } = entry;
@@ -462,14 +469,24 @@ export function makePrompt(entry: Entry, skill: Prompt['skill'], pack: Pack, opt
     case 'meaning': {
       const result: Prompt = { entryId, skill, locale: source ? pack.locale : locale, cue: observed,
         answers: meaningAnswers(entry), choices: options.scaffold ? choices(entry, pack) : undefined };
-      if (options.scaffold && entry.media.image && pictureGlosses.has(normalize(entry.gloss))) {
+      const image = imageForEntry(entry);
+      if (options.scaffold && image && pictureGlosses.has(normalize(entry.gloss))) {
         const distinct = new Map<string, { label: string; image: string }>();
-        distinct.set(normalize(entry.gloss), { label: entry.gloss, image: entry.media.image });
+        distinct.set(normalize(entry.gloss), { label: entry.gloss, image });
         for (const other of pack.entries) {
-          if (other.id === entryId || !other.media.image || !pictureGlosses.has(normalize(other.gloss)) ||
-            gradeAnswer(other.gloss, result.answers) === 'correct' || [...distinct.values()].some(({ image }) => image === other.media.image)) continue;
-          distinct.set(normalize(other.gloss), { label: other.gloss, image: other.media.image });
+          const otherImage = imageForEntry(other);
+          if (other.id === entryId || !otherImage || !pictureGlosses.has(normalize(other.gloss)) ||
+            gradeAnswer(other.gloss, result.answers) === 'correct' || [...distinct.values()].some(({ image }) => image === otherImage)) continue;
+          distinct.set(normalize(other.gloss), { label: other.gloss, image: otherImage });
           if (distinct.size === 4) break;
+        }
+        for (const [sense, visual] of Object.entries(sharedVisuals)) {
+          if (distinct.size >= 4) break;
+          const otherImage = 'shared-visual:' + visual.sha256;
+          const label = visual.gloss;
+          if (sense === entryId || !pictureGlosses.has(normalize(label)) || distinct.has(normalize(label)) ||
+            gradeAnswer(label, result.answers) === 'correct' || [...distinct.values()].some(({ image }) => image === otherImage)) continue;
+          distinct.set(normalize(label), { label, image: otherImage });
         }
         if (distinct.size >= 3) {
           const imageChoices = [...distinct.values()].sort((a, b) => a.label.localeCompare(b.label));
@@ -495,8 +512,9 @@ export function makePrompt(entry: Entry, skill: Prompt['skill'], pack: Pack, opt
       const supporting = entry.example?.translation ? entry.pos + ' · ' + entry.example.translation : entry.pos;
       const repetition = options.repetition ?? 0;
       const base = { entryId, skill, locale: dialect, cue: entry.gloss, supporting, answers: [...new Set([entry.lemma, ...entry.accepted])] };
-      if (repetition % 4 === 1 && entry.media.image && pictureGlosses.has(normalize(entry.gloss))) {
-        return { ...base, cue: '', supporting: entry.pos, format: 'picture', image: entry.media.image };
+      const image = imageForEntry(entry);
+      if (repetition % 4 === 1 && image && pictureGlosses.has(normalize(entry.gloss))) {
+        return { ...base, cue: '', supporting: entry.pos, format: 'picture', image };
       }
       const variant = semanticCue(entry, repetition);
       return variant ? { ...base, ...variant, supporting: entry.pos } : base;

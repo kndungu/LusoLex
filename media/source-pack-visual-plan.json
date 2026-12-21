@@ -1,0 +1,246 @@
+{
+  "policy": "Smallest source pack first; shared sense illustrations are produced once. Context-heavy grammar words retain original examples.",
+  "collections": [
+    {
+      "title": "Sporting CP · O Mundo Sabe Que",
+      "entry_count": 30,
+      "required_audio_complete": true,
+      "visual_candidates": [
+        {
+          "id": "cdd-br-coracao-heart",
+          "word": "coração",
+          "gloss": "heart"
+        },
+        {
+          "id": "cdd-br-mundo-world",
+          "word": "mundo",
+          "gloss": "world"
+        },
+        {
+          "id": "pt-doente-adjective",
+          "word": "doente",
+          "gloss": "ill"
+        },
+        {
+          "id": "cdd-br-frente-front",
+          "word": "frente",
+          "gloss": "front"
+        },
+        {
+          "id": "cdd-br-ir-movement",
+          "word": "ir",
+          "gloss": "to go"
+        },
+        {
+          "id": "cdd-br-levar-carry",
+          "word": "levar",
+          "gloss": "to take"
+        },
+        {
+          "id": "cdd-br-ver-sight",
+          "word": "ver",
+          "gloss": "to see"
+        },
+        {
+          "id": "cdd-br-amor-feeling",
+          "word": "amor",
+          "gloss": "love"
+        },
+        {
+          "id": "pt-receio-fear",
+          "word": "receio",
+          "gloss": "fear"
+        }
+      ]
+    },
+    {
+      "title": "Vitória Anthem",
+      "entry_count": 38,
+      "required_audio_complete": true,
+      "visual_candidates": [
+        {
+          "id": "pt-core-bandeira",
+          "word": "bandeira",
+          "gloss": "flag"
+        },
+        {
+          "id": "pt-core-espada",
+          "word": "espada",
+          "gloss": "sword"
+        },
+        {
+          "id": "pt-core-emblema",
+          "word": "emblema",
+          "gloss": "emblem"
+        },
+        {
+          "id": "cdd-br-frente-front",
+          "word": "frente",
+          "gloss": "front"
+        },
+        {
+          "id": "cdd-br-amor-feeling",
+          "word": "amor",
+          "gloss": "love"
+        },
+        {
+          "id": "pt-core-cor",
+          "word": "cor",
+          "gloss": "colour"
+        },
+        {
+          "id": "pt-core-preto",
+          "word": "preta",
+          "gloss": "black"
+        },
+        {
+          "id": "pt-core-branco",
+          "word": "branca",
+          "gloss": "white"
+        },
+        {
+          "id": "cdd-br-tail-alto-ade60c40e3",
+          "word": "alto",
+          "gloss": "loudly"
+        },
+        {
+          "id": "pt-core-gritar",
+          "word": "gritar",
+          "gloss": "to shout"
+        },
+        {
+          "id": "pt-em-frente",
+          "word": "em frente",
+          "gloss": "forward"
+        },
+        {
+          "id": "cdd-br-atras-position",
+          "word": "atrás",
+          "gloss": "behind"
+        },
+        {
+          "id": "pt-core-gloria",
+          "word": "glória",
+          "gloss": "glory"
+        },
+        {
+          "id": "pt-core-unidade",
+          "word": "unidade",
+          "gloss": "unity"
+        }
+      ]
+    },
+    {
+      "title": "Sporting CP · A Marcha do Sporting",
+      "entry_count": 58,
+      "required_audio_complete": true,
+      "visual_candidates": [
+        {
+          "id": "cdd-br-coracao-heart",
+          "word": "coração",
+          "gloss": "heart"
+        },
+        {
+          "id": "pt-core-bandeira",
+          "word": "bandeira",
+          "gloss": "flag"
+        },
+        {
+          "id": "pt-leao-lion",
+          "word": "leão",
+          "gloss": "lion"
+        },
+        {
+          "id": "pt-avos-grandparents",
+          "word": "avós",
+          "gloss": "grandparents"
+        },
+        {
+          "id": "pt-neto-grandchild",
+          "word": "neto",
+          "gloss": "grandson"
+        },
+        {
+          "id": "cdd-br-dia-calendar",
+          "word": "dia",
+          "gloss": "day"
+        },
+        {
+          "id": "pt-verde-colour",
+          "word": "verde",
+          "gloss": "green"
+        },
+        {
+          "id": "cdd-br-rapaziada-group",
+          "word": "rapaziada",
+          "gloss": "lads"
+        },
+        {
+          "id": "pt-core-cantar",
+          "word": "cantar",
+          "gloss": "to sing"
+        },
+        {
+          "id": "pt-core-gritar",
+          "word": "gritar",
+          "gloss": "to shout"
+        },
+        {
+          "id": "pt-nascer-birth",
+          "word": "nascer",
+          "gloss": "to be born"
+        },
+        {
+          "id": "cdd-br-ouvir-hear",
+          "word": "ouvir",
+          "gloss": "to hear"
+        },
+        {
+          "id": "cdd-br-trazer-bring",
+          "word": "trazer",
+          "gloss": "to bring"
+        },
+        {
+          "id": "pt-vitoria-win",
+          "word": "vitória",
+          "gloss": "victory"
+        },
+        {
+          "id": "cdd-br-esperanca-hope",
+          "word": "esperança",
+          "gloss": "hope"
+        },
+        {
+          "id": "cdd-br-tail-fe-2d04120a8a",
+          "word": "fé",
+          "gloss": "faith"
+        },
+        {
+          "id": "pt-signo-symbol",
+          "word": "signo",
+          "gloss": "sign"
+        },
+        {
+          "id": "pt-marcha-song",
+          "word": "marcha",
+          "gloss": "march (music)"
+        },
+        {
+          "id": "pt-sportinguista-supporter",
+          "word": "sportinguista",
+          "gloss": "Sporting supporter"
+        },
+        {
+          "id": "pt-core-aprender",
+          "word": "aprender",
+          "gloss": "to learn"
+        },
+        {
+          "id": "cdd-br-amar-love",
+          "word": "amar",
+          "gloss": "to love"
+        }
+      ]
+    }
+  ]
+}

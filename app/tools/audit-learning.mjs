@@ -2,7 +2,7 @@
 // Usage: node tools/audit-learning.mjs bundle.json [source-content.json]
 import { readFile } from 'node:fs/promises';
 import { verifyBundle } from '../src/pack.ts';
-import { additionalExample, availableSkills, exerciseFormats, isStudyReady, makePrompt, pictureGlosses, skills } from '../src/study.ts';
+import { additionalExample, availableSkills, exerciseFormats, imageForEntry, isStudyReady, makePrompt, pictureGlosses, skills } from '../src/study.ts';
 
 const [bundlePath, sourcePath] = process.argv.slice(2);
 if (!bundlePath) throw new Error('Provide a vocabulary bundle and optionally a source selection file.');
@@ -54,10 +54,10 @@ const result = collections.map((collection) => {
     }
     for (const format of supportedFormats) formats[format]++;
     if (makePrompt(entry, 'meaning', collection, { scaffold: true }).choices) scaffolding++;
-    if (entry.media.image) illustrated++;
+    if (imageForEntry(entry)) illustrated++;
     if (additionalExample(entry)) extraContexts++;
     const optional = [];
-    if (!entry.media.image && pictureGlosses.has(entry.gloss.toLowerCase().trim())) optional.push('concrete-word-illustration');
+    if (!imageForEntry(entry) && pictureGlosses.has(entry.gloss.toLowerCase().trim())) optional.push('concrete-word-illustration');
     if (!additionalExample(entry)) optional.push('additional-original-example');
     if (applicable.includes('production-native') && !supportedFormats.has('definition')) optional.push('portuguese-definition');
     if (optional.length) enhancements.push({ id: entry.id, frequency: entry.frequency ?? 0, needs: optional });
@@ -68,7 +68,7 @@ const result = collections.map((collection) => {
     if (!entry.media.word_audio) needs.push('word-audio');
     if (!entry.media.example_audio) needs.push('example-audio');
     if (!entry.pronunciation) needs.push('verified-ipa');
-    if (!entry.media.image && !entry.media.no_image_reason) needs.push('visual-context-decision');
+    if (!imageForEntry(entry) && !entry.media.no_image_reason) needs.push('visual-context-decision');
     if (needs.length) enrichment.push({ id: entry.id, frequency: entry.frequency ?? 0, needs });
   }
   enrichment.sort((a, b) => b.frequency - a.frequency || a.id.localeCompare(b.id));
