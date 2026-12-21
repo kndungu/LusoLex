@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Immediate activity goal updates and legacy pending goal activation implemented and locally verified.",
+  "last_completed_unit": "Immediate activity goal changes and previously scheduled goal recovery deployed and verified live.",
   "next_action": "On next daily media request, refresh source inventory and run python3 -m author.source_media reserve. Finish the nine remaining A Marcha do Sporting illustrations, then return to Cidade film priorities. Existing song recording pairs complete.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
@@ -183,6 +183,6 @@
     "tests/test_media_day.py",
     "tests/test_source_media.py"
   ],
-  "updated_at": "2026-12-21T22:56:30.042481+00:00",
+  "updated_at": "2026-12-21T22:59:02.548218+00:00",
   "status": "running"
 }
