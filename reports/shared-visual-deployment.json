@@ -1,15 +1,15 @@
 {
-  "batch_date": "2026-12-21",
-  "verified_at": "2026-12-21T00:27:58.301334+00:00",
+  "batch_date": "2026-12-22",
+  "verified_at": "2026-12-21T00:39:09.912173+00:00",
   "url": "https://kndungu.github.io/LusoLex/",
-  "source_commit": "c4b93e574136a0f8faeab164abacec7dfee1657e",
-  "pages_commit": "3e8b849dd2ea167e0c880b8cf7724e1dcf70428f",
+  "source_commit": "bddaaab15b044d047a9199861264e901bfe121f2",
+  "pages_commit": "35b074dbc1af9f44e2902ced2b65155011320089",
   "published_images": 10,
   "new_audio": 0,
   "checks": [
     "Pages build completed",
-    "20 live WebP SHA-256 digests verified",
-    "Public guest with synthetic espada sense displayed shared illustration and retained it offline",
+    "30 live WebP SHA-256 digests verified",
+    "Public guest with synthetic leão sense displayed shared illustration and retained it offline",
     "42 runtime tests, TypeScript, 26 authoring tests and verified bundle coverage audit"
   ],
   "source_priority": [
@@ -23,15 +23,15 @@
     {
       "title": "Vitória Anthem",
       "count": 38,
-      "approved_planned_visuals": 13,
-      "pending_planned_visuals": 1,
+      "approved_planned_visuals": 14,
+      "pending_planned_visuals": 0,
       "audio_complete": true
     },
     {
       "title": "Sporting CP · A Marcha do Sporting",
       "count": 58,
-      "approved_planned_visuals": 3,
-      "pending_planned_visuals": 18,
+      "approved_planned_visuals": 12,
+      "pending_planned_visuals": 9,
       "audio_complete": true
     }
   ]

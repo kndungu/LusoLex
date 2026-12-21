@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Next reserved batch (2026-12-22) generated early at user request. Ten new original shared illustrations complete Vitória and add nine Sporting March visuals.",
-  "next_action": "Finish publishing the shared visuals Pages build. Next daily request: continue remaining nine A Marcha do Sporting illustrations. Existing song recording pairs complete.",
+  "last_completed_unit": "Ten new shared illustrations published and verified; Vitória now has all 14 planned illustrations. A Marcha do Sporting has 12/21. All 30 live catalog digests checked and leão verified offline.",
+  "next_action": "On next daily media request, refresh source inventory and run python3 -m author.source_media reserve. Finish the nine remaining A Marcha do Sporting illustrations, then return to Cidade film priorities. Existing song recording pairs complete.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
   "blockers": [],
@@ -178,6 +178,6 @@
     "tests/test_media_day.py",
     "tests/test_source_media.py"
   ],
-  "updated_at": "2026-12-21T00:36:47.810986+00:00",
+  "updated_at": "2026-12-21T00:39:09.912173+00:00",
   "status": "running"
 }
