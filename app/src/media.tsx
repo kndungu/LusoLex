@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Volume2 } from 'lucide-react';
 import { useStudyDatabase } from './study-database-context';
+import { sharedVisualDigest } from './study';
 import type { Locale } from './pack';
 
 export function useVoices() {
@@ -41,9 +42,9 @@ function useAsset(id: string | undefined) {
 }
 
 export function AssetImage({ id, label }: { id: string; label: string }) {
-  const shared = /^shared-visual:([a-f0-9]{64})$/.exec(id);
+  const shared = sharedVisualDigest(id);
   const local = useAsset(shared ? undefined : id);
-  const url = shared ? import.meta.env.BASE_URL + 'shared-media/' + shared[1] + '.webp' : local.url;
+  const url = shared ? import.meta.env.BASE_URL + 'shared-media/' + shared + '.webp' : local.url;
   const loading = !shared && local.loading;
   const [bad, setBad] = useState(false);
   useEffect(() => setBad(false), [id]);

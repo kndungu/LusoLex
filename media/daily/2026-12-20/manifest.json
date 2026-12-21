@@ -264,5 +264,32 @@
         "height": 1254
       }
     }
+  ],
+  "revisions": [
+    {
+      "entry_id": "cdd-br-coracao-heart",
+      "version": 2,
+      "status": "approved",
+      "revised_at": "2026-12-21T00:15:25.566671+00:00",
+      "supersedes_sha256": "9288cccfe83ccec144c3f243ef02dfab3faec96473e17e0c7b8e243150beef6a",
+      "sha256": "036c33453689eda2c53c7c9cce445fc4960dbf98c992c0b0e513d7d366f72a64",
+      "master_sha256": "a4fea7be17b261df38b5a0cfb8aaf788d2f8873c3702a608b3f7189d1bc0c446",
+      "asset": "cdd-br-coracao-heart-image-v2/runtime.webp",
+      "master": "cdd-br-coracao-heart-image-v2/master.png",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Create a NEW square 1:1 original LusoLex Portuguese vocabulary illustration for the physical word coração (heart), set in a real and warm human context. A fit young adult in a modest plain running T-shirt has paused after jogging in a sunny Lisbon waterfront park, breathing slightly hard, with a relaxed hand over the upper left chest where one feels a heartbeat. Waist-up three-quarter portrait, thoughtful calm expression. Integrate a SMALL tasteful semi-transparent educational illustration of an anatomical human heart INSIDE the chest, softly overlaid on the shirt like an anatomical visualization, logically positioned slightly left of center behind the sternum; the silhouette and major vessels are recognizable yet simplified, gentle muted red, no red glowing halo, no blood, no exposed anatomy, no depiction of removal, no floating organ, absolutely nothing sitting on a table. The image must read clearly as the heart beating in a living person, while retaining a natural, beautiful scene. Warm cinematic light, crisp mature anime/manga linework with realistic anatomy and hands, subtle painterly shading, muted Portuguese coastal colors, clear focal point, uncluttered background, same editorial art quality as the LusoLex word illustrations. No text, lettering, numbers, labels, medical diagrams elsewhere, logos, watermark, panels, arrows or typography. Single original square illustration.",
+      "reason": "User requested a contextual illustration of the heart; reimagined as a runner feeling their heartbeat with a subtle anatomical overlay.",
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      },
+      "clearance": {
+        "sha256": "036c33453689eda2c53c7c9cce445fc4960dbf98c992c0b0e513d7d366f72a64",
+        "master_sha256": "a4fea7be17b261df38b5a0cfb8aaf788d2f8873c3702a608b3f7189d1bc0c446",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      }
+    }
   ]
 }

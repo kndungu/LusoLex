@@ -2,12 +2,16 @@
   "schema_version": 1,
   "entries": {
     "cdd-br-coracao-heart": {
-      "sha256": "9288cccfe83ccec144c3f243ef02dfab3faec96473e17e0c7b8e243150beef6a",
-      "path": "media/daily/2026-12-20/cdd-br-coracao-heart-image/runtime.webp",
-      "master_sha256": "1fe7de762747f3e3dd145b38810c0bbdb7063299e81045acdaef0b7a2b89c4f9",
+      "sha256": "036c33453689eda2c53c7c9cce445fc4960dbf98c992c0b0e513d7d366f72a64",
+      "path": "media/daily/2026-12-20/cdd-br-coracao-heart-image-v2/runtime.webp",
+      "master_sha256": "a4fea7be17b261df38b5a0cfb8aaf788d2f8873c3702a608b3f7189d1bc0c446",
       "batch": "2026-12-20",
       "word": "coração",
-      "gloss": "heart"
+      "gloss": "heart",
+      "version": 2,
+      "supersedes": [
+        "9288cccfe83ccec144c3f243ef02dfab3faec96473e17e0c7b8e243150beef6a"
+      ]
     },
     "cdd-br-mundo-world": {
       "sha256": "d1c71efe4a99c07b28f857a515f5d477e15e647c29b6677f43356a7e13544da6",

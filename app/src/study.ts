@@ -3,7 +3,13 @@ import type { Card, Grade } from 'ts-fsrs';
 import type { Entry, Locale, Pack } from './pack';
 import sharedVisualCatalog from '../../media/shared-visuals.json' with { type: 'json' };
 
-const sharedVisuals: Record<string, { sha256: string; gloss: string; word: string }> = sharedVisualCatalog.entries;
+const sharedVisuals: Record<string, { sha256: string; gloss: string; word: string; supersedes?: string[] }> = sharedVisualCatalog.entries;
+export function sharedVisualDigest(id: string) {
+  const match = /^shared-visual:([a-f0-9]{64})$/.exec(id);
+  if (!match) return undefined;
+  const previous = match[1];
+  return Object.values(sharedVisuals).find((visual) => visual.supersedes?.includes(previous))?.sha256 ?? previous;
+}
 export function imageForEntry(entry: Entry) {
   const visual = sharedVisuals[entry.id];
   return entry.media.image ?? (visual ? 'shared-visual:' + visual.sha256 : undefined);

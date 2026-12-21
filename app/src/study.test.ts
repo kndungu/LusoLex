@@ -9,7 +9,7 @@ import {
 import { digest, verifyBundle } from './pack';
 import { syncPackCatalog } from './pack-catalog';
 import { practice } from './practice';
-import { availableSkills, coverage, dailyPlan, dayKey, defaultSettings, globalDailyPlan, gradeAnswer, isStudyReady, makePrompt, schedule } from './study';
+import { sharedVisualDigest, availableSkills, coverage, dailyPlan, dayKey, defaultSettings, globalDailyPlan, gradeAnswer, isStudyReady, makePrompt, schedule } from './study';
 
 const FIRST_DAY = new Date('2026-02-25T13:00:00.000Z');
 const databases: StudyDatabase[] = [];
@@ -495,4 +495,12 @@ it('reuses a canonical shared illustration across collections and preserves exis
   expect(makePrompt(entry, 'production-native', { ...practice, id: 'another-pack', entries: [entry] }, { repetition: 1 }).image).toBe(shared.image);
   expect(makePrompt({ ...entry, media: { image: 'approved-bundle-image' } }, 'production-native', practice, { repetition: 1 }).image).toBe('approved-bundle-image');
   expect(makePrompt(entry, 'meaning', { ...practice, entries: [entry] }, { scaffold: true }).imageChoices?.length).toBeGreaterThanOrEqual(3);
+});
+
+it('resolves a saved prompt containing a replaced illustration to the current shared visual', () => {
+  const previous = 'shared-visual:9288cccfe83ccec144c3f243ef02dfab3faec96473e17e0c7b8e243150beef6a';
+  const entry = { ...practice.entries[0], id: 'cdd-br-coracao-heart', lemma: 'coração', gloss: 'heart', accepted: ['coração'] };
+  const current = makePrompt(entry, 'production-native', practice, { repetition: 1 }).image!;
+  expect(current).not.toBe(previous);
+  expect(sharedVisualDigest(previous)).toBe(sharedVisualDigest(current));
 });
