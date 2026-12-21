@@ -24,6 +24,8 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
   const entry = pack.entries.find(({ id }) => id === prompt.entryId);
   const illustration = entry ? imageForEntry(entry) : undefined;
   const [answer, setAnswer] = useState(session.draft);
+  const [draftError, setDraftError] = useState('');
+  const draftWrite = useRef(0);
   const [rating, setRating] = useState<Grade | undefined>(feedback?.rating);
   const [audioFailed, setAudioFailed] = useState(false);
   const [heard, setHeard] = useState(false);
@@ -35,6 +37,16 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
   useEffect(() => {
     promptHeading.current?.focus({ preventScroll: true });
   }, []);
+
+  function updateDraft(value: string) {
+    setAnswer(value);
+    const write = ++draftWrite.current;
+    void saveDraft(sessionId, cursor, value, database).then(() => {
+      if (draftWrite.current === write) setDraftError('');
+    }).catch(() => {
+      if (draftWrite.current === write) setDraftError('Your draft couldn’t be saved. Check your answer to retry.');
+    });
+  }
 
   function next(skipListening = false, deferExercise = false) {
     perform(async () => {
@@ -126,8 +138,7 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
           <legend className="sr-only">Choose an answer</legend>
           {prompt.choices.map((choice) => <label className={answer === choice ? 'selected-choice' : ''} key={choice}>
             <input type="radio" name="answer" value={choice} checked={answer === choice} onChange={(event) => {
-              setAnswer(event.target.value);
-              void saveDraft(sessionId, cursor, event.target.value, database);
+              updateDraft(event.target.value);
             }} />
             {prompt.imageChoices ? <AssetImage id={prompt.imageChoices.find(({ label }) => label === choice)!.image} label={choice} /> : choice}
           </label>)}
@@ -135,8 +146,7 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
           <input value={answer} type="text" maxLength={500}
             lang={isEnglishAnswer(prompt.skill) ? 'en' : prompt.locale} autoCapitalize="none" spellCheck={false}
             disabled={busy || !audioReady} onChange={(event) => {
-              setAnswer(event.target.value);
-              void saveDraft(sessionId, cursor, event.target.value, database);
+              updateDraft(event.target.value);
             }} />
         </label>}
         <button type="submit" className="button primary study-check" disabled={!answer.trim() || busy || !audioReady}>Check answer</button>
@@ -153,8 +163,7 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
         {pronunciation && <LocalRecording />}
         {prompt.skill === 'sentence-production' && <label className="input-label">Your sentence (optional)
           <textarea value={answer} maxLength={500} rows={3} lang={prompt.locale} onChange={(event) => {
-            setAnswer(event.target.value);
-            void saveDraft(sessionId, cursor, event.target.value, database);
+            updateDraft(event.target.value);
           }} />
         </label>}
         {!revealed ? <button className="button primary study-check" type="button" disabled={busy || (listening && !heard)}
@@ -171,6 +180,7 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
         </>}
         <button className="button subtle" disabled={busy} type="button" onClick={() => next(false, true)}>Defer exercise</button>
       </div>}
+      {draftError && !feedback && <div role="alert" className="feedback incorrect">{draftError}</div>}
       {feedback && <>
         <div role="status" className={`feedback ${feedback.result}`}>
           {feedback.selfAssessed || feedback.result === 'correct' ? <Check size={19} /> : <X size={19} />}

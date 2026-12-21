@@ -233,7 +233,6 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
       }
     }
     go('today');
-    setNotice('Session complete. Your progress is saved.');
   }
 
   function browsePack(target: Pack) {
@@ -306,6 +305,10 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
           {page === 'today' && <p className="today-date">{dateLabel.format(now)}</p>}
         </header>}
         {fatal && <Blank icon={<CircleHelp size={24} />} title="Local storage is unavailable">{fatal}</Blank>}
+        {account && cloud.syncError && <div role="alert" className="message error">
+          <span>{cloud.syncError}</span>
+          <button type="button" className="button secondary compact" disabled={!online} onClick={cloud.syncNow}>Retry sync</button>
+        </div>}
         {error && <div role="alert" className="message error"><span>{error}</span><button aria-label="Dismiss error" onClick={() => setError('')}><X size={17} /></button></div>}
         {notice && <div role="status" className="message"><Check size={18} /><span>{notice}</span><button aria-label="Dismiss message"
           onClick={() => { setNotice(''); setStudyOffer(undefined); }}><X size={17} /></button></div>}

@@ -33,7 +33,20 @@ try {
   await page.getByRole('button', { name: /Sentence practice/ }).click();
   await page.getByRole('button', { name: 'Practise due cards' }).click();
   await page.getByRole('heading', { name: 'Make your own sentence' }).waitFor();
-  await page.getByLabel('Your sentence (optional)').fill('A minha janela é grande.');
+  await page.evaluate(() => {
+    const original = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (value, ...args) {
+      if (this.name === 'sessions' && value?.draft === 'draft failure fixture') {
+        throw new DOMException('Injected storage failure', 'QuotaExceededError');
+      }
+      return original.call(this, value, ...args);
+    };
+  });
+  const sentence = page.getByLabel('Your sentence (optional)');
+  await sentence.fill('draft failure fixture');
+  await page.getByRole('alert').getByText('Your draft couldn’t be saved. Check your answer to retry.').waitFor();
+  await sentence.fill('A minha janela é grande.');
+  await page.getByText('Your draft couldn’t be saved. Check your answer to retry.').waitFor({ state: 'hidden' });
   await page.getByRole('button', { name: 'Show reference' }).click();
   await page.getByText('A janela está aberta.', { exact: true }).waitFor();
   if (screenshots) {
@@ -46,6 +59,8 @@ try {
   await page.reload();
   await page.getByText('Self-assessment recorded', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Finish session' }).click();
+  await page.getByRole('heading', { name: 'Today', exact: true }).waitFor();
+  assert.equal(await page.getByText(/progress is saved|session complete/i).count(), 0);
   await page.getByRole('link', { name: 'Progress', exact: true }).click();
   await page.getByRole('heading', { name: 'Long-term recall' }).waitFor();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));

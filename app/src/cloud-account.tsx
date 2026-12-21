@@ -24,7 +24,7 @@ export function useCloudSession() {
 export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
   const latest = useRef(session);
   latest.current = session;
-  const [status, setStatus] = useState('Waiting to sync');
+  const [syncError, setSyncError] = useState('');
   const [hydrated, setHydrated] = useState(false);
   const [catalog, setCatalog] = useState<CatalogPack[]>([]);
   const [catalogState, setCatalogState] = useState<'loading' | 'ready' | 'unavailable'>('loading');
@@ -58,10 +58,9 @@ export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
       if (abort.signal.aborted) return;
       const auth = latest.current;
       if (!auth || auth.user.id !== userId) return;
-      if (!navigator.onLine) { setStatus('Offline · changes will sync when you reconnect'); return; }
+      if (!navigator.onLine) return;
       if (running) { rerun = true; forceCatalog ||= force; return; }
       running = true;
-      setStatus('Syncing…');
 
       // Fetch the catalog even if the device has pending or incompatible study history.
       const catalog = force || Date.now() - lastCatalog > 60_000
@@ -71,10 +70,10 @@ export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
           await syncStudy(database, (cursor, pending) => exchangeStudy(auth, cursor, pending, abort.signal), abort.signal);
           if (!abort.signal.aborted) {
             setHydrated(true);
-            setStatus('Synced');
+            setSyncError('');
           }
         } catch {
-          if (!abort.signal.aborted) setStatus('Sync paused · changes are saved on this device');
+          if (!abort.signal.aborted && navigator.onLine) setSyncError('Progress couldn’t sync with your account. We’ll retry automatically.');
         }
         await catalog;
         abort.signal.throwIfAborted();
@@ -97,7 +96,7 @@ export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
           } catch { /* An unavailable release should not prevent syncing other collections. */ }
         }
       } catch {
-        if (!abort.signal.aborted) setStatus('Sync paused · changes are saved on this device');
+        if (!abort.signal.aborted && navigator.onLine) setSyncError('Progress couldn’t sync with your account. We’ll retry automatically.');
       } finally {
         running = false;
         if (rerun && !abort.signal.aborted) {
@@ -110,18 +109,16 @@ export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
     }
 
     const refresh = () => { if (!document.hidden) void synchronize(true); };
-    const offline = () => setStatus('Offline · changes will sync when you reconnect');
     const watch = liveQuery(() => database.outbox.count()).subscribe({
       next(count) {
         if (!count) return;
         clearTimeout(timer);
         timer = setTimeout(() => { void synchronize(); }, 400);
       },
-      error() { if (!abort.signal.aborted) setStatus('Local sync storage is unavailable'); },
+      error() { if (!abort.signal.aborted) setSyncError('Local progress storage is unavailable. Try syncing again.'); },
     });
     run.current = refresh;
     window.addEventListener('online', refresh);
-    window.addEventListener('offline', offline);
     document.addEventListener('visibilitychange', refresh);
     const poll = setInterval(() => { if (!document.hidden) void synchronize(); }, 15_000);
     void synchronize(true);
@@ -133,12 +130,11 @@ export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
       clearTimeout(timer);
       clearInterval(poll);
       window.removeEventListener('online', refresh);
-      window.removeEventListener('offline', offline);
       document.removeEventListener('visibilitychange', refresh);
     };
   }, [database, userId]);
 
-  return { status, hydrated, catalog, catalogState, syncNow: () => run.current() };
+  return { syncError, hydrated, catalog, catalogState, syncNow: () => run.current() };
 }
 
 export async function bringLocalProgress(database: StudyDatabase, selection?: string | null) {
@@ -177,8 +173,8 @@ export async function bringLocalProgress(database: StudyDatabase, selection?: st
   });
 }
 
-export function CloudAccount({ account, status, hydrated, syncNow, busy, migrated, error, onMigrate, perform }: {
-  account?: AuthSession; status: string; hydrated: boolean; syncNow: () => void; busy: boolean;
+export function CloudAccount({ account, hydrated, syncNow, busy, migrated, error, onMigrate, perform }: {
+  account?: AuthSession; hydrated: boolean; syncNow: () => void; busy: boolean;
   migrated: boolean; error: string; onMigrate: () => Promise<void>; perform: (action: () => Promise<void>) => void;
 }) {
   const [hasLocalProgress, setHasLocalProgress] = useState(false);
@@ -211,7 +207,7 @@ export function CloudAccount({ account, status, hydrated, syncNow, busy, migrate
     {error && <p className="message error">{error}</p>}
     {account ? <>
       <p>{account.user.email}</p>
-      <p className="muted" role="status">{status}</p>
+      <p className="muted">Progress syncs automatically.</p>
       {canMigrate && <p className="muted">Copy existing practice history and preferences from this device into your account.</p>}
       <div className="button-group">
         {canMigrate && <button className="button secondary" disabled={busy}
