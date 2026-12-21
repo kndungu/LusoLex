@@ -164,6 +164,86 @@
       "batch": "2026-12-21",
       "word": "glória",
       "gloss": "glory"
+    },
+    "pt-core-unidade": {
+      "sha256": "4e911d402b06d933da0858be4c3aca26f9b853434439f1dab62a538aecba88df",
+      "path": "media/daily/2026-12-22/pt-core-unidade-image/runtime.webp",
+      "master_sha256": "0874960a84efb14b66f9a63b35f65898733e798b9857b9828282e2c2c0be0af1",
+      "batch": "2026-12-22",
+      "word": "unidade",
+      "gloss": "unity"
+    },
+    "pt-leao-lion": {
+      "sha256": "27444022307f8a6bb9fb30452c3ccf2ed0de5664ae0f7d182d6747cd522f9c94",
+      "path": "media/daily/2026-12-22/pt-leao-lion-image/runtime.webp",
+      "master_sha256": "7d85538138e15dcb0d544608bad0c1f77f8b10394e3d025ce6c4708fbc3efefb",
+      "batch": "2026-12-22",
+      "word": "leão",
+      "gloss": "lion"
+    },
+    "pt-avos-grandparents": {
+      "sha256": "15b2ee72b9c907e915dfacd6babf19231adf3713da1eb9da50fee37c6506444f",
+      "path": "media/daily/2026-12-22/pt-avos-grandparents-image/runtime.webp",
+      "master_sha256": "7f31dfd518d71e2b97522d368179bdd42550f9a957c03a5b578b367e5e8c63e7",
+      "batch": "2026-12-22",
+      "word": "avós",
+      "gloss": "grandparents"
+    },
+    "pt-neto-grandchild": {
+      "sha256": "ca52cdb649120b1257175d04d8dc19a6a14f920b6b3de19cffedda802cb2ae88",
+      "path": "media/daily/2026-12-22/pt-neto-grandchild-image/runtime.webp",
+      "master_sha256": "d5ca791952a7e14a7f3b1d85d3eb1670153d04761ce069c3616f36a63a5001fb",
+      "batch": "2026-12-22",
+      "word": "neto",
+      "gloss": "grandson"
+    },
+    "cdd-br-dia-calendar": {
+      "sha256": "c14462d3eab6c4dde8de0ee0b1ae832377a59be642e80f99ffd32e694cf92ef9",
+      "path": "media/daily/2026-12-22/cdd-br-dia-calendar-image/runtime.webp",
+      "master_sha256": "112136ac045305a2af9bf9e1d17fd90228ea9accd1cf70d6f952141a76bc05db",
+      "batch": "2026-12-22",
+      "word": "dia",
+      "gloss": "day"
+    },
+    "pt-verde-colour": {
+      "sha256": "12304961333cca86073d1200cb77ed1b21b5edefa3d0af42c88c6cbc7b80d9ae",
+      "path": "media/daily/2026-12-22/pt-verde-colour-image/runtime.webp",
+      "master_sha256": "ba13768739f3924fa28e9e00b3433dc69741d323c12efa9e7e128579f8c1b888",
+      "batch": "2026-12-22",
+      "word": "verde",
+      "gloss": "green"
+    },
+    "cdd-br-rapaziada-group": {
+      "sha256": "252be314f67c1914327f575d92413d9ee1cbb816156582914012c0b07c6f624e",
+      "path": "media/daily/2026-12-22/cdd-br-rapaziada-group-image/runtime.webp",
+      "master_sha256": "b11084ffbde5c5ea889c1c6cb586c062a6f74e2d2d5df54dfcb5c2ac72e9737c",
+      "batch": "2026-12-22",
+      "word": "rapaziada",
+      "gloss": "lads"
+    },
+    "pt-core-cantar": {
+      "sha256": "2c0346866c775c96129f01bb5afd068dbf285748affe8817fcd18e88e00a6de3",
+      "path": "media/daily/2026-12-22/pt-core-cantar-image/runtime.webp",
+      "master_sha256": "90db305a8b8cf1201d1788bd980b7d906593142b4316d8f02c426954305c89f3",
+      "batch": "2026-12-22",
+      "word": "cantar",
+      "gloss": "to sing"
+    },
+    "pt-nascer-birth": {
+      "sha256": "85fc0b22cb1f9d0ac1b58ac90b30e62c14481651bbf836004c72ba4d634cb8f6",
+      "path": "media/daily/2026-12-22/pt-nascer-birth-image/runtime.webp",
+      "master_sha256": "e8eaa9bfb9a1caf9bf15210d25f05e262ae824a498a2034b683da66a4d966e83",
+      "batch": "2026-12-22",
+      "word": "nascer",
+      "gloss": "to be born"
+    },
+    "cdd-br-ouvir-hear": {
+      "sha256": "e19b57d46c3419ad8178d13b83aaf452f45fb80a296b74eac844b9acfc069d62",
+      "path": "media/daily/2026-12-22/cdd-br-ouvir-hear-image/runtime.webp",
+      "master_sha256": "303a0f6d2a94c5fa6d448418a2c836cb47292c098ad4c50be58bd11bf381fe15",
+      "batch": "2026-12-22",
+      "word": "ouvir",
+      "gloss": "to hear"
     }
   }
 }

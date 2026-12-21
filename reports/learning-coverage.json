@@ -59,7 +59,7 @@
         "sentence-production": 28
       },
       "scaffolding": 19,
-      "illustrated": 13,
+      "illustrated": 14,
       "extraContexts": 10,
       "formats": {
         "picture": 3,
@@ -135,11 +135,11 @@
         "sentence-production": 32
       },
       "scaffolding": 18,
-      "illustrated": 3,
+      "illustrated": 12,
       "extraContexts": 18,
       "formats": {
-        "picture": 2,
-        "picture-recognition": 2,
+        "picture": 3,
+        "picture-recognition": 3,
         "definition": 8,
         "situation": 4,
         "spelling": 10,
@@ -149,8 +149,7 @@
       },
       "enhancementCounts": {
         "additional-original-example": 40,
-        "portuguese-definition": 24,
-        "concrete-word-illustration": 1
+        "portuguese-definition": 24
       },
       "pendingRequiredEnrichment": 0
     }

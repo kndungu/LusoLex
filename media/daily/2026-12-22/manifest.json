@@ -1,0 +1,268 @@
+{
+  "date": "2026-12-22",
+  "limits": {
+    "image": 10,
+    "audio": 20
+  },
+  "scope": "public",
+  "counts": {
+    "approved": 10
+  },
+  "priority": "smallest source pack first",
+  "audio": {
+    "generated": 0,
+    "reason": "Source packs have complete reviewed word and example recording pairs."
+  },
+  "jobs": [
+    {
+      "job_id": "pt-core-unidade-image",
+      "entry_id": "pt-core-unidade",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Vitória Anthem",
+      "sha256": "4e911d402b06d933da0858be4c3aca26f9b853434439f1dab62a538aecba88df",
+      "asset": "pt-core-unidade-image/runtime.webp",
+      "master": "pt-core-unidade-image/master.png",
+      "master_sha256": "0874960a84efb14b66f9a63b35f65898733e798b9857b9828282e2c2c0be0af1",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. A small, diverse group of adult neighbours working together to set up a street celebration in Guimarães, all coordinated around a clearly shared task, two people lifting a lightweight wooden bench while others help guide and steady it. Warm expressions and an organized sense of cooperation convey unity and solidarity. Natural hands, each person has a clear role, no team insignia, no writing.",
+      "clearance": {
+        "sha256": "4e911d402b06d933da0858be4c3aca26f9b853434439f1dab62a538aecba88df",
+        "master_sha256": "0874960a84efb14b66f9a63b35f65898733e798b9857b9828282e2c2c0be0af1",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "pt-leao-lion-image",
+      "entry_id": "pt-leao-lion",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Sporting CP · A Marcha do Sporting",
+      "sha256": "27444022307f8a6bb9fb30452c3ccf2ed0de5664ae0f7d182d6747cd522f9c94",
+      "asset": "pt-leao-lion-image/runtime.webp",
+      "master": "pt-leao-lion-image/master.png",
+      "master_sha256": "7d85538138e15dcb0d544608bad0c1f77f8b10394e3d025ce6c4708fbc3efefb",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. A magnificent realistic adult male lion with a natural golden mane resting peacefully on a sunny rocky ledge in a spacious, naturalistic zoo habitat, seen from a safe public viewing area. A visitor is small in the far background; the recognisable lion is the dominant clear subject. Accurate lion anatomy, no violence, no zoo signs or lettering.",
+      "clearance": {
+        "sha256": "27444022307f8a6bb9fb30452c3ccf2ed0de5664ae0f7d182d6747cd522f9c94",
+        "master_sha256": "7d85538138e15dcb0d544608bad0c1f77f8b10394e3d025ce6c4708fbc3efefb",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "pt-avos-grandparents-image",
+      "entry_id": "pt-avos-grandparents",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Sporting CP · A Marcha do Sporting",
+      "sha256": "15b2ee72b9c907e915dfacd6babf19231adf3713da1eb9da50fee37c6506444f",
+      "asset": "pt-avos-grandparents-image/runtime.webp",
+      "master": "pt-avos-grandparents-image/master.png",
+      "master_sha256": "7f31dfd518d71e2b97522d368179bdd42550f9a957c03a5b578b367e5e8c63e7",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. A warm reunion outside a Portuguese family home as an elderly grandfather and elderly grandmother arrive to visit their adult children and young grandchild. The two older adults are the clear foreground focus, gray or silver hair, gentle loving expressions, affectionate hugs with natural anatomies. Both grandparents visibly present, no labels or collage.",
+      "clearance": {
+        "sha256": "15b2ee72b9c907e915dfacd6babf19231adf3713da1eb9da50fee37c6506444f",
+        "master_sha256": "7f31dfd518d71e2b97522d368179bdd42550f9a957c03a5b578b367e5e8c63e7",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "pt-neto-grandchild-image",
+      "entry_id": "pt-neto-grandchild",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Sporting CP · A Marcha do Sporting",
+      "sha256": "ca52cdb649120b1257175d04d8dc19a6a14f920b6b3de19cffedda802cb2ae88",
+      "asset": "pt-neto-grandchild-image/runtime.webp",
+      "master": "pt-neto-grandchild-image/master.png",
+      "master_sha256": "d5ca791952a7e14a7f3b1d85d3eb1670153d04761ce069c3616f36a63a5001fb",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. An affectionate Portuguese grandmother seated in the garden of her home, beckoning to her smiling young grandson as he comes running toward her with a little toy. Their relationship is the unmistakable central focal point, a comfortable family moment, natural age-appropriate proportions, realistic arms and hands.",
+      "clearance": {
+        "sha256": "ca52cdb649120b1257175d04d8dc19a6a14f920b6b3de19cffedda802cb2ae88",
+        "master_sha256": "d5ca791952a7e14a7f3b1d85d3eb1670153d04761ce069c3616f36a63a5001fb",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "cdd-br-dia-calendar-image",
+      "entry_id": "cdd-br-dia-calendar",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Sporting CP · A Marcha do Sporting",
+      "sha256": "c14462d3eab6c4dde8de0ee0b1ae832377a59be642e80f99ffd32e694cf92ef9",
+      "asset": "cdd-br-dia-calendar-image/runtime.webp",
+      "master": "cdd-br-dia-calendar-image/master.png",
+      "master_sha256": "112136ac045305a2af9bf9e1d17fd90228ea9accd1cf70d6f952141a76bc05db",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. A luminous ordinary day in a Portuguese town square, clear bright blue sky and sun high above the terracotta rooftops, lively but uncluttered street life with one person enjoying an outdoor walk. Strong unmistakable daylight, warm shadows and fresh air, conveys the daytime part of a calendar day. No clocks, calendars, words, panels or nighttime imagery.",
+      "clearance": {
+        "sha256": "c14462d3eab6c4dde8de0ee0b1ae832377a59be642e80f99ffd32e694cf92ef9",
+        "master_sha256": "112136ac045305a2af9bf9e1d17fd90228ea9accd1cf70d6f952141a76bc05db",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "pt-verde-colour-image",
+      "entry_id": "pt-verde-colour",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Sporting CP · A Marcha do Sporting",
+      "sha256": "12304961333cca86073d1200cb77ed1b21b5edefa3d0af42c88c6cbc7b80d9ae",
+      "asset": "pt-verde-colour-image/runtime.webp",
+      "master": "pt-verde-colour-image/master.png",
+      "master_sha256": "ba13768739f3924fa28e9e00b3433dc69741d323c12efa9e7e128579f8c1b888",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. A young adult in a cosy Portuguese clothing shop trying on a distinctly green knitted jumper, saturated natural emerald green fabric contrasted against a simple ivory and wood interior, a mirror nearby but avoid duplicating the person's figure. The green garment is the dominant colour and subject. Natural anatomy and hands, no shop signs, logos or words.",
+      "clearance": {
+        "sha256": "12304961333cca86073d1200cb77ed1b21b5edefa3d0af42c88c6cbc7b80d9ae",
+        "master_sha256": "ba13768739f3924fa28e9e00b3433dc69741d323c12efa9e7e128579f8c1b888",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "cdd-br-rapaziada-group-image",
+      "entry_id": "cdd-br-rapaziada-group",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Sporting CP · A Marcha do Sporting",
+      "sha256": "252be314f67c1914327f575d92413d9ee1cbb816156582914012c0b07c6f624e",
+      "asset": "cdd-br-rapaziada-group-image/runtime.webp",
+      "master": "cdd-br-rapaziada-group-image/master.png",
+      "master_sha256": "b11084ffbde5c5ea889c1c6cb586c062a6f74e2d2d5df54dfcb5c2ac72e9737c",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. A close-knit group of four young adult male friends gathering casually in a Portuguese town square, joking and chatting with easy smiles and friendly body language, casual clothing, relaxed standing arrangement. The entire group is the main subject, each with a distinct face and coherent body proportions, no logos or letters, no crowds confusing the small group.",
+      "clearance": {
+        "sha256": "252be314f67c1914327f575d92413d9ee1cbb816156582914012c0b07c6f624e",
+        "master_sha256": "b11084ffbde5c5ea889c1c6cb586c062a6f74e2d2d5df54dfcb5c2ac72e9737c",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "pt-core-cantar-image",
+      "entry_id": "pt-core-cantar",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Sporting CP · A Marcha do Sporting",
+      "sha256": "2c0346866c775c96129f01bb5afd068dbf285748affe8817fcd18e88e00a6de3",
+      "asset": "pt-core-cantar-image/runtime.webp",
+      "master": "pt-core-cantar-image/master.png",
+      "master_sha256": "90db305a8b8cf1201d1788bd980b7d906593142b4316d8f02c426954305c89f3",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. A small group of young adult friends enjoying singing together in a welcoming Portuguese music rehearsal room, singing with relaxed open mouths, a friend plays an acoustic guitar, warm shared expressions and harmonious posture. Convey the act of singing, no microphones with brand marks, no musical notation, no text, realistic hands and instruments.",
+      "clearance": {
+        "sha256": "2c0346866c775c96129f01bb5afd068dbf285748affe8817fcd18e88e00a6de3",
+        "master_sha256": "90db305a8b8cf1201d1788bd980b7d906593142b4316d8f02c426954305c89f3",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "pt-nascer-birth-image",
+      "entry_id": "pt-nascer-birth",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Sporting CP · A Marcha do Sporting",
+      "sha256": "85fc0b22cb1f9d0ac1b58ac90b30e62c14481651bbf836004c72ba4d634cb8f6",
+      "asset": "pt-nascer-birth-image/runtime.webp",
+      "master": "pt-nascer-birth-image/master.png",
+      "master_sha256": "e8eaa9bfb9a1caf9bf15210d25f05e262ae824a498a2034b683da66a4d966e83",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. A moving, peaceful moment just after a baby has been born in a bright Portuguese hospital maternity room. A newborn fully swaddled in a soft white blanket rests securely in the arms of a smiling new mother propped comfortably in bed; a proud partner and a discreet midwife look on. Emphasize new life and birth through expressions, a safe supported newborn, no visible childbirth, no nudity, blood, medical detail, hospital signage or text.",
+      "clearance": {
+        "sha256": "85fc0b22cb1f9d0ac1b58ac90b30e62c14481651bbf836004c72ba4d634cb8f6",
+        "master_sha256": "e8eaa9bfb9a1caf9bf15210d25f05e262ae824a498a2034b683da66a4d966e83",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "cdd-br-ouvir-hear-image",
+      "entry_id": "cdd-br-ouvir-hear",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Sporting CP · A Marcha do Sporting",
+      "sha256": "e19b57d46c3419ad8178d13b83aaf452f45fb80a296b74eac844b9acfc069d62",
+      "asset": "cdd-br-ouvir-hear-image/runtime.webp",
+      "master": "cdd-br-ouvir-hear-image/master.png",
+      "master_sha256": "303a0f6d2a94c5fa6d448418a2c836cb47292c098ad4c50be58bd11bf381fe15",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. In a sunlit Portuguese classroom, a teacher speaking calmly at the front while a seated young adult student turns attentively toward the teacher, listening closely, a hand lightly near the ear to emphasize hearing. The teacher and attentive listening posture are clear, no writing on the dark board, no speech bubbles, no sound-wave graphics, no text.",
+      "clearance": {
+        "sha256": "e19b57d46c3419ad8178d13b83aaf452f45fb80a296b74eac844b9acfc069d62",
+        "master_sha256": "303a0f6d2a94c5fa6d448418a2c836cb47292c098ad4c50be58bd11bf381fe15",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  ]
+}
