@@ -1,0 +1,38 @@
+{
+  "batch_date": "2026-12-20",
+  "verified_at": "2026-12-21T00:12:09.023831+00:00",
+  "url": "https://kndungu.github.io/LusoLex/",
+  "source_commit": "dd3122afca5f0a98fc155ed62cceac2935406a2d",
+  "pages_commit": "e04c77c150c74b8aa05edad3af849ccfc7a69915",
+  "published_images": 10,
+  "new_audio": 0,
+  "checks": [
+    "Pages build completed",
+    "Ten live WebP SHA-256 digests verified",
+    "Public guest with synthetic canonical-sense pack without embedded media displays the shared image and retains it offline after service worker activation",
+    "41 runtime tests, TypeScript, 26 authoring tests and verified bundle coverage audit"
+  ],
+  "source_priority": [
+    {
+      "title": "Sporting CP · O Mundo Sabe Que",
+      "count": 30,
+      "approved_planned_visuals": 9,
+      "pending_planned_visuals": 0,
+      "audio_complete": true
+    },
+    {
+      "title": "Vitória Anthem",
+      "count": 38,
+      "approved_planned_visuals": 3,
+      "pending_planned_visuals": 11,
+      "audio_complete": true
+    },
+    {
+      "title": "Sporting CP · A Marcha do Sporting",
+      "count": 58,
+      "approved_planned_visuals": 2,
+      "pending_planned_visuals": 19,
+      "audio_complete": true
+    }
+  ]
+}

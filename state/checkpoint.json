@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Ten new shared illustrations for 2026-12-20 in smallest-source-pack order, with central catalog resolution and updated visual audit. All three source packs already have approved/technically validated word and example recordings.",
-  "next_action": "Finish publishing the shared visuals Pages build. For the next daily generation request, refresh source inventory and run python3 -m author.source_media reserve; the next incomplete source collection is Vitória.",
+  "last_completed_unit": "Ten new shared illustrations, smallest-first source media planner, source and Pages deployment verified by all 10 live digests and offline guest shared-image smoke test.",
+  "next_action": "On next daily media request, refresh source inventory and run python3 -m author.source_media reserve. Continue the remaining Vitória visualization candidates. Existing song word/example recordings are complete.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
   "blockers": [],
@@ -148,6 +148,7 @@
     "reports/shared-lexicon-pilot-migration.json",
     "reports/shared-pack-catalog-verification.json",
     "reports/shared-pack-distribution-recovery.json",
+    "reports/shared-visual-deployment.json",
     "reports/subtitle-sources.md",
     "reports/test-author.log",
     "reports/test-baseline.log",
@@ -175,6 +176,6 @@
     "tests/test_media_day.py",
     "tests/test_source_media.py"
   ],
-  "updated_at": "2026-12-21T00:09:49.123132+00:00",
+  "updated_at": "2026-12-21T00:12:09.023831+00:00",
   "status": "running"
 }
