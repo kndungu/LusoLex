@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Ten new shared illustrations, smallest-first source media planner, source and Pages deployment verified by all 10 live digests and offline guest shared-image smoke test.",
+  "last_completed_unit": "Revised coração illustration published and verified live and offline; original image version retained and saved prompts resolve to replacement.",
   "next_action": "On next daily media request, refresh source inventory and run python3 -m author.source_media reserve. Continue the remaining Vitória visualization candidates. Existing song word/example recordings are complete.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
@@ -176,6 +176,6 @@
     "tests/test_media_day.py",
     "tests/test_source_media.py"
   ],
-  "updated_at": "2026-12-21T00:12:09.023831+00:00",
+  "updated_at": "2026-12-21T00:17:39.080730+00:00",
   "status": "running"
 }
