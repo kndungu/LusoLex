@@ -246,3 +246,16 @@ it('recovers answer goals that an older app skipped before upgrading', async () 
   await syncStudy(b, exchange);
   expect((await readStudy(b)).config.activityGoals).toEqual({ '2026-03-10': 40 });
 });
+
+it('activates a legacy scheduled goal on a new device and syncs the effective date', async () => {
+  const [a, b] = await Promise.all([device(), device()]);
+  const exchange = server();
+  const today = new Date().toISOString().slice(0, 10);
+  const tomorrow = new Date(Date.parse(today) + 86400000).toISOString().slice(0, 10);
+  await updateSettings({ ...defaultSettings, timezone: 'UTC', activityGoals: { [tomorrow]: 100 } }, a);
+  await syncStudy(a, exchange);
+  await syncStudy(b, exchange);
+  expect((await readStudy(b)).config.activityGoals?.[today]).toBe(100);
+  expect((await readStudy(b)).config.activityGoals?.[tomorrow]).toBe(100);
+  expect(await a.outbox.count()).toBe(0);
+});

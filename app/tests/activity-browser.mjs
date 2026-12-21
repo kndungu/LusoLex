@@ -35,13 +35,18 @@ try {
     }
   }
   await page.getByRole('link', { name: 'Settings', exact: true }).click();
-  await page.getByLabel('Daily answer goal').fill('40');
+  await page.getByLabel('Daily answer goal').fill('100');
   await page.getByRole('button', { name: 'Save preferences' }).click();
   await page.getByText('Practice preferences saved.').waitFor();
   await page.reload();
-  assert.equal(await page.getByLabel('Daily answer goal').inputValue(), '40');
+  assert.equal(await page.getByLabel('Daily answer goal').inputValue(), '100');
   await page.getByRole('link', { name: 'Today', exact: true }).click();
-  await page.getByRole('heading', { name: '29 answers to go' }).waitFor();
+  await page.getByRole('heading', { name: '99 answers to go' }).waitFor();
+  await page.getByRole('link', { name: 'Full history' }).click();
+  await page.getByRole('button', { name: 'Lifetime', exact: true }).click();
+  await page.getByRole('button', { name: 'View calendar' }).last().click();
+  await page.getByRole('button', { name: new RegExp(`June ${past.getUTCFullYear()}, 1 answer`) }).click();
+  await day.waitFor();
   assert.deepEqual(errors, []);
   console.log(`PASS lifetime history from ${date}, month and year drill-down, goal preservation, responsive layout and persisted goal`);
 } finally { await browser.close(); }

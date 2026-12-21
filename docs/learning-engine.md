@@ -50,7 +50,7 @@ The study interface distinguishes audio, recognition, production and introductio
 
 ## Progress
 
-Today displays a daily activity ring and seven-day answer bars. Progress opens the full month calendar, with year calendars and comparable lifetime monthly bars. Selecting a past date reveals the practised words. Every committed review counts once across collections, including incorrect answers and self-assessed exercises. The default daily answer goal is 30. Settings can schedule a new goal beginning tomorrow in the account time zone. Date-effective goal changes sync as individual settings events and are included in backups, so changing a goal preserves earlier earned rings.
+Today displays a daily activity ring and seven-day answer bars. Progress opens the full month calendar, with year calendars and comparable lifetime monthly bars. Selecting a past date reveals the practised words. Every committed review counts once across collections, including incorrect answers and self-assessed exercises. The default daily answer goal is 30. Settings can set a new goal beginning today in the account time zone. Date-effective goal changes sync as individual settings events and are included in backups, so changing a goal preserves earlier earned rings.
 
 The Progress dashboard counts eligible, started senses once across installed packs. Reading, spoken meaning recall, active vocabulary, spelling and context display delayed recall at the configured retention target. A word becomes established when all its available core tracks have retained recall. Pronunciation and sentence practice display self-assessed participation separately.
 

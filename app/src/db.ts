@@ -2,7 +2,7 @@ import Dexie, { type EntityTable } from 'dexie';
 import { createEmptyCard, Rating, type Grade } from 'ts-fsrs';
 import type { Asset, Pack } from './pack';
 import type { SourceMap } from './source-pack';
-import { activityGoalKey } from './activity';
+import { activityGoalKey, activatePendingGoal } from './activity';
 import { practice } from './practice';
 import {
   cardId, dailyPlan, defaultSettings, globalDailyPlan, gradeAnswer, isListeningSkill, isSelfAssessment, isStudyReady, makeLearningPrompts, makeReviewPrompt, mixedReviewId, mixedReviewKey, previewRating,
@@ -98,7 +98,9 @@ export async function initialize(database = db) {
   ], async () => {
     if (!(await database.packs.get(practice.key))) await database.packs.add(practice);
     if (!(await database.collections.get(practice.id))) await database.collections.add({ id: practice.id, packKey: practice.key });
-    if (!(await database.settings.get('settings'))) await database.settings.add({ key: 'settings', value: defaultSettings });
+    const stored = await database.settings.get('settings');
+    if (!stored) await database.settings.add({ key: 'settings', value: defaultSettings });
+    else if (!database.account) await activatePendingActivityGoal(database);
     for (const session of await database.sessions.toArray()) await reconcilePreviewSession(database, session);
   });
 }
@@ -161,6 +163,16 @@ export async function updateSettings(value: Settings, database = db) {
     for (const [date, goal] of Object.entries(goals)) {
       if (goal !== previous.activityGoals?.[date]) await queueCloud(database, 'setting', activityGoalKey + date, goal);
     }
+  });
+}
+
+export async function activatePendingActivityGoal(database = db, now = new Date()) {
+  return database.transaction('rw', database.settings, database.outbox, async () => {
+    const settings = (await database.settings.get('settings'))?.value ?? defaultSettings;
+    const updated = activatePendingGoal(settings, now);
+    if (updated === settings) return false;
+    await updateSettings(updated, database);
+    return true;
   });
 }
 

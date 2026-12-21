@@ -12,6 +12,14 @@ export function goalOn(settings: Settings, date: string) {
   return effective ? settings.activityGoals![effective] : defaultActivityGoal;
 }
 
+// The previous release scheduled changes for tomorrow. Adopt a pending goal on upgrade.
+export function activatePendingGoal(settings: Settings, now: Date) {
+  const today = dayKey(now, settings.timezone);
+  const pending = settings.activityGoals?.[nextDate(today)];
+  if (pending === undefined || settings.activityGoals?.[today] === pending) return settings;
+  return { ...settings, activityGoals: { ...settings.activityGoals, [today]: pending } };
+}
+
 export function activityHistory(reviews: readonly Review[], settings: Settings, now: Date) {
   const today = dayKey(now, settings.timezone);
   const days = new Map<string, Review[]>();
@@ -27,7 +35,7 @@ export function activityHistory(reviews: readonly Review[], settings: Settings, 
     answers.push(review);
     days.set(date, answers);
   }
-  const goals = Object.entries(settings.activityGoals ?? {}).sort(([a], [b]) => a.localeCompare(b));
+  const goals = Object.entries(activatePendingGoal(settings, now).activityGoals ?? {}).sort(([a], [b]) => a.localeCompare(b));
   function goal(date: string) {
     return goals.findLast(([effective]) => effective <= date)?.[1] ?? defaultActivityGoal;
   }

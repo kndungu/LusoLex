@@ -19,7 +19,7 @@ import { AssetImage, AudioButton, localeVoice, useVoices } from './media';
 import { syncPackCatalog } from './pack-catalog';
 import { verifyPackFile, type Entry, type Pack } from './pack';
 import { TodayActivity } from './study-activity';
-import { goalOn, nextDate } from './activity';
+import { activatePendingGoal, goalOn, nextDate } from './activity';
 import { ProgressPage } from './progress-page';
 import { PackCrest } from './pack-cover';
 import { SessionView } from './session';
@@ -599,8 +599,10 @@ function Preferences({ snapshot, busy, perform, notify, select, accountPanel }: 
 }) {
   const database = useStudyDatabase();
   const [form, setForm] = useState(snapshot.config);
-  const tomorrow = nextDate(dayKey(new Date(), form.timezone));
-  const [activityGoal, setActivityGoal] = useState(() => goalOn(snapshot.config, tomorrow));
+  const [activityGoal, setActivityGoal] = useState(() => {
+    const now = new Date();
+    return goalOn(activatePendingGoal(snapshot.config, now), dayKey(now, snapshot.config.timezone));
+  });
   const [preview, setPreview] = useState<Backup>();
   const [restoreSettings, setRestoreSettings] = useState(false);
   const [confirmEnd, setConfirmEnd] = useState<string>();
@@ -611,8 +613,12 @@ function Preferences({ snapshot, busy, perform, notify, select, accountPanel }: 
     event.preventDefault();
     perform(async () => {
       const settings = { ...form };
-      if (activityGoal !== goalOn(snapshot.config, tomorrow)) {
-        settings.activityGoals = { ...settings.activityGoals, [tomorrow]: activityGoal };
+      const today = dayKey(new Date(), settings.timezone);
+      const tomorrow = nextDate(today);
+      if (activityGoal !== goalOn(snapshot.config, today) || settings.activityGoals?.[tomorrow] !== undefined) {
+        settings.activityGoals = { ...settings.activityGoals, [today]: activityGoal };
+        // Replace any remaining scheduled change from the previous release.
+        if (settings.activityGoals[tomorrow] !== undefined) settings.activityGoals[tomorrow] = activityGoal;
       }
       await updateSettings(settingsSchema.parse(settings), database);
       notify('Practice preferences saved.');
@@ -650,7 +656,7 @@ function Preferences({ snapshot, busy, perform, notify, select, accountPanel }: 
         <label className="input-label">Daily answer goal
           <input required type="number" min={1} max={1000} value={activityGoal}
             onChange={(event) => setActivityGoal(event.currentTarget.valueAsNumber)} />
-          <small className="muted">Goal changes begin tomorrow to preserve previous rings.</small>
+          <small className="muted">Changes apply today. Earlier days keep their original goals.</small>
         </label>
         <label className="input-label">Target retention
           <input required type="number" min={70} max={99} step={1} value={Math.round(form.retention * 100)}

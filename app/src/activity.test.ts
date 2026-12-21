@@ -16,3 +16,11 @@ it('counts all completed answers once, across years and timezone boundaries, usi
   expect(history.goal('2025-03-31')).toBe(2);
   expect(history.goal('2026-01-01')).toBe(4);
 });
+
+it('activates a previously scheduled goal immediately while preserving earlier goals', () => {
+  const settings = { ...defaultSettings, timezone: 'Europe/Lisbon', activityGoals: { '2026-03-15': 40, '2026-03-21': 100 } };
+  const history = activityHistory([], settings, new Date('2026-03-20T12:00:00Z'));
+  expect(history.goal('2026-03-19')).toBe(40);
+  expect(history.goal('2026-03-20')).toBe(100);
+  expect(history.goal('2026-03-21')).toBe(100);
+});

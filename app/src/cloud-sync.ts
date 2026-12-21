@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { activityDateSchema, activityGoalSchema, introductionSchema, mergeStudyHistory, reviewSchema, seedSchema, settingsSchema } from './backup';
 import { activityGoalKey } from './activity';
-import { collectionId, initialCloudState, type CloudOperation, type StudyDatabase } from './db';
+import { activatePendingActivityGoal, collectionId, initialCloudState, type CloudOperation, type StudyDatabase } from './db';
 import { cardId, defaultSettings, mixedReviewId, mixedReviewKey, contextKinds, exerciseFormats, skills, type Settings } from './study';
 
 const keySchema = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/);
@@ -176,6 +176,8 @@ export async function syncStudy(database: StudyDatabase, exchange: Exchange, sig
       await database.cloudState.put(current);
       return true;
     });
-    if (committed && operations.length < batchSize && page.changes.length < 200) return;
+    if (committed && operations.length < batchSize && page.changes.length < 200) {
+      if (!await activatePendingActivityGoal(database)) return;
+    }
   }
 }
