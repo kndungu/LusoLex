@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Revised coração illustration published and verified live and offline; original image version retained and saved prompts resolve to replacement.",
-  "next_action": "On next daily media request, refresh source inventory and run python3 -m author.source_media reserve. Continue the remaining Vitória visualization candidates. Existing song word/example recordings are complete.",
+  "last_completed_unit": "Ten new Vitória illustrations for 2026-12-21 generated and validated; 13 of 14 planned Vitória visuals now present.",
+  "next_action": "Finish publishing the shared visuals Pages build. Next daily request: one remaining Vitória illustration, then A Marcha do Sporting under smallest-first selection.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
   "blockers": [],
@@ -78,6 +78,7 @@
     "media/daily/2026-12-16/README.md",
     "media/daily/2026-12-16/manifest.json",
     "media/daily/2026-12-20/manifest.json",
+    "media/daily/2026-12-21/manifest.json",
     "media/shared-visuals.json",
     "media/source-pack-visual-plan.json",
     "reports/bootstrap.json",
@@ -176,6 +177,6 @@
     "tests/test_media_day.py",
     "tests/test_source_media.py"
   ],
-  "updated_at": "2026-12-21T00:17:39.080730+00:00",
+  "updated_at": "2026-12-21T00:26:11.709625+00:00",
   "status": "running"
 }

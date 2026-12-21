@@ -84,6 +84,86 @@
       "batch": "2026-12-20",
       "word": "bandeira",
       "gloss": "flag"
+    },
+    "pt-core-espada": {
+      "sha256": "3d3e728e9a510a5eee110b6a0fbe63747e69fbf7f0b6390a22ab0f42773d7a02",
+      "path": "media/daily/2026-12-21/pt-core-espada-image/runtime.webp",
+      "master_sha256": "87adc73329f7b31c79f405994b84bac53ef307a30ae744f315931ab524a7708a",
+      "batch": "2026-12-21",
+      "word": "espada",
+      "gloss": "sword"
+    },
+    "pt-core-emblema": {
+      "sha256": "9e65071d6bbcce127ffad8326ada82def863cd385705cd8fec8ef7b270b7b4d8",
+      "path": "media/daily/2026-12-21/pt-core-emblema-image/runtime.webp",
+      "master_sha256": "78addba7c4ed9809a2a1a566665c3a9755fac6f5d883d931ddf7965060d1ed2c",
+      "batch": "2026-12-21",
+      "word": "emblema",
+      "gloss": "emblem"
+    },
+    "pt-core-cor": {
+      "sha256": "d51fff9669ac7d789357b1f9b4ab1e12be3e75e441dc1cf260f1f2eb93f883d2",
+      "path": "media/daily/2026-12-21/pt-core-cor-image/runtime.webp",
+      "master_sha256": "694e84090c4d8349131de269a7e8cf54acf0b1f0280b54795c0fa58a856a53c3",
+      "batch": "2026-12-21",
+      "word": "cor",
+      "gloss": "colour"
+    },
+    "pt-core-preto": {
+      "sha256": "1ab515d788629b9a4e1088cbc6ea94c9697b3f627bb462610badbb1f303ac5a8",
+      "path": "media/daily/2026-12-21/pt-core-preto-image/runtime.webp",
+      "master_sha256": "06f4c22b3c8a4d7c5f10704a745c5d650efb0cdecc202eaa62c8879fa821a113",
+      "batch": "2026-12-21",
+      "word": "preta",
+      "gloss": "black"
+    },
+    "pt-core-branco": {
+      "sha256": "43142c35b155039c56c712e3667802a9ab18e1dcb437d5c5fb52c66fdea9b1ca",
+      "path": "media/daily/2026-12-21/pt-core-branco-image/runtime.webp",
+      "master_sha256": "26d829680a09c453c90e83945ea58f347abe591e001f7ff1b7e1b254c4d5c77e",
+      "batch": "2026-12-21",
+      "word": "branca",
+      "gloss": "white"
+    },
+    "cdd-br-tail-alto-ade60c40e3": {
+      "sha256": "9eed6a06c6a7387dd2c1cf59c2001514a68c58a3e6b425c9ec6de2f5345ff126",
+      "path": "media/daily/2026-12-21/cdd-br-tail-alto-ade60c40e3-image/runtime.webp",
+      "master_sha256": "4c1b34d0506d12ad76d6cbe14c7fbd9a8e8a3424da69bf63b42b9684d1ab6ae0",
+      "batch": "2026-12-21",
+      "word": "alto",
+      "gloss": "loudly"
+    },
+    "pt-core-gritar": {
+      "sha256": "e9b43e54d1967bf5f2a73aca5f7ad80d0d621c266aebb0114b1fcdeba05c0ee8",
+      "path": "media/daily/2026-12-21/pt-core-gritar-image/runtime.webp",
+      "master_sha256": "02b9ff37e7a3db4b1448d19e762ccc256b3a22cd526bda466ec565689cb0479d",
+      "batch": "2026-12-21",
+      "word": "gritar",
+      "gloss": "to shout"
+    },
+    "pt-em-frente": {
+      "sha256": "9475d69c34dab5d0df2119a1c6faa764120a5d039e5675770db383c5b575d3eb",
+      "path": "media/daily/2026-12-21/pt-em-frente-image/runtime.webp",
+      "master_sha256": "54792f23e9d67b9ce7052ae855800349510dc4d4cac81e90ad63583b69d14217",
+      "batch": "2026-12-21",
+      "word": "em frente",
+      "gloss": "forward"
+    },
+    "cdd-br-atras-position": {
+      "sha256": "61c81fe89890ed562d244dfed4ddb84182798c8fd75db78cd070126680aa2979",
+      "path": "media/daily/2026-12-21/cdd-br-atras-position-image/runtime.webp",
+      "master_sha256": "86d8c026d8fccf64430a6e80914ce8e1eb8f04de6761969e01524a2728ee1fb4",
+      "batch": "2026-12-21",
+      "word": "atrás",
+      "gloss": "behind"
+    },
+    "pt-core-gloria": {
+      "sha256": "23096635b100ba218a0827c855ba3dc2e7b16b6ddaf1d9245ee3b53cd6448f3d",
+      "path": "media/daily/2026-12-21/pt-core-gloria-image/runtime.webp",
+      "master_sha256": "a1850a0e4f74c57fcb6304130eef23fc654494e38a4b162c993a2ecb902217ed",
+      "batch": "2026-12-21",
+      "word": "glória",
+      "gloss": "glory"
     }
   }
 }

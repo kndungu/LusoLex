@@ -1,0 +1,268 @@
+{
+  "date": "2026-12-21",
+  "limits": {
+    "image": 10,
+    "audio": 20
+  },
+  "scope": "public",
+  "counts": {
+    "approved": 10
+  },
+  "priority": "smallest source pack first",
+  "audio": {
+    "generated": 0,
+    "reason": "Source packs have complete reviewed word and example recording pairs."
+  },
+  "jobs": [
+    {
+      "job_id": "pt-core-espada-image",
+      "entry_id": "pt-core-espada",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Vitória Anthem",
+      "sha256": "3d3e728e9a510a5eee110b6a0fbe63747e69fbf7f0b6390a22ab0f42773d7a02",
+      "asset": "pt-core-espada-image/runtime.webp",
+      "master": "pt-core-espada-image/master.png",
+      "master_sha256": "87adc73329f7b31c79f405994b84bac53ef307a30ae744f315931ab524a7708a",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. Inside a beautiful historic Portuguese museum, a recognizable full-length medieval sword with a straight steel blade, crossguard and hilt rests upright in a secure glass display cabinet. A quiet adult visitor admires it from outside the case; the sword is the principal subject, full hilt and blade clearly visible, no fighting, no injury, no museum placards or text.",
+      "clearance": {
+        "sha256": "3d3e728e9a510a5eee110b6a0fbe63747e69fbf7f0b6390a22ab0f42773d7a02",
+        "master_sha256": "87adc73329f7b31c79f405994b84bac53ef307a30ae744f315931ab524a7708a",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "pt-core-emblema-image",
+      "entry_id": "pt-core-emblema",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Vitória Anthem",
+      "sha256": "9e65071d6bbcce127ffad8326ada82def863cd385705cd8fec8ef7b270b7b4d8",
+      "asset": "pt-core-emblema-image/runtime.webp",
+      "master": "pt-core-emblema-image/master.png",
+      "master_sha256": "78addba7c4ed9809a2a1a566665c3a9755fac6f5d883d931ddf7965060d1ed2c",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. Close-up of a young adult wearing a casual cream and charcoal jacket in a sunlit Guimarães street. The camera clearly focuses on a simple fictional embroidered badge on the upper chest, a stitched shield-shaped patch with a small geometric star and laurel motif, no words and no real team or brand insignia. The attached emblem is recognizable as part of the jacket.",
+      "clearance": {
+        "sha256": "9e65071d6bbcce127ffad8326ada82def863cd385705cd8fec8ef7b270b7b4d8",
+        "master_sha256": "78addba7c4ed9809a2a1a566665c3a9755fac6f5d883d931ddf7965060d1ed2c",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "pt-core-cor-image",
+      "entry_id": "pt-core-cor",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Vitória Anthem",
+      "sha256": "d51fff9669ac7d789357b1f9b4ab1e12be3e75e441dc1cf260f1f2eb93f883d2",
+      "asset": "pt-core-cor-image/runtime.webp",
+      "master": "pt-core-cor-image/master.png",
+      "master_sha256": "694e84090c4d8349131de269a7e8cf54acf0b1f0280b54795c0fa58a856a53c3",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. An adult painter in a sunny Portuguese home holds a paintbrush and studies a freshly painted rich teal wall. A small row of clearly different coloured paint swatches (unlabeled plain squares) and a few paint pots are nearby. The beautiful contrasting paint colours are unmistakable, tactile painted surfaces, visual concept of colour, no letters or words.",
+      "clearance": {
+        "sha256": "d51fff9669ac7d789357b1f9b4ab1e12be3e75e441dc1cf260f1f2eb93f883d2",
+        "master_sha256": "694e84090c4d8349131de269a7e8cf54acf0b1f0280b54795c0fa58a856a53c3",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "pt-core-preto-image",
+      "entry_id": "pt-core-preto",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Vitória Anthem",
+      "sha256": "1ab515d788629b9a4e1088cbc6ea94c9697b3f627bb462610badbb1f303ac5a8",
+      "asset": "pt-core-preto-image/runtime.webp",
+      "master": "pt-core-preto-image/master.png",
+      "master_sha256": "06f4c22b3c8a4d7c5f10704a745c5d650efb0cdecc202eaa62c8879fa821a113",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. A young adult woman in a warmly lit Portuguese bedroom pulling on a distinctly BLACK long-sleeve knitted jumper, close to medium portrait, charcoal-black fabric stays truly black, contrasted against a cream wall and warm wooden furniture. Natural anatomy, elegant and simple, focus on the black colour of the garment.",
+      "clearance": {
+        "sha256": "1ab515d788629b9a4e1088cbc6ea94c9697b3f627bb462610badbb1f303ac5a8",
+        "master_sha256": "06f4c22b3c8a4d7c5f10704a745c5d650efb0cdecc202eaa62c8879fa821a113",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "pt-core-branco-image",
+      "entry_id": "pt-core-branco",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Vitória Anthem",
+      "sha256": "43142c35b155039c56c712e3667802a9ab18e1dcb437d5c5fb52c66fdea9b1ca",
+      "asset": "pt-core-branco-image/runtime.webp",
+      "master": "pt-core-branco-image/master.png",
+      "master_sha256": "26d829680a09c453c90e83945ea58f347abe591e001f7ff1b7e1b254c4d5c77e",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. A person spreading a pristine pure WHITE linen tablecloth over a dark wooden dining table in a Portuguese home, daylight from a side window, white textile clearly contrasted with dark furniture and soft greenery. Focus on the white colour and fabric, natural hands, no words, no other white focal objects.",
+      "clearance": {
+        "sha256": "43142c35b155039c56c712e3667802a9ab18e1dcb437d5c5fb52c66fdea9b1ca",
+        "master_sha256": "26d829680a09c453c90e83945ea58f347abe591e001f7ff1b7e1b254c4d5c77e",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "cdd-br-tail-alto-ade60c40e3-image",
+      "entry_id": "cdd-br-tail-alto-ade60c40e3",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Vitória Anthem",
+      "sha256": "9eed6a06c6a7387dd2c1cf59c2001514a68c58a3e6b425c9ec6de2f5345ff126",
+      "asset": "cdd-br-tail-alto-ade60c40e3-image/runtime.webp",
+      "master": "cdd-br-tail-alto-ade60c40e3-image/master.png",
+      "master_sha256": "4c1b34d0506d12ad76d6cbe14c7fbd9a8e8a3424da69bf63b42b9684d1ab6ae0",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. A friendly adult neighbour in an apartment hallway talking unusually loudly with a wide expressive mouth and animated posture while his neighbour reacts with a hand held politely near one ear, both fully clothed and natural. The image conveys speaking at excessive volume rather than aggression, warm apartment setting, no sound-wave graphics, no text.",
+      "clearance": {
+        "sha256": "9eed6a06c6a7387dd2c1cf59c2001514a68c58a3e6b425c9ec6de2f5345ff126",
+        "master_sha256": "4c1b34d0506d12ad76d6cbe14c7fbd9a8e8a3424da69bf63b42b9684d1ab6ae0",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "pt-core-gritar-image",
+      "entry_id": "pt-core-gritar",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Vitória Anthem",
+      "sha256": "e9b43e54d1967bf5f2a73aca5f7ad80d0d621c266aebb0114b1fcdeba05c0ee8",
+      "asset": "pt-core-gritar-image/runtime.webp",
+      "master": "pt-core-gritar-image/master.png",
+      "master_sha256": "02b9ff37e7a3db4b1448d19e762ccc256b3a22cd526bda466ec565689cb0479d",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. In a sunlit football stadium, one adult supporter in plain black and white clothing cups both hands around his mouth as he unmistakably shouts encouragement toward the field. Clearly open mouth, strong emotional expression and natural five-finger hands, other supporters softly out of focus, no real club logos, no text, no violence.",
+      "clearance": {
+        "sha256": "e9b43e54d1967bf5f2a73aca5f7ad80d0d621c266aebb0114b1fcdeba05c0ee8",
+        "master_sha256": "02b9ff37e7a3db4b1448d19e762ccc256b3a22cd526bda466ec565689cb0479d",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "pt-em-frente-image",
+      "entry_id": "pt-em-frente",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Vitória Anthem",
+      "sha256": "9475d69c34dab5d0df2119a1c6faa764120a5d039e5675770db383c5b575d3eb",
+      "asset": "pt-em-frente-image/runtime.webp",
+      "master": "pt-em-frente-image/master.png",
+      "master_sha256": "54792f23e9d67b9ce7052ae855800349510dc4d4cac81e90ad63583b69d14217",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. A traveler walking straight ahead along a narrow sunlit pedestrian street in Guimarães toward an open town square visible centrally in the distance. Strong one-point perspective and clearly forward-facing walking posture, no forks in the path, no arrows, signs or lettering. The action and forward direction are immediately clear.",
+      "clearance": {
+        "sha256": "9475d69c34dab5d0df2119a1c6faa764120a5d039e5675770db383c5b575d3eb",
+        "master_sha256": "54792f23e9d67b9ce7052ae855800349510dc4d4cac81e90ad63583b69d14217",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "cdd-br-atras-position-image",
+      "entry_id": "cdd-br-atras-position",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Vitória Anthem",
+      "sha256": "61c81fe89890ed562d244dfed4ddb84182798c8fd75db78cd070126680aa2979",
+      "asset": "cdd-br-atras-position-image/runtime.webp",
+      "master": "cdd-br-atras-position-image/master.png",
+      "master_sha256": "86d8c026d8fccf64430a6e80914ce8e1eb8f04de6761969e01524a2728ee1fb4",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. An elevated three-quarter view of a small traditional Portuguese school building from one side, with a bright planted garden clearly visible directly BEHIND the building, partially occluded by the school itself. A few people near the school entrance help orient the front versus rear; emphasize the relationship of the garden behind the school, no lettering or labels.",
+      "clearance": {
+        "sha256": "61c81fe89890ed562d244dfed4ddb84182798c8fd75db78cd070126680aa2979",
+        "master_sha256": "86d8c026d8fccf64430a6e80914ce8e1eb8f04de6761969e01524a2728ee1fb4",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "job_id": "pt-core-gloria-image",
+      "entry_id": "pt-core-gloria",
+      "kind": "image",
+      "status": "approved",
+      "version": 1,
+      "collection": "Vitória Anthem",
+      "sha256": "23096635b100ba218a0827c855ba3dc2e7b16b6ddaf1d9245ee3b53cd6448f3d",
+      "asset": "pt-core-gloria-image/runtime.webp",
+      "master": "pt-core-gloria-image/master.png",
+      "master_sha256": "a1850a0e4f74c57fcb6304130eef23fc654494e38a4b162c993a2ecb902217ed",
+      "provider": "OpenAI ImageGen",
+      "prompt": "Square 1:1 original educational vocabulary illustration for LusoLex. Warm cinematic lighting, crisp hand-drawn anime/manga linework with mature realistic proportions, subtle painterly shading, muted Portuguese urban/coastal palette, clean readable silhouette, uncluttered composition, one focal concept, polished editorial artwork. No words, lettering, captions, logos, watermarks or typography anywhere. Single image, no panels. A fictional football team in simple plain black-and-white kits celebrates a hard-earned triumph in a packed stadium after a final, one captain proudly lifting a gleaming trophy while teammates jubilantly applaud. Warm golden evening light, emotional shared achievement, a sense of honor and glory, no existing club insignia, no lettering, no typography, anatomically natural figures.",
+      "clearance": {
+        "sha256": "23096635b100ba218a0827c855ba3dc2e7b16b6ddaf1d9245ee3b53cd6448f3d",
+        "master_sha256": "a1850a0e4f74c57fcb6304130eef23fc654494e38a4b162c993a2ecb902217ed",
+        "rights": "Original AI-generated illustration; public distribution authorized by the project owner.",
+        "evidence": "Built-in OpenAI ImageGen and agent visual inspection; https://openai.com/policies/eu-terms-of-use/"
+      },
+      "review": {
+        "method": "agent visual inspection",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  ]
+}
