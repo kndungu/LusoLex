@@ -2,6 +2,7 @@ import Dexie, { type EntityTable } from 'dexie';
 import { createEmptyCard, Rating, type Grade } from 'ts-fsrs';
 import type { Asset, Pack } from './pack';
 import type { SourceMap } from './source-pack';
+import { activityGoalKey } from './activity';
 import { practice } from './practice';
 import {
   cardId, dailyPlan, defaultSettings, globalDailyPlan, gradeAnswer, isListeningSkill, isSelfAssessment, isStudyReady, makeLearningPrompts, makeReviewPrompt, mixedReviewId, mixedReviewKey, previewRating,
@@ -15,7 +16,7 @@ export type CloudOperation = {
   key: string; value: unknown; base?: string | null;
 };
 export type PendingOperation = CloudOperation & { order?: number };
-type CloudState = { key: 'sync'; cursor: number; sessionVersions?: Record<string, string>; selection: string | null; enrolled?: string[]; enrollmentBackfilled?: boolean; migrated?: boolean };
+type CloudState = { key: 'sync'; cursor: number; sessionVersions?: Record<string, string>; selection: string | null; enrolled?: string[]; enrollmentBackfilled?: boolean; activityGoalsBackfilled?: boolean; migrated?: boolean };
 export const initialCloudState: CloudState = { key: 'sync', cursor: 0, selection: null };
 
 export class StudyDatabase extends Dexie {
@@ -151,9 +152,14 @@ export type StudySnapshot = Awaited<ReturnType<typeof readStudy>>;
 export async function updateSettings(value: Settings, database = db) {
   await database.transaction('rw', database.settings, database.outbox, async () => {
     const previous = (await database.settings.get('settings'))?.value ?? defaultSettings;
-    await database.settings.put({ key: 'settings', value });
-    for (const key of Object.keys(value) as (keyof Settings)[]) {
-      if (value[key] !== previous[key]) await queueCloud(database, 'setting', key, value[key]);
+    const goals = { ...previous.activityGoals, ...value.activityGoals };
+    const updated = { ...value, ...(Object.keys(goals).length ? { activityGoals: goals } : {}) };
+    await database.settings.put({ key: 'settings', value: updated });
+    for (const key of Object.keys(updated) as (keyof Settings)[]) {
+      if (key !== 'activityGoals' && updated[key] !== previous[key]) await queueCloud(database, 'setting', key, updated[key]);
+    }
+    for (const [date, goal] of Object.entries(goals)) {
+      if (goal !== previous.activityGoals?.[date]) await queueCloud(database, 'setting', activityGoalKey + date, goal);
     }
   });
 }

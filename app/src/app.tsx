@@ -18,10 +18,12 @@ import { makeBackup, previewBackup, restoreBackup, settingsSchema, type Backup }
 import { AssetImage, AudioButton, localeVoice, useVoices } from './media';
 import { syncPackCatalog } from './pack-catalog';
 import { verifyPackFile, type Entry, type Pack } from './pack';
+import { TodayActivity } from './study-activity';
+import { goalOn, nextDate } from './activity';
 import { ProgressPage } from './progress-page';
 import { PackCrest } from './pack-cover';
 import { SessionView } from './session';
-import { dailyPlan, globalDailyPlan, imageForEntry, isStudyReady, mixedReviewId, type Skill } from './study';
+import { dailyPlan, dayKey, globalDailyPlan, imageForEntry, isStudyReady, mixedReviewId, type Skill } from './study';
 import { TodayPlanCards } from './today-plan-cards';
 
 const pages = [
@@ -393,21 +395,7 @@ function Today({ pack, snapshot, now, busy, audio, onStart, onLibrary }: {
   const missing = (snapshot.cloudState?.enrolled ?? []).filter((id) => !snapshot.packs.some((item) => item.id === id));
   const action = reviewSession || (!due && learningSession) ? 'Resume today’s practice' : ready ? 'Start today’s practice' : 'Open library';
   return <>
-    <section className={filmActive ? 'hero film-hero weekly-hero' : clubCover ? (illustratedCover ? 'hero club-hero illustrated-pack-hero weekly-hero' : 'hero club-hero weekly-hero') : 'hero weekly-hero'} aria-labelledby="daily-practice">
-      {filmActive && <div className="hero-cover"><img src={filmCover} alt="" width={768} height={768} /></div>}
-      {clubCover && pack && <div className="club-hero-cover"><PackCrest pack={pack} size={192} /></div>}
-      <div className="hero-copy">
-        <p className="hero-kicker">This week’s focus</p>
-        <h2 id="daily-practice">{filmActive ? 'Cidade de Deus' : pack?.title ?? 'Choose your next pack'}</h2>
-        {pack ? <>
-          <p>{pack.locale === 'pt-BR' ? 'Brazilian Portuguese' : 'European Portuguese'} · {collectionKinds[pack.kind]}</p>
-          <div className="focus-progress"><progress value={introduced} max={Math.max(1, pack.entries.length)} aria-label="Focus words introduced" />
-            <small>{number.format(introduced)} of {number.format(pack.entries.length)} words introduced</small></div>
-          {plan.studyReady < pack.entries.length && <p className="small">{number.format(plan.studyReady)} cards ready to study</p>}
-          {introduced === pack.entries.length && <button className="button hero-link" onClick={onLibrary}>Choose your next focus <ArrowRight size={16} /></button>}
-        </> : <p>Open your library to choose or download a new learning focus.</p>}
-      </div>
-    </section>
+    <TodayActivity snapshot={snapshot} now={now} />
     <section className="daily-plan weekly-plan" aria-labelledby="daily-plan-title">
       <div className="section-heading">
         <h2 id="daily-plan-title">Today’s plan</h2>
@@ -422,6 +410,21 @@ function Today({ pack, snapshot, now, busy, audio, onStart, onLibrary }: {
           : ready ? 'Review a mixed batch, then learn from this week’s focus.' : missing.length ? 'More review cards will appear when your packs finish downloading.' : 'You’re caught up on today’s practice.'}</p>
         {(plan.next.length > 0 || learningSession) && <button className="button subtle compact" type="button" disabled={busy}
           onClick={() => onStart('learn')}>{learningSession ? 'Resume learning' : 'Learn new words now'}</button>}
+      </div>
+    </section>
+    <section className={filmActive ? 'hero film-hero weekly-hero' : clubCover ? (illustratedCover ? 'hero club-hero illustrated-pack-hero weekly-hero' : 'hero club-hero weekly-hero') : 'hero weekly-hero'} aria-labelledby="daily-practice">
+      {filmActive && <div className="hero-cover"><img src={filmCover} alt="" width={768} height={768} /></div>}
+      {clubCover && pack && <div className="club-hero-cover"><PackCrest pack={pack} size={192} /></div>}
+      <div className="hero-copy">
+        <p className="hero-kicker">This week’s focus</p>
+        <h2 id="daily-practice">{filmActive ? 'Cidade de Deus' : pack?.title ?? 'Choose your next pack'}</h2>
+        {pack ? <>
+          <p>{pack.locale === 'pt-BR' ? 'Brazilian Portuguese' : 'European Portuguese'} · {collectionKinds[pack.kind]}</p>
+          <div className="focus-progress"><progress value={introduced} max={Math.max(1, pack.entries.length)} aria-label="Focus words introduced" />
+            <small>{number.format(introduced)} of {number.format(pack.entries.length)} words introduced</small></div>
+          {plan.studyReady < pack.entries.length && <p className="small">{number.format(plan.studyReady)} cards ready to study</p>}
+          {introduced === pack.entries.length && <button className="button hero-link" onClick={onLibrary}>Choose your next focus <ArrowRight size={16} /></button>}
+        </> : <p>Open your library to choose or download a new learning focus.</p>}
       </div>
     </section>
   </>;
@@ -596,6 +599,8 @@ function Preferences({ snapshot, busy, perform, notify, select, accountPanel }: 
 }) {
   const database = useStudyDatabase();
   const [form, setForm] = useState(snapshot.config);
+  const tomorrow = nextDate(dayKey(new Date(), form.timezone));
+  const [activityGoal, setActivityGoal] = useState(() => goalOn(snapshot.config, tomorrow));
   const [preview, setPreview] = useState<Backup>();
   const [restoreSettings, setRestoreSettings] = useState(false);
   const [confirmEnd, setConfirmEnd] = useState<string>();
@@ -604,7 +609,14 @@ function Preferences({ snapshot, busy, perform, notify, select, accountPanel }: 
 
   function save(event: FormEvent) {
     event.preventDefault();
-    perform(async () => { await updateSettings(settingsSchema.parse(form), database); notify('Practice preferences saved.'); });
+    perform(async () => {
+      const settings = { ...form };
+      if (activityGoal !== goalOn(snapshot.config, tomorrow)) {
+        settings.activityGoals = { ...settings.activityGoals, [tomorrow]: activityGoal };
+      }
+      await updateSettings(settingsSchema.parse(settings), database);
+      notify('Practice preferences saved.');
+    });
   }
 
   function onImport(file?: File) {
@@ -634,6 +646,11 @@ function Preferences({ snapshot, busy, perform, notify, select, accountPanel }: 
         <label className="input-label">New words per day
           <input required type="number" min={0} max={60} value={form.dailyNew}
             onChange={(event) => setForm({ ...form, dailyNew: event.currentTarget.valueAsNumber })} />
+        </label>
+        <label className="input-label">Daily answer goal
+          <input required type="number" min={1} max={1000} value={activityGoal}
+            onChange={(event) => setActivityGoal(event.currentTarget.valueAsNumber)} />
+          <small className="muted">Goal changes begin tomorrow to preserve previous rings.</small>
         </label>
         <label className="input-label">Target retention
           <input required type="number" min={70} max={99} step={1} value={Math.round(form.retention * 100)}

@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { introductionSchema, mergeStudyHistory, reviewSchema, seedSchema, settingsSchema } from './backup';
+import { activityDateSchema, activityGoalSchema, introductionSchema, mergeStudyHistory, reviewSchema, seedSchema, settingsSchema } from './backup';
+import { activityGoalKey } from './activity';
 import { collectionId, initialCloudState, type CloudOperation, type StudyDatabase } from './db';
 import { cardId, defaultSettings, mixedReviewId, mixedReviewKey, contextKinds, exerciseFormats, skills, type Settings } from './study';
 
@@ -38,22 +39,35 @@ const batchSize = 100;
 
 export async function syncStudy(database: StudyDatabase, exchange: Exchange, signal?: AbortSignal) {
   const initial = await database.cloudState.get('sync');
-  if (initial?.cursor && !initial.enrollmentBackfilled) {
-    // Older clients saved only the most recent selection. Recover previously chosen packs once.
+  if (initial?.cursor && (!initial.enrollmentBackfilled || !initial.activityGoalsBackfilled)) {
+    // Recover events that older application versions may have skipped.
     let cursor = 0;
     const enrolled = new Set(initial.enrolled ?? []);
+    const goals: Record<string, number> = {};
     while (cursor < initial.cursor) {
       signal?.throwIfAborted();
       const page = pageSchema.parse(await exchange(cursor, []));
-      for (const change of page.changes) if (change.kind === 'selection') enrolled.add(keySchema.parse(change.value));
+      for (const change of page.changes) {
+        if (change.sequence > initial.cursor) break;
+        if (change.kind === 'selection') enrolled.add(keySchema.parse(change.value));
+        if (change.kind === 'setting' && change.key.startsWith(activityGoalKey)) {
+          goals[activityDateSchema.parse(change.key.slice(activityGoalKey.length))] = activityGoalSchema.parse(change.value);
+        }
+      }
       if (!page.changes.length) break;
       const next = page.changes.at(-1)!.sequence;
       if (next <= cursor) throw new Error('Cloud history is out of order');
       cursor = next;
     }
-    await database.transaction('rw', database.cloudState, async () => {
+    await database.transaction('rw', database.cloudState, database.settings, database.outbox, async () => {
       const current = await database.cloudState.get('sync') ?? initialCloudState;
-      await database.cloudState.put({ ...current, enrollmentBackfilled: true,
+      if (!current.activityGoalsBackfilled && current.cursor === initial.cursor) {
+        const settings = (await database.settings.get('settings'))?.value ?? defaultSettings;
+        const pending = await database.outbox.toArray();
+        const recovered = Object.fromEntries(Object.entries(goals).filter(([date]) => !pending.some(op => op.kind === 'setting' && op.key === activityGoalKey + date)));
+        if (Object.keys(recovered).length) await database.settings.put({ key: 'settings', value: { ...settings, activityGoals: { ...settings.activityGoals, ...recovered } } });
+      }
+      await database.cloudState.put({ ...current, enrollmentBackfilled: true, activityGoalsBackfilled: current.cursor === initial.cursor || current.activityGoalsBackfilled,
         enrolled: [...new Set([...(current.enrolled ?? []), ...enrolled])] });
     });
   }
@@ -104,7 +118,11 @@ export async function syncStudy(database: StudyDatabase, exchange: Exchange, sig
             break;
           }
           case 'setting':
-            if (settingsSchema.keyof().safeParse(key).success && !pending.some((op) => op.kind === kind && op.key === key)) {
+            if (pending.some((op) => op.kind === kind && op.key === key)) break;
+            if (key.startsWith(activityGoalKey)) {
+              const date = activityDateSchema.parse(key.slice(activityGoalKey.length));
+              settings.activityGoals = { ...settings.activityGoals, [date]: activityGoalSchema.parse(value) };
+            } else if (key !== 'activityGoals' && settingsSchema.keyof().safeParse(key).success) {
               Object.assign(settings, { [key]: value });
             }
             break;
@@ -154,6 +172,7 @@ export async function syncStudy(database: StudyDatabase, exchange: Exchange, sig
       }
       current.sessionVersions = Object.fromEntries(versions);
       current.enrollmentBackfilled = true;
+      if (state.cursor === 0) current.activityGoalsBackfilled = true;
       await database.cloudState.put(current);
       return true;
     });

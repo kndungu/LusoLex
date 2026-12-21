@@ -6,13 +6,11 @@ import { summarizeProgress, type LearningDimension } from './progress-summary';
 import { SourceExplorer } from './source-authoring';
 import { PackCrest } from './pack-cover';
 import { coverage, skillLabels, type Skill } from './study';
+import { ActivityCalendar } from './study-activity';
 import { TodayPlanCards } from './today-plan-cards';
 
 const number = new Intl.NumberFormat('en');
 const percent = new Intl.NumberFormat('en', { style: 'percent', maximumFractionDigits: 1 });
-const weekday = new Intl.DateTimeFormat('en', { weekday: 'short', timeZone: 'UTC' });
-const dateLabel = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' });
-const answersLabel = (count: number) => `${number.format(count)} ${count === 1 ? 'answer' : 'answers'}`;
 const packStatuses = [
   ['recalled', 'Recalled now'], ['learning', 'In practice'], ['ready', 'Ready to start'], ['preparing', 'In preparation'],
 ] as const;
@@ -64,8 +62,6 @@ export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPra
   const activeProgress = summary.packs.find(({ pack }) => pack.id === active?.id);
   const packs = [...summary.packs].sort((a, b) => Number(b.pack.id === active?.id) - Number(a.pack.id === active?.id)
     || a.pack.title.localeCompare(b.pack.title));
-  const maxAnswers = Math.max(1, ...summary.days.map(({ answers }) => answers));
-  const totalAnswers = summary.days.reduce((total, { answers }) => total + answers, 0);
 
   const allWords = useMemo(() => {
     const entries = new Map<string, Entry>();
@@ -86,6 +82,7 @@ export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPra
   }
 
   return <div className="learner-progress">
+    <ActivityCalendar snapshot={snapshot} now={now} />
     {activeProgress && <section className="panel progress-active" aria-labelledby="progress-active-title">
       <div className="progress-active-heading">
         <div className="pack-progress-title">
@@ -246,29 +243,14 @@ export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPra
         <small>{summary.transfer.total ? `${summary.transfer.correct} of ${summary.transfer.total} first recorded attempts at additional examples` : 'Independent first attempts at additional examples will appear here.'}</small>
       </div>
     </section>
-    <section aria-labelledby="recent-practice">
-      <div className="section-heading"><h2 id="recent-practice">Recent practice</h2><p className="small muted">Last 7 days</p></div>
-      <div className="progress-grid">
-        <section className="panel section-panel" aria-label="Answers by day">
-          <h3>{answersLabel(totalAnswers)}</h3>
-          <ol className="practice-week">
-            {summary.days.map(({ date, answers }) => <li key={date} aria-label={`${dateLabel.format(new Date(date))}, ${answersLabel(answers)}`}>
-              <span className="practice-count" aria-hidden="true">{number.format(answers)}</span>
-              <span className="practice-bar" aria-hidden="true"><span style={{ height: `${answers / maxAnswers * 100}%` }} /></span>
-              <span aria-hidden="true">{weekday.format(new Date(date))}</span>
-            </li>)}
-          </ol>
-        </section>
         <details className="panel section-panel progress-accuracy">
-          <summary>Accuracy by skill <ArrowDown size={16} aria-hidden="true" /></summary>
+          <summary>Accuracy by skill · Last 7 days <ArrowDown size={16} aria-hidden="true" /></summary>
           {summary.accuracy.length ? summary.accuracy.map(({ skill, correct, answers }) => <div className="stat-line" key={skill}>
             <div><span>{skillLabels[skill]}</span><b>{percent.format(correct / answers)}</b></div>
             <progress value={correct} max={answers} aria-label={`Accuracy for ${skillLabels[skill]}`} />
             <small>{number.format(correct)} correct of {number.format(answers)}</small>
           </div>) : <p className="muted small">Accuracy appears after you answer review questions.</p>}
         </details>
-      </div>
-    </section>
   </div>;
 }
 

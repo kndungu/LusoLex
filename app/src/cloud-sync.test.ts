@@ -219,3 +219,30 @@ it('resumes advanced self-assessment on a second device without claiming objecti
   expect((await readStudy(laptop)).reviews[0]).toMatchObject({ skill: 'sentence-production', selfAssessed: true });
   expect((await readStudy(laptop)).progress[0].delayedRecall).toBe(false);
 });
+
+it('syncs independent date-effective answer goals across offline devices and retains earlier goals', async () => {
+  const [a, b] = await Promise.all([device(), device()]);
+  const exchange = server();
+  await updateSettings({ ...defaultSettings, activityGoals: { '2026-03-10': 40 } }, a);
+  await updateSettings({ ...defaultSettings, activityGoals: { '2026-03-12': 50 } }, b);
+  await syncStudy(a, exchange);
+  await syncStudy(b, exchange);
+  await syncStudy(a, exchange);
+  const goals = { '2026-03-10': 40, '2026-03-12': 50 };
+  expect((await readStudy(a)).config.activityGoals).toEqual(goals);
+  expect((await readStudy(b)).config.activityGoals).toEqual(goals);
+  expect(previewBackup(await makeBackup(b)).settings.activityGoals).toEqual(goals);
+});
+
+it('recovers answer goals that an older app skipped before upgrading', async () => {
+  const [a, b] = await Promise.all([device(), device()]);
+  const exchange = server();
+  await updateSettings({ ...defaultSettings, activityGoals: { '2026-03-10': 40 } }, a);
+  await syncStudy(a, exchange);
+  await syncStudy(b, exchange);
+  const state = (await b.cloudState.get('sync'))!;
+  await b.cloudState.put({ ...state, activityGoalsBackfilled: undefined });
+  await b.settings.put({ key: 'settings', value: defaultSettings });
+  await syncStudy(b, exchange);
+  expect((await readStudy(b)).config.activityGoals).toEqual({ '2026-03-10': 40 });
+});

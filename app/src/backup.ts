@@ -12,11 +12,15 @@ const timePeriod = z.string().refine((value) => {
   }
 }, 'Unsupported time zone');
 
+export const activityDateSchema = z.iso.date();
+export const activityGoalSchema = z.number().int().min(1).max(1000);
+
 export const settingsSchema = z.object({
   dailyNew: z.number().int().min(0).max(60),
   retention: z.number().min(0.7).max(0.99),
   timezone: timePeriod,
   spoilers: z.boolean(),
+  activityGoals: z.record(activityDateSchema, activityGoalSchema).optional(),
 }).strict();
 
 const id = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/);
