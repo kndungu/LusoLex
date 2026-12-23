@@ -25,14 +25,25 @@ function sharedVisualFiles() {
   const complete = JSON.parse(readFileSync(new URL('../media/shared-complete-cards.json', import.meta.url), 'utf8')) as {
     entries: Record<string, { word: { sha256: string; path: string }; example: { sha256: string; path: string }; image?: { sha256: string; path: string } }>;
   };
+  const audioBatches = new Map<string, Record<string, string>>();
   for (const card of Object.values(complete.entries)) {
     for (const resource of [card.word, card.example, card.image]) {
       if (!resource) continue;
       if (!/^[a-f0-9]{64}$/.test(resource.sha256) || !/^media\/daily\/\d{4}-\d{2}-\d{2}\/[a-z0-9-]+\/(audio\.mp3|runtime\.webp)$/.test(resource.path)) throw new Error('Invalid shared card asset');
       const bytes = readFileSync(new URL('../' + resource.path, import.meta.url));
       if (createHash('sha256').update(bytes).digest('hex') !== resource.sha256) throw new Error('Shared card asset digest mismatch');
-      assets.set(`shared-media/${resource.sha256}.${resource.path.endsWith('.mp3') ? 'mp3' : 'webp'}`, bytes);
+      const isAudio = resource.path.endsWith('.mp3');
+      assets.set(`shared-media/${resource.sha256}.${isAudio ? 'mp3' : 'webp'}`, bytes);
+      if (isAudio) {
+        const day = resource.path.split('/')[2];
+        const batch = audioBatches.get(day) ?? {};
+        batch[resource.sha256] = bytes.toString('base64');
+        audioBatches.set(day, batch);
+      }
     }
+  }
+  for (const [day, batch] of audioBatches) {
+    assets.set(`shared-media/audio-${day}.json`, Buffer.from(JSON.stringify(batch)));
   }
   return assets;
 }
@@ -51,7 +62,8 @@ export default defineConfig(({ mode }) => {
           server.middlewares.use((request, response, next) => {
             const asset = assets.get((request.url ?? '').split('?')[0].replace(/^\//, ''));
             if (!asset) return next();
-            response.setHeader('Content-Type', (request.url ?? '').split('?')[0].endsWith('.mp3') ? 'audio/mpeg' : 'image/webp');
+            const path = (request.url ?? '').split('?')[0];
+            response.setHeader('Content-Type', path.endsWith('.mp3') ? 'audio/mpeg' : path.endsWith('.json') ? 'application/json' : 'image/webp');
             response.end(asset);
           });
         },
@@ -85,7 +97,8 @@ export default defineConfig(({ mode }) => {
           icons: iconManifest.icons?.map((icon) => ({ ...icon, src: base + icon.src.replace(/^\//, '') })),
         },
         workbox: {
-          globPatterns: ['**/*.{html,js,css,svg,png,ico,webp,mp3,woff2,webmanifest}'],
+          globPatterns: ['**/*.{html,js,css,svg,png,ico,webp,woff2,webmanifest}', 'shared-media/audio-*.json'],
+          maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
           globIgnores: ['**/source-audio-worker-*.js'],
           runtimeCaching: [{
             urlPattern: /^https:\/\/vitoriasc\.pt\/wp-content\/uploads\/2021\/07\/Logo-512x512-1\.png$/,

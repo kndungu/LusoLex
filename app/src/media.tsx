@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Volume2 } from 'lucide-react';
 import { useStudyDatabase } from './study-database-context';
-import { sharedAudioDigest } from './shared-cards';
+import { sharedAudioBundle, sharedAudioDigest } from './shared-cards';
 import { sharedVisualDigest } from './study';
 import type { Locale } from './pack';
 
@@ -42,6 +42,44 @@ function useAsset(id: string | undefined) {
   return data.id === id ? data : { loading: Boolean(id) };
 }
 
+const audioBatches = new Map<string, Promise<Record<string, string>>>();
+function loadSharedAudio(digest: string) {
+  const bundle = sharedAudioBundle(digest);
+  if (!bundle) return Promise.reject(new Error('Unknown recording'));
+  let pending = audioBatches.get(bundle);
+  if (!pending) {
+    pending = fetch(import.meta.env.BASE_URL + bundle).then(response => {
+      if (!response.ok) throw new Error('Audio download unavailable');
+      return response.json() as Promise<Record<string, string>>;
+    }).catch(error => { audioBatches.delete(bundle); throw error; });
+    audioBatches.set(bundle, pending);
+    if (audioBatches.size > 3) audioBatches.delete(audioBatches.keys().next().value!);
+  }
+  return pending.then(async batch => {
+    if (!batch[digest]) throw new Error('Recording absent from batch');
+    const bytes = Uint8Array.from(atob(batch[digest]), value => value.charCodeAt(0));
+    const actual = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(byte => byte.toString(16).padStart(2,'0')).join('');
+    if (actual !== digest) throw new Error('Recording checksum differs');
+    return new Blob([bytes], { type: 'audio/mpeg' });
+  });
+}
+
+function useSharedAudio(digest: string | undefined) {
+  const [data, setData] = useState<{ digest?: string; url?: string; loading: boolean }>({loading:Boolean(digest)});
+  useEffect(() => {
+    if (!digest) return;
+    let cancelled = false;
+    let url: string | undefined;
+    void loadSharedAudio(digest).then(blob => {
+      if (cancelled) return;
+      url = URL.createObjectURL(blob);
+      setData({digest,url,loading:false});
+    }).catch(() => { if (!cancelled) setData({digest,loading:false}); });
+    return () => { cancelled = true; if (url) URL.revokeObjectURL(url); };
+  }, [digest]);
+  return data.digest === digest ? data : {loading:Boolean(digest), url:undefined};
+}
+
 export function AssetImage({ id, label }: { id: string; label: string }) {
   const shared = sharedVisualDigest(id);
   const local = useAsset(shared ? undefined : id);
@@ -58,8 +96,8 @@ export function AudioButton({ id, text, label, voice, onFailure, onPlayback }: {
 }) {
   const sharedAudio = sharedAudioDigest(id);
   const local = useAsset(sharedAudio ? undefined : id);
-  const url = sharedAudio ? import.meta.env.BASE_URL + 'shared-media/' + sharedAudio + '.mp3' : local.url;
-  const loading = !sharedAudio && local.loading;
+  const shared = useSharedAudio(sharedAudio);
+  const { url, loading } = sharedAudio ? shared : local;
   const [error, setError] = useState(false);
   const [slow, setSlow] = useState(false);
   const player = useRef<HTMLAudioElement>(null);

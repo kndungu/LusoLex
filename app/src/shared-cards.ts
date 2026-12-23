@@ -11,6 +11,11 @@ export const sharedCompleteCardSchema = z.object({
 }).strict().refine(card => Boolean(card.image || card.contextReason));
 export const sharedCompleteCatalogSchema = z.object({ schemaVersion: z.literal(1), entries: z.record(z.string(), sharedCompleteCardSchema) }).strict().refine(catalog => Object.entries(catalog.entries).every(([key, card]) => key === `${card.entry.id}:${card.entry.locale}`), 'Mismatched shared sense key');
 const cards = sharedCompleteCatalogSchema.parse(catalog).entries;
+const audioDays = new Map(Object.values(cards).flatMap(card => [card.word, card.example].map(asset => [asset.sha256, asset.path.split('/')[2]] as const)));
+export function sharedAudioBundle(digest: string) {
+  const date = audioDays.get(digest);
+  return date ? `shared-media/audio-${date}.json` : undefined;
+}
 export const sharedAudioDigest = (id?: string) => /^shared-audio:([a-f0-9]{64})$/.exec(id ?? '')?.[1];
 
 export function enrichSharedEntry(entry: Entry, locale: Locale): Entry {
