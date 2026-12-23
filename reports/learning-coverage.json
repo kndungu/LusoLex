@@ -1,5 +1,5 @@
 {
-  "scope": "Local verified vocabulary bundles and linked source selections, counts are per collection and may overlap. Required and enhancement queues are private; shared catalog illustrations are included.",
+  "scope": "Local verified vocabulary bundles and linked source selections, counts are per collection and may overlap. Universal production readiness includes planned illustrations and baseline teaching content. Private queues are excluded.",
   "collections": [
     {
       "title": "Cidade de Deus (full-film preview)",
@@ -118,40 +118,40 @@
     {
       "title": "Sporting CP · A Marcha do Sporting",
       "total": 58,
-      "ready": 58,
+      "ready": 49,
       "counts": {
-        "meaning": 58,
+        "meaning": 49,
         "listening": 0,
-        "listening-pt-PT": 58,
-        "context": 58,
+        "listening-pt-PT": 49,
+        "context": 49,
         "production": 0,
         "listening-meaning": 0,
-        "listening-meaning-pt-PT": 58,
-        "production-native": 32,
+        "listening-meaning-pt-PT": 49,
+        "production-native": 23,
         "sentence-listening": 0,
-        "sentence-listening-pt-PT": 58,
+        "sentence-listening-pt-PT": 49,
         "pronunciation": 0,
-        "pronunciation-pt-PT": 58,
-        "sentence-production": 32
+        "pronunciation-pt-PT": 49,
+        "sentence-production": 23
       },
-      "scaffolding": 18,
+      "scaffolding": 13,
       "illustrated": 12,
-      "extraContexts": 18,
+      "extraContexts": 13,
       "formats": {
         "picture": 3,
         "picture-recognition": 3,
-        "definition": 8,
-        "situation": 4,
-        "spelling": 10,
-        "grammar": 13,
-        "collocation": 2,
-        "shadowing": 58
+        "definition": 5,
+        "situation": 3,
+        "spelling": 7,
+        "grammar": 11,
+        "collocation": 0,
+        "shadowing": 49
       },
       "enhancementCounts": {
-        "additional-original-example": 40,
-        "portuguese-definition": 24
+        "additional-original-example": 36,
+        "portuguese-definition": 18
       },
-      "pendingRequiredEnrichment": 0
+      "pendingRequiredEnrichment": 9
     }
   ]
 }

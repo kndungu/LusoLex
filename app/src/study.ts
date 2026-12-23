@@ -1,5 +1,6 @@
 import { createEmptyCard, fsrs, Rating, State } from 'ts-fsrs';
 import type { Card, Grade } from 'ts-fsrs';
+import { missingCardRequirements } from './card-readiness.ts';
 import type { TuitionStage } from './tuition';
 import type { Entry, Locale, Pack } from './pack';
 import sharedVisualCatalog from '../../media/shared-visuals.json' with { type: 'json' };
@@ -221,7 +222,8 @@ export type DueReview = SkillReview & { pack: Pack };
 
 export function globalDailyPlan(packs: Pack[], focus: Pack | undefined, introductions: Introduction[], progress: Progress[],
   settings: Settings, now: Date, practiceAudio = false) {
-  const plans = packs.map((pack) => ({ pack, plan: dailyPlan(pack, introductions, progress, settings, now, practiceAudio, true) }));
+  const eligiblePacks = focus?.kind !== 'practice' && packs.some(pack => pack.kind !== 'practice') ? packs.filter(pack => pack.kind !== 'practice') : packs;
+  const plans = eligiblePacks.map((pack) => ({ pack, plan: dailyPlan(pack, introductions, progress, settings, now, practiceAudio, true) }));
   const unique = new Map<string, DueReview>();
   // Prefer the weekly focus for shared cards, then use a stable source order on every device.
   for (const { pack, plan } of [...plans].sort((a, b) => Number(b.pack.id === focus?.id) - Number(a.pack.id === focus?.id)
@@ -263,12 +265,7 @@ export function limitNewSkills<T extends SkillReview>(due: T[], progress: Progre
 }
 
 export function isStudyReady(entry: Entry, pack: Pick<Pack, 'kind'>): boolean {
-  if (pack.kind === 'source') return entry.pos !== 'Unreviewed' && Boolean(entry.gloss.trim());
-  if (pack.kind !== 'preview') return true;
-  const { comparison, example, pronunciation, media } = entry;
-  return Boolean(example && pronunciation && media.word_audio && media.example_audio
-    && (imageForEntry(entry) || media.no_image_reason)
-    && (!comparison?.production || (comparison.pronunciation && comparison.word_audio && comparison.example_audio)));
+  return missingCardRequirements(entry, pack).length === 0;
 }
 
 function canProduce(entry: Entry) {

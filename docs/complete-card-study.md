@@ -2,7 +2,7 @@
 
 1. Keep the full film inventory in the Library. The details panel shows whether each card is ready or in preparation, and Today shows how many are ready.
 2. Use the same eligibility check for new cards, due reviews, and resumed preview sessions. Keep existing review history and due dates under stable sense IDs. Save an already graded response before deferring its card.
-3. Reserve all outstanding media jobs for a card together. Within the daily limits of ten illustrations and twenty recordings, finish partially produced cards first. Among those, prioritize fewer missing files, then use reviewed film frequency. Use film frequency for untouched cards. A rejected recording requires a revised pronunciation recipe before its card can be scheduled again.
+3. Reserve all outstanding media jobs for a card together. Within the daily limits of ten illustrations and thirty recordings, finish partially produced cards first. Prioritize account review repairs and reserve shortfalls, then fewer missing files and reviewed film frequency. Use film frequency for untouched cards. A rejected recording requires a revised pronunciation recipe before its card can be scheduled again.
 4. Release completed cards in a versioned private preview. The pack builder combines reviewed language content with checksum-verified media approvals and carries existing cards forward. Import the newer preview from Settings to study the newly eligible cards.
 
 ## What makes a preview card ready
@@ -29,3 +29,11 @@ node tools/preview-pack.mjs \
 ```
 
 The dry run reports the number of promoted cards and lists cards still awaiting media. Add `--output /path/to/new-preview.json --apply` to write the verified release. Keep private receipts and packs in the private production workflow.
+
+## Universal readiness and reserve
+
+Every production collection requires a reviewed meaning, verified pronunciation, original translated example, word and example recordings, an illustration where planned or a reviewed context decision, and teaching material. Existing reviewed lexical facts provide a baseline explanation and guided example while enriched profiles are authored incrementally. Comparison recordings are required when comparison production is enabled. The built-in text-and-device-speech sample is a demo and does not count towards production readiness. It is excluded from mixed review when a real collection is selected.
+
+The Today and Progress screens calculate unique complete unstudied meanings across downloaded collections and the current focus. The target equals today's remaining introductions plus two additional days at the configured daily new-word limit. Existing reviews due within two days that lack required material are prioritised separately. A shortfall does not change spaced repetition or introduce incomplete cards. Signed-in accounts sync the derived private production priorities, and the same report is exportable locally for the authoring workflow.
+
+Cleared shared lexical and media overlays are content-addressed, verified during the Pages build and precached for offline use. The application applies these overlays by stable sense and dialect when installing or opening a collection. New versions apply automatically when the app is idle on Today; study sessions keep their saved position. The private source and versioned bundles remain separate. Use the daily media runbook for publication.

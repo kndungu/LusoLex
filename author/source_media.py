@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 from zoneinfo import ZoneInfo
+from author.production_priority import priorities
 
 ROOT = Path(__file__).resolve().parents[1]
 STYLE = (
@@ -40,6 +41,10 @@ def reserve(project, day):
     reservations = project / "private/media-production/source-reservations"
     reservation = reservations / f"{day}.json"
     if (project / "media/daily" / day / "manifest.json").exists():
+        existing = read(reservation, {})
+        film_manifest = project / "media/daily" / day / "manifest-film.json"
+        if existing.get("remaining_film_budget") and not film_manifest.exists():
+            return {"date": day, "mode": "film-resume", "jobs": [], "remaining_film_budget": existing["remaining_film_budget"]}
         return {"date": day, "mode": "complete", "jobs": []}
     saved = read(reservation)
     if saved is not None:
@@ -50,12 +55,28 @@ def reserve(project, day):
         return {"date": day, "mode": "film-resume", "jobs": []}
     plan = read(project / "media/source-pack-visual-plan.json", {"collections": []})
     catalog = read(project / "media/shared-visuals.json", {"entries": {}})["entries"]
+    ranks = priorities(project / "private/media-production/production-priority.json", day)
     collections = sorted(plan["collections"], key=lambda pack: (pack["entry_count"], pack["title"]))
+    def rank(candidate):
+        return min((priority for (sense, _locale), priority in ranks.items() if sense == candidate["id"]), default=(2, 0))
+    collections.sort(key=lambda pack: min((rank(candidate) for candidate in pack["visual_candidates"] if candidate["id"] not in catalog), default=(2, 0)))
     selected, seen = [], set(catalog)
+    if ranks:
+        from author.media_day import MediaDay
+        board = MediaDay(project / "private/media-production", project, day)
+        book = board.read("ledger.json", {"attempts": {}})
+        film_rank = min((ranks.get((job["entry_id"], job.get("locale", "pt-BR")), (2, 0))
+                         for key, job in board.jobs.items() if not board.latest(book, key)), default=(2, 0))
+        source_rank = min((rank(candidate) for pack in collections for candidate in pack["visual_candidates"]
+                           if candidate["id"] not in catalog), default=(2, 0))
+        if film_rank < source_rank:
+            return {"date": day, "mode": "film", "jobs": [], "reason": "Learner review or buffer priority"}
     for pack in collections:
         if not pack["required_audio_complete"]:
-            raise ValueError(f"Prepare the remaining recordings for {pack['title']} first")
-        for candidate in pack["visual_candidates"]:
+            if not selected:
+                return {"date": day, "mode": "source-audio", "collection": pack["title"], "jobs": [], "limits": {"image": 10, "audio": 30}}
+            break
+        for candidate in sorted(pack["visual_candidates"], key=rank):
             if candidate["id"] in seen:
                 continue
             seen.add(candidate["id"])
@@ -66,7 +87,7 @@ def reserve(project, day):
             break
     if not selected:
         return {"date": day, "mode": "film", "jobs": []}
-    batch = {"date": day, "mode": "source", "limits": {"image": 10, "audio": 20}, "jobs": selected}
+    batch = {"date": day, "mode": "source", "limits": {"image": 10, "audio": 30}, "jobs": selected, "remaining_film_budget": {"image": 10 - len(selected), "audio": 30}}
     write(reservation, batch)
     return batch
 

@@ -78,7 +78,7 @@ it('keeps canonical matches when the source has more candidates than a pack can 
   expect(picks[String(SOURCE_CARD_LIMIT)].id).toBe(ready.id);
 });
 
-it('refreshes an older PT-PT pack and keeps shared meanings studyable without using BR listening audio', async () => {
+it('refreshes an older PT-PT pack but defers study until its dialect recording is complete', async () => {
   const document = importSource('song', 'O banco da praça. Uma palavra incerta.');
   const sourceId = await hashSource(document);
   const id = 'source-' + 'a'.repeat(64);
@@ -91,7 +91,7 @@ it('refreshes an older PT-PT pack and keeps shared meanings studyable without us
     source_id: sourceId, entry_count: refreshed.length, current_release: true };
   const pack = await materializeSourcePack(release, document, refreshed, (_key, sense) => sense === ready.id ? ready : undefined);
   expect(pack.id).toBe(id);
-  expect(dailyPlan(pack, [], [], defaultSettings, new Date()).next.map((entry) => entry.id)).toEqual([ready.id]);
+  expect(dailyPlan(pack, [], [], defaultSettings, new Date()).next.map((entry) => entry.id)).toEqual([]);
   expect(availableSkills(pack.entries[0], false, true)).toEqual(['meaning', 'context', 'production-native', 'sentence-production']);
   expect(makePrompt(pack.entries[0], 'context', pack)).toMatchObject({
     entryId: ready.id, locale: 'pt-PT', cue: 'O ______ da praça. Uma palavra incerta.', answers: ['banco'],

@@ -633,3 +633,10 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 10px; }
 @keyframes goal-ring { 0% { transform: scale(.55); } 65% { transform: scale(1.13); box-shadow: 0 0 0 9px #8cebc735; } 100% { transform: scale(1); box-shadow: 0 0 0 0 #8cebc700; } }
 @keyframes goal-confetti { 0% { opacity: 0; transform: translate(0,0) rotate(0); } 8% { opacity: 1; } 35% { transform: translate(var(--drift),-6vh) rotate(calc(var(--turn) / 3)); } 80% { opacity: .8; } 100% { opacity: 0; transform: translate(var(--x),var(--fall)) rotate(var(--turn)); } }
 @media (prefers-reduced-motion: reduce) { .goal-confetti { display: none; } .goal-celebration-banner, .goal-celebration-ring { animation: none !important; } }
+
+.study-buffer { display: grid; gap: 8px; margin-bottom: 18px; }
+.study-buffer .buffer-metric { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.study-buffer .buffer-metric strong { font-family: var(--display-type); font-size: 2rem; color: var(--action); }
+.study-buffer .buffer-metric svg { color: var(--action); align-self: center; }
+.study-buffer progress { width: 100%; height: 8px; accent-color: var(--action); }
+.study-buffer .button { justify-self: start; }

@@ -43,14 +43,14 @@ class MediaDayTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "No complete card fits"):
             board.state("start", {"image": 5, "audio": 1})
         self.assertFalse(board.state()["batch"])
-        self.assertEqual(board.state()["limits"], {"image": 10, "audio": 20})
-        with self.assertRaisesRegex(ValueError, "Choose between 0 and 20 audio jobs"):
-            board.state("start", {"image": 10, "audio": 21})
+        self.assertEqual(board.state()["limits"], {"image": 10, "audio": 30})
+        with self.assertRaisesRegex(ValueError, "Choose between 0 and 30 audio jobs"):
+            board.state("start", {"image": 10, "audio": 31})
         batch = board.state("start", DEFAULT_LIMITS)
         selected = {row["key"] for row in batch["rows"]}
-        self.assertEqual(sum(row["kind"] == "audio" for row in batch["rows"]), 20)
+        self.assertEqual(sum(row["kind"] == "audio" for row in batch["rows"]), 30)
         self.assertLessEqual(sum(row["kind"] == "image" for row in batch["rows"]), 10)
-        self.assertEqual(len({row["entry_id"] for row in batch["rows"]}), 10)
+        self.assertEqual(len({row["entry_id"] for row in batch["rows"]}), 15)
         for row in batch["rows"]:
             self.assertTrue(set(board.cards[row["entry_id"]]) <= selected)
 
@@ -102,3 +102,18 @@ class MediaDayTests(unittest.TestCase):
         self.assertEqual(result["counts"], {"needs_review": 2})
         self.assertEqual((output.parent / result["jobs"][0]["asset"]).read_bytes(), b"synthetic test 0")
         self.assertFalse((output.parent / second["job_id"]).exists())
+
+class BufferProductionTest(unittest.TestCase):
+    def test_repairs_rank_first_and_source_lane_reduces_the_image_budget(self):
+        import json
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            board = MediaDay(root, PROJECT, "2026-12-23")
+            target = next(entry for entry, keys in reversed(list(board.cards.items())) if len(keys) == 2)
+            (root / "production-priority.json").write_text(json.dumps({"schemaVersion": 1, "date": "2026-12-23", "candidates": [{"id": target, "locale": "pt-BR", "priority": "review"}]}))
+            (root / "source-reservations").mkdir()
+            (root / "source-reservations/2026-12-23.json").write_text(json.dumps({"mode": "source", "jobs": [{"id": f"source-{x}"} for x in range(9)]}))
+            batch = board.state("start", DEFAULT_LIMITS)
+            self.assertEqual(batch["limits"], {"image": 1, "audio": 30})
+            self.assertEqual(batch["rows"][0]["entry_id"], target)
+            self.assertLessEqual(len({job["entry_id"] for job in batch["rows"]}), 15)

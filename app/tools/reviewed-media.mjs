@@ -1,6 +1,7 @@
 import { readFile, realpath, stat } from 'node:fs/promises';
 import { isAbsolute, relative, resolve } from 'node:path';
 import { entrySchema } from '../src/pack.ts';
+import { createHash } from 'node:crypto';
 import { collectMedia, makeFile, readJson } from './pack-io.mjs';
 
 async function mediaRecord(root, job, attempt, extension, validatedAudio) {
@@ -27,6 +28,7 @@ export async function reviewedMedia(reviewsPath, productionPath, inventory, { ac
   const root = await realpath(productionPath);
   const [reviews, ledger] = await Promise.all([readJson(reviewsPath), readJson(resolve(root, 'ledger.json'))]);
   if (!Array.isArray(reviews)) throw new Error('Reviewed entries must be an array');
+  const shared = await readJson(new URL('../../media/shared-visuals.json', import.meta.url));
   const entries = [];
   const files = [];
   const withheld = [];
@@ -46,7 +48,8 @@ export async function reviewedMedia(reviewsPath, productionPath, inventory, { ac
       [`${id}-br-word`, 'mp3', lemma, 'pt-BR', 'word_audio', 'media'],
       [`${id}-br-example`, 'mp3', example.sentence, 'pt-BR', 'example_audio', 'media'],
     ];
-    if (!media?.no_image_reason) slots.push([`${id}-image`, 'webp', null, null, 'image', 'media']);
+    const sharedImage = shared.entries[id];
+    if (!media?.no_image_reason && !sharedImage) slots.push([`${id}-image`, 'webp', null, null, 'image', 'media']);
     if (comparison) slots.push(
       [`${id}-pt-word`, 'mp3', comparison.lemma, 'pt-PT', 'word_audio', 'comparison'],
       [`${id}-pt-example`, 'mp3', comparison.example.sentence, 'pt-PT', 'example_audio', 'comparison'],
@@ -63,6 +66,14 @@ export async function reviewedMedia(reviewsPath, productionPath, inventory, { ac
 
     const verified = { ...entry, media: { ...media } };
     if (comparison) verified.comparison = { ...comparison };
+    if (sharedImage) {
+      const bytes = await readFile(new URL('../../' + sharedImage.path, import.meta.url));
+      if (createHash('sha256').update(bytes).digest('hex') !== sharedImage.sha256) throw new Error('Shared visual digest mismatch');
+      const record = await makeFile(`media/${id}-shared-${sharedImage.sha256}.webp`, bytes,
+        { sha256: sharedImage.sha256, provenance: 'Shared library original illustration, reviewed by the authoring agent.', rights: 'Public original illustration approved for LusoLex.' });
+      verified.media.image = record.file.path;
+      files.push(record);
+    }
     for (const [index, [key, extension, text, dialect, role, owner]] of slots.entries()) {
       const attempt = attempts[index];
       if (text !== null && (attempt.provenance.text !== text || attempt.provenance.locale !== dialect

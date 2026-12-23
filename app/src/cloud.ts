@@ -1,3 +1,4 @@
+import { enrichSharedPack } from './shared-cards';
 import { createClient, type Session as AuthSession } from '@supabase/supabase-js';
 import { z } from 'zod';
 import { MAX_BUNDLE_BYTES, verifyPackFile } from './pack';
@@ -115,7 +116,7 @@ async function fetchPublishedPack(session: AuthSession, row: PublishedPack, sign
 
 async function loadLexiconPack(database: StudyDatabase, session: AuthSession, packKey: string, signal?: AbortSignal) {
   const [installed, cached] = await Promise.all([database.packs.get(packKey), database.lexiconPacks.get(packKey)]);
-  if (installed ?? cached) return (installed ?? cached)!;
+  if (installed ?? cached) return enrichSharedPack((installed ?? cached)!);
   const [row] = await listPublishedPacks(session, signal, packKey);
   if (!row) throw new Error('An authorized shared lexicon release is unavailable.');
   const { pack, assets } = await fetchPublishedPack(session, row, signal);
@@ -123,7 +124,7 @@ async function loadLexiconPack(database: StudyDatabase, session: AuthSession, pa
     await database.assets.bulkPut(assets);
     await database.lexiconPacks.put(pack);
   });
-  return pack;
+  return enrichSharedPack(pack);
 }
 
 export async function loadSharedLexicon(database: StudyDatabase, session: AuthSession, signal?: AbortSignal) {
@@ -182,7 +183,7 @@ async function installSourceRelease(database: StudyDatabase, session: AuthSessio
     await installPack(pack, [], database);
     await database.sourceMaps.put({ packKey: pack.key, document: source, cards });
   });
-  return pack;
+  return enrichSharedPack(pack);
 }
 
 export async function installCloudPack(database: StudyDatabase, session: AuthSession, row: CatalogPack, signal?: AbortSignal) {

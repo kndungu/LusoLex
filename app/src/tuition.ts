@@ -1,7 +1,7 @@
-import { availableSkills, cardId, gradeAnswer, isListeningSkill, isSelfAssessment, makePrompt, type Review, type Skill, type Prompt } from './study';
+import { availableSkills, isStudyReady, cardId, gradeAnswer, isListeningSkill, isSelfAssessment, makePrompt, type Review, type Skill, type Prompt } from './study';
 import type { Entry, Pack } from './pack';
 import type { StudySnapshot } from './db';
-import { teachingProfile } from './teaching';
+import { curatedTeachingProfile, teachingProfile } from './teaching';
 export { teachingProfile } from './teaching';
 
 export const tuitionStages = ['start', 'guided', 'interlude', 'first', 'second', 'day', 'week', 'flag'] as const;
@@ -33,7 +33,7 @@ export function tuitionCases(snapshot: StudySnapshot, now: Date, practiceAudio =
     if (!source) continue;
     // Prefer a locally available release that can actually produce the failed exercise.
     const candidate = [...source].reverse().find(({ entry, pack }) => {
-      if (!availableSkills(entry, pack.kind === 'practice' && practiceAudio, Boolean(pack.sourceContexts?.[entry.id]), pack.sourceAudioLocales?.[entry.id]).includes(skill)) return false;
+      if (!isStudyReady(entry, pack) || !availableSkills(entry, pack.kind === 'practice' && practiceAudio, Boolean(pack.sourceContexts?.[entry.id]), pack.sourceAudioLocales?.[entry.id]).includes(skill)) return false;
       try { const prompt = makePrompt(entry, skill, pack); return !isListeningSkill(skill) || Boolean(prompt.audio || pack.kind === 'practice' && practiceAudio); }
       catch { return false; }
     });
@@ -76,7 +76,7 @@ export function tuitionPrompt(item: TuitionCase): Prompt {
   const { entry, pack, skill, stage } = item;
   const variant = stage === 'first' ? 0 : stage === 'second' ? 1 : stage === 'day' ? 2 : 3;
   const prompt = makePrompt(entry, skill, pack, { contextVariant: variant, repetition: variant });
-  const examples = teachingProfile(entry).examples ?? [];
+  const examples = curatedTeachingProfile(entry).examples ?? [];
   const example = examples.length ? examples[variant % examples.length] : entry.example;
   if (example && variant > 0 && skill === 'meaning') return { ...prompt, cue: `${entry.lemma} · ${example.sentence}` };
   if (examples.length && skill === 'context') {

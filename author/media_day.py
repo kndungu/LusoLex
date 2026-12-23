@@ -26,7 +26,10 @@ STYLE = (
     "crisp anime/manga linework and a single readable composition. Use fictional subjects and a native "
     "square PNG at least 1024 × 1024. Avoid lettering, logos, watermarks, borders and film imagery."
 )
-DEFAULT_LIMITS = {"image": 10, "audio": 20}
+from author.production_priority import priorities
+
+DEFAULT_LIMITS = {"image": 10, "audio": 30}
+DAILY_CARD_LIMIT = 15
 BODY_LIMIT = 24 * 1024 * 1024
 
 
@@ -37,6 +40,7 @@ class MediaDay:
         self.date = date
         self.config = self.read("config.json", {})
         self.jobs = self.load_jobs()
+        self.catalog = json.loads((project / "media/shared-visuals.json").read_text(encoding="utf-8"))["entries"] if (project / "media/shared-visuals.json").is_file() else {}
         self.cards = {}
         for key, job in self.jobs.items():
             self.cards.setdefault(job["entry_id"], []).append(key)
@@ -121,32 +125,46 @@ class MediaDay:
             raise ValueError("Give at least one lane a job")
         selected = {}
         retries = {}
+        day = self.date or datetime.now(ZoneInfo(self.config.get("timezone", "Europe/Lisbon"))).date().isoformat()
+        report = priorities(self.root / "production-priority.json", day)
+        # A combined day reserves only capacity remaining after the source visual lane.
+        source_reserved = self.read(f"source-reservations/{day}.json", {})
+        if source_reserved.get("mode") == "source":
+            caps["image"] = min(caps["image"], max(0, DEFAULT_LIMITS["image"] - len(source_reserved.get("jobs", []))))
+        original_caps = dict(caps)
         audio_retries = self.read("audio-retries.json", {})
         with (self.project / "reports" / "cidade-de-deus-reviewed-senses.csv").open(encoding="utf-8", newline="") as stream:
             frequencies = {row["entry_id"]: int(row["reviewed_occurrences_only"]) for row in csv.DictReader(stream)}
         candidates = []
         for entry_id, keys in self.cards.items():
-            missing = [key for key in keys if not (latest := self.latest(book, key))
-                       or latest["status"] == "rejected"]
+            missing = [key for key in keys if not (self.jobs[key]["kind"] == "image" and entry_id in self.catalog)
+                       and (not (latest := self.latest(book, key)) or latest["status"] == "rejected")]
+            if any(self.jobs[key]["kind"] == "image" and entry_id in {job["id"] for job in source_reserved.get("jobs", [])} for key in missing):
+                continue
             if not missing:
                 continue
             revision = self.card_retries(book, missing, audio_retries)
             if revision is None:
                 continue
             partial = len(missing) < len(keys)
-            rank = (not partial, len(missing) if partial else 0, -frequencies.get(entry_id, 0), entry_id)
+            priority = min((report.get((entry_id, self.jobs[key].get("locale", "pt-BR")), (2, 0)) for key in missing), default=(2, 0))
+            rank = (*priority, not partial, len(missing) if partial else 0, -frequencies.get(entry_id, 0), entry_id)
             candidates.append((rank, missing, revision))
+        chosen = 0
         for _, missing, revision in sorted(candidates):
+            if chosen >= DAILY_CARD_LIMIT:
+                break
             costs = Counter(self.jobs[key]["kind"] for key in missing)
             if any(cost > caps[kind] for kind, cost in costs.items()):
                 continue
+            chosen += 1
             selected.update((key, self.jobs[key]) for key in missing)
             retries.update(revision)
             for kind, cost in costs.items():
                 caps[kind] -= cost
         if not selected:
             raise ValueError("No complete card fits these limits. Try higher limits or review waiting candidates.")
-        return {"limits": {kind: data[kind] for kind in caps}, "jobs": selected,
+        return {"limits": original_caps, "jobs": selected,
                 "versions": {key: len(book["attempts"].get(key, [])) for key in selected}, "audio_retries": retries}
 
     def card_retries(self, book, missing, audio_retries):
@@ -190,7 +208,7 @@ class MediaDay:
                          for key in self.jobs)
         media_sets = Counter()
         for keys in self.cards.values():
-            states = {attempt["status"] if (attempt := self.latest(book, key)) else "queued" for key in keys}
+            states = {"approved" if self.jobs[key]["kind"] == "image" and self.jobs[key]["entry_id"] in self.catalog else attempt["status"] if (attempt := self.latest(book, key)) else "queued" for key in keys}
             if states == {"approved"}:
                 media_sets["approved"] += 1
             elif states <= {"needs_review", "approved"}:

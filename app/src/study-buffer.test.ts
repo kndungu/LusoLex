@@ -1,0 +1,33 @@
+import { expect, it } from 'vitest';
+import { Rating } from 'ts-fsrs';
+import { studyBuffer } from './study-buffer';
+import { practice } from './practice';
+import { defaultSettings, isStudyReady, schedule } from './study';
+import type { StudySnapshot } from './db';
+import type { Pack, Entry } from './pack';
+import { enrichSharedPack, sharedAudioDigest } from './shared-cards';
+const now = new Date('2026-03-20T12:00:00Z');
+const complete: Entry = { ...practice.entries[0], id:'buffer-complete', pronunciation:{ipa:'ʒaˈnɛla',convention:'phonemic',evidence:'Fixture',status:'verified'},media:{word_audio:'word',example_audio:'example',no_image_reason:'Original written example'} };
+const incomplete: Entry = {...complete,id:'buffer-missing',media:{...complete.media,example_audio:undefined}};
+const source: Pack = {...practice,id:'source',kind:'source',key:'source@1.0.0',entries:[complete,incomplete]};
+it('counts only complete unstudied senses, deduplicates packs and ranks upcoming review repairs first',()=>{
+  const fresh = {...incomplete,id:'buffer-fresh'};
+  const focus = {...source,entries:[complete,incomplete,fresh]};
+  const other = {...source,id:'other',key:'other@1.0.0',entries:[complete]};
+  const snapshot:StudySnapshot = {packs:[focus,other],releases:[focus,other],config:{...defaultSettings,timezone:'UTC'},introductions:[{entryId:incomplete.id,introducedAt:'2026-03-19T12:00:00Z'}],progress:[schedule(incomplete.id,'meaning',undefined,'incorrect',Rating.Again,new Date('2026-03-19T12:00:00Z'),.9)],sessions:[],reviews:[],cloudState:undefined};
+  expect(isStudyReady(incomplete,source)).toBe(false);
+  expect(isStudyReady(complete,source)).toBe(true);
+  const buffer=studyBuffer(snapshot,focus,now);
+  expect(buffer).toMatchObject({ready:1,focusReady:1,target:30,shortfall:29,repairCount:1});
+  expect(buffer.candidates.map(item=>[item.id,item.priority])).toEqual([[incomplete.id,'review'],[fresh.id,'buffer']]);
+});
+it('automatically adds matching cleared media while keeping source membership and withholding other dialects',()=>{
+  const entry:Entry={...practice.entries[0],id:'cdd-br-de-affiliation',lemma:'de',gloss:'of; belonging or related to',pos:'preposition',example:undefined,media:{}};
+  const pack:Pack={...source,kind:'preview',entries:[entry]};
+  const hydrated=enrichSharedPack(pack);
+  expect(hydrated.key).toBe(pack.key);
+  expect(hydrated.entries[0].id).toBe(entry.id);
+  expect(sharedAudioDigest(hydrated.entries[0].media.word_audio)).toMatch(/^[a-f0-9]{64}$/);
+  expect(isStudyReady(hydrated.entries[0],hydrated)).toBe(true);
+  expect(enrichSharedPack({...pack,kind:'source',locale:'pt-PT'}).entries[0].media.word_audio).toBeUndefined();
+});

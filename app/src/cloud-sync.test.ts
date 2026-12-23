@@ -259,3 +259,16 @@ it('activates a legacy scheduled goal on a new device and syncs the effective da
   expect((await readStudy(b)).config.activityGoals?.[tomorrow]).toBe(100);
   expect(await a.outbox.count()).toBe(0);
 });
+
+it('syncs private production priorities without changing learner settings', async () => {
+  const { publishProductionPriority } = await import('./db');
+  const [a,b] = await Promise.all([device(),device()]);
+  const report = { schemaVersion: 1 as const, date: '2026-12-23', dailyNew: 10, ready: 12, focusReady: 12, focusShortfall:18, target: 30, shortfall: 18, repairCount: 1,
+    candidates: [{ id:'demo-janela', locale:'pt-BR' as const, priority:'review' as const, needs:['word-audio' as const] }] };
+  const exchange=server();
+  await publishProductionPriority(a,report); await publishProductionPriority(a,report);
+  expect(await a.outbox.count()).toBe(1);
+  await syncStudy(a,exchange); await syncStudy(b,exchange);
+  expect((await readStudy(b)).config).toEqual(defaultSettings);
+  expect(await a.outbox.count()).toBe(0);
+});

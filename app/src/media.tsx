@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Volume2 } from 'lucide-react';
 import { useStudyDatabase } from './study-database-context';
+import { sharedAudioDigest } from './shared-cards';
 import { sharedVisualDigest } from './study';
 import type { Locale } from './pack';
 
@@ -55,7 +56,10 @@ export function AssetImage({ id, label }: { id: string; label: string }) {
 export function AudioButton({ id, text, label, voice, onFailure, onPlayback }: {
   id?: string; text: string; label: string; voice?: SpeechSynthesisVoice; onFailure?: () => void; onPlayback?: () => void;
 }) {
-  const { url, loading } = useAsset(id);
+  const sharedAudio = sharedAudioDigest(id);
+  const local = useAsset(sharedAudio ? undefined : id);
+  const url = sharedAudio ? import.meta.env.BASE_URL + 'shared-media/' + sharedAudio + '.mp3' : local.url;
+  const loading = !sharedAudio && local.loading;
   const [error, setError] = useState(false);
   const [slow, setSlow] = useState(false);
   const player = useRef<HTMLAudioElement>(null);

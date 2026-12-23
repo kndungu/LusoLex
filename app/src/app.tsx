@@ -19,6 +19,10 @@ import { AssetImage, AudioButton, localeVoice, useVoices } from './media';
 import { syncPackCatalog } from './pack-catalog';
 import { verifyPackFile, type Entry, type Pack } from './pack';
 import { GoalCelebration, useGoalCelebration } from './goal-celebration';
+import { UpdateNotice } from './update-notice';
+import { BufferPanel } from './buffer-panel';
+import { studyBuffer } from './study-buffer';
+import { publishProductionPriority, reconcileDownloadedSessions } from './db';
 import { TodayActivity } from './study-activity';
 import { activatePendingGoal, goalOn, nextDate } from './activity';
 import { DeepDive, TuitionProgress } from './deep-dive';
@@ -44,7 +48,7 @@ const filmId = 'cidade-de-deus-2002';
 const catalogDefaultKey = 'lusolex.catalog.default';
 const selectedCollectionKey = 'lusolex.collection.selected';
 const collectionKinds: Record<Pack['kind'], string> = {
-  practice: 'Practice collection', course: 'Vocabulary course', draft: 'Text draft', pilot: 'Media pilot',
+  practice: 'Sample practice', course: 'Vocabulary course', draft: 'Text draft', pilot: 'Media pilot',
   preview: 'Full-film preview', complete: 'Film collection', source: 'Personal pack',
 };
 
@@ -199,10 +203,19 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
     ?? snapshot?.packs.find((candidate) => candidate.id === filmId && ['pilot', 'preview', 'complete'].includes(candidate.kind))
     ?? snapshot?.packs[0];
   const focus = selectionUnavailable ? undefined : pack;
+  const buffer = useMemo(() => snapshot ? studyBuffer(snapshot, focus, now) : undefined, [snapshot, focus, now]);
+  useEffect(() => {
+    if (buffer && account && cloud.hydrated) void publishProductionPriority(database, buffer).catch(() => { /* The next snapshot retries; syncing uses the existing outbox. */ });
+  }, [database, account, cloud.hydrated, buffer]);
   const libraryPack = snapshot?.packs.find((candidate) => candidate.id === browsing) ?? focus;
   const session = snapshot?.sessions.find(({ id }) => id === (studyCollection ?? (selectionUnavailable ? selected : pack?.id)))
     ?? (!studyCollection ? snapshot?.sessions.find(({ id }) => id === mixedReviewId) : undefined);
   const sessionPack = snapshot?.releases.find((candidate) => candidate.key === (session?.prompts[session.cursor]?.packKey ?? session?.packKey));
+  const sessionEntry = sessionPack?.entries.find(entry => entry.id === session?.prompts[session.cursor]?.entryId);
+  const sessionReady = Boolean(sessionPack && sessionEntry && isStudyReady(sessionEntry,sessionPack));
+  useEffect(() => {
+    if (page === 'study' && session && sessionPack && !sessionReady) void reconcileDownloadedSessions(database).catch(() => setError('The study session could not be refreshed.'));
+  }, [database, page, session, sessionPack, sessionReady]);
   const practiceAudio = Boolean(localeVoice(voices, 'pt-BR'));
   const tuition = useMemo(() => snapshot ? tuitionCases(snapshot, now, practiceAudio) : [], [snapshot, now, practiceAudio]);
   const activeTuition = tuition.find(needsTuition);
@@ -302,6 +315,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
   const title = page === 'library' ? 'Library' : page === 'progress' ? 'Progress' : page === 'settings' ? 'Settings' : 'Today';
   return <div className="app-shell">
     <GoalCelebration achievement={achievement} />
+    <UpdateNotice safe={page === 'today' && !busy && !achievement} />
     <a className="skip-link" href="#main-content" onClick={(event) => {
       event.preventDefault();
       workspace.current?.focus();
@@ -339,7 +353,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
         {studyOffer && page === 'library' && <SourceStudyOffer pack={studyOffer} snapshot={snapshot}
           busy={busy} onStudy={() => { learn('learn', studyOffer); setStudyOffer(undefined); }} />}
         {snapshot && page === 'today' && <Today pack={focus} snapshot={snapshot} now={now}
-          busy={busy} audio={practiceAudio} tuition={activeTuition} onTuition={openTuition} onStart={startDaily} onLibrary={() => go('library')} />}
+          buffer={buffer} busy={busy} audio={practiceAudio} tuition={activeTuition} onTuition={openTuition} onStart={startDaily} onLibrary={() => go('library')} />}
         {snapshot && pack && page === 'library' && <>
           {account && cloudSourceAuthoring && (creatingSource
             ? <SourceCreator account={account} busy={busy} perform={perform} onClose={() => setCreatingSource(false)}
@@ -365,7 +379,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
         </>}
         {snapshot && pack && page === 'progress' && <ProgressPage active={selectionUnavailable ? undefined : pack} snapshot={snapshot} now={now}
           practiceAudio={practiceAudio} busy={busy} onPractice={(target, intent) => learn(intent, target)}
-          tuitionPanel={<TuitionProgress cases={tuition} snapshot={snapshot} onStudy={openTuition} onManual={(entryId, skill) => perform(async () => { await startTuition(entryId, skill, database); openTuition(); })} />}
+          tuitionPanel={<>{buffer && snapshot.packs.some(pack => pack.kind !== 'practice') && <BufferPanel buffer={buffer} hasFocus={Boolean(focus && focus.kind !== 'practice')} />}<TuitionProgress cases={tuition} snapshot={snapshot} onStudy={openTuition} onManual={(entryId, skill) => perform(async () => { await startTuition(entryId, skill, database); openTuition(); })} /></>}
           onBrowse={browsePack} onReview={(selectedSkills) => startDaily('review', selectedSkills)} />}
         {snapshot && pack && page === 'settings' && <Preferences key={JSON.stringify(snapshot.config)}
           snapshot={snapshot} busy={busy} perform={perform} notify={setNotice}
@@ -379,10 +393,10 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
         {snapshot && page === 'study' && visibleTuition && <DeepDive key={`${visibleTuition.key}:${visibleTuition.previous}:${visibleTuition.stage}`} item={visibleTuition} snapshot={snapshot} voices={voices} busy={busy}
           onPause={() => {setCompletedTuition(undefined); go('today');}} onResume={() => {setCompletedTuition(undefined); if (!session) go('today');}}
           onStep={(stage, answer = '') => performReview(async () => { if (await recordTuition(visibleTuition.key, visibleTuition.previous, stage, answer, practiceAudio, database)) setCompletedTuition(visibleTuition.key); })} />}
-        {snapshot && page === 'study' && !visibleTuition && session && sessionPack && <SessionView key={`${session.sessionId}:${session.cursor}`}
+        {snapshot && page === 'study' && !visibleTuition && session && sessionPack && sessionReady && <SessionView key={`${session.sessionId}:${session.cursor}`}
           session={session} pack={sessionPack} voices={voices} busy={busy} perform={perform} performReview={performReview} hint={hint}
           onBack={() => go('today')} onFinish={finishStudy} />}
-        {snapshot && page === 'study' && !visibleTuition && (!session || !sessionPack) && !busy && <Blank icon={<BookOpenText size={24} />} title={session ? 'Session download needed' : 'No session in progress for this pack'}>
+        {snapshot && page === 'study' && !visibleTuition && (!session || !sessionPack || !sessionReady) && !busy && <Blank icon={<BookOpenText size={24} />} title={session ? sessionPack ? 'Saved cards are being checked for completeness' : 'Session download needed' : 'No session in progress for this pack'}>
           <a href="#today">Go to today’s practice</a>
         </Blank>}
       </div>
@@ -403,9 +417,9 @@ function SourceStudyOffer({ pack, snapshot, busy, onStudy }: {
   </section>;
 }
 
-function Today({ pack, snapshot, now, busy, audio, tuition, onTuition, onStart, onLibrary }: {
+function Today({ pack, snapshot, now, busy, audio, buffer, tuition, onTuition, onStart, onLibrary }: {
   pack?: Pack; snapshot: StudySnapshot; now: Date; busy: boolean; audio: boolean;
-  tuition?: import('./tuition').TuitionCase; onTuition: () => void;
+  buffer?: import('./study-buffer').ProductionPriority; tuition?: import('./tuition').TuitionCase; onTuition: () => void;
   onStart: (intent: 'review' | 'learn' | 'daily') => void; onLibrary: () => void;
 }) {
   const plan = globalDailyPlan(snapshot.packs, pack, snapshot.introductions, snapshot.progress, snapshot.config, now, audio);
@@ -423,6 +437,7 @@ function Today({ pack, snapshot, now, busy, audio, tuition, onTuition, onStart, 
   const action = reviewSession || (!due && learningSession) ? 'Resume today’s practice' : ready ? 'Start today’s practice' : 'Open library';
   return <>
     <TodayActivity snapshot={snapshot} now={now} />
+    {buffer && snapshot.packs.some(pack => pack.kind !== 'practice') && <BufferPanel buffer={buffer} hasFocus={Boolean(pack && pack.kind !== 'practice')} />}
     {tuition && <section className="panel section-panel tuition-today"><div><h2>Continue Deep Dive</h2><p>{tuition.entry.lemma} · A little focused practice before regular reviews.</p></div><button className="button primary" onClick={onTuition} disabled={busy}>Continue Deep Dive <ArrowRight size={18} /></button></section>}
     <section className="daily-plan weekly-plan" aria-labelledby="daily-plan-title">
       <div className="section-heading">
@@ -578,7 +593,7 @@ function Library({ pack, snapshot, voices }: { pack: Pack; snapshot: StudySnapsh
       </div>
       {active && <WordDetail key={active.id} entry={active} demo={pack.kind === 'practice'} voices={voices}
         audioLocale={pack.sourceAudioLocales?.[active.id]}
-        studyReady={pack.kind === 'preview' || pack.kind === 'source' ? isStudyReady(active, pack) : undefined}
+        studyReady={pack.kind !== 'practice' ? isStudyReady(active, pack) : undefined}
         hideTiming={snapshot.config.spoilers || pack.kind === 'draft'} onClose={() => {
           setActive(undefined);
           (activeRow.current?.isConnected ? activeRow.current : searchInput.current)?.focus();

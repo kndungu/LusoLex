@@ -4,7 +4,7 @@ import type { Session as AuthSession } from '@supabase/supabase-js';
 import { makeBackup, mergeStudyHistory } from './backup';
 import { cloudAuth, exchangeStudy, installCloudPack, listCloudPacks, signIn, type CatalogPack } from './cloud';
 import { syncStudy } from './cloud-sync';
-import { db, initialize, initialCloudState, queueCloud, readStudy, selectCloudCollection, updateSettings, type StudyDatabase } from './db';
+import { db, initialize, initialCloudState, queueCloud, readStudy, reconcileDownloadedSessions, selectCloudCollection, updateSettings, type StudyDatabase } from './db';
 import { defaultSettings } from './study';
 
 export function useCloudSession() {
@@ -95,6 +95,7 @@ export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
             if (release) await installCloudPack(database, activeAuth, release, abort.signal);
           } catch { /* An unavailable release should not prevent syncing other collections. */ }
         }
+        await reconcileDownloadedSessions(database);
       } catch {
         if (!abort.signal.aborted && navigator.onLine) setSyncError('Progress couldn’t sync with your account. We’ll retry automatically.');
       } finally {

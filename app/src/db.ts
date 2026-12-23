@@ -1,6 +1,8 @@
 import Dexie, { type EntityTable } from 'dexie';
 import { createEmptyCard, Rating, type Grade } from 'ts-fsrs';
 import type { Asset, Pack } from './pack';
+import type { ProductionPriority } from './study-buffer';
+import { enrichSharedPack } from './shared-cards';
 import type { SourceMap } from './source-pack';
 import { isTuitionMarker, tuitionCases, tuitionPrompt, type TuitionStage } from './tuition';
 import { activityGoalKey, activatePendingGoal } from './activity';
@@ -17,7 +19,7 @@ export type CloudOperation = {
   key: string; value: unknown; base?: string | null;
 };
 export type PendingOperation = CloudOperation & { order?: number };
-type CloudState = { key: 'sync'; cursor: number; sessionVersions?: Record<string, string>; selection: string | null; enrolled?: string[]; enrollmentBackfilled?: boolean; activityGoalsBackfilled?: boolean; migrated?: boolean };
+type CloudState = { key: 'sync'; cursor: number; sessionVersions?: Record<string, string>; selection: string | null; enrolled?: string[]; enrollmentBackfilled?: boolean; activityGoalsBackfilled?: boolean; productionPrioritySignature?: string; migrated?: boolean };
 export const initialCloudState: CloudState = { key: 'sync', cursor: 0, selection: null };
 
 export class StudyDatabase extends Dexie {
@@ -83,6 +85,23 @@ export async function queueCloud(database: StudyDatabase, kind: CloudOperation['
   }
 }
 
+export async function publishProductionPriority(database: StudyDatabase, report: ProductionPriority) {
+  if (!database.account) return;
+  await database.transaction('rw', database.cloudState, database.outbox, async () => {
+    const state = await database.cloudState.get('sync') ?? initialCloudState;
+    const signature = JSON.stringify(report);
+    if (signature === state.productionPrioritySignature) return;
+    await queueCloud(database, 'setting', 'production-priority', report);
+    await database.cloudState.put({ ...state, productionPrioritySignature: signature });
+  });
+}
+
+export async function reconcileDownloadedSessions(database: StudyDatabase) {
+  await database.transaction('rw', [database.sessions, database.packs, database.reviews, database.progress, database.cloudState, database.outbox], async () => {
+    for (const session of await database.sessions.toArray()) await reconcileStudySession(database, session);
+  });
+}
+
 export async function selectCloudCollection(database: StudyDatabase, selection: string) {
   await database.transaction('rw', database.cloudState, database.outbox, async () => {
     const state = await database.cloudState.get('sync') ?? initialCloudState;
@@ -102,16 +121,26 @@ export async function initialize(database = db) {
     const stored = await database.settings.get('settings');
     if (!stored) await database.settings.add({ key: 'settings', value: defaultSettings });
     else if (!database.account) await activatePendingActivityGoal(database);
-    for (const session of await database.sessions.toArray()) await reconcilePreviewSession(database, session);
+    for (const pack of await database.packs.toArray()) {
+      const enriched = enrichSharedPack(pack);
+      if (enriched !== pack) await database.packs.put(enriched);
+    }
+    for (const session of await database.sessions.toArray()) await reconcileStudySession(database, session);
   });
 }
 
-async function reconcilePreviewSession(database: StudyDatabase, session: Session) {
-  const pack = await database.packs.get(session.packKey);
-  if (pack?.kind !== 'preview' && pack?.kind !== 'source') return;
-  const eligible = new Set(pack.entries.filter((entry) => isStudyReady(entry, pack)).map(({ id }) => id));
+export async function reconcileStudySession(database: StudyDatabase, session: Session) {
   const pending = session.prompts.slice(session.cursor);
-  const ready = pending.filter(({ entryId }) => eligible.has(entryId));
+  const keys = [...new Set(pending.map(prompt => prompt.packKey ?? session.packKey))];
+  const packs = await database.packs.bulkGet(keys);
+  const byKey = new Map(packs.filter((pack): pack is Pack => Boolean(pack)).map(pack => [pack.key, pack]));
+  // Wait for the cloud installer to supply missing releases. Do not lose their saved prompts.
+  if (keys.some(key => !byKey.has(key))) return;
+  const ready = pending.filter(prompt => {
+    const pack = byKey.get(prompt.packKey ?? session.packKey)!;
+    const entry = pack.entries.find(entry => entry.id === prompt.entryId);
+    return entry && isStudyReady(entry, pack);
+  });
   if (pending.length === ready.length) return;
   const keepCurrent = pending[0] === ready[0];
   // A graded answer retains its original prompt index, including when its card is deferred.
@@ -200,7 +229,7 @@ export async function installPack(pack: Pack, assets: Asset[], database = db) {
       throw new Error('A stable entry ID refers to a different locale');
     }
     if (assets.length) await database.assets.bulkPut(assets);
-    await database.packs.add(pack);
+    await database.packs.add(enrichSharedPack(pack));
     const active = await database.collections.get(pack.id);
     const current = active && await database.packs.get(active.packKey);
     const stage = { practice: 0, draft: 1, pilot: 2, preview: 3, complete: 4, course: 4, source: 4 };
@@ -223,11 +252,12 @@ export async function activatePack(key: string, database = db) {
 export async function startSession(packKey: string, intent: 'learn' | 'review', practiceAudio: boolean, now = new Date(), database = db, focused = false) {
   return database.transaction('rw', [
     database.packs, database.collections, database.settings, database.introductions, database.progress, database.sessions,
-    database.outbox, database.cloudState,
+    database.outbox, database.cloudState, database.reviews,
   ], async () => {
     const pack = await database.packs.get(packKey);
     if (!pack) throw new Error('This collection is unavailable');
-    if (await database.sessions.get(pack.id)) return true;
+    const existing = await database.sessions.get(pack.id);
+    if (existing) { await reconcileStudySession(database, existing); if (await database.sessions.get(pack.id)) return true; }
     const settings = (await database.settings.get('settings'))?.value ?? defaultSettings;
     const introductions = await database.introductions.toArray();
     const progress = await database.progress.toArray();
@@ -256,7 +286,8 @@ async function activePacks(database: StudyDatabase) {
 
 export async function startMixedReview(focusId: string | undefined, practiceAudio: boolean, now = new Date(), database = db, selectedSkills?: readonly Skill[]) {
   return database.transaction('rw', [database.packs, database.collections, database.settings, database.introductions,
-    database.progress, database.sessions, database.outbox, database.cloudState], async () => {
+    database.progress, database.sessions, database.outbox, database.cloudState, database.reviews], async () => {
+    for (const session of await database.sessions.toArray()) await reconcileStudySession(database, session);
     const sessions = await database.sessions.toArray();
     const saved = sessions.find(({ id }) => id === mixedReviewId)
       ?? sessions.filter(({ type }) => type === 'review').sort((a, b) => a.createdAt.localeCompare(b.createdAt))[0];

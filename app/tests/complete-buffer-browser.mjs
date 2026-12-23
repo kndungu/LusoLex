@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+const browser=await chromium.launch({executablePath:process.env.LUSOLEX_CHROME,headless:true,args:['--disable-background-networking']});
+try {
+  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+  const page=await context.newPage();const errors=[];page.on('pageerror',err=>errors.push(err.message));
+  await page.goto(process.env.LUSOLEX_PREVIEW_URL || 'http://127.0.0.1:4174/');
+  await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
+  await page.getByRole('link',{name:'Settings',exact:true}).click();
+  await page.getByLabel('Select a collection pack').setInputFiles('../private/packs/Cidade-de-Deus-Full-Film-Preview-0.3.1.json');
+  await page.getByText('Cidade de Deus (full-film preview) is available offline.',{exact:true}).waitFor();
+  await page.getByRole('link',{name:'Today',exact:true}).click();
+  await page.getByText('82 cards ready to study',{exact:true}).waitFor();
+  await page.getByRole('progressbar',{name:'Complete vocabulary reserve'}).waitFor();
+  assert.equal(await page.locator('.buffer-metric strong').innerText(),'82');
+  await page.getByRole('link',{name:'Library',exact:true}).click();
+  await page.getByLabel('Search words').fill('avião');
+  await page.getByRole('button',{name:/avião.*airplane/}).first().click();
+  await page.getByText('Ready to study',{exact:true}).waitFor();
+  await context.setOffline(true);
+  await page.reload();
+  await page.getByLabel('Search words').fill('avião');
+  await page.getByRole('button',{name:/avião.*airplane/}).first().click();
+  await page.getByRole('button',{name:'Word',exact:true}).waitFor();
+  const digest='70a1dd5ebfd43da9065a7ab316a7a43e07ab8f51f1f4ebb248c54f5f7331d126';
+  const actual = await page.evaluate(async digest=>{const base=location.pathname.endsWith('/')?location.pathname:location.pathname+'/';const response=await fetch(`${base}shared-media/${digest}.mp3`);const bytes=await response.arrayBuffer();return [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');},digest);
+  assert.equal(actual,digest);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth));
+  assert.deepEqual(errors,[]);
+  console.log('PASS old 60-card release automatically enriched to 82 complete cards, buffer displayed and verified shared audio offline');
+} finally {await browser.close();}

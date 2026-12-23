@@ -1,6 +1,7 @@
 // Audit a verified immutable vocabulary release and optional private source selections.
 // Usage: node tools/audit-learning.mjs bundle.json [source-content.json]
 import { readFile } from 'node:fs/promises';
+import { missingCardRequirements } from '../src/card-readiness.ts';
 import { verifyBundle } from '../src/pack.ts';
 import { additionalExample, availableSkills, exerciseFormats, imageForEntry, isStudyReady, makePrompt, pictureGlosses, skills } from '../src/study.ts';
 
@@ -63,12 +64,7 @@ const result = collections.map((collection) => {
     if (optional.length) enhancements.push({ id: entry.id, frequency: entry.frequency ?? 0, needs: optional });
   }
   for (const entry of collection.entries) {
-    const needs = [];
-    if (!entry.example) needs.push('original-example');
-    if (!entry.media.word_audio) needs.push('word-audio');
-    if (!entry.media.example_audio) needs.push('example-audio');
-    if (!entry.pronunciation) needs.push('verified-ipa');
-    if (!imageForEntry(entry) && !entry.media.no_image_reason) needs.push('visual-context-decision');
+    const needs = missingCardRequirements(entry, collection);
     if (needs.length) enrichment.push({ id: entry.id, frequency: entry.frequency ?? 0, needs });
   }
   enrichment.sort((a, b) => b.frequency - a.frequency || a.id.localeCompare(b.id));
