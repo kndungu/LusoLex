@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Complete-card gate, two-day reserve, repair-first daily workflow and cleared shared-card publication implemented and tested.",
+  "last_completed_unit": "Complete-card gate, two-day reserve, repair-first daily workflow and shared-card publication deployed and verified live; grouped offline recordings hash-checked.",
   "next_action": "On next daily media request, refresh account production priorities (python3 -m author.production_priority refresh when authorized DB connection exists; otherwise current private app export). Run python3 -m author.source_media reserve; finish nine remaining Sporting visuals when reserve permits, then use remaining film budget for up to 30 audio clips and 15 recording pairs. Extend the reviewed queue as needed; publish verified bundles to shared-complete-cards.json using app/tools/publish-complete-cards.mjs VERIFIED_BUNDLE --apply, enrich up to 20 teaching profiles, build and deploy Pages.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
@@ -201,6 +201,6 @@
     "tests/test_media_day.py",
     "tests/test_source_media.py"
   ],
-  "updated_at": "2026-12-23T23:24:03.640852+00:00",
+  "updated_at": "2026-12-23T23:29:54.420661+00:00",
   "status": "running"
 }
