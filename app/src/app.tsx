@@ -18,6 +18,7 @@ import { makeBackup, previewBackup, restoreBackup, settingsSchema, type Backup }
 import { AssetImage, AudioButton, localeVoice, useVoices } from './media';
 import { syncPackCatalog } from './pack-catalog';
 import { verifyPackFile, type Entry, type Pack } from './pack';
+import { GoalCelebration, useGoalCelebration } from './goal-celebration';
 import { TodayActivity } from './study-activity';
 import { activatePendingGoal, goalOn, nextDate } from './activity';
 import { DeepDive, TuitionProgress } from './deep-dive';
@@ -98,6 +99,7 @@ export function App() {
 
 function StudyWorkspace({ account, authError }: { account?: AuthSession; authError: string }) {
   const database = useStudyDatabase();
+  const { achievement, celebrateReview } = useGoalCelebration(database);
   const [snapshot, setSnapshot] = useState<StudySnapshot>();
   const [fatal, setFatal] = useState('');
   const [{ page, studyCollection }, setRoute] = useState(currentRoute);
@@ -186,6 +188,8 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
       setError(problem instanceof Error ? problem.message : String(problem));
     }).finally(() => { running.current = false; setBusy(false); });
   };
+
+  const performReview: Perform = (action) => perform(() => celebrateReview(action));
 
   const selected = account ? snapshot?.cloudState?.selection : collection;
   const selectedPack = snapshot?.packs.find((candidate) => candidate.id === selected);
@@ -297,6 +301,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
 
   const title = page === 'library' ? 'Library' : page === 'progress' ? 'Progress' : page === 'settings' ? 'Settings' : 'Today';
   return <div className="app-shell">
+    <GoalCelebration achievement={achievement} />
     <a className="skip-link" href="#main-content" onClick={(event) => {
       event.preventDefault();
       workspace.current?.focus();
@@ -373,9 +378,9 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
             }} />} />}
         {snapshot && page === 'study' && visibleTuition && <DeepDive key={`${visibleTuition.key}:${visibleTuition.previous}:${visibleTuition.stage}`} item={visibleTuition} snapshot={snapshot} voices={voices} busy={busy}
           onPause={() => {setCompletedTuition(undefined); go('today');}} onResume={() => {setCompletedTuition(undefined); if (!session) go('today');}}
-          onStep={(stage, answer = '') => perform(async () => { if (await recordTuition(visibleTuition.key, visibleTuition.previous, stage, answer, practiceAudio, database)) setCompletedTuition(visibleTuition.key); })} />}
+          onStep={(stage, answer = '') => performReview(async () => { if (await recordTuition(visibleTuition.key, visibleTuition.previous, stage, answer, practiceAudio, database)) setCompletedTuition(visibleTuition.key); })} />}
         {snapshot && page === 'study' && !visibleTuition && session && sessionPack && <SessionView key={`${session.sessionId}:${session.cursor}`}
-          session={session} pack={sessionPack} voices={voices} busy={busy} perform={perform} hint={hint}
+          session={session} pack={sessionPack} voices={voices} busy={busy} perform={perform} performReview={performReview} hint={hint}
           onBack={() => go('today')} onFinish={finishStudy} />}
         {snapshot && page === 'study' && !visibleTuition && (!session || !sessionPack) && !busy && <Blank icon={<BookOpenText size={24} />} title={session ? 'Session download needed' : 'No session in progress for this pack'}>
           <a href="#today">Go to today’s practice</a>

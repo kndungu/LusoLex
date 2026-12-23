@@ -14,9 +14,9 @@ const ratingOptions = [
   [Rating.Easy, 'Easy'],
 ] as const;
 
-export function SessionView({ session, pack, voices, busy, perform, onBack, onFinish, hint }: {
+export function SessionView({ session, pack, voices, busy, perform, performReview, onBack, onFinish, hint }: {
   hint?: string; session: Session; pack: Pack; voices: SpeechSynthesisVoice[]; busy: boolean;
-  perform: (action: () => Promise<void>) => void; onBack: () => void; onFinish: () => void | Promise<void>;
+  perform: (action: () => Promise<void>) => void; performReview: (action: () => Promise<void>) => void; onBack: () => void; onFinish: () => void | Promise<void>;
 }) {
   const database = useStudyDatabase();
   const { cursor, feedback, sessionId } = session;
@@ -49,7 +49,7 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
   }
 
   function next(skipListening = false, deferExercise = false) {
-    perform(async () => {
+    performReview(async () => {
       const result = await advanceSession(sessionId, cursor, {
         rating, skipListening, deferExercise, practiceAudio: Boolean(localeVoice(voices, pack.locale)),
       }, new Date(), database);

@@ -53,3 +53,10 @@ export function activityHistory(reviews: readonly Review[], settings: Settings, 
   return { today, first, days, goal, count, totals };
 }
 export type ActivityHistory = ReturnType<typeof activityHistory>;
+
+export type DailyGoalProgress = { date: string; count: number; goal: number };
+
+// A real crossing on the same calendar day. Changing preferences or opening an old day is not an achievement event.
+export function reachedDailyGoal(before: DailyGoalProgress, after: DailyGoalProgress) {
+  return before.date === after.date && before.goal === after.goal && before.count < before.goal && after.count >= after.goal;
+}

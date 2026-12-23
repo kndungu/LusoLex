@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { Rating } from 'ts-fsrs';
-import { activityHistory, goalOn } from './activity';
+import { activityHistory, goalOn, reachedDailyGoal } from './activity';
 import { defaultSettings, type Review } from './study';
 
 it('counts all completed answers once, across years and timezone boundaries, using the goal effective that day', () => {
@@ -23,4 +23,13 @@ it('activates a previously scheduled goal immediately while preserving earlier g
   expect(history.goal('2026-03-19')).toBe(40);
   expect(history.goal('2026-03-20')).toBe(100);
   expect(history.goal('2026-03-21')).toBe(100);
+});
+
+
+it('celebrates only a same-day crossing of the saved answer goal', () => {
+  const before = { date: '2026-03-20', count: 99, goal: 100 };
+  expect(reachedDailyGoal(before, { ...before, count: 100 })).toBe(true);
+  expect(reachedDailyGoal({ ...before, count: 100 }, { ...before, count: 101 })).toBe(false);
+  expect(reachedDailyGoal(before, { ...before, goal: 90 })).toBe(false);
+  expect(reachedDailyGoal(before, { ...before, date: '2026-03-21', count: 100 })).toBe(false);
 });
