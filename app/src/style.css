@@ -597,3 +597,24 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 10px; }
 @media (prefers-reduced-motion: reduce) { .activity-ring .ring-value { transition: none; } }
 
 .weekly-plan + .weekly-hero { margin-top: 24px; }
+
+/* Deep Dive */
+.tuition-container { max-width: 720px; margin-inline: auto; }
+.tuition-card { border-radius: 20px; overflow: hidden; }
+.tuition-hero { padding: clamp(20px,4vw,36px); color: var(--hero-ink); background: radial-gradient(ellipse at 95% 0%, #21665b, transparent 70%), #092f35; }
+.tuition-hero .hero-kicker { color: var(--hero-teal); display: flex; align-items: center; gap: 7px; font-size: .82rem; }
+.tuition-hero h1 { font-family: var(--display-type); font-weight: 400; margin-block: 12px; }
+.tuition-hero p { color: var(--hero-muted); }
+.tuition-content { padding: clamp(18px,4vw,30px); display: grid; gap: 16px; }
+.tuition-content form { display: grid; gap: 14px; }
+.tuition-content .word-image { max-width: min(100%, 220px); border-radius: 14px; margin-inline: auto; }
+.tuition-term strong, .tuition-cue { font-family: var(--display-type); font-size: clamp(1.7rem,4vw,2.4rem); line-height: 1.15; }
+.tuition-term small { color: var(--muted); }
+.tuition-note, .tuition-contrast { background: var(--soft-green); border-radius: 12px; padding: 14px; }
+.tuition-note small { color: var(--muted); }
+.tuition-actions { border-top: 1px solid var(--edge); padding-top: 12px; }
+.tuition-today { margin: 0 0 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-left: 4px solid var(--action); }
+.tuition-progress { margin-bottom: 20px; }
+.tuition-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid var(--edge); padding-block: 10px; }
+.tuition-row > div { min-width: 0; overflow-wrap: anywhere; }
+.tuition-row small { display: block; color: var(--muted); }

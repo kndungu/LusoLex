@@ -2,6 +2,7 @@ import Dexie, { type EntityTable } from 'dexie';
 import { createEmptyCard, Rating, type Grade } from 'ts-fsrs';
 import type { Asset, Pack } from './pack';
 import type { SourceMap } from './source-pack';
+import { isTuitionMarker, tuitionCases, tuitionPrompt, type TuitionStage } from './tuition';
 import { activityGoalKey, activatePendingGoal } from './activity';
 import { practice } from './practice';
 import {
@@ -145,11 +146,11 @@ export async function readStudy(database = db) {
     const activeKeys = new Set(active.map((record) => record.packKey));
     return {
       packs: releases.filter((pack) => activeKeys.has(pack.key)),
-      releases, config: config?.value ?? defaultSettings, progress, introductions, sessions, reviews, cloudState,
+      releases, config: config?.value ?? defaultSettings, progress, introductions, sessions, reviews: reviews.filter(review => !isTuitionMarker(review)), tuitionEvents: reviews.filter(review => Boolean(review.tuition)), cloudState,
     };
   });
 }
-export type StudySnapshot = Awaited<ReturnType<typeof readStudy>>;
+export type StudySnapshot = Omit<Awaited<ReturnType<typeof readStudy>>, 'tuitionEvents'> & { tuitionEvents?: Review[] };
 
 export async function updateSettings(value: Settings, database = db) {
   await database.transaction('rw', database.settings, database.outbox, async () => {
@@ -355,7 +356,7 @@ async function recordReview(database: StudyDatabase, review: Review, desired = r
   const old = await database.progress.get(cardId(review.entryId, review.skill));
   await database.reviews.add({ ...review, rating });
   await queueCloud(database, 'review', review.id, { ...review, rating });
-  await database.progress.put(schedule(review.entryId, review.skill, old, review.result, rating,
+  if (!isTuitionMarker(review)) await database.progress.put(schedule(review.entryId, review.skill, old, review.result, rating,
     new Date(review.at), review.retention, review.assisted || review.selfAssessed));
 }
 
@@ -369,5 +370,35 @@ export async function endSession(sessionId: string, database = db) {
       await database.sessions.delete(session.id);
       await queueCloud(database, 'pack-session', session.id, null);
     }
+  });
+}
+
+// Every tuition transition is an immutable synchronized event. Guided steps never modify FSRS.
+export async function recordTuition(key: string, previous: string, stage: TuitionStage, answer: string, practiceAudio: boolean, database = db, now = new Date()) {
+  return database.transaction('rw', [database.reviews, database.progress, database.packs, database.collections,
+    database.settings, database.introductions, database.sessions, database.outbox, database.cloudState], async () => {
+    const snapshot = await readStudy(database);
+    const item = tuitionCases(snapshot, now, practiceAudio).find(candidate => candidate.key === key);
+    if (!item || item.previous !== previous) return false;
+    const expected = item.stage === 'explain' ? 'guided' : item.stage;
+    if (stage !== 'flag' && stage !== expected) return false;
+    const marker = ['guided', 'interlude', 'flag'].includes(stage);
+    const prompt = tuitionPrompt(item);
+    const result = marker ? 'correct' : gradeAnswer(answer, prompt.answers);
+    const sessionId = crypto.randomUUID();
+    await recordReview(database, { id: sessionId + ':0', sessionId, entryId: item.entry.id, skill: item.skill,
+      at: now.toISOString(), answer: marker ? '' : answer.slice(0, 500), result, rating: marker ? Rating.Hard : previewRating(result),
+      retention: snapshot.config.retention, assisted: marker, contextKind: prompt.contextKind, tuition: stage, tuitionPrevious: previous });
+    return true;
+  });
+}
+
+export async function startTuition(entryId: string, skill: Skill, database = db, now = new Date()) {
+  if (isSelfAssessment(skill)) return;
+  await database.transaction('rw', [database.reviews, database.progress, database.settings, database.outbox, database.cloudState], async () => {
+    const config = (await database.settings.get('settings'))?.value ?? defaultSettings;
+    const sessionId = crypto.randomUUID();
+    await recordReview(database, { id: sessionId + ':0', sessionId, entryId, skill, at: now.toISOString(), answer: '',
+      result: 'correct', rating: Rating.Hard, retention: config.retention, assisted: true, tuition: 'start' });
   });
 }

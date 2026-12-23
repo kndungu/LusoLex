@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { ArrowDown, ArrowRight, BookOpenText, Check, ChevronDown, RotateCcw } from 'lucide-react';
 import type { StudySnapshot } from './db';
 import type { Entry, Pack } from './pack';
@@ -47,8 +47,8 @@ function timestamp(ms: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPractice, onBrowse, onReview }: {
-  active?: Pack; snapshot: StudySnapshot; now: Date; practiceAudio: boolean; busy: boolean;
+export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPractice, onBrowse, onReview, tuitionPanel }: {
+  tuitionPanel?: ReactNode; active?: Pack; snapshot: StudySnapshot; now: Date; practiceAudio: boolean; busy: boolean;
   onPractice: (pack: Pack, intent: 'learn' | 'review') => void;
   onBrowse: (pack: Pack) => void;
   onReview: (skills?: readonly Skill[]) => void;
@@ -83,6 +83,7 @@ export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPra
 
   return <div className="learner-progress">
     <ActivityCalendar snapshot={snapshot} now={now} />
+    {tuitionPanel}
     {activeProgress && <section className="panel progress-active" aria-labelledby="progress-active-title">
       <div className="progress-active-heading">
         <div className="pack-progress-title">

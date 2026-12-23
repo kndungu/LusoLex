@@ -1,0 +1,458 @@
+{
+  "schemaVersion": 1,
+  "entries": {
+    "cdd-br-coracao-heart": {
+      "explanation": "The heart is the organ that pumps blood. Figuratively it can refer to feelings.",
+      "syllables": "co-ra-ção",
+      "stress": "ção",
+      "memoryAid": "Imagine the heart beating faster as you say the final nasal syllable.",
+      "combinations": [
+        "de coração",
+        "coração partido"
+      ],
+      "examples": [
+        {
+          "sentence": "O meu coração bate depressa.",
+          "translation": "My heart beats fast.",
+          "answer": "coração"
+        }
+      ]
+    },
+    "cdd-br-levar-carry": {
+      "explanation": "Carry or take an object with you. The direction is often away from the speaker’s current location.",
+      "syllables": "le-var",
+      "stress": "var",
+      "memoryAid": "Imagine leaving home and taking a bag with you.",
+      "examples": [
+        {
+          "sentence": "Vou levar o livro para a escola.",
+          "translation": "I’m going to take the book to school.",
+          "answer": "levar"
+        },
+        {
+          "sentence": "Vou levar uma toalha para a praia.",
+          "translation": "I will take a towel to the beach.",
+          "answer": "levar"
+        },
+        {
+          "sentence": "Precisamos de levar água.",
+          "translation": "We need to take water.",
+          "answer": "levar"
+        }
+      ],
+      "confusions": [
+        {
+          "lemma": "trazer",
+          "meaning": "to bring",
+          "distinction": "Levar often describes taking something away from here. Trazer often describes bringing it towards here."
+        }
+      ],
+      "related": [
+        {
+          "id": "cdd-br-trazer-bring",
+          "relationship": "confusable"
+        }
+      ],
+      "conjugations": [
+        {
+          "tense": "Present (eu, tu, ele/ela, nós, eles/elas)",
+          "forms": [
+            "levo",
+            "levas",
+            "leva",
+            "levamos",
+            "levam"
+          ]
+        }
+      ],
+      "grammar": "Use with a direct object and optionally a destination introduced by para.",
+      "hints": [
+        "Think about the direction of movement.",
+        "Connect the movement with the first syllable: le."
+      ]
+    },
+    "cdd-br-trazer-bring": {
+      "explanation": "Bring something or someone towards the relevant place.",
+      "syllables": "tra-zer",
+      "stress": "zer",
+      "memoryAid": "Imagine a friend bringing something to where you are.",
+      "examples": [
+        {
+          "sentence": "Podes trazer as chaves para cá?",
+          "translation": "Can you bring the keys here?",
+          "answer": "trazer"
+        },
+        {
+          "sentence": "Podes trazer um copo?",
+          "translation": "Can you bring a glass?",
+          "answer": "trazer"
+        },
+        {
+          "sentence": "Vou trazer o jantar para casa.",
+          "translation": "I will bring dinner home.",
+          "answer": "trazer"
+        }
+      ],
+      "confusions": [
+        {
+          "lemma": "levar",
+          "meaning": "to take or carry",
+          "distinction": "Trazer typically points towards the relevant place. Levar typically carries something to another place."
+        }
+      ],
+      "related": [
+        {
+          "id": "cdd-br-levar-carry",
+          "relationship": "confusable"
+        }
+      ],
+      "conjugations": [
+        {
+          "tense": "Present (eu, tu, ele/ela, nós, eles/elas)",
+          "forms": [
+            "trago",
+            "trazes",
+            "traz",
+            "trazemos",
+            "trazem"
+          ]
+        }
+      ],
+      "grammar": "Use with a direct object and optionally a destination introduced by para.",
+      "hints": [
+        "Think about the direction of movement.",
+        "Connect the movement with the first syllable: tra."
+      ]
+    },
+    "pt-receio-fear": {
+      "explanation": "Apprehension or fear about what might happen.",
+      "syllables": "re-cei-o",
+      "stress": "cei",
+      "memoryAid": "Picture someone hesitating before doing something worrying.",
+      "examples": [
+        {
+          "sentence": "Tenho receio de chegar tarde.",
+          "translation": "I am afraid of arriving late.",
+          "answer": "receio"
+        }
+      ]
+    },
+    "pt-doente-adjective": {
+      "explanation": "Describes a person who is ill.",
+      "syllables": "do-en-te",
+      "stress": "en",
+      "memoryAid": "Imagine someone resting with a fever.",
+      "examples": [
+        {
+          "sentence": "Ela está doente hoje.",
+          "translation": "She is ill today.",
+          "answer": "doente"
+        }
+      ]
+    },
+    "cdd-br-mundo-world": {
+      "explanation": "The world, either the planet or a sphere of human experience.",
+      "syllables": "mun-do",
+      "stress": "mun",
+      "memoryAid": "Imagine a globe.",
+      "examples": [
+        {
+          "sentence": "Há muitas línguas no mundo.",
+          "translation": "There are many languages in the world.",
+          "answer": "mundo"
+        }
+      ]
+    },
+    "cdd-br-amor-feeling": {
+      "explanation": "Love or affection for someone or something.",
+      "syllables": "a-mor",
+      "stress": "mor",
+      "memoryAid": "Think of someone you love.",
+      "examples": [
+        {
+          "sentence": "O amor pela família é forte.",
+          "translation": "Love for family is strong.",
+          "answer": "amor"
+        }
+      ]
+    },
+    "pt-core-bandeira": {
+      "explanation": "A flag, a cloth that represents a group or country.",
+      "syllables": "ban-dei-ra",
+      "stress": "dei",
+      "memoryAid": "Picture a flag flying above a stadium.",
+      "examples": [
+        {
+          "sentence": "A bandeira está ao vento.",
+          "translation": "The flag is blowing in the wind.",
+          "answer": "bandeira"
+        }
+      ]
+    },
+    "pt-core-espada": {
+      "explanation": "A sword, a weapon with a long blade.",
+      "syllables": "es-pa-da",
+      "stress": "pa",
+      "memoryAid": "Picture the long blade of a fencing sword.",
+      "examples": [
+        {
+          "sentence": "A espada está na bainha.",
+          "translation": "The sword is in its sheath.",
+          "answer": "espada"
+        }
+      ]
+    },
+    "pt-core-emblema": {
+      "explanation": "A symbol associated with a group, organisation or idea.",
+      "syllables": "em-ble-ma",
+      "stress": "ble",
+      "memoryAid": "Think of the crest on a football shirt.",
+      "examples": [
+        {
+          "sentence": "O emblema está na camisola.",
+          "translation": "The emblem is on the shirt.",
+          "answer": "emblema"
+        }
+      ]
+    },
+    "pt-core-cor": {
+      "explanation": "Colour of an object or surface.",
+      "syllables": "cor",
+      "stress": "cor",
+      "memoryAid": "Picture a palette with many colours.",
+      "examples": [
+        {
+          "sentence": "Qual é a cor do carro?",
+          "translation": "What colour is the car?",
+          "answer": "cor"
+        }
+      ]
+    },
+    "pt-core-preto": {
+      "explanation": "Black, with feminine form preta.",
+      "syllables": "pre-to",
+      "stress": "pre",
+      "memoryAid": "Think of a black coat.",
+      "examples": [
+        {
+          "sentence": "A mala é preta.",
+          "translation": "The bag is black.",
+          "answer": "preta"
+        }
+      ]
+    },
+    "pt-core-branco": {
+      "explanation": "White, with feminine form branca.",
+      "syllables": "bran-co",
+      "stress": "bran",
+      "memoryAid": "Think of a sheet of white paper.",
+      "examples": [
+        {
+          "sentence": "A parede é branca.",
+          "translation": "The wall is white.",
+          "answer": "branca"
+        }
+      ]
+    },
+    "pt-core-gritar": {
+      "explanation": "Shout or call out loudly.",
+      "syllables": "gri-tar",
+      "stress": "tar",
+      "memoryAid": "Imagine calling to someone across a crowded street.",
+      "examples": [
+        {
+          "sentence": "Não precisas de gritar.",
+          "translation": "You do not need to shout.",
+          "answer": "gritar"
+        }
+      ]
+    },
+    "pt-em-frente": {
+      "explanation": "Straight ahead or onwards.",
+      "syllables": "em fren-te",
+      "stress": "fren",
+      "memoryAid": "Imagine an arrow pointing straight ahead.",
+      "examples": [
+        {
+          "sentence": "Continua em frente.",
+          "translation": "Keep going straight ahead.",
+          "answer": "em frente"
+        }
+      ]
+    },
+    "cdd-br-atras-position": {
+      "explanation": "Behind or at the back.",
+      "syllables": "a-trás",
+      "stress": "trás",
+      "memoryAid": "Picture someone standing behind a door.",
+      "examples": [
+        {
+          "sentence": "O jardim fica atrás da casa.",
+          "translation": "The garden is behind the house.",
+          "answer": "atrás"
+        }
+      ]
+    },
+    "pt-core-gloria": {
+      "explanation": "Glory or renown, often connected with achievement.",
+      "syllables": "gló-ria",
+      "stress": "gló",
+      "memoryAid": "Imagine an athlete receiving a trophy.",
+      "examples": [
+        {
+          "sentence": "A vitória trouxe glória ao clube.",
+          "translation": "The victory brought glory to the club.",
+          "answer": "glória"
+        }
+      ]
+    },
+    "pt-core-unidade": {
+      "explanation": "Unity or the state of being united.",
+      "syllables": "u-ni-da-de",
+      "stress": "da",
+      "memoryAid": "Picture a team working together.",
+      "examples": [
+        {
+          "sentence": "A unidade da equipa foi importante.",
+          "translation": "The unity of the team was important.",
+          "answer": "unidade"
+        }
+      ]
+    },
+    "pt-leao-lion": {
+      "explanation": "A lion, a large feline.",
+      "syllables": "le-ão",
+      "stress": "ão",
+      "memoryAid": "Picture a lion with a mane.",
+      "examples": [
+        {
+          "sentence": "O leão descansou à sombra.",
+          "translation": "The lion rested in the shade.",
+          "answer": "leão"
+        }
+      ]
+    },
+    "pt-avos-grandparents": {
+      "explanation": "Grandparents, the plural form avós.",
+      "syllables": "a-vós",
+      "stress": "vós",
+      "memoryAid": "Think of a grandparent on each side of the family.",
+      "examples": [
+        {
+          "sentence": "Os meus avós vivem perto daqui.",
+          "translation": "My grandparents live near here.",
+          "answer": "avós"
+        }
+      ],
+      "confusions": [
+        {
+          "lemma": "avô",
+          "meaning": "grandfather",
+          "distinction": "Avô is singular, with a closed stressed vowel. Avós is plural, with an open stressed vowel."
+        },
+        {
+          "lemma": "avó",
+          "meaning": "grandmother",
+          "distinction": "Avó is singular. Add s for avós."
+        }
+      ],
+      "related": [
+        {
+          "id": "cdd-br-avo-grandfather",
+          "relationship": "confusable"
+        }
+      ]
+    },
+    "pt-neto-grandchild": {
+      "explanation": "A grandson, the son of a person’s child.",
+      "syllables": "ne-to",
+      "stress": "ne",
+      "memoryAid": "Picture a grandparent walking with a grandson.",
+      "examples": [
+        {
+          "sentence": "O neto visitou a avó.",
+          "translation": "The grandson visited his grandmother.",
+          "answer": "neto"
+        }
+      ]
+    },
+    "cdd-br-dia-calendar": {
+      "explanation": "A day, a calendar unit or the period of daylight.",
+      "syllables": "di-a",
+      "stress": "di",
+      "memoryAid": "Think of a date circled on a calendar.",
+      "examples": [
+        {
+          "sentence": "Hoje foi um bom dia.",
+          "translation": "Today was a good day.",
+          "answer": "dia"
+        }
+      ]
+    },
+    "pt-verde-colour": {
+      "explanation": "Green, the colour of many leaves.",
+      "syllables": "ver-de",
+      "stress": "ver",
+      "memoryAid": "Picture a green leaf.",
+      "examples": [
+        {
+          "sentence": "A folha é verde.",
+          "translation": "The leaf is green.",
+          "answer": "verde"
+        }
+      ]
+    },
+    "pt-core-cantar": {
+      "explanation": "Sing using the voice.",
+      "syllables": "can-tar",
+      "stress": "tar",
+      "memoryAid": "Imagine singing along to a melody.",
+      "examples": [
+        {
+          "sentence": "Gosto de cantar em casa.",
+          "translation": "I like singing at home.",
+          "answer": "cantar"
+        }
+      ]
+    },
+    "pt-nascer-birth": {
+      "explanation": "Be born or come into existence.",
+      "syllables": "nas-cer",
+      "stress": "cer",
+      "memoryAid": "Imagine a newborn baby.",
+      "examples": [
+        {
+          "sentence": "O bebé vai nascer em maio.",
+          "translation": "The baby will be born in May.",
+          "answer": "nascer"
+        }
+      ]
+    },
+    "cdd-br-ouvir-hear": {
+      "explanation": "Hear or listen to a sound.",
+      "syllables": "ou-vir",
+      "stress": "vir",
+      "memoryAid": "Imagine listening for a knock at the door.",
+      "examples": [
+        {
+          "sentence": "Consegues ouvir a música?",
+          "translation": "Can you hear the music?",
+          "answer": "ouvir"
+        }
+      ]
+    },
+    "demo-janela": {
+      "explanation": "A window, an opening that lets light and air into a room.",
+      "syllables": "ja-ne-la",
+      "stress": "ne",
+      "memoryAid": "Picture opening the curtains and looking outside.",
+      "examples": [
+        {
+          "sentence": "Abri a janela de manhã.",
+          "translation": "I opened the window in the morning.",
+          "answer": "janela"
+        }
+      ]
+    }
+  }
+}

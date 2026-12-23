@@ -25,6 +25,15 @@ const pronunciation = z.object({
   status: z.literal('verified'),
 }).strict();
 
+export const teachingProfileSchema = z.object({ explanation: prose.optional(), syllables: term.optional(), stress: term.optional(),
+    grammar: prose.optional(), level: z.enum(['A1','A2','B1','B2','C1','C2']).optional(),
+    conjugations: z.array(z.object({ tense: term, forms: z.array(term).max(12) }).strict()).max(12).optional(),
+    related: z.array(z.object({ id, relationship: z.enum(['confusable','related','antonym','expression','form']) }).strict()).max(30).optional(),
+    memoryAid: prose.optional(), hints: z.array(prose).max(10).optional(),
+    confusions: z.array(z.object({ lemma: term, meaning: prose, distinction: prose }).strict()).max(12).optional(),
+    combinations: z.array(term).max(20).optional(), examples: z.array(example).max(20).optional(),
+  }).strict();
+
 export const entrySchema = z.object({
   id,
   lemma: term,
@@ -33,6 +42,7 @@ export const entrySchema = z.object({
   locale: localeSchema,
   register: term,
   usage_note: prose.optional(),
+  teaching: teachingProfileSchema.optional(),
   forms: z.array(term).max(500),
   accepted: z.array(term).max(50),
   gloss_variants: z.array(term).max(25).optional(),

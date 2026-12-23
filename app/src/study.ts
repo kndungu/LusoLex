@@ -1,5 +1,6 @@
 import { createEmptyCard, fsrs, Rating, State } from 'ts-fsrs';
 import type { Card, Grade } from 'ts-fsrs';
+import type { TuitionStage } from './tuition';
 import type { Entry, Locale, Pack } from './pack';
 import sharedVisualCatalog from '../../media/shared-visuals.json' with { type: 'json' };
 
@@ -42,7 +43,7 @@ export type Progress = {
 export type Introduction = { entryId: string; introducedAt: string };
 export type Review = {
   id: string; entryId: string; skill: Skill; at: string; sessionId: string;
-  answer: string; result: Result; rating: Grade; retention: number; assisted?: boolean; selfAssessed?: boolean; contextKind?: ContextKind;
+  answer: string; result: Result; rating: Grade; retention: number; assisted?: boolean; selfAssessed?: boolean; contextKind?: ContextKind; tuition?: TuitionStage; tuitionPrevious?: string;
 };
 export type Prompt = {
   entryId: string; skill: Skill | 'introduce'; locale: Locale;

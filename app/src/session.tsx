@@ -14,8 +14,8 @@ const ratingOptions = [
   [Rating.Easy, 'Easy'],
 ] as const;
 
-export function SessionView({ session, pack, voices, busy, perform, onBack, onFinish }: {
-  session: Session; pack: Pack; voices: SpeechSynthesisVoice[]; busy: boolean;
+export function SessionView({ session, pack, voices, busy, perform, onBack, onFinish, hint }: {
+  hint?: string; session: Session; pack: Pack; voices: SpeechSynthesisVoice[]; busy: boolean;
   perform: (action: () => Promise<void>) => void; onBack: () => void; onFinish: () => void | Promise<void>;
 }) {
   const database = useStudyDatabase();
@@ -187,6 +187,7 @@ export function SessionView({ session, pack, voices, busy, perform, onBack, onFi
           <div><strong>{feedback.selfAssessed ? 'Self-assessment recorded' : feedback.result === 'correct' ? feedback.assisted ? 'Correct with choices' : 'Correct' : feedback.result === 'near_miss' ? 'Check the accents' : 'Try this answer'}</strong>
             <span lang={isEnglishAnswer(prompt.skill) ? 'en' : prompt.locale}>{prompt.answers[0]}</span></div>
         </div>
+        {hint && feedback.result !== 'correct' && <p className="tuition-note">{hint}</p>}
         {isListeningMeaning(prompt.skill) && <p className="muted" lang={prompt.locale}>{prompt.cue}</p>}
         {!feedback.selfAssessed && feedback.result !== 'incorrect' && <fieldset className="rating-options">
           <legend>How well did you remember?</legend>
