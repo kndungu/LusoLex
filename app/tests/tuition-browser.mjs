@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
-import {chromium} from 'playwright';
-const browser = await chromium.launch({executablePath:process.env.LUSOLEX_CHROME,headless:true,args:['--disable-background-networking']});
+import {join} from 'node:path';
+import {chromium, webkit} from 'playwright';
+const browser = process.env.LUSOLEX_BROWSER === 'webkit' ? await webkit.launch() : await chromium.launch({executablePath:process.env.LUSOLEX_CHROME,headless:true,args:['--disable-background-networking']});
 try {
   const context = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   const page = await context.newPage();
@@ -22,29 +23,61 @@ try {
   await page.getByRole('button',{name:'Check answer'}).click();
   await page.getByRole('button',{name:'Continue',exact:true}).click();
   await page.getByRole('heading',{name:'Let’s work on janela'}).waitFor();
-  await page.getByLabel('Guided practice · type the target answer').fill('window');
-  await page.getByRole('button',{name:'Try without help'}).click();
-  await page.getByRole('heading',{name:'Recall from memory'}).waitFor();
-  await context.setOffline(true);
+  const step = async number => {
+    await page.getByText(`Step ${number} of 5`,{exact:true}).waitFor();
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
+  };
+  await step(1);
+  await page.getByRole('button',{name:'Understand this word'}).click();
+  await step(2);
+  const hint = await page.locator('.tuition-hint p').innerText();
+  await page.getByRole('button',{name:'Try a different hint'}).click();
+  assert.notEqual(await page.locator('.tuition-hint p').innerText(),hint);
+  if(process.env.LUSOLEX_SCREENSHOT_DIR) await page.screenshot({path:join(process.env.LUSOLEX_SCREENSHOT_DIR,'deep-dive-mobile.png'),fullPage:true});
+  for (const viewport of [{width:320,height:680},{width:820,height:1180},{width:1180,height:820},{width:1440,height:900},{width:390,height:844}]) {
+    await page.setViewportSize(viewport);
+    for(const colorScheme of ['light','dark']) {
+      await page.emulateMedia({colorScheme});
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
+      const card=await page.locator('.tuition-card').boundingBox();
+      const content=await page.locator('.tuition-content').boundingBox();
+      assert.ok(content.x>=card.x && content.x+content.width<=card.x+card.width+1);
+    }
+  }
+  const guided = async () => {
+    await page.getByRole('button',{name:'Start guided practice'}).click();
+    await step(3);
+    await page.getByRole('radio',{name:'window',exact:true}).check();
+    await page.getByRole('button',{name:'Continue',exact:true}).click();
+    await page.getByRole('heading',{name:'Try another clue'}).waitFor();
+    await page.getByLabel('Your answer').fill('janela');
+    await page.getByRole('button',{name:'Continue',exact:true}).click();
+    await page.getByRole('heading',{name:'Recall from memory'}).waitFor();
+    await step(4);
+  };
+  await guided();
+  if (process.env.LUSOLEX_ONLINE_RESUME !== 'true') await context.setOffline(true);
   await page.reload();
   await page.getByRole('heading',{name:'Recall from memory'}).waitFor();
   await page.getByLabel('Your answer').fill('door');
   await page.getByRole('button',{name:'Check answer'}).click();
-  await page.getByRole('heading',{name:'Let’s work on janela'}).waitFor();
-  await page.getByLabel('Guided practice · type the target answer').fill('window');
-  await page.getByRole('button',{name:'Try without help'}).click();
+  await page.getByRole('heading',{name:'Understand the difference'}).waitFor();
+  await page.getByText('Let’s try a different approach',{exact:true}).waitFor();
+  await guided();
   await page.getByLabel('Your answer').fill('window');
   await page.getByRole('button',{name:'Check answer'}).click();
-  await page.getByLabel('Type the Portuguese dictionary form').fill('janela');
-  await page.getByRole('button',{name:'Next recall'}).click();
+  await page.getByRole('heading',{name:'Make a connection'}).waitFor();
+  await page.getByLabel('Your answer').fill('janela');
+  await page.getByRole('button',{name:'Continue',exact:true}).click();
+  await step(5);
   await page.getByLabel('Your answer').fill('window');
   await page.getByRole('button',{name:'Check answer'}).click();
-  await page.getByRole('heading',{name:'Ready to return'}).waitFor();
-  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
+  await page.getByRole('heading',{name:'Lesson complete'}).waitFor();
+  await page.getByText(/Your next independent check is on/).waitFor();
   await page.getByRole('button',{name:'Resume practice'}).click();
   await page.getByText('2 of', {exact:false}).first().waitFor();
   await page.getByRole('link',{name:'Progress',exact:true}).click();
   await page.getByText(/Check due/).first().waitFor();
   assert.deepEqual(errors,[]);
-  console.log('PASS automatic interruption, offline resume, retry, independent recall, saved review cursor and delayed check');
+  console.log(`PASS automatic interruption, ${process.env.LUSOLEX_ONLINE_RESUME === 'true' ? 'online' : 'offline'} resume, retry, independent recall, saved review cursor and delayed check`);
 } finally {await browser.close();}

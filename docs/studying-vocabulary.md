@@ -115,10 +115,10 @@ Deep Dive looks at a single meaning and skill across collections. It can trigger
 
 For example, you might read *avó* correctly every time but keep writing *avô* in dictation. The intervention targets the sound and spelling distinction. Your reading history stays intact.
 
-1. The ordinary session saves its place. Review the explanation, the prior mistake and any available contrast or memory cue.
-2. Work through guided practice. Then answer independently, do a connecting exercise and retrieve the answer independently a second time.
-3. Resume ordinary practice while waiting for the delayed check. Pass it after one day, then pass another check seven days after that success.
-4. A failed test returns you to the explanation. If the prompt itself is faulty, flag it to pause automatic intervention until you restart tuition manually.
+1. The ordinary session saves its place. Diagnose the difficulty using the prior mistake. Review the explanation and available contrast or memory cue.
+2. Work through two guided exercises, then answer independently, do a connecting exercise and retrieve the answer independently a second time.
+3. Resume ordinary practice while waiting for the delayed check. Pass it after one day, then pass another check seven days after that success and a final check thirty days later.
+4. A failed test shows feedback and returns you to the explanation with a different memory strategy. If the prompt itself is faulty, flag it to pause automatic intervention until you restart tuition manually.
 
 Guided steps and flags do not increase answer totals or change the spaced schedule. Independent tests do. Passing the final check resolves this intervention. The word can still come due for future review.
 

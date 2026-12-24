@@ -16,6 +16,9 @@ export function missingEnrichment(entry: Entry, pack: Pack): string[] {
   if (!profile.grammar) missing.push('grammar');
   if (!profile.combinations?.length) missing.push('combinations');
   if (!profile.confusions?.length && !profile.hints?.length) missing.push('mistake-guidance');
+  const strategies = new Set([profile.memoryAid, profile.grammar, profile.definition, ...profile.hints ?? [],
+    ...profile.confusions?.map(confusion => confusion.distinction) ?? []].filter(Boolean));
+  if (strategies.size < 2) missing.push('varied-memory-strategies');
   if (!profile.explanation) missing.push('teaching-explanation');
   if (pictureEligible(entry) && !imageForEntry(entry)) missing.push('concrete-word-illustration');
   return missing;

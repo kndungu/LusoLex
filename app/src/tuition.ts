@@ -1,14 +1,14 @@
-import { availableSkills, isStudyReady, cardId, gradeAnswer, isListeningSkill, isSelfAssessment, makePrompt, type Review, type Skill, type Prompt } from './study';
+import { availableSkills, isStudyReady, cardId, gradeAnswer, isListeningSkill, isSelfAssessment, makePrompt, additionalExamples, isEnglishAnswer, isProduction, type Review, type Skill, type Prompt } from './study';
 import type { Entry, Pack } from './pack';
 import type { StudySnapshot } from './db';
 import { curatedTeachingProfile, teachingProfile } from './teaching';
 export { teachingProfile } from './teaching';
 
-export const tuitionStages = ['start', 'guided', 'interlude', 'first', 'second', 'day', 'week', 'flag'] as const;
+export const tuitionStages = ['start', 'diagnose', 'explain', 'guided-choice', 'guided', 'interlude', 'first', 'second', 'day', 'week', 'month', 'flag'] as const;
 export type TuitionStage = typeof tuitionStages[number];
-export const isTuitionMarker = (review: Review) => Boolean(review.tuition && ['start', 'guided', 'interlude', 'flag'].includes(review.tuition));
-export type LessonStage = 'explain' | 'first' | 'interlude' | 'second' | 'day' | 'week' | 'waiting-day' | 'waiting-week' | 'established' | 'flagged';
-export type TuitionCase = { key: string; entry: Entry; pack: Pack; skill: Skill; stage: LessonStage; misses: Review[]; due?: number; previous: string; };
+export const isTuitionMarker = (review: Review) => Boolean(review.tuition && ['start', 'diagnose', 'explain', 'guided-choice', 'guided', 'interlude', 'flag'].includes(review.tuition));
+export type LessonStage = 'diagnose' | 'explain' | 'guide' | 'guide-context' | 'first' | 'interlude' | 'second' | 'day' | 'week' | 'waiting-day' | 'waiting-week' | 'month' | 'waiting-month' | 'established' | 'flagged';
+export type TuitionCase = { key: string; entry: Entry; pack: Pack; skill: Skill; stage: LessonStage; misses: Review[]; retries: number; engagedAt: number; lastAttempt?: Review; due?: number; previous: string; };
 const DAY = 86_400_000;
 
 export function tuitionCases(snapshot: StudySnapshot, now: Date, practiceAudio = false): TuitionCase[] {
@@ -38,12 +38,24 @@ export function tuitionCases(snapshot: StudySnapshot, now: Date, practiceAudio =
       catch { return false; }
     });
     if (!candidate) continue;
-    let latest: Review | undefined;
-    for (const review of rows) {
-      if (!review.tuition) continue;
-      // Concurrent devices may finish the same screen. Follow one deterministic chain.
-      if (review.tuition === 'start' || !review.tuitionPrevious || !latest || review.tuitionPrevious === latest.id) latest = review;
+    // Follow parent links, so sibling transitions from concurrently open devices cannot
+    // cause a completed lesson to jump backwards when timestamp order differs.
+    const events = rows.filter(review => review.tuition);
+    const roots = events.filter(review => review.tuition === 'start' || !events.some(parent => parent.id === review.tuitionPrevious));
+    const root = roots.at(-1);
+    let chain: Review[] = root ? [root] : [];
+    const paths = root ? [[root]] : [];
+    while (paths.length) {
+      const path = paths.pop()!;
+      const parent = path.at(-1)!;
+      const preferred = chain.at(-1)!;
+      if (path.length > chain.length || path.length === chain.length &&
+          (parent.at > preferred.at || parent.at === preferred.at && parent.id > preferred.id)) chain = path;
+      for (const child of events.filter(review => review.tuitionPrevious === parent.id && !path.includes(review))) {
+        paths.push([...path, child]);
+      }
     }
+    const latest = chain.at(-1);
     const errors = rows.filter(r => !r.tuition && (!latest || r.at > latest.at) && (!r.assisted || r.result !== 'correct'));
     const recent = errors.slice(-10);
     const misses = recent.filter(r => r.result !== 'correct');
@@ -52,7 +64,10 @@ export function tuitionCases(snapshot: StudySnapshot, now: Date, practiceAudio =
     let due: number | undefined;
     if (latest) {
       switch (latest.tuition) {
-        case 'start': stage = 'explain'; break;
+        case 'start': stage = 'diagnose'; break;
+        case 'diagnose': stage = 'explain'; break;
+        case 'explain': stage = 'guide'; break;
+        case 'guided-choice': stage = 'guide-context'; break;
         case 'guided': stage = 'first'; break;
         case 'first': stage = latest.result === 'correct' ? 'interlude' : 'explain'; break;
         case 'interlude': stage = 'second'; break;
@@ -61,29 +76,34 @@ export function tuitionCases(snapshot: StudySnapshot, now: Date, practiceAudio =
           due = Date.parse(latest.at) + (latest.tuition === 'second' ? DAY : 7 * DAY);
           stage = latest.tuition === 'second' ? (now.getTime() >= due ? 'day' : 'waiting-day') : (now.getTime() >= due ? 'week' : 'waiting-week');
           break;
-        case 'week': stage = latest.result === 'correct' ? 'established' : 'explain'; break;
+        case 'week':
+          if (latest.result !== 'correct') { stage = 'explain'; break; }
+          due = Date.parse(latest.at) + 30 * DAY;
+          stage = now.getTime() >= due ? 'month' : 'waiting-month';
+          break;
+        case 'month': stage = latest.result === 'correct' ? 'established' : 'explain'; break;
         case 'flag': stage = 'flagged'; break;
       }
     }
-    if (qualifies && (!stage || ['waiting-day','waiting-week','established'].includes(stage))) stage = 'explain';
+    if (qualifies && (!stage || ['waiting-day','waiting-week','waiting-month','established'].includes(stage))) stage = 'diagnose';
     if (!stage) continue;
-    cases.push({ ...candidate, key, skill, stage, misses: misses.length ? misses : rows.filter(r => !isTuitionMarker(r) && r.result !== 'correct').slice(-5), due, previous: latest?.id ?? rows.at(-1)!.id });
+    cases.push({ ...candidate, key, skill, stage, misses: misses.length ? misses : rows.filter(r => !isTuitionMarker(r) && r.result !== 'correct').slice(-5), engagedAt: latest ? Date.parse(latest.at) : 0, retries: chain.filter(r => !isTuitionMarker(r) && r.result !== 'correct').length, lastAttempt: latest && !isTuitionMarker(latest) ? latest : undefined, due, previous: latest?.id ?? rows.at(-1)!.id });
   }
-  return cases.sort((a,b) => Number(!needsTuition(a)) - Number(!needsTuition(b)) || b.misses.length - a.misses.length || a.key.localeCompare(b.key));
+  return cases.sort((a,b) => Number(!needsTuition(a)) - Number(!needsTuition(b)) || b.engagedAt - a.engagedAt || b.misses.length - a.misses.length || a.key.localeCompare(b.key));
 }
-export function needsTuition(item: TuitionCase) { return !['waiting-day','waiting-week','established','flagged'].includes(item.stage); }
+export function needsTuition(item: TuitionCase) { return !['waiting-day','waiting-week','waiting-month','established','flagged'].includes(item.stage); }
 export function tuitionPrompt(item: TuitionCase): Prompt {
   const { entry, pack, skill, stage } = item;
-  const variant = stage === 'first' ? 0 : stage === 'second' ? 1 : stage === 'day' ? 2 : 3;
+  const variant = (stage === 'second' || stage === 'interlude' || stage === 'guide-context' ? 1 : stage === 'day' ? 2 : stage === 'week' ? 3 : stage === 'month' ? 4 : 0) + item.retries;
   const prompt = makePrompt(entry, skill, pack, { contextVariant: variant, repetition: variant });
-  const examples = curatedTeachingProfile(entry).examples ?? [];
-  const example = examples.length ? examples[variant % examples.length] : entry.example;
+  const examples = [entry.example, ...additionalExamples(entry)].filter((value): value is NonNullable<Entry['example']> => Boolean(value));
+  const example = examples[variant % examples.length];
   if (example && variant > 0 && skill === 'meaning') return { ...prompt, cue: `${entry.lemma} · ${example.sentence}` };
   if (examples.length && skill === 'context') {
     const selected = examples[variant % examples.length];
     const pattern = selected.answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const cloze = selected.sentence.replace(new RegExp(`(?<![\\p{L}\\p{M}])${pattern}(?![\\p{L}\\p{M}])`, 'giu'), '______');
-    return { ...prompt, cue: cloze, supporting: selected.translation, answers: [selected.answer], contextKind: 'additional' };
+    return { ...prompt, cue: cloze, supporting: selected.translation, answers: [selected.answer], contextKind: selected === entry.example ? 'original' : 'additional' };
   }
   // Use typed recall. Picture prompts use the explicit semantic cue if the picture isn't available.
   if (prompt.format === 'picture') return { ...prompt, format: undefined, image: undefined, cue: entry.gloss };
@@ -92,6 +112,69 @@ export function tuitionPrompt(item: TuitionCase): Prompt {
 export function confusedEntry(item: TuitionCase, packs: Pack[]) {
   const answer = item.misses.at(-1)?.answer;
   if (!answer || gradeAnswer(answer, tuitionPrompt(item).answers) === 'correct') return undefined;
-  return packs.flatMap(pack => pack.entries).find(entry => entry.id !== item.entry.id && entry.lemma !== item.entry.lemma &&
+  return packs.flatMap(pack => pack.entries).find(entry => entry.id !== item.entry.id &&
     gradeAnswer(answer, [entry.lemma, entry.gloss, ...entry.accepted]) === 'correct');
+}
+
+export function tuitionGuidance(entry: Entry, skill: Skill, attempt = 0): { label: string; text: string } {
+  const profile = curatedTeachingProfile(entry);
+  const spelling = { label: 'Sound and spelling', text: profile.syllables ? `Break it into ${profile.syllables}${profile.stress ? `, stressing ${profile.stress}` : ''}. Say each syllable and rejoin them.` : `Listen for each syllable, then compare the written form “${entry.lemma}”. Pay attention to accents and letter order.` };
+  const association = { label: 'Meaning connection', text: profile.memoryAid ?? profile.definition ?? `Picture a situation where you would use “${entry.lemma}” to mean “${entry.gloss}”.` };
+  const context = additionalExamples(entry);
+  const examples = context.length ? context : entry.example ? [entry.example] : [];
+  const example = examples[attempt % examples.length];
+  const contextual = { label: 'Use it in context', text: example ? `${example.sentence} — ${example.translation}` : `Use “${entry.lemma}” in a short sentence about your own life.` };
+  const grammar = { label: 'Grammar and usage', text: profile.grammar ?? entry.usage_note ?? `Notice the role of “${entry.lemma}” as a ${entry.pos.toLowerCase()} in the example.` };
+  const curated = (profile.hints ?? []).filter(hint => !hint.startsWith('The dictionary form begins')).map(text => ({ label: 'Memory strategy', text }));
+  const contrast = (profile.confusions ?? []).map(confusion => ({ label: 'Tell these apart', text: `${confusion.lemma} — ${confusion.meaning}. ${confusion.distinction}` }));
+  const combination = profile.combinations?.length ? [{ label: 'Word combination', text: `Practise the phrase “${profile.combinations[attempt % profile.combinations.length]}”.` }] : [];
+  const priority = isListeningSkill(skill) ? (isEnglishAnswer(skill) ? [association, spelling] : [spelling, contextual])
+    : skill === 'context' || isProduction(skill) ? [contextual, grammar] : [association, contextual];
+  const hints = [...new Map([...priority, ...contrast, ...curated, ...combination, spelling, association, grammar, contextual].map(hint => [hint.text, hint])).values()];
+  return hints[attempt % hints.length];
+}
+
+export function tuitionStageNumber(stage: LessonStage) {
+  switch (stage) {
+    case 'diagnose': return 1;
+    case 'explain': return 2;
+    case 'guide': case 'guide-context': return 3;
+    case 'first': case 'interlude': return 4;
+    default: return 5;
+  }
+}
+
+export function tuitionGuidedPrompt(item: TuitionCase): Prompt {
+  const { entry, pack, skill, stage } = item;
+  if (stage === 'guide-context' || stage === 'interlude') {
+    if (availableSkills(entry, false, Boolean(pack.sourceContexts?.[entry.id]), pack.sourceAudioLocales?.[entry.id]).includes('context')) {
+      return makePrompt(entry, 'context', pack, { contextVariant: item.retries + (stage === 'interlude' ? 2 : 1) });
+    }
+  }
+  if (skill === 'meaning') return makePrompt(entry, skill, pack, { scaffold: true, textChoices: true });
+  if (isListeningSkill(skill) && !isEnglishAnswer(skill)) return makePrompt(entry, skill, pack, { spelling: true });
+  return tuitionPrompt(item);
+}
+
+export function tuitionTransition(stage: LessonStage): TuitionStage | undefined {
+  switch (stage) {
+    case 'diagnose': case 'explain': case 'first': case 'interlude': case 'second': case 'day': case 'week': case 'month': return stage;
+    case 'guide': return 'guided-choice';
+    case 'guide-context': return 'guided';
+    default: return undefined;
+  }
+}
+
+export function tuitionDiagnosis(item: TuitionCase, confused?: Entry) {
+  const miss = item.misses.at(-1);
+  const unaccented = (value: string) => value.normalize('NFD').replace(/\p{M}/gu,'').trim().toLocaleLowerCase('pt');
+  const accentContrast = miss?.answer && tuitionPrompt(item).answers.some(answer => unaccented(answer) === unaccented(miss.answer) && gradeAnswer(miss.answer, [answer]) !== 'correct');
+  if (miss?.result === 'near_miss' || accentContrast) return { title: 'Spelling and accents', detail: 'Find the missing or different accent and practise the spelling in context.' };
+  if (confused) return { title: 'Similar vocabulary', detail: 'Compare the two meanings and notice the difference in a fresh example.' };
+  if (isListeningSkill(item.skill)) return isEnglishAnswer(item.skill)
+    ? { title: 'Understanding spoken Portuguese', detail: 'Listen to the sound, connect it to the meaning, and retrieve it again without seeing the written word.' }
+    : { title: 'Sound to spelling', detail: 'Listen to syllables and stress, then reconstruct the written word.' };
+  if (item.skill === 'context') return { title: 'Grammar and context', detail: 'Read the whole sentence and identify which grammatical form fits the gap.' };
+  if (isProduction(item.skill)) return { title: 'Finding the Portuguese word', detail: 'Connect the meaning to a useful situation and practise retrieving the Portuguese form.' };
+  return { title: 'Remembering the meaning', detail: 'Connect the word to an example or association, then retrieve its meaning independently.' };
 }

@@ -1,80 +1,110 @@
 import { useCallback, useState } from 'react';
-import { ArrowRight, BookOpen, Check, ChevronLeft, Flag } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, ChevronLeft, Flag, Lightbulb } from 'lucide-react';
 import { AssetImage, AudioButton, localeVoice } from './media';
 import { imageForEntry, isListeningSkill, isEnglishAnswer, isSelfAssessment, skillLabels, gradeAnswer } from './study';
-import { confusedEntry, needsTuition, teachingProfile, tuitionPrompt, type TuitionCase, type TuitionStage } from './tuition';
+import { confusedEntry, needsTuition, teachingProfile, tuitionPrompt, tuitionGuidance, tuitionGuidedPrompt, tuitionDiagnosis, tuitionStageNumber, tuitionTransition, type TuitionCase, type TuitionStage } from './tuition';
 import type { StudySnapshot } from './db';
 import type { Skill } from './study';
 
-export function DeepDive({ item, snapshot, voices, busy, onPause, onStep, onResume }: {
-  item: TuitionCase; snapshot: StudySnapshot; voices: SpeechSynthesisVoice[]; busy: boolean;
+const lessonSteps = ['Diagnose', 'Understand', 'Guided practice', 'Independent recall', 'Confirm'];
+const delayedLabels = { day: 'Next-day check', week: 'Seven-day check', month: 'Thirty-day check' } as const;
+
+export function DeepDive({ item, snapshot, voices, busy, pending, onPause, onStep, onResume }: {
+  item: TuitionCase; snapshot: StudySnapshot; voices: SpeechSynthesisVoice[]; busy: boolean; pending: number;
   onPause: () => void; onStep: (stage: TuitionStage, answer?: string) => void; onResume: () => void;
 }) {
   const { entry, stage, skill, pack } = item;
-  const prompt = tuitionPrompt(item);
   const profile = teachingProfile(entry);
+  const guided = stage === 'guide' || stage === 'guide-context' || stage === 'interlude';
+  const prompt = guided ? tuitionGuidedPrompt(item) : tuitionPrompt(item);
   const [answer, setAnswer] = useState('');
   const [played, setPlayed] = useState(false);
   const [audioFailed, setAudioFailed] = useState(false);
-  const [guided, setGuided] = useState(false);
+  const [feedback, setFeedback] = useState(false);
+  const [hintIndex, setHintIndex] = useState(item.retries);
   const [flag, setFlag] = useState(false);
   const onPlayback = useCallback(() => setPlayed(true), []);
   const onAudioFailure = useCallback(() => setAudioFailed(true), []);
   const illustration = imageForEntry(entry);
   const voice = pack.kind === 'practice' ? localeVoice(voices, prompt.locale) : undefined;
-  const listening = isListeningSkill(skill);
-  const explanation = stage === 'explain';
-  const separation = stage === 'interlude';
-  const followup = stage === 'day' || stage === 'week';
-  const other = explanation ? confusedEntry(item, snapshot.packs) : undefined;
-  const example = profile.examples?.[0] ?? entry.example;
+  const listening = isListeningSkill(prompt.skill);
   const complete = !needsTuition(item);
-  const stageLabel = explanation ? 'Understand' : separation ? 'Make a connection' : followup ? 'Delayed recall' : 'Independent recall';
-  const progress = explanation ? 0 : stage === 'first' ? 1 : separation ? 2 : 3;
+  const step = tuitionStageNumber(stage);
+  const followup = stage === 'day' || stage === 'week' || stage === 'month' ? delayedLabels[stage] : undefined;
+  const last = item.lastAttempt;
+  const lastMiss = item.misses.at(-1);
+  const failedPrompt = last && last.result !== 'correct' && last.tuition && ['first','second','day','week','month'].includes(last.tuition)
+    ? tuitionPrompt({ ...item, stage: last.tuition as 'first' | 'second' | 'day' | 'week' | 'month', retries: Math.max(0, item.retries - 1) }) : undefined;
+  const guidance = tuitionGuidance(entry, skill, hintIndex);
+  const other = confusedEntry(item, snapshot.packs);
+  const diagnosis = tuitionDiagnosis(item, other);
+  const examples = profile.examples ?? [];
+  const example = (examples[hintIndex % examples.length] ?? entry.example);
+  const separateExample = example && !guidance.text.includes(example.sentence) ? example : examples.find(value => !guidance.text.includes(value.sentence));
+  const due = item.due ? new Date(item.due).toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' }) : '';
+  const nextStage = tuitionTransition(stage);
+  const title = complete ? stage === 'established' ? 'Recall confirmed' : stage === 'flagged' ? 'Card flagged' : 'Lesson complete'
+    : stage === 'diagnose' ? `Let’s work on ${entry.lemma}` : stage === 'explain' ? 'Understand the difference'
+      : stage === 'guide' ? 'Practise with help' : stage === 'guide-context' ? 'Try another clue'
+        : stage === 'interlude' ? 'Make a connection' : stage === 'first' ? 'Recall from memory' : stage === 'second' ? 'Confirm your recall' : 'What stuck?';
+  function submit(event: React.FormEvent) {
+    event.preventDefault();
+    if (!nextStage || busy || listening && !played || !answer.trim()) return;
+    if (guided && gradeAnswer(answer, prompt.answers) !== 'correct') {
+      setFeedback(true);
+      setHintIndex(index => index + 1);
+      return;
+    }
+    onStep(nextStage, answer);
+  }
   return <div className="session-container tuition-container">
-    <header className="session-header"><button className="button subtle back-link" onClick={onPause}><ChevronLeft size={18} /> Today</button><span className="muted small">Deep Dive · {skillLabels[skill]}</span></header>
-    {!complete && <><div className="session-progress"><span>{stageLabel}</span><span>{followup ? stage === 'day' ? 'Next-day check' : 'Seven-day check' : `${progress + 1} of 4`}</span></div><progress value={followup ? 3 : progress} max={4} aria-label="Tuition progress" /></>}
+    <header className="session-header tuition-header"><button className="button subtle back-link" onClick={onPause}><ChevronLeft size={18} /> Today</button>
+      <span className="muted small">{pending ? `${pending} ${pending === 1 ? 'lesson' : 'lessons'} due` : 'Deep Dive'}</span></header>
+    {!complete && <section className="tuition-track" aria-label="Lesson progress">
+      <div className="session-progress"><span>{followup ?? (stage === 'guide' ? 'Guided practice · 1 of 2' : stage === 'guide-context' ? 'Guided practice · 2 of 2' : stage === 'interlude' ? 'Independent recall · connection' : lessonSteps[step - 1])}</span><span>{followup ? 'Retention check' : `Step ${step} of 5`}</span></div>
+      <ol className="tuition-steps">{lessonSteps.map((label, index) => <li key={label} className={index + 1 === step && !followup ? 'current' : index + 1 < step || followup ? 'done' : ''} aria-current={index + 1 === step && !followup ? 'step' : undefined}><span /><small>{label}</small></li>)}</ol>
+    </section>}
     <article className="panel tuition-card">
-      <div className="tuition-hero"><p className="hero-kicker"><BookOpen size={16} /> {complete ? 'Deep Dive' : stageLabel}</p>
-        <h1>{complete ? stage === 'established' ? 'Recall confirmed' : 'Ready to return' : explanation ? `Let’s work on ${entry.lemma}` : separation ? 'Make a connection' : stage === 'first' ? 'Recall from memory' : stage === 'second' ? 'Recall again' : 'What stuck?'}</h1>
-        <p>{complete ? 'Your regular review is saved.' : explanation ? `${item.misses.length ? 'This word has been difficult in recent practice.' : 'Build a stronger memory for this word.'} We’ll work on ${skillLabels[skill].toLowerCase()}.` : separation ? 'Study a different clue before recalling the word again.' : 'Answer independently. Take your time.'}</p>
+      <div className="tuition-hero"><p className="hero-kicker"><BookOpen size={16} /> {skillLabels[skill]}</p><h1>{title}</h1>
+        <p>{complete ? 'Your regular practice has been saved.' : stage === 'diagnose' ? 'Let’s identify what has been difficult.' : stage === 'explain' ? 'Connect the word to something meaningful.' : guided ? 'Use the clue, then try the answer.' : 'Retrieve the answer independently.'}</p>
       </div>
       <div className="tuition-content">
-        {complete ? <><div className="tuition-note"><Check size={19} /> {stage === 'waiting-day' || stage === 'waiting-week' ? 'Tuition complete. A delayed recall check is scheduled.' : stage === 'flagged' ? 'Card flagged for review.' : 'Your delayed recall check is complete.'}</div><button className="button primary" onClick={onResume}>Resume practice <ArrowRight size={18} /></button></> : explanation ? <>
-          {illustration && <AssetImage id={illustration} label={entry.gloss} />}
-          <div className="tuition-term"><strong lang={entry.locale}>{entry.lemma}</strong><p>{entry.gloss} · {entry.pos.toLowerCase()}</p>{entry.pronunciation && <small>{entry.pronunciation.ipa}</small>}</div>
-          <AudioButton id={entry.media.word_audio} text={entry.lemma} label="Hear the word" voice={voice} />
-          {profile.explanation && <p>{profile.explanation}</p>}{profile.grammar && <p>{profile.grammar}</p>}{entry.usage_note && <p>{entry.usage_note}</p>}
-          {(profile.syllables || profile.stress) && <p><b>{profile.syllables}</b>{profile.stress && ` · stress on ${profile.stress}`}</p>}
-          {profile.memoryAid && <div className="tuition-note">{profile.memoryAid}</div>}
-          {other && <div className="tuition-contrast"><p><b>{entry.lemma}</b> · {entry.gloss}</p><p><b>{other.lemma}</b> · {other.gloss}</p></div>}
-          {profile.confusions?.map(c => <div key={c.lemma} className="tuition-note"><b>{c.lemma}</b> · {c.meaning}<p>{c.distinction}</p></div>)}
-          {entry.comparison && <p>European Portuguese · <b>{entry.comparison.lemma}</b> {entry.comparison.note}</p>}
-          {example && <blockquote className="example-box"><b lang={entry.locale}>{example.sentence}</b><p>{example.translation}</p></blockquote>}
-          {profile.hints?.length ? <details><summary>Memory hints</summary><ol>{profile.hints.map(hint => <li key={hint}>{hint}</li>)}</ol></details> : null}
-          {profile.conjugations?.map(c => <p key={c.tense}><b>{c.tense}</b> · {c.forms.join(', ')}</p>)}
-          {profile.combinations?.length ? <p>{profile.combinations.join(' · ')}</p> : null}
-          {entry.forms.length > 1 && <p className="muted small">Forms · {entry.forms.slice(0,12).join(', ')}</p>}
-          <div className="tuition-note"><small>Target answer</small><br/><b>{prompt.answers[0]}</b>{item.misses.at(-1)?.answer && <p>Previous answer · {item.misses.at(-1)!.answer}</p>}</div>
-          <form onSubmit={event => {event.preventDefault(); if (gradeAnswer(answer, prompt.answers) === 'correct') onStep('guided'); else setGuided(true);}}>
-            <label className="input-label">Guided practice · type the target answer<input required value={answer} onChange={event => {setAnswer(event.target.value); setGuided(false);}} maxLength={500} autoComplete="off" /></label>
-            {guided && <p role="status" className="muted small">Compare your answer with the target above and try again.</p>}
-            <button type="submit" className="button primary" disabled={busy}>Try without help <ArrowRight size={17} /></button>
-          </form>
-        </> : separation ? <>
-          {example ? <blockquote className="example-box"><b lang={entry.locale}>{example.sentence}</b><p>{example.translation}</p></blockquote> : <p>{entry.lemma} · {entry.gloss}</p>}
-          <p>Connect the Portuguese word with its meaning. Then look away before the next recall.</p>
-          <form onSubmit={event => {event.preventDefault(); if (gradeAnswer(answer, [entry.lemma, ...entry.accepted]) === 'correct') onStep('interlude'); else setGuided(true);}}>
-            <label className="input-label">Type the Portuguese dictionary form<input required value={answer} maxLength={500} onChange={event => {setAnswer(event.target.value); setGuided(false);}} autoComplete="off" /></label>
-            {guided && <p className="muted small">The dictionary form is {entry.lemma}. Try again.</p>}
-            <button type="submit" className="button primary" disabled={busy}>Next recall <ArrowRight size={18}/></button>
-          </form>
-        </> : <form onSubmit={event => {event.preventDefault(); onStep(stage as TuitionStage, answer);}}>
-          {listening ? <><AudioButton id={prompt.audio} text={prompt.cue} voice={voice} label="Listen" onPlayback={onPlayback} onFailure={onAudioFailure} /><p>{isEnglishAnswer(skill) ? 'Give the meaning in English.' : 'Type what you hear in Portuguese.'}</p></> : <><p className="tuition-cue" lang={isEnglishAnswer(skill) || skill === 'context' ? 'pt' : 'en'}>{prompt.cue}</p>{skill === 'context' && prompt.supporting && <p>{prompt.supporting}</p>}<p className="muted small">{isEnglishAnswer(skill) ? 'Answer in English.' : 'Answer in Portuguese.'}</p></>}
-          <label className="input-label">Your answer<input required value={answer} maxLength={500} onChange={event => setAnswer(event.target.value)} autoComplete="off" autoCapitalize="none" spellCheck={false} /></label>
+        {last && (stage === 'explain' || stage === 'interlude' || complete) && <div className={`tuition-feedback ${last.result === 'correct' ? 'positive' : 'retry'}`} role="status">
+          <strong>{last.result === 'correct' ? 'Good recall!' : last.result === 'near_miss' ? 'Almost — check the spelling' : 'Let’s try a different approach'}</strong>
+          {last.result !== 'correct' && <p>{last.answer ? `You answered “${last.answer}”. ` : 'You asked for help. '}{failedPrompt && <>The target was <b>{failedPrompt.answers[0]}</b>. </>}We’ll practise the difficult part again before the next test.</p>}
+        </div>}
+        {complete ? <>
+          <div className="tuition-note"><Check size={19} /><div><strong>{stage === 'established' ? 'All retention checks passed' : stage === 'flagged' ? 'Marked for a content check' : 'Practice saved'}</strong>
+            <p>{due && stage !== 'flagged' && stage !== 'established' ? `Your next independent check is on ${due}.` : stage === 'established' ? 'You recalled this meaning after the one-day, seven-day and thirty-day checks.' : 'You can return to this lesson manually.'}</p></div></div>
+          <button className="button primary tuition-primary" onClick={onResume}>{pending ? 'Next lesson' : 'Resume practice'} <ArrowRight size={18}/></button>
+        </> : stage === 'diagnose' ? <>
+          <div className="tuition-term"><strong lang={entry.locale}>{entry.lemma}</strong><p>{entry.gloss}</p></div>
+          <section className="tuition-note"><div><strong>{diagnosis.title}</strong><p>{diagnosis.detail}</p><p>{item.misses.length ? `${item.misses.length} recent missed attempts` : 'You selected this word for extra practice.'}</p>{lastMiss?.answer && <p>Previous answer · <b>{lastMiss.answer}</b></p>}</div></section>
+          {other && <div className="tuition-contrast"><div><small>Target word</small><b>{entry.lemma}</b><p>{entry.gloss}</p></div><div><small>Common mix-up</small><b>{other.lemma}</b><p>{other.gloss}</p></div></div>}
+          <button className="button primary tuition-primary" disabled={busy} onClick={() => onStep('diagnose')}>Understand this word <ArrowRight size={18}/></button>
+        </> : stage === 'explain' ? <>
+          <div className="tuition-word"><div className="tuition-term"><strong lang={entry.locale}>{entry.lemma}</strong><p>{entry.gloss} · {entry.pos.toLowerCase()}</p>{entry.pronunciation && <small>{entry.pronunciation.ipa}</small>}
+            <AudioButton id={entry.media.word_audio} text={entry.lemma} label="Hear the word" voice={voice}/></div>
+            {illustration && <AssetImage id={illustration} label={entry.gloss}/>}</div>
+          <div className="tuition-note tuition-hint"><Lightbulb size={20}/><div><strong>{guidance.label}</strong><p>{guidance.text}</p><button className="button subtle compact" onClick={() => setHintIndex(index => index + 1)}>Try a different hint</button></div></div>
+          {other && <div className="tuition-contrast"><div><small>Target</small><b>{entry.lemma}</b><p>{entry.gloss}</p></div><div><small>Compare with</small><b>{other.lemma}</b><p>{other.gloss}</p></div></div>}
+          {separateExample && <blockquote className="example-box"><b lang={entry.locale}>{separateExample.sentence}</b><p>{separateExample.translation}</p></blockquote>}
+          <details className="tuition-details"><summary>More about this word</summary>{profile.explanation && <p>{profile.explanation}</p>}{profile.grammar && <p>{profile.grammar}</p>}
+            {profile.confusions?.map(c => <p key={c.lemma}><b>{c.lemma}</b> · {c.distinction}</p>)}
+            {profile.combinations?.length ? <p>{profile.combinations.join(' · ')}</p> : null}
+            {profile.conjugations?.map(c => <p key={c.tense}><b>{c.tense}</b> · {c.forms.join(', ')}</p>)}</details>
+          <button className="button primary tuition-primary" disabled={busy} onClick={() => onStep('explain')}>Start guided practice <ArrowRight size={18}/></button>
+        </> : <form onSubmit={submit}>
+          {listening ? <><AudioButton id={prompt.audio} text={prompt.cue} voice={voice} label="Listen" onPlayback={onPlayback} onFailure={onAudioFailure}/><p>{isEnglishAnswer(prompt.skill) ? 'Give the meaning in English.' : 'Type what you hear in Portuguese.'}</p></> : <>
+            <p className="tuition-cue" lang={isEnglishAnswer(prompt.skill) || prompt.skill === 'context' || prompt.format === 'definition' ? 'pt' : 'en'}>{prompt.cue}</p>{prompt.supporting && <p className="muted">{prompt.supporting}</p>}
+            <p className="muted small">{isEnglishAnswer(prompt.skill) ? 'Answer in English.' : 'Answer in Portuguese.'}</p></>}
+          {guided && <div className="tuition-note tuition-hint"><Lightbulb size={18}/><div><strong>{guidance.label}</strong><p>{guidance.text}</p><button type="button" className="button subtle compact" onClick={() => setHintIndex(index => index + 1)}>Another hint</button></div></div>}
+          {guided && prompt.choices ? <fieldset className="tuition-choices"><legend>Choose an answer</legend>{prompt.choices.map(choice => <label key={choice} className={answer === choice ? 'selected' : ''}><input type="radio" name="tuition-choice" value={choice} checked={answer === choice} onChange={() => {setAnswer(choice);setFeedback(false);}}/>{choice}</label>)}</fieldset>
+            : <label className="input-label">Your answer<input required value={answer} maxLength={500} onChange={event => {setAnswer(event.target.value);setFeedback(false);}} autoComplete="off" autoCapitalize="none" spellCheck={false}/></label>}
+          {feedback && <div className="tuition-feedback retry" role="status"><strong>Try again</strong><p>The target is <b>{prompt.answers[0]}</b>. Compare the clue, then enter or select the correct answer.</p></div>}
           {audioFailed && <p role="alert" className="muted small">Audio unavailable. Pause or flag this card to continue later.</p>}
-          <button type="submit" disabled={busy || listening && !played} className="button primary">Check answer</button>
-          <button type="button" className="button subtle" disabled={busy || listening && !played} onClick={() => onStep(stage as TuitionStage, '')}>I need help</button>
+          <button type="submit" disabled={busy || listening && !played || !answer.trim()} className="button primary tuition-primary">{guided ? 'Continue' : 'Check answer'}<ArrowRight size={17}/></button>
+          {!guided && <button type="button" className="button subtle" disabled={busy || listening && !played} onClick={() => nextStage && onStep(nextStage, '')}>I need help</button>}
         </form>}
         {!complete && <div className="tuition-actions">{flag ? <><p>Flag this card as needing a content or audio check?</p><button className="button secondary compact" disabled={busy} onClick={() => onStep('flag')}>Flag and return</button><button className="button subtle compact" onClick={() => setFlag(false)}>Cancel</button></> : <button className="button subtle compact" onClick={() => setFlag(true)}><Flag size={14}/> Flag a faulty card</button>}</div>}
       </div>
@@ -82,13 +112,17 @@ export function DeepDive({ item, snapshot, voices, busy, onPause, onStep, onResu
   </div>;
 }
 
-export function TuitionProgress({ cases, snapshot, onStudy, onManual }: { cases: TuitionCase[]; snapshot: StudySnapshot; onStudy: () => void; onManual: (entryId: string, skill: Skill) => void }) {
+export function TuitionProgress({ cases, snapshot, onStudy, onManual }: { cases: TuitionCase[]; snapshot: StudySnapshot; onStudy: (key?: string) => void; onManual: (entryId: string, skill: Skill) => void }) {
   const failed = new Map<string, {entryId: string; skill: Skill}>();
   for (const review of [...snapshot.reviews].reverse()) if (review.result !== 'correct' && !review.selfAssessed && !isSelfAssessment(review.skill) && !cases.some(c => c.entry.id === review.entryId && c.skill === review.skill)) failed.set(`${review.entryId}:${review.skill}`,review);
   const entries = new Map(snapshot.packs.flatMap(pack => pack.entries.map(entry => [entry.id, entry] as const)));
+  const due = cases.filter(needsTuition).length;
+  const confirmed = cases.filter(item => item.stage === 'established').length;
+  const waiting = cases.filter(item => item.stage.startsWith('waiting-')).length;
   return <section className="panel section-panel tuition-progress"><h2>Words that need attention</h2>
+    <div className="tuition-summary"><div><b>{due}</b><small>Due now</small></div><div><b>{waiting}</b><small>Retention checks</small></div><div><b>{confirmed}</b><small>Confirmed</small></div></div>
     {cases.length === 0 && failed.size === 0 && <p className="muted">Repeated difficulties will appear here as you study.</p>}
-    {cases.map(item => <div className="tuition-row" key={item.key}><div><b>{item.entry.lemma}</b><small>{skillLabels[item.skill]} · {needsTuition(item) ? 'Tuition due' : item.stage === 'flagged' ? 'Flagged' : item.stage === 'established' ? 'Recall confirmed' : `Check due ${new Date(item.due!).toLocaleDateString()}`}</small></div>{needsTuition(item) ? <button className="button secondary compact" onClick={onStudy}>Continue</button> : <button className="button subtle compact" onClick={() => onManual(item.entry.id,item.skill)}>Practise</button>}</div>)}
+    {cases.map(item => <div className="tuition-row" key={item.key}><div><b>{item.entry.lemma}</b><small>{skillLabels[item.skill]} · {needsTuition(item) ? 'Tuition due' : item.stage === 'flagged' ? 'Flagged' : item.stage === 'established' ? 'Recall confirmed' : `Check due ${new Date(item.due!).toLocaleDateString()}`}</small></div>{needsTuition(item) ? <button className="button secondary compact" onClick={() => onStudy(item.key)}>Continue</button> : <button className="button subtle compact" onClick={() => onManual(item.entry.id,item.skill)}>Practise</button>}</div>)}
     {[...failed.values()].slice(0,10).map(row => {const entry = entries.get(row.entryId);return entry && <div className="tuition-row" key={`${row.entryId}:${row.skill}`}><div><b>{entry.lemma}</b><small>{skillLabels[row.skill]} · Recent miss</small></div><button className="button secondary compact" onClick={() => onManual(row.entryId,row.skill)}>Deep Dive</button></div>;})}
   </section>;
 }

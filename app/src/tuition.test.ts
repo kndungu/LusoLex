@@ -3,7 +3,7 @@ import { expect, it } from 'vitest';
 import { Rating } from 'ts-fsrs';
 import { StudyDatabase, initialize, readStudy, recordTuition } from './db';
 import { makeBackup, mergeStudyHistory, previewBackup } from './backup';
-import { tuitionCases } from './tuition';
+import { tuitionCases, tuitionGuidance, tuitionGuidedPrompt, tuitionStageNumber } from './tuition';
 import { activityHistory } from './activity';
 import { syncStudy, type Exchange } from './cloud-sync';
 import type { CloudOperation } from './db';
@@ -23,24 +23,57 @@ it('interrupts at the threshold, persists guidance, restarts on a miss, and conf
       return {changes:events.slice(after),sessions:[]};
     };
     const current = async (db = a, date = at(3)) => tuitionCases(await readStudy(db),date)[0];
-    expect((await current()).stage).toBe('explain');
+    expect((await current()).stage).toBe('diagnose');
     const step = async (stage: Parameters<typeof recordTuition>[2], answer: string, hour: number, db = a) => {
       const item = await current(db, at(hour));
       expect(await recordTuition(item.key,item.previous,stage,answer,false,db,at(hour))).toBe(true);
     };
-    await step('guided','',3); expect((await current()).stage).toBe('first');
+    await step('diagnose','',3); expect((await current()).stage).toBe('explain');
+    await step('explain','',3.1); expect((await current()).stage).toBe('guide');
+    await step('guided-choice','window',3.2);
+    expect((await current()).stage).toBe('guide-context');
+    await step('guided','janela',3.3); expect((await current()).stage).toBe('first');
     await step('first','door',4); expect((await current()).stage).toBe('explain');
-    await step('guided','',5); await step('first','window',6);
+    expect((await current()).retries).toBe(1);
+    expect(tuitionStageNumber((await current()).stage)).toBe(2);
+    const word = (await current()).entry;
+    expect(tuitionGuidance(word,'meaning',0).text).not.toBe(tuitionGuidance(word,'meaning',1).text);
+    await step('explain','',5); await step('guided-choice','window',5.1);
+    const contextual = tuitionGuidedPrompt(await current(a,at(5.2)));
+    await step('guided',contextual.answers[0],5.2);
+    await step('first','window',6);
     await syncStudy(a,exchange); await syncStudy(b,exchange);
     expect((await current(b)).stage).toBe('interlude');
-    await step('interlude','',7,b); await step('second','window',8,b);
+    const connection = tuitionGuidedPrompt(await current(b,at(7)));
+    await step('interlude',connection.answers[0],7,b); await step('second','window',8,b);
     const snapshot = await readStudy(b);
     expect(activityHistory(snapshot.reviews,snapshot.config,at(8)).count('2026-03-10')).toBe(6);
     expect((await current(b,at(8))).stage).toBe('waiting-day');
-    expect(previewBackup(await makeBackup(b)).reviews).toHaveLength(9);
+    expect(previewBackup(await makeBackup(b)).reviews).toHaveLength(14);
     await step('day','window',32,b); expect((await current(b,at(32))).stage).toBe('waiting-week');
-    await step('week','window',32+168,b); expect((await current(b,at(200))).stage).toBe('established');
+    await step('week','window',32+168,b); expect((await current(b,at(200))).stage).toBe('waiting-month');
+    await step('month','window',200+720,b); expect((await current(b,at(920))).stage).toBe('established');
     await syncStudy(b,exchange); await syncStudy(a,exchange);
-    expect((await current(a,at(200))).stage).toBe('established');
+    expect((await current(a,at(920))).stage).toBe('established');
   } finally { await a.delete(); await b.delete(); }
+});
+
+it('reconstructs the deepest synchronized lesson branch even when event timestamps tie', async () => {
+  const database = new StudyDatabase(crypto.randomUUID(), 'account');
+  try {
+    await initialize(database);
+    const snapshot = await readStudy(database);
+    const at = new Date('2026-03-10T12:00:00Z').toISOString();
+    const event = (id: string, tuition: Parameters<typeof recordTuition>[2], previous?: string) => ({
+      id, sessionId: id, entryId: 'demo-janela', skill: 'meaning' as const, at, answer: '', result: 'correct' as const,
+      rating: Rating.Hard as const, retention: .9, assisted: true, tuition, tuitionPrevious: previous,
+    });
+    const events = [event('z','start'),event('y','diagnose','z'),event('x','explain','y'),
+      event('a','diagnose','z'),event('b','explain','a'),event('c','guided-choice','b')];
+    const state = { ...snapshot, tuitionEvents: events };
+    const item = tuitionCases(state,new Date(at))[0]!;
+    expect(item.stage).toBe('guide-context');
+    expect(item.previous).toBe('c');
+    expect(tuitionCases({...state,tuitionEvents:[...events].reverse()},new Date(at))[0]!.previous).toBe('c');
+  } finally { await database.delete(); }
 });

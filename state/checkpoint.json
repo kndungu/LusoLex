@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "24 December batch deployed and verified live: 4 images, 20 technical recordings, 10 new complete Cidade meanings, 20 enriched profiles and 42 extra examples. Cidade 92 complete, Vitória 29 fully enriched.",
-  "next_action": "Next daily request: use the prepared fifteen-sense film queue and latest available private production priorities, complete nine remaining Vitória enrichments before A Marcha, then publish verified shared cards and profiles.",
+  "last_completed_unit": "Deep Dive redesigned with five-stage lesson, two guided tasks, adaptive skill-specific strategies, deterministic synchronized lesson transitions and 1/7/30-day checks. Chromium offline and WebKit online browser tests passed.",
+  "next_action": "Deploy and verify updated Deep Dive. Continue daily media workflow, prioritising remaining nine Vitória enrichments and complete-card reserve.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
   "blockers": [],
@@ -202,6 +202,6 @@
     "tests/test_media_day.py",
     "tests/test_source_media.py"
   ],
-  "updated_at": "2026-12-24T11:04:00.320774+00:00",
+  "updated_at": "2026-12-24T11:16:48.120288+00:00",
   "status": "running"
 }

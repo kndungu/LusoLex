@@ -40,6 +40,7 @@
         "grammar": 80,
         "combinations": 80,
         "mistake-guidance": 80,
+        "varied-memory-strategies": 80,
         "teaching-explanation": 80,
         "portuguese-definition": 26,
         "situational-recall": 55
@@ -86,6 +87,7 @@
         "grammar": 7,
         "combinations": 9,
         "mistake-guidance": 9,
+        "varied-memory-strategies": 7,
         "three-distractors": 3,
         "teaching-explanation": 2
       },
@@ -168,6 +170,7 @@
         "grammar": 41,
         "combinations": 42,
         "mistake-guidance": 40,
+        "varied-memory-strategies": 40,
         "teaching-explanation": 33
       },
       "pendingRequiredEnrichment": 0

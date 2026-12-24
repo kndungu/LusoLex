@@ -4,7 +4,7 @@ import type { Asset, Pack } from './pack';
 import type { ProductionPriority } from './study-buffer';
 import { enrichSharedPack } from './shared-cards';
 import type { SourceMap } from './source-pack';
-import { isTuitionMarker, tuitionCases, tuitionPrompt, type TuitionStage } from './tuition';
+import { isTuitionMarker, tuitionCases, tuitionPrompt, tuitionTransition, tuitionGuidedPrompt, type TuitionStage } from './tuition';
 import { activityGoalKey, activatePendingGoal } from './activity';
 import { practice } from './practice';
 import {
@@ -411,9 +411,10 @@ export async function recordTuition(key: string, previous: string, stage: Tuitio
     const snapshot = await readStudy(database);
     const item = tuitionCases(snapshot, now, practiceAudio).find(candidate => candidate.key === key);
     if (!item || item.previous !== previous) return false;
-    const expected = item.stage === 'explain' ? 'guided' : item.stage;
+    const expected = tuitionTransition(item.stage);
     if (stage !== 'flag' && stage !== expected) return false;
-    const marker = ['guided', 'interlude', 'flag'].includes(stage);
+    if (['guided-choice', 'guided', 'interlude'].includes(stage) && gradeAnswer(answer, tuitionGuidedPrompt(item).answers) !== 'correct') return false;
+    const marker = ['diagnose', 'explain', 'guided-choice', 'guided', 'interlude', 'flag'].includes(stage);
     const prompt = tuitionPrompt(item);
     const result = marker ? 'correct' : gradeAnswer(answer, prompt.answers);
     const sessionId = crypto.randomUUID();

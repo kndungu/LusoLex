@@ -26,7 +26,7 @@ import { publishProductionPriority, reconcileDownloadedSessions } from './db';
 import { TodayActivity } from './study-activity';
 import { activatePendingGoal, goalOn, nextDate } from './activity';
 import { DeepDive, TuitionProgress } from './deep-dive';
-import { tuitionCases, needsTuition, teachingProfile } from './tuition';
+import { tuitionCases, needsTuition, teachingProfile, tuitionGuidance } from './tuition';
 import { recordTuition, startTuition } from './db';
 import { ProgressPage } from './progress-page';
 import { PackCrest } from './pack-cover';
@@ -220,13 +220,13 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
   const tuition = useMemo(() => snapshot ? tuitionCases(snapshot, now, practiceAudio) : [], [snapshot, now, practiceAudio]);
   const activeTuition = tuition.find(needsTuition);
   const [completedTuition, setCompletedTuition] = useState<string>();
-  const visibleTuition = activeTuition ?? tuition.find(item => item.key === completedTuition);
+  const visibleTuition = tuition.find(item => item.key === completedTuition) ?? activeTuition;
   const feedback = session?.feedback;
   const feedbackEntry = feedback && sessionPack?.entries.find(entry => entry.id === feedback.entryId);
   const priorFailure = feedback && snapshot?.reviews.filter(review => review.entryId === feedback.entryId && review.skill === feedback.skill && !review.selfAssessed).sort((a,b) => a.at.localeCompare(b.at)).at(-1);
   const hint = feedbackEntry && feedback?.result !== 'correct' && priorFailure && priorFailure.result !== 'correct'
-    ? teachingProfile(feedbackEntry).hints?.[0] ?? teachingProfile(feedbackEntry).memoryAid ?? feedbackEntry.usage_note ?? feedbackEntry.example?.translation : undefined;
-  function openTuition() { setCompletedTuition(undefined); go('study', session?.id); }
+    ? tuitionGuidance(feedbackEntry, feedback.skill, snapshot!.reviews.filter(review => review.entryId === feedback.entryId && review.skill === feedback.skill && review.result !== 'correct').length).text : undefined;
+  function openTuition(key?: string) { setCompletedTuition(key ?? activeTuition?.key); go('study', session?.id); }
   function learn(intent: 'learn' | 'review', target = pack) {
     if (activeTuition) { openTuition(); return; }
     if (!target) return;
@@ -353,7 +353,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
         {studyOffer && page === 'library' && <SourceStudyOffer pack={studyOffer} snapshot={snapshot}
           busy={busy} onStudy={() => { learn('learn', studyOffer); setStudyOffer(undefined); }} />}
         {snapshot && page === 'today' && <Today pack={focus} snapshot={snapshot} now={now}
-          buffer={buffer} busy={busy} audio={practiceAudio} tuition={activeTuition} onTuition={openTuition} onStart={startDaily} onLibrary={() => go('library')} />}
+          buffer={buffer} busy={busy} audio={practiceAudio} tuition={activeTuition} onTuition={() => openTuition()} onStart={startDaily} onLibrary={() => go('library')} />}
         {snapshot && pack && page === 'library' && <>
           {account && cloudSourceAuthoring && (creatingSource
             ? <SourceCreator account={account} busy={busy} perform={perform} onClose={() => setCreatingSource(false)}
@@ -379,7 +379,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
         </>}
         {snapshot && pack && page === 'progress' && <ProgressPage active={selectionUnavailable ? undefined : pack} snapshot={snapshot} now={now}
           practiceAudio={practiceAudio} busy={busy} onPractice={(target, intent) => learn(intent, target)}
-          tuitionPanel={<>{buffer && snapshot.packs.some(pack => pack.kind !== 'practice') && <BufferPanel buffer={buffer} hasFocus={Boolean(focus && focus.kind !== 'practice')} />}<TuitionProgress cases={tuition} snapshot={snapshot} onStudy={openTuition} onManual={(entryId, skill) => perform(async () => { await startTuition(entryId, skill, database); openTuition(); })} /></>}
+          tuitionPanel={<>{buffer && snapshot.packs.some(pack => pack.kind !== 'practice') && <BufferPanel buffer={buffer} hasFocus={Boolean(focus && focus.kind !== 'practice')} />}<TuitionProgress cases={tuition} snapshot={snapshot} onStudy={openTuition} onManual={(entryId, skill) => perform(async () => { await startTuition(entryId, skill, database); openTuition(entryId + ':' + skill); })} /></>}
           onBrowse={browsePack} onReview={(selectedSkills) => startDaily('review', selectedSkills)} />}
         {snapshot && pack && page === 'settings' && <Preferences key={JSON.stringify(snapshot.config)}
           snapshot={snapshot} busy={busy} perform={perform} notify={setNotice}
@@ -390,9 +390,9 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
               cloud.syncNow();
               setNotice('This device’s progress was added to your account.');
             }} />} />}
-        {snapshot && page === 'study' && visibleTuition && <DeepDive key={`${visibleTuition.key}:${visibleTuition.previous}:${visibleTuition.stage}`} item={visibleTuition} snapshot={snapshot} voices={voices} busy={busy}
-          onPause={() => {setCompletedTuition(undefined); go('today');}} onResume={() => {setCompletedTuition(undefined); if (!session) go('today');}}
-          onStep={(stage, answer = '') => performReview(async () => { if (await recordTuition(visibleTuition.key, visibleTuition.previous, stage, answer, practiceAudio, database)) setCompletedTuition(visibleTuition.key); })} />}
+        {snapshot && page === 'study' && visibleTuition && <DeepDive key={`${visibleTuition.key}:${visibleTuition.previous}:${visibleTuition.stage}`} item={visibleTuition} snapshot={snapshot} voices={voices} busy={busy} pending={tuition.filter(needsTuition).length}
+          onPause={() => {setCompletedTuition(undefined); go('today');}} onResume={() => {setCompletedTuition(activeTuition?.key); if (!activeTuition && !session) go('today');}}
+          onStep={(stage, answer = '') => performReview(async () => { if (await recordTuition(visibleTuition.key, visibleTuition.previous, stage, answer, practiceAudio, database)) setCompletedTuition(visibleTuition.key); else throw new Error('This lesson changed on another device. Please check the current step and try again.'); })} />}
         {snapshot && page === 'study' && !visibleTuition && session && sessionPack && sessionReady && <SessionView key={`${session.sessionId}:${session.cursor}`}
           session={session} pack={sessionPack} voices={voices} busy={busy} perform={perform} performReview={performReview} hint={hint}
           onBack={() => go('today')} onFinish={finishStudy} />}
