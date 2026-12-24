@@ -514,3 +514,66 @@ it('resolves a saved prompt containing a replaced illustration to the current sh
   expect(current).not.toBe(previous);
   expect(sharedVisualDigest(previous)).toBe(sharedVisualDigest(current));
 });
+
+describe('context-dependent ir senses', () => {
+  const target = (id: string, lemma: string, gloss: string, sentence: string, translation: string, answer: string) => ({
+    ...practice.entries[0], id, lemma, gloss, pos: 'verb', accepted: [lemma],
+    example: { sentence, translation, answer }, media: { word_audio: 'word.mp3', example_audio: 'example.mp3' },
+  });
+  const movement = target('cdd-br-ir-movement','ir','to go','Quero ir ao mercado.','I want to go to the market.','ir');
+  const future = target('cdd-br-ir-future','ir','to be going to','Nós vamos preparar café.','We are going to make coffee.','vamos');
+  const directive = target('cdd-br-ir-directive','ir','go ahead; go and; let’s','Vamos montar a mesa.','Let’s set up the table.','Vamos');
+  const command = target('cdd-br-ir-directive','vai','go!','Vai com cuidado.','Go carefully.','Vai');
+  const exhortation = target('pt-vamos-exhortative','vamos','let’s','Vamos abrir a janela.','Let’s open the window.','Vamos');
+  it('distinguishes the same spelling and recording lemma by sentence context', () => {
+    const move = makePrompt(movement, 'meaning', practice);
+    const plan = makePrompt(future, 'meaning', practice);
+    const invitation = makePrompt(directive, 'meaning', practice);
+    expect(move.cue).toContain(movement.example.sentence);
+    expect(plan.cue).toContain(future.example.sentence);
+    expect(invitation.cue).toContain(directive.example.sentence);
+    expect(gradeAnswer('go', move.answers)).toBe('correct');
+    expect(gradeAnswer('going to', move.answers)).toBe('incorrect');
+    expect(gradeAnswer('going to', plan.answers)).toBe('correct');
+    expect(gradeAnswer("let's", plan.answers)).toBe('incorrect');
+    expect(gradeAnswer("let's", invitation.answers)).toBe('correct');
+    expect(gradeAnswer('go', invitation.answers)).toBe('incorrect');
+    expect(gradeAnswer('go', makePrompt(command,'meaning',practice).answers)).toBe('correct');
+    expect(gradeAnswer("let's", makePrompt(command,'meaning',practice).answers)).toBe('incorrect');
+    expect(gradeAnswer('lets', makePrompt(exhortation,'meaning',practice).answers)).toBe('correct');
+  });
+  it('uses the recorded sentence for contextual listening and the exact missing form for production', () => {
+    const heard = makePrompt(future,'listening-meaning',practice);
+    expect(heard.audio).toBe('example.mp3');
+    expect(heard.cue).toBe(future.example.sentence);
+    expect(makePrompt(future,'listening',practice).audio).toBe('word.mp3');
+    expect(makePrompt(future,'listening',practice).answers).toEqual(['ir']);
+    expect(makePrompt(future,'production-native',practice)).toMatchObject({cue:'Nós ______ preparar café.',answers:['vamos']});
+    expect(makePrompt(directive,'production-native',practice)).toMatchObject({cue:'______ montar a mesa.',answers:['Vamos']});
+    expect(makePrompt(command,'production-native',practice)).toMatchObject({cue:'______ com cuidado.',answers:['Vai']});
+    expect(makePrompt(movement,'production-native',practice).answers).toEqual(['ir']);
+  });
+});
+
+it('refreshes ambiguous saved ir prompts without losing the review position or unrelated drafts', async () => {
+  const database = newDb();
+  await initialize(database);
+  const ir = { ...practice.entries[0], id: 'cdd-br-ir-future', lemma: 'ir', gloss: 'to be going to',
+    pos: 'verb', accepted: ['ir'], example: { sentence: 'Nós vamos preparar café.', translation: 'We are going to make coffee.', answer: 'vamos' },
+    media: { word_audio: 'word.mp3', example_audio: 'example.mp3' } };
+  const pack = { ...practice, entries: [ir, ...practice.entries] };
+  await database.packs.put(pack);
+  const old = { entryId: ir.id, skill: 'meaning' as const, locale: 'pt-BR' as const, cue: 'ir', answers: ['to be going to'] };
+  const unrelated = makePrompt(practice.entries[0], 'meaning', pack);
+  const session = { id: pack.id, sessionId: 'old-session', packKey: pack.key, type: 'review' as const,
+    prompts: [unrelated, old, unrelated], cursor: 1, draft: 'go', createdAt: FIRST_DAY.toISOString() };
+  await database.sessions.put(session);
+  await initialize(database);
+  const current = (await readStudy(database)).sessions[0];
+  expect(current.cursor).toBe(1);
+  expect(current.draft).toBe('');
+  expect(current.prompts[1].cue).toContain(ir.example.sentence);
+  expect(current.prompts[0]).toEqual(unrelated);
+  expect(current.prompts[2]).toEqual(unrelated);
+  expect(current.prompts[1].answers).toContain('going to');
+});

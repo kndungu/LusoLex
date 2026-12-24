@@ -879,11 +879,9 @@
       "situation": "Name the part opposite the back."
     },
     "cdd-br-ir-directive": {
-      "explanation": "Vai urges a person to go or move.",
-      "grammar": "Vai is the affirmative imperative for tu; negative uses vás.",
+      "explanation": "Forms of ir can act as commands or invitations. Vai or vá tells someone to go. Vamos invites a group including the speaker to act together.",
+      "grammar": "Vai is the affirmative imperative for tu; vá is used with você. Vamos plus an infinitive can invite others to act together.",
       "memoryAid": "Picture a friend encouraging you to take the first step.",
-      "syllables": "vai",
-      "stress": "vai",
       "examples": [
         {
           "sentence": "Vai buscar o casaco, por favor.",
@@ -909,21 +907,68 @@
           "sentence": "Vai com cuidado.",
           "translation": "Go carefully.",
           "answer": "Vai"
+        },
+        {
+          "sentence": "Vamos começar antes de escurecer.",
+          "translation": "Let's start before it gets dark.",
+          "answer": "Vamos"
         }
       ],
       "combinations": [
-        "vai em frente"
+        "vai em frente",
+        "vamos começar"
       ],
       "hints": [
-        "Vai may also be the third-person present of ir."
+        "Vai and vá can give instructions. Vamos plus an infinitive can mean let’s; a subject and future context can instead make it mean we are going to."
       ],
       "distractors": [
         "stay!",
         "stop!",
         "wait!"
       ],
-      "definition": "Imperativo informal do verbo ir.",
-      "situation": "Tell one familiar person to go now."
+      "definition": "Forma de ir usada para uma ordem, um incentivo ou um convite coletivo.",
+      "situation": "A friend is encouraging someone to act or inviting a group to do something together.",
+      "contextualMeaning": true,
+      "contextualProduction": true,
+      "contextualAnswers": [
+        {
+          "form": "vai",
+          "answers": [
+            "go!",
+            "go",
+            "go ahead",
+            "go and"
+          ],
+          "cue": "The speaker is giving an instruction or encouragement."
+        },
+        {
+          "form": "vamos",
+          "answers": [
+            "let's",
+            "lets",
+            "let us"
+          ],
+          "cue": "The speaker is inviting the group to act together."
+        },
+        {
+          "form": "vá",
+          "answers": [
+            "go!",
+            "go",
+            "go ahead"
+          ],
+          "cue": "The speaker is giving an instruction or encouragement."
+        },
+        {
+          "form": "vão",
+          "answers": [
+            "go!",
+            "go",
+            "go ahead"
+          ],
+          "cue": "The speaker is giving an instruction or encouragement."
+        }
+      ]
     },
     "cdd-br-mais-degree": {
       "explanation": "A greater amount or degree.",
@@ -1691,7 +1736,7 @@
         "ir ao mercado"
       ],
       "hints": [
-        "Vir is movement towards the speaker."
+        "Ir with a destination refers to movement; ir followed by an infinitive often indicates the future. Vir is movement towards the speaker."
       ],
       "distractors": [
         "to arrive",
@@ -1710,6 +1755,39 @@
           "sentence": "Amanhã vamos à praia.",
           "translation": "Tomorrow we are going to the beach.",
           "answer": "vamos"
+        }
+      ],
+      "contextualMeaning": true,
+      "contextualProduction": false,
+      "contextualAnswers": [
+        {
+          "form": "ir",
+          "answers": [
+            "to go",
+            "go"
+          ],
+          "cue": "The sentence describes movement to a place."
+        },
+        {
+          "form": "irei",
+          "answers": [
+            "I will go",
+            "will go",
+            "to go",
+            "go"
+          ],
+          "cue": "The sentence describes movement to a place."
+        },
+        {
+          "form": "vamos",
+          "answers": [
+            "we are going",
+            "we go",
+            "we're going",
+            "to go",
+            "go"
+          ],
+          "cue": "The sentence describes movement to a place."
         }
       ]
     },
@@ -2140,6 +2218,19 @@
           "translation": "Let's leave earlier.",
           "answer": "Vamos"
         }
+      ],
+      "contextualMeaning": true,
+      "contextualProduction": true,
+      "contextualAnswers": [
+        {
+          "form": "vamos",
+          "answers": [
+            "let's",
+            "lets",
+            "let us"
+          ],
+          "cue": "The speaker is inviting the group to act together."
+        }
       ]
     },
     "pt-interjection-forca": {
@@ -2207,6 +2298,85 @@
           "sentence": "Os branquinhos ganharam o jogo.",
           "translation": "The boys in white won the match.",
           "answer": "branquinhos"
+        }
+      ]
+    },
+    "cdd-br-ir-future": {
+      "contextualMeaning": true,
+      "contextualProduction": true,
+      "contextualAnswers": [
+        {
+          "form": "vamos",
+          "answers": [
+            "we are going to",
+            "we're going to",
+            "going to",
+            "to be going to",
+            "are going to",
+            "we will",
+            "will"
+          ],
+          "cue": "The speaker is describing a future plan or prediction."
+        },
+        {
+          "form": "vou",
+          "answers": [
+            "I am going to",
+            "I'm going to",
+            "going to",
+            "to be going to",
+            "I will",
+            "will"
+          ],
+          "cue": "The speaker is describing a future plan or prediction."
+        },
+        {
+          "form": "vai",
+          "answers": [
+            "is going to",
+            "going to",
+            "to be going to",
+            "he is going to",
+            "she is going to",
+            "it is going to",
+            "it's going to",
+            "will"
+          ],
+          "cue": "The speaker is describing a future plan or prediction."
+        }
+      ],
+      "explanation": "Ir followed by an infinitive describes a forthcoming action or intention. In this pattern the form of ir functions as a future auxiliary.",
+      "grammar": "Vou, vais or vai, vamos, and vão are present-tense forms of ir. When another infinitive follows, they commonly express plans or predictions.",
+      "definition": "Construção com o verbo ir e outro infinitivo para indicar uma ação futura.",
+      "situation": "Say what you are going to do later, using ir followed by an infinitive.",
+      "combinations": [
+        "vou estudar",
+        "vamos preparar",
+        "vai chover"
+      ],
+      "hints": [
+        "Look at the following infinitive. With a destination, ir usually means to go; with an infinitive, it often means going to do something."
+      ],
+      "distractors": [
+        "used to",
+        "have to",
+        "want to"
+      ],
+      "examples": [
+        {
+          "sentence": "Vou estudar depois do almoço.",
+          "translation": "I am going to study after lunch.",
+          "answer": "Vou"
+        },
+        {
+          "sentence": "Amanhã vai chover.",
+          "translation": "It is going to rain tomorrow.",
+          "answer": "vai"
+        },
+        {
+          "sentence": "Nós vamos visitar a biblioteca amanhã.",
+          "translation": "We are going to visit the library tomorrow.",
+          "answer": "vamos"
         }
       ]
     }

@@ -393,7 +393,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
         {snapshot && page === 'study' && visibleTuition && <DeepDive key={`${visibleTuition.key}:${visibleTuition.previous}:${visibleTuition.stage}`} item={visibleTuition} snapshot={snapshot} voices={voices} busy={busy} pending={tuition.filter(needsTuition).length}
           onPause={() => {setCompletedTuition(undefined); go('today');}} onResume={() => {setCompletedTuition(activeTuition?.key); if (!activeTuition && !session) go('today');}}
           onStep={(stage, answer = '') => performReview(async () => { if (await recordTuition(visibleTuition.key, visibleTuition.previous, stage, answer, practiceAudio, database)) setCompletedTuition(visibleTuition.key); else throw new Error('This lesson changed on another device. Please check the current step and try again.'); })} />}
-        {snapshot && page === 'study' && !visibleTuition && session && sessionPack && sessionReady && <SessionView key={`${session.sessionId}:${session.cursor}`}
+        {snapshot && page === 'study' && !visibleTuition && session && sessionPack && sessionReady && <SessionView key={`${session.sessionId}:${session.cursor}:${session.prompts[session.cursor]?.reference ?? ''}`}
           session={session} pack={sessionPack} voices={voices} busy={busy} perform={perform} performReview={performReview} hint={hint}
           onBack={() => go('today')} onFinish={finishStudy} />}
         {snapshot && page === 'study' && !visibleTuition && (!session || !sessionPack || !sessionReady) && !busy && <Blank icon={<BookOpenText size={24} />} title={session ? sessionPack ? 'Saved cards are being checked for completeness' : 'Session download needed' : 'No session in progress for this pack'}>

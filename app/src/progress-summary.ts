@@ -78,7 +78,7 @@ export function summarizeProgress(snapshot: StudySnapshot, now: Date, practiceAu
   const transferSeen = new Set<string>();
   const transfer = { total: 0, correct: 0 };
   for (const review of [...reviews].sort((a, b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id))) {
-    if (review.contextKind !== 'additional' || transferSeen.has(review.entryId)) continue;
+    if (review.skill !== 'context' || review.contextKind !== 'additional' || transferSeen.has(review.entryId)) continue;
     transferSeen.add(review.entryId);
     if (review.skill === 'context' && review.assisted === false && !review.selfAssessed) {
       transfer.total++;

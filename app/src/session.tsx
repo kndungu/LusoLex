@@ -80,8 +80,8 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
     : prompt.format === 'collocation' ? 'Complete the expression'
     : prompt.format === 'grammar' ? 'Supply the correct form'
     : prompt.format === 'spelling' ? 'Choose the correct spelling'
-    : listening ? isListeningMeaning(prompt.skill) ? 'Listen and give the meaning' : 'Listen and type in Portuguese'
-    : prompt.skill === 'meaning' ? prompt.choices ? 'Choose the meaning' : 'Recall the meaning'
+    : listening ? isListeningMeaning(prompt.skill) ? prompt.reference ? 'Listen for the meaning in context' : 'Listen and give the meaning' : 'Listen and type in Portuguese'
+    : prompt.skill === 'meaning' ? prompt.reference ? 'Recall the meaning in context' : prompt.choices ? 'Choose the meaning' : 'Recall the meaning'
     : prompt.skill === 'context' ? 'Fill in the missing word' : 'Recall in Portuguese';
   const Icon = intro ? BookOpen : pronunciation ? Mic : listening ? Ear : picture ? ImageIcon : self ? Sparkles : PencilLine;
   const variant = intro ? 'intro' : listening ? 'listening' : picture ? 'picture' : isProduction(prompt.skill) || self ? 'production' : 'reading';
@@ -112,6 +112,7 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
         {illustration && <AssetImage id={illustration} label={entry.gloss} />}
         <div className="study-intro-details">
         <p className="session-gloss">{entry.gloss} <span>· {entry.pos.toLowerCase()}</span></p>
+        {prompt.reference && <p className="muted">In the example, <b lang={prompt.locale}>{prompt.reference}</b> means <b>{prompt.answers[0]}</b>.</p>}
         {pack.sourceContexts?.[entry.id] && <blockquote className="example-box" lang={pack.locale}>
           {pack.sourceContexts[entry.id].text}
         </blockquote>}
@@ -127,9 +128,9 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
       {listening && <AudioButton id={prompt.audio} text={prompt.cue} label="Play audio" voice={voice}
         onFailure={onAudioFailure} onPlayback={onPlayback} />}
       {picture && prompt.image && <AssetImage id={prompt.image} label="Vocabulary illustration" />}
-      {visibleCue && <p className={prompt.skill === 'context' ? 'prompt-word context-cue' : 'prompt-word'}
-        lang={prompt.format === 'definition' || pronunciation || prompt.skill === 'sentence-production' ? prompt.locale : isProduction(prompt.skill) ? 'en' : prompt.locale}>{prompt.cue}</p>}
-      {prompt.supporting && <p className="muted">{prompt.supporting}</p>}
+      {visibleCue && <p className={prompt.skill === 'context' || prompt.format === 'grammar' || prompt.skill === 'meaning' && prompt.reference ? 'prompt-word context-cue' : 'prompt-word'}
+        lang={prompt.format === 'definition' || prompt.format === 'grammar' || pronunciation || prompt.skill === 'sentence-production' ? prompt.locale : isProduction(prompt.skill) ? 'en' : prompt.locale}>{prompt.cue}</p>}
+      {prompt.supporting && !intro && <p className="muted">{prompt.supporting}</p>}
       {pronunciation && <AudioButton id={prompt.audio} text={prompt.cue} label="Listen to reference" voice={voice}
         onFailure={onAudioFailure} onPlayback={onPlayback} />}
       </div>

@@ -9,7 +9,7 @@ export function missingEnrichment(entry: Entry, pack: Pack): string[] {
   const examples = new Set([entry.example, ...additionalExamples(entry)].filter(Boolean).map(example => example!.sentence));
   if (examples.size < 3) missing.push('three-original-examples');
   if ((makePrompt(entry, 'meaning', pack, { scaffold: true, textChoices: true }).choices?.length ?? 0) < 4) missing.push('three-distractors');
-  if (canProduce(entry)) {
+  if (canProduce(entry) && !profile.contextualProduction) {
     if (makePrompt(entry, 'production-native', pack, { repetition: 2 }).format !== 'definition') missing.push('portuguese-definition');
     if (makePrompt(entry, 'production-native', pack, { repetition: 3 }).format !== 'situation') missing.push('situational-recall');
   }

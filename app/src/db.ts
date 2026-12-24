@@ -8,7 +8,7 @@ import { isTuitionMarker, tuitionCases, tuitionPrompt, tuitionTransition, tuitio
 import { activityGoalKey, activatePendingGoal } from './activity';
 import { practice } from './practice';
 import {
-  cardId, dailyPlan, defaultSettings, globalDailyPlan, gradeAnswer, isListeningSkill, isSelfAssessment, isStudyReady, makeLearningPrompts, makeReviewPrompt, mixedReviewId, mixedReviewKey, previewRating,
+  cardId, dailyPlan, defaultSettings, globalDailyPlan, gradeAnswer, isListeningSkill, isSelfAssessment, isStudyReady, makeLearningPrompts, makeReviewPrompt, refreshContextualPrompt, mixedReviewId, mixedReviewKey, previewRating,
   queueReviews, schedule, type Introduction, type Progress, type Review, type Session, type Settings, type Skill,
 } from './study';
 
@@ -141,8 +141,15 @@ export async function reconcileStudySession(database: StudyDatabase, session: Se
     const entry = pack.entries.find(entry => entry.id === prompt.entryId);
     return entry && isStudyReady(entry, pack);
   });
-  if (pending.length === ready.length) return;
+  const refreshed = ready.map(prompt => {
+    if (prompt === pending[0] && session.feedback) return prompt;
+    const pack = byKey.get(prompt.packKey ?? session.packKey)!;
+    const entry = pack.entries.find(entry => entry.id === prompt.entryId)!;
+    return refreshContextualPrompt(prompt, entry, pack);
+  });
+  if (pending.length === ready.length && ready.every((prompt, index) => prompt === refreshed[index])) return;
   const keepCurrent = pending[0] === ready[0];
+  const currentUnchanged = keepCurrent && ready[0] === refreshed[0];
   // A graded answer retains its original prompt index, including when its card is deferred.
   const graded = !keepCurrent ? session.feedback : undefined;
   if (graded) await recordReview(database, pending[0]?.choices ? { ...graded, assisted: true } : graded);
@@ -154,9 +161,9 @@ export async function reconcileStudySession(database: StudyDatabase, session: Se
   const cursor = session.cursor + (graded ? 1 : 0);
   const updated = {
     ...session, cursor,
-    prompts: [...session.prompts.slice(0, cursor), ...ready],
+    prompts: [...session.prompts.slice(0, cursor), ...refreshed],
     feedback: keepCurrent ? session.feedback : undefined,
-    draft: keepCurrent ? session.draft : '',
+    draft: currentUnchanged ? session.draft : '',
   };
   await database.sessions.put(updated);
   await queueCloud(database, 'pack-session', session.id, updated);

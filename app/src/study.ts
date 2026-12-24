@@ -279,6 +279,8 @@ export function availableSkills(entry: Entry, practiceAudio: boolean, sourceCont
   const spokenLocale = audioLocale ?? entry.locale;
   const audio = Boolean(practiceAudio || entry.media.word_audio);
   return skills.filter((skill) => {
+    if (skill === 'listening-meaning' && curatedTeachingProfile(entry).contextualMeaning) return spokenLocale === 'pt-BR' && Boolean(entry.example && (entry.media.example_audio || practiceAudio));
+    if (skill === 'listening-meaning-pt-PT' && curatedTeachingProfile(entry).contextualMeaning) return spokenLocale === 'pt-PT' && Boolean(entry.example && (entry.media.example_audio || practiceAudio));
     if (skill === 'listening' || skill === 'listening-meaning') return spokenLocale === 'pt-BR' && audio;
     if (skill === 'listening-pt-PT' || skill === 'listening-meaning-pt-PT') return spokenLocale === 'pt-PT' && audio;
     if (skill === 'context') return Boolean(entry.example || sourceContext || additionalExample(entry));
@@ -352,6 +354,30 @@ export function makePrompt(entry: Entry, skill: Prompt['skill'], pack: Pack, opt
   const { id: entryId, locale, example } = entry;
   const source = pack.sourceContexts?.[entryId];
   const observed = source ? source.text.slice(source.start, source.end) : entry.lemma;
+  const profile = curatedTeachingProfile(entry);
+  if (example && profile.contextualMeaning && (skill === 'introduce' || skill === 'meaning' || isListeningMeaning(skill))) {
+    const listening = isListeningMeaning(skill);
+    const variants = [example, ...additionalExamples(entry)];
+    const selected = listening || skill === 'introduce' ? example : variants[(options.contextVariant ?? 0) % variants.length];
+    const form = profile.contextualAnswers?.find(item => normalize(item.form) === normalize(selected.answer));
+    const accepted = form?.answers ?? meaningAnswers(entry);
+    const contextualEntry = { ...entry, gloss: accepted[0], gloss_variants: accepted.slice(1) };
+    return { entryId, skill, locale: listening ? pack.sourceAudioLocales?.[entryId] ?? locale : source ? pack.locale : locale,
+      cue: skill === 'introduce' ? entry.lemma : listening ? selected.sentence : `${selected.answer} · ${selected.sentence}`,
+      supporting: [listening ? `Give the meaning of the form of ${entry.lemma} in this sentence.` : `Give the meaning of “${selected.answer}” in this sentence.`, form?.cue].filter(Boolean).join(' '),
+      answers: meaningAnswers(contextualEntry), reference: selected.answer,
+      ...(listening ? { audio: entry.media.example_audio } : { choices: options.scaffold ? choices(contextualEntry, pack) : undefined }) };
+  }
+  if (example && profile.contextualProduction && skill === 'production-native') {
+    const contexts = [example, ...additionalExamples(entry)];
+    const selected = contexts[(options.contextVariant ?? options.repetition ?? 0) % contexts.length];
+    const pattern = selected.answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const cloze = selected.sentence.replace(new RegExp(`(?<![\\p{L}\\p{M}])${pattern}(?![\\p{L}\\p{M}])`, 'giu'), '______');
+    // Keep typed production tied to the form required by this specific sentence.
+    return { entryId, skill, locale: pack.sourceAudioLocales?.[entryId] ?? locale, cue: cloze,
+      supporting: selected.translation, answers: [selected.answer], reference: selected.answer, format: 'grammar',
+      contextKind: selected === example ? 'original' : 'additional' };
+  }
   switch (skill) {
     case 'introduce':
       return { entryId, skill, locale: source ? pack.locale : locale, cue: observed, answers: [entry.gloss] };
@@ -451,6 +477,14 @@ export function makePrompt(entry: Entry, skill: Prompt['skill'], pack: Pack, opt
         supporting: chosen.translation, answers: [chosen.answer], contextKind: extras.includes(selected as NonNullable<Entry['example']>) ? 'additional' : 'original', format };
     }
   }
+}
+
+export function refreshContextualPrompt(prompt: Prompt, entry: Entry, pack: Pack): Prompt {
+  const profile = curatedTeachingProfile(entry);
+  const contextual = profile.contextualMeaning && (prompt.skill === 'introduce' || prompt.skill === 'meaning' || isListeningMeaning(prompt.skill))
+    || profile.contextualProduction && prompt.skill === 'production-native';
+  if (!contextual || !entry.example || prompt.reference) return prompt;
+  return { ...makePrompt(entry, prompt.skill, pack, { scaffold: Boolean(prompt.choices) }), packKey: prompt.packKey };
 }
 
 export function makeReviewPrompt(item: SkillReview, pack: Pack) {

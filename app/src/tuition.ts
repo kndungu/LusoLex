@@ -98,7 +98,7 @@ export function tuitionPrompt(item: TuitionCase): Prompt {
   const prompt = makePrompt(entry, skill, pack, { contextVariant: variant, repetition: variant });
   const examples = [entry.example, ...additionalExamples(entry)].filter((value): value is NonNullable<Entry['example']> => Boolean(value));
   const example = examples[variant % examples.length];
-  if (example && variant > 0 && skill === 'meaning') return { ...prompt, cue: `${entry.lemma} · ${example.sentence}` };
+  if (example && variant > 0 && skill === 'meaning' && !curatedTeachingProfile(entry).contextualMeaning) return { ...prompt, cue: `${entry.lemma} · ${example.sentence}` };
   if (examples.length && skill === 'context') {
     const selected = examples[variant % examples.length];
     const pattern = selected.answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
