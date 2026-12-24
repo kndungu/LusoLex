@@ -313,7 +313,7 @@
       "situation": "Name the feeling of deep affection for someone."
     },
     "pt-core-bandeira": {
-      "explanation": "A flag, a cloth that represents a group or country.",
+      "explanation": "A piece of cloth bearing a symbol of a group or country.",
       "syllables": "ban-dei-ra",
       "stress": "dei",
       "memoryAid": "Picture a flag flying above a stadium.",
@@ -322,8 +322,27 @@
           "sentence": "A bandeira está ao vento.",
           "translation": "The flag is blowing in the wind.",
           "answer": "bandeira"
+        },
+        {
+          "sentence": "Vamos hastear a bandeira.",
+          "translation": "Let's raise the flag.",
+          "answer": "bandeira"
         }
-      ]
+      ],
+      "grammar": "Feminine noun; plural bandeiras.",
+      "combinations": [
+        "hastear a bandeira"
+      ],
+      "hints": [
+        "Bandeira is a flag; emblema is a symbol or badge."
+      ],
+      "distractors": [
+        "shield",
+        "sword",
+        "crown"
+      ],
+      "definition": "Pano com cores ou símbolos de um grupo ou país.",
+      "situation": "Name the cloth supporters wave at a match."
     },
     "pt-core-espada": {
       "explanation": "A sword, a weapon with a long blade.",
@@ -339,7 +358,7 @@
       ]
     },
     "pt-core-emblema": {
-      "explanation": "A symbol associated with a group, organisation or idea.",
+      "explanation": "A symbol that represents an organisation or group.",
       "syllables": "em-ble-ma",
       "stress": "ble",
       "memoryAid": "Think of the crest on a football shirt.",
@@ -348,11 +367,40 @@
           "sentence": "O emblema está na camisola.",
           "translation": "The emblem is on the shirt.",
           "answer": "emblema"
+        },
+        {
+          "sentence": "O emblema do clube está na camisola.",
+          "translation": "The club emblem is on the jersey.",
+          "answer": "emblema"
+        },
+        {
+          "sentence": "Desenhei um emblema para o grupo.",
+          "translation": "I drew an emblem for the group.",
+          "answer": "emblema"
+        },
+        {
+          "sentence": "O emblema é fácil de reconhecer.",
+          "translation": "The emblem is easy to recognise.",
+          "answer": "emblema"
         }
-      ]
+      ],
+      "grammar": "Masculine noun ending in -a, o emblema.",
+      "combinations": [
+        "emblema do clube"
+      ],
+      "hints": [
+        "Emblema is masculine, despite the final a."
+      ],
+      "distractors": [
+        "sword",
+        "flag",
+        "crown"
+      ],
+      "definition": "Símbolo que representa uma organização ou grupo.",
+      "situation": "Name the badge displayed on a team's shirt."
     },
     "pt-core-cor": {
-      "explanation": "Colour of an object or surface.",
+      "explanation": "The colour of an object.",
       "syllables": "cor",
       "stress": "cor",
       "memoryAid": "Picture a palette with many colours.",
@@ -361,8 +409,32 @@
           "sentence": "Qual é a cor do carro?",
           "translation": "What colour is the car?",
           "answer": "cor"
+        },
+        {
+          "sentence": "Qual é a tua cor preferida?",
+          "translation": "What is your favourite colour?",
+          "answer": "cor"
+        },
+        {
+          "sentence": "Escolhi uma cor mais clara.",
+          "translation": "I chose a lighter colour.",
+          "answer": "cor"
         }
-      ]
+      ],
+      "grammar": "Feminine noun, plural cores.",
+      "combinations": [
+        "cor preferida"
+      ],
+      "hints": [
+        "Cor is feminine, a cor."
+      ],
+      "distractors": [
+        "shape",
+        "size",
+        "weight"
+      ],
+      "definition": "Característica visual como o azul ou o verde.",
+      "situation": "Ask which visual property someone prefers."
     },
     "pt-core-preto": {
       "explanation": "Black, with feminine form preta.",
@@ -378,7 +450,7 @@
       ]
     },
     "pt-core-branco": {
-      "explanation": "White, with feminine form branca.",
+      "explanation": "White, the colour of snow or milk.",
       "syllables": "bran-co",
       "stress": "bran",
       "memoryAid": "Think of a sheet of white paper.",
@@ -387,11 +459,40 @@
           "sentence": "A parede é branca.",
           "translation": "The wall is white.",
           "answer": "branca"
+        },
+        {
+          "sentence": "A camisa branca está limpa.",
+          "translation": "The white shirt is clean.",
+          "answer": "branca"
+        },
+        {
+          "sentence": "Comprou uma toalha branca.",
+          "translation": "They bought a white towel.",
+          "answer": "branca"
+        },
+        {
+          "sentence": "A parede branca reflete a luz.",
+          "translation": "The white wall reflects the light.",
+          "answer": "branca"
         }
-      ]
+      ],
+      "grammar": "Adjective: branco, branca, brancos, brancas.",
+      "combinations": [
+        "camisa branca"
+      ],
+      "hints": [
+        "Match the adjective to the noun's gender."
+      ],
+      "distractors": [
+        "black",
+        "green",
+        "red"
+      ],
+      "definition": "Da cor da neve, no feminino.",
+      "situation": "Describe a feminine noun as the colour of snow."
     },
     "pt-core-gritar": {
-      "explanation": "Shout or call out loudly.",
+      "explanation": "Produce a very loud voice.",
       "syllables": "gri-tar",
       "stress": "tar",
       "memoryAid": "Imagine calling to someone across a crowded street.",
@@ -400,8 +501,27 @@
           "sentence": "Não precisas de gritar.",
           "translation": "You do not need to shout.",
           "answer": "gritar"
+        },
+        {
+          "sentence": "A criança gritou por ajuda.",
+          "translation": "The child shouted for help.",
+          "answer": "gritou"
         }
-      ]
+      ],
+      "grammar": "Regular verb in -ar.",
+      "combinations": [
+        "gritar por ajuda"
+      ],
+      "hints": [
+        "Gritar is louder than falar."
+      ],
+      "distractors": [
+        "to whisper",
+        "to listen",
+        "to write"
+      ],
+      "definition": "Falar ou chamar alguém com voz muito alta.",
+      "situation": "Someone is far away and cannot hear you. What do you do?"
     },
     "pt-em-frente": {
       "explanation": "Straight ahead or onwards.",
@@ -417,7 +537,7 @@
       ]
     },
     "cdd-br-atras-position": {
-      "explanation": "Behind or at the back.",
+      "explanation": "In a position to the rear.",
       "syllables": "a-trás",
       "stress": "trás",
       "memoryAid": "Picture someone standing behind a door.",
@@ -426,8 +546,32 @@
           "sentence": "O jardim fica atrás da casa.",
           "translation": "The garden is behind the house.",
           "answer": "atrás"
+        },
+        {
+          "sentence": "O gato está atrás da porta.",
+          "translation": "The cat is behind the door.",
+          "answer": "atrás"
+        },
+        {
+          "sentence": "Ela ficou atrás de mim.",
+          "translation": "She stayed behind me.",
+          "answer": "atrás"
         }
-      ]
+      ],
+      "grammar": "Invariable adverb, often followed by de.",
+      "combinations": [
+        "atrás da porta"
+      ],
+      "hints": [
+        "À frente means in front."
+      ],
+      "distractors": [
+        "ahead",
+        "above",
+        "below"
+      ],
+      "definition": "Numa posição posterior a outra.",
+      "situation": "Describe the position of a person standing at your back."
     },
     "pt-core-gloria": {
       "explanation": "Glory or renown, often connected with achievement.",
@@ -635,8 +779,8 @@
       ]
     },
     "cdd-br-ficar-remain": {
-      "explanation": "Ficar means to stay or remain in a place or state. Fiques is the present subjunctive form used with tu.",
-      "grammar": "Use fiques after an expression such as espero que, and ficar after poder or querer.",
+      "explanation": "Fiques is the familiar subjunctive of ficar, to stay or remain.",
+      "grammar": "Present subjunctive: fiques; negative imperative uses the same form.",
       "memoryAid": "Picture someone staying where they are while other people leave.",
       "syllables": "fi-car",
       "stress": "car",
@@ -655,8 +799,31 @@
           "sentence": "É melhor que fiques no hotel.",
           "translation": "It is better for you to stay at the hotel.",
           "answer": "fiques"
+        },
+        {
+          "sentence": "Espero que fiques aqui.",
+          "translation": "I hope you stay here.",
+          "answer": "fiques"
+        },
+        {
+          "sentence": "É melhor que fiques em casa.",
+          "translation": "It is better that you stay at home.",
+          "answer": "fiques"
         }
-      ]
+      ],
+      "combinations": [
+        "espero que fiques"
+      ],
+      "hints": [
+        "Ficas is indicative; fiques is subjunctive."
+      ],
+      "distractors": [
+        "you leave",
+        "you arrive",
+        "you return"
+      ],
+      "definition": "Forma do conjuntivo de ficar usada com tu.",
+      "situation": "Complete a wish that someone familiar stays here, in the tu conjunctive form."
     },
     "cdd-br-frente-front": {
       "explanation": "The front of something.",
@@ -712,8 +879,8 @@
       "situation": "Name the part opposite the back."
     },
     "cdd-br-ir-directive": {
-      "explanation": "Vai is the familiar singular command to go. It is also used to urge someone to begin a task.",
-      "grammar": "Vai is the affirmative imperative of ir with tu. Use vamos when including yourself in the action.",
+      "explanation": "Vai urges a person to go or move.",
+      "grammar": "Vai is the affirmative imperative for tu; negative uses vás.",
       "memoryAid": "Picture a friend encouraging you to take the first step.",
       "syllables": "vai",
       "stress": "vai",
@@ -732,12 +899,35 @@
           "sentence": "Vai, experimenta a bicicleta.",
           "translation": "Go on, try the bicycle.",
           "answer": "Vai"
+        },
+        {
+          "sentence": "Vai buscar a bola.",
+          "translation": "Go and get the ball.",
+          "answer": "Vai"
+        },
+        {
+          "sentence": "Vai com cuidado.",
+          "translation": "Go carefully.",
+          "answer": "Vai"
         }
-      ]
+      ],
+      "combinations": [
+        "vai em frente"
+      ],
+      "hints": [
+        "Vai may also be the third-person present of ir."
+      ],
+      "distractors": [
+        "stay!",
+        "stop!",
+        "wait!"
+      ],
+      "definition": "Imperativo informal do verbo ir.",
+      "situation": "Tell one familiar person to go now."
     },
     "cdd-br-mais-degree": {
-      "explanation": "Mais expresses a greater amount or degree.",
-      "grammar": "Use mais before an adjective or adverb and mais de before a numerical quantity where appropriate.",
+      "explanation": "A greater amount or degree.",
+      "grammar": "Invariable adverb of degree.",
       "memoryAid": "Picture a slider moving upwards to indicate more.",
       "syllables": "mais",
       "stress": "mais",
@@ -756,8 +946,31 @@
           "sentence": "Podes falar mais alto?",
           "translation": "Can you speak louder?",
           "answer": "mais"
+        },
+        {
+          "sentence": "Quero mais água.",
+          "translation": "I want more water.",
+          "answer": "mais"
+        },
+        {
+          "sentence": "Hoje tenho mais tempo.",
+          "translation": "Today I have more time.",
+          "answer": "mais"
         }
-      ]
+      ],
+      "combinations": [
+        "mais água"
+      ],
+      "hints": [
+        "Mais adds amount; menos reduces it."
+      ],
+      "distractors": [
+        "less",
+        "enough",
+        "never"
+      ],
+      "definition": "Em maior quantidade ou grau.",
+      "situation": "Ask for a larger amount of something."
     },
     "cdd-br-meu": {
       "explanation": "First-person possessive determiner.",
@@ -811,8 +1024,8 @@
       ]
     },
     "cdd-br-nao": {
-      "explanation": "Não negates a statement or means no as a response.",
-      "grammar": "Place não immediately before the finite verb in ordinary negation.",
+      "explanation": "Negation before a verb or other element.",
+      "grammar": "Invariable negative adverb.",
       "memoryAid": "Think of the nasal sound and a gentle shake of the head.",
       "syllables": "não",
       "stress": "não",
@@ -831,8 +1044,31 @@
           "sentence": "Não, prefiro chá.",
           "translation": "No, I prefer tea.",
           "answer": "Não"
+        },
+        {
+          "sentence": "Não sei a resposta.",
+          "translation": "I don't know the answer.",
+          "answer": "Não"
+        },
+        {
+          "sentence": "Ela não trabalha hoje.",
+          "translation": "She does not work today.",
+          "answer": "não"
         }
-      ]
+      ],
+      "combinations": [
+        "não sei"
+      ],
+      "hints": [
+        "Não has a nasal diphthong and is distinct from na."
+      ],
+      "distractors": [
+        "yes",
+        "always",
+        "also"
+      ],
+      "definition": "Palavra que indica negação.",
+      "situation": "You deny that you know the answer. Recall the negation word."
     },
     "cdd-br-sempre": {
       "explanation": "At all times or on every occasion.",
@@ -929,8 +1165,8 @@
       "situation": "Identify someone's profession. Recall the verb."
     },
     "cdd-br-tail-alto-ade60c40e3": {
-      "explanation": "Alto used as an adverb means loudly or at high volume.",
-      "grammar": "In falar alto and rir alto, alto is invariable. The adjective alto means tall or high and agrees with a noun.",
+      "explanation": "With a loud voice or sound.",
+      "grammar": "Invariable when used as an adverb.",
       "memoryAid": "Imagine raising the volume on a radio.",
       "syllables": "al-to",
       "stress": "al",
@@ -949,12 +1185,35 @@
           "sentence": "O rádio toca demasiado alto.",
           "translation": "The radio plays too loudly.",
           "answer": "alto"
+        },
+        {
+          "sentence": "Fala alto, por favor.",
+          "translation": "Speak loudly, please.",
+          "answer": "alto"
+        },
+        {
+          "sentence": "O bebé dorme, não fales alto.",
+          "translation": "The baby is sleeping, don't speak loudly.",
+          "answer": "alto"
         }
-      ]
+      ],
+      "combinations": [
+        "falar alto"
+      ],
+      "hints": [
+        "Alto describes height as an adjective, volume as an adverb."
+      ],
+      "distractors": [
+        "quietly",
+        "slowly",
+        "carefully"
+      ],
+      "definition": "Com um volume de voz elevado.",
+      "situation": "Speak so everyone in the back of a large room can hear you. How do you speak?"
     },
     "cdd-br-ter-possess": {
-      "explanation": "Ter means to have or possess. Tens is the familiar singular present form with tu.",
-      "grammar": "Present forms include tenho, tens, tem, temos, têm. Ter can also express age, hunger and other states.",
+      "explanation": "Tens is the familiar second-person singular of ter, to have.",
+      "grammar": "Present indicative of ter: tenho, tens, tem.",
       "memoryAid": "Picture something you have in your hands.",
       "syllables": "ter",
       "stress": "ter",
@@ -973,8 +1232,31 @@
           "sentence": "Tens dois bilhetes na mala.",
           "translation": "You have two tickets in your bag.",
           "answer": "Tens"
+        },
+        {
+          "sentence": "Tens a chave contigo?",
+          "translation": "Do you have the key with you?",
+          "answer": "Tens"
+        },
+        {
+          "sentence": "Tens tempo amanhã?",
+          "translation": "Do you have time tomorrow?",
+          "answer": "Tens"
         }
-      ]
+      ],
+      "combinations": [
+        "tens tempo"
+      ],
+      "hints": [
+        "Tens is used with tu; tem with você or ele."
+      ],
+      "distractors": [
+        "you lose",
+        "you give",
+        "you buy"
+      ],
+      "definition": "Forma de ter usada com tu para indicar posse.",
+      "situation": "Tell a familiar person that they have the key; recall the tu form of ter."
     },
     "cdd-br-teu": {
       "explanation": "Familiar second-person possessive determiner.",
@@ -1079,8 +1361,8 @@
       ]
     },
     "pt-contraction-da": {
-      "explanation": "Da combines de and the feminine singular definite article a.",
-      "grammar": "Use da for possession or origin with a feminine singular noun: da rua, da escola.",
+      "explanation": "Contraction of de and feminine article a.",
+      "grammar": "De plus feminine singular article a.",
       "memoryAid": "Remember de + a combines to form da.",
       "syllables": "da",
       "examples": [
@@ -1098,12 +1380,33 @@
           "sentence": "O casaco da Ana ficou aqui.",
           "translation": "Ana’s coat was left here.",
           "answer": "da"
+        },
+        {
+          "sentence": "A chave da porta desapareceu.",
+          "translation": "The key to the door disappeared.",
+          "answer": "da"
+        },
+        {
+          "sentence": "O cheiro da sopa é agradável.",
+          "translation": "The smell of the soup is pleasant.",
+          "answer": "da"
         }
+      ],
+      "combinations": [
+        "a chave da porta"
+      ],
+      "hints": [
+        "Do is the masculine singular counterpart."
+      ],
+      "distractors": [
+        "in the",
+        "for the",
+        "with the"
       ]
     },
     "pt-contraction-do": {
-      "explanation": "Do combines de and the masculine singular definite article o.",
-      "grammar": "Use do with masculine singular nouns to express possession, origin or relationships.",
+      "explanation": "Contraction of de plus o.",
+      "grammar": "Masculine singular, feminine counterpart da.",
       "memoryAid": "Remember de + o combines to form do.",
       "syllables": "do",
       "examples": [
@@ -1121,7 +1424,28 @@
           "sentence": "O telhado do prédio é vermelho.",
           "translation": "The building’s roof is red.",
           "answer": "do"
+        },
+        {
+          "sentence": "A porta do carro está aberta.",
+          "translation": "The car door is open.",
+          "answer": "do"
+        },
+        {
+          "sentence": "O nome do aluno está na lista.",
+          "translation": "The student's name is on the list.",
+          "answer": "do"
         }
+      ],
+      "combinations": [
+        "a porta do carro"
+      ],
+      "hints": [
+        "Do means de plus o; no means em plus o."
+      ],
+      "distractors": [
+        "in the",
+        "for the",
+        "with the"
       ]
     },
     "pt-contraction-na": {
@@ -1217,8 +1541,8 @@
       ]
     },
     "pt-de-mais": {
-      "explanation": "De mais expresses an excessive amount in European Portuguese, especially after a noun or in contrast with de menos.",
-      "grammar": "In Brazilian Portuguese, demais is often used for too much. European Portuguese also uses demasiado.",
+      "explanation": "An excessive amount.",
+      "grammar": "Expression, often follows the quantity or noun being described.",
       "memoryAid": "Imagine a glass overflowing because there is too much water.",
       "syllables": "de mais",
       "stress": "mais",
@@ -1237,12 +1561,30 @@
           "sentence": "Acho que há cadeiras de mais nesta sala.",
           "translation": "I think there are too many chairs in this room.",
           "answer": "de mais"
+        },
+        {
+          "sentence": "Comprei pão de mais.",
+          "translation": "I bought too much bread.",
+          "answer": "de mais"
         }
-      ]
+      ],
+      "combinations": [
+        "sal de mais"
+      ],
+      "hints": [
+        "De mais contrasts with de menos; demais can have other uses."
+      ],
+      "distractors": [
+        "too little",
+        "enough",
+        "exactly"
+      ],
+      "definition": "Em quantidade superior à necessária.",
+      "situation": "You added more salt than needed. Say how much."
     },
     "pt-definite-a": {
-      "explanation": "A is the feminine singular definite article meaning the.",
-      "grammar": "Use a with a feminine singular noun; as is its plural. A can also be a preposition in other contexts.",
+      "explanation": "Feminine singular definite article.",
+      "grammar": "Agrees with a feminine singular noun.",
       "memoryAid": "Think of a casa and a window in a house.",
       "syllables": "a",
       "examples": [
@@ -1260,6 +1602,11 @@
           "sentence": "A professora chegou cedo.",
           "translation": "The teacher arrived early.",
           "answer": "A"
+        },
+        {
+          "sentence": "Abri a janela.",
+          "translation": "I opened the window.",
+          "answer": "a"
         }
       ],
       "confusions": [
@@ -1268,6 +1615,17 @@
           "meaning": "to the",
           "distinction": "A alone can be the article. À combines the preposition a and the article a."
         }
+      ],
+      "combinations": [
+        "a porta"
+      ],
+      "hints": [
+        "O is the masculine singular article."
+      ],
+      "distractors": [
+        "a (indefinite)",
+        "this",
+        "some"
       ]
     },
     "cdd-br-eu": {
@@ -1715,6 +2073,140 @@
           "sentence": "Ontem vi um pássaro.",
           "translation": "Yesterday I saw a bird.",
           "answer": "vi"
+        }
+      ]
+    },
+    "pt-preposition-de": {
+      "explanation": "Preposition linking a noun to its origin, owner or content.",
+      "grammar": "Invariable preposition, contracts with definite articles.",
+      "combinations": [
+        "livro de história"
+      ],
+      "hints": [
+        "Use de for origin or possession and para for destination."
+      ],
+      "distractors": [
+        "with",
+        "without",
+        "under"
+      ],
+      "examples": [
+        {
+          "sentence": "O livro de história está aqui.",
+          "translation": "The history book is here.",
+          "answer": "de"
+        },
+        {
+          "sentence": "A mesa de madeira é antiga.",
+          "translation": "The wooden table is old.",
+          "answer": "de"
+        },
+        {
+          "sentence": "É uma amiga de Lisboa.",
+          "translation": "She is a friend from Lisbon.",
+          "answer": "de"
+        }
+      ]
+    },
+    "pt-vamos-exhortative": {
+      "explanation": "An invitation to act together, meaning let’s.",
+      "grammar": "First-person plural of ir used as an invitation.",
+      "combinations": [
+        "vamos jogar"
+      ],
+      "hints": [
+        "Vamos can also mean we go in a declarative clause."
+      ],
+      "distractors": [
+        "stay here",
+        "stop",
+        "wait"
+      ],
+      "definition": "Forma usada para convidar um grupo a agir em conjunto.",
+      "situation": "Suggest that you and your friends leave together. Which word starts your suggestion?",
+      "examples": [
+        {
+          "sentence": "Vamos jogar no parque.",
+          "translation": "Let's play in the park.",
+          "answer": "Vamos"
+        },
+        {
+          "sentence": "Vamos preparar o jantar.",
+          "translation": "Let's prepare dinner.",
+          "answer": "Vamos"
+        },
+        {
+          "sentence": "Vamos sair mais cedo.",
+          "translation": "Let's leave earlier.",
+          "answer": "Vamos"
+        }
+      ]
+    },
+    "pt-interjection-forca": {
+      "explanation": "An encouragement to persevere.",
+      "grammar": "Interjection, also a feminine noun in other senses.",
+      "combinations": [
+        "Força, consegues!"
+      ],
+      "hints": [
+        "Força as an interjection expresses encouragement."
+      ],
+      "distractors": [
+        "stop!",
+        "be quiet!",
+        "go away!"
+      ],
+      "definition": "Exclamação de incentivo a alguém.",
+      "situation": "Cheer someone on as they approach the finish line.",
+      "examples": [
+        {
+          "sentence": "Força, estás quase lá!",
+          "translation": "Come on, you are nearly there!",
+          "answer": "Força"
+        },
+        {
+          "sentence": "Força, consegues terminar!",
+          "translation": "Come on, you can finish!",
+          "answer": "Força"
+        },
+        {
+          "sentence": "Força, falta pouco!",
+          "translation": "Come on, there is little left!",
+          "answer": "Força"
+        }
+      ]
+    },
+    "pt-vsc-branquinhos": {
+      "explanation": "A familiar nickname for boys or players dressed in white.",
+      "grammar": "Masculine plural diminutive of branco used as a noun.",
+      "combinations": [
+        "os branquinhos"
+      ],
+      "hints": [
+        "The plural ending signals a group; context identifies the team."
+      ],
+      "distractors": [
+        "the boys in red",
+        "the referees",
+        "the coaches"
+      ],
+      "definition": "Rapazes vestidos de branco, tratados carinhosamente.",
+      "situation": "Name the boys in white using the affectionate diminutive.",
+      "examples": [
+        {
+          "sentence": "Os branquinhos entraram em campo.",
+          "translation": "The boys in white came onto the pitch.",
+          "answer": "branquinhos"
+        },
+        {
+          "sentence": "Os branquinhos treinaram cedo.",
+          "translation": "The boys in white trained early.",
+          "answer": "branquinhos"
+        },
+        {
+          "sentence": "Os branquinhos ganharam o jogo.",
+          "translation": "The boys in white won the match.",
+          "answer": "branquinhos"
         }
       ]
     }

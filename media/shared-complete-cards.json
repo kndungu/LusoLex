@@ -1434,6 +1434,338 @@
         "path": "media/daily/2026-12-16/cdd-expr-filho-da-puta-br-example/audio.mp3"
       },
       "contextReason": "The sentence shows an angry vulgar insult in reported speech."
+    },
+    "cdd-br-ai-softener:pt-BR": {
+      "entry": {
+        "id": "cdd-br-ai-softener",
+        "lemma": "aí",
+        "gloss": "appeal or request softener",
+        "pos": "particle",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Espera aí só um minutinho, por favor.",
+          "translation": "Hang on just a minute, please.",
+          "answer": "aí"
+        },
+        "pronunciation": {
+          "ipa": "/aˈi/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "aí"
+        ]
+      },
+      "word": {
+        "sha256": "6d15cfb75a9439d4665bf18cee1cc1e5222b97001398f107c2b45a2102fa1d91",
+        "path": "media/daily/2026-12-24/cdd-br-ai-softener-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "d3ec9e205bad7f1c0a479d4ba477a940e96f3d9012fb3690e45feb36e13a732c",
+        "path": "media/daily/2026-12-24/cdd-br-ai-softener-br-example/audio.mp3"
+      },
+      "contextReason": "The short, informal request illustrates the softening use of aí."
+    },
+    "cdd-br-de-complement:pt-BR": {
+      "entry": {
+        "id": "cdd-br-de-complement",
+        "lemma": "de",
+        "gloss": "of; to (noun complement)",
+        "pos": "preposition",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "A vontade de rir passou logo.",
+          "translation": "The urge to laugh soon passed.",
+          "answer": "de"
+        },
+        "pronunciation": {
+          "ipa": "/dʒi/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "de"
+        ]
+      },
+      "word": {
+        "sha256": "0cd80477667e1bc0107af925f1bfbaaeda33de7b01d932110af1e46d4cdccbb9",
+        "path": "media/daily/2026-12-24/cdd-br-de-complement-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "7addca97937c93c26f632214864a8fb466ca31cf5f039acbf4250ccf279fa067",
+        "path": "media/daily/2026-12-24/cdd-br-de-complement-br-example/audio.mp3"
+      },
+      "contextReason": "The example shows de introducing the content of a noun."
+    },
+    "cdd-br-ir-directive:pt-BR": {
+      "entry": {
+        "id": "cdd-br-ir-directive",
+        "lemma": "ir",
+        "gloss": "go ahead; go and; let’s",
+        "pos": "verb",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Vamos montar a mesa antes que escureça.",
+          "translation": "Let’s set up the table before dark.",
+          "answer": "Vamos"
+        },
+        "pronunciation": {
+          "ipa": "/iʁ/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "ir"
+        ]
+      },
+      "word": {
+        "sha256": "76fa11e420d51f187f66f25c98ab2d1c61bbb4b44cb94cfb5626bc6d4ae420ee",
+        "path": "media/daily/2026-12-24/cdd-br-ir-directive-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "6a0f6b50b4a20ca8ed07ba4d57095b2afcbf71e977785b9bcb0049c0ed15a190",
+        "path": "media/daily/2026-12-24/cdd-br-ir-directive-br-example/audio.mp3"
+      },
+      "contextReason": "The first-person plural imperative shows an invitation to act together."
+    },
+    "cdd-br-la-place:pt-BR": {
+      "entry": {
+        "id": "cdd-br-la-place",
+        "lemma": "lá",
+        "gloss": "there",
+        "pos": "adverb",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "O ônibus para lá, do outro lado da praça.",
+          "translation": "The bus stops over there, on the other side of the square.",
+          "answer": "lá"
+        },
+        "pronunciation": {
+          "ipa": "/la/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "lá"
+        ]
+      },
+      "word": {
+        "sha256": "9d281f0840842b1bf86532118eacba859cfd37b4ac5f42f17639db79c8e9fe54",
+        "path": "media/daily/2026-12-24/cdd-br-la-place-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "6d40f2523c3402ada74a39bf617f932caef1f339b8ed79cc8b5302d52f5ff253",
+        "path": "media/daily/2026-12-24/cdd-br-la-place-br-example/audio.mp3"
+      },
+      "image": {
+        "sha256": "a49f90adae9e1e56f647d761438769d736ea985c37dde3c1449546be463151ad",
+        "path": "media/daily/2026-12-24/cdd-br-la-place-image/runtime.webp"
+      }
+    },
+    "cdd-br-meu-address:pt-BR": {
+      "entry": {
+        "id": "cdd-br-meu-address",
+        "lemma": "meu",
+        "gloss": "my (in a familiar term of address)",
+        "pos": "determiner",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Calma, meu amigo, ainda dá tempo.",
+          "translation": "Easy, my friend, there’s still time.",
+          "answer": "meu"
+        },
+        "pronunciation": {
+          "ipa": "/mew/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "meu"
+        ]
+      },
+      "word": {
+        "sha256": "322756350362608bb073b6f9b8b3d6d534b1e617c3b67ce3e83beb29d86edcae",
+        "path": "media/daily/2026-12-24/cdd-br-meu-address-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "e7eaf7e8fbb4b989d4f157a0a57255896ef91d587c3f4aa24a879fb97ff3cdde",
+        "path": "media/daily/2026-12-24/cdd-br-meu-address-br-example/audio.mp3"
+      },
+      "contextReason": "The speaker uses meu amigo to address the listener warmly."
+    },
+    "cdd-br-porra-exclamation:pt-BR": {
+      "entry": {
+        "id": "cdd-br-porra-exclamation",
+        "lemma": "porra",
+        "gloss": "fuck!; damn!",
+        "pos": "interjection",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Porra, esqueci o guarda-chuva de novo!",
+          "translation": "Damn, I forgot the umbrella again!",
+          "answer": "Porra"
+        },
+        "pronunciation": {
+          "ipa": "/ˈpɔʁɐ/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "porra"
+        ]
+      },
+      "word": {
+        "sha256": "c65a91554aefb1175e5c9ff2667f4e17262336fdb84e0dc9e88d8c04d1473e35",
+        "path": "media/daily/2026-12-24/cdd-br-porra-exclamation-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "fef46495e366962ad5071869ed98a97eae0bf1bf7664eebb9a5d67ed96427da6",
+        "path": "media/daily/2026-12-24/cdd-br-porra-exclamation-br-example/audio.mp3"
+      },
+      "contextReason": "The example shows a vulgar exclamation of frustration."
+    },
+    "cdd-br-pra:pt-BR": {
+      "entry": {
+        "id": "cdd-br-pra",
+        "lemma": "para",
+        "gloss": "to; in order to",
+        "pos": "preposition",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Abri a janela pra arejar o quarto.",
+          "translation": "I opened the window to air out the room.",
+          "answer": "pra"
+        },
+        "pronunciation": {
+          "ipa": "/ˈpaɾɐ/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "para"
+        ]
+      },
+      "word": {
+        "sha256": "012375fe27c05163139a7335966d70f10e052680f57f994bda4a0142dba8881f",
+        "path": "media/daily/2026-12-24/cdd-br-pra-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "20c63306744bcd3e2b299b701e4d16e4ad576e5dab099663d5aba90c8cb820a9",
+        "path": "media/daily/2026-12-24/cdd-br-pra-br-example/audio.mp3"
+      },
+      "image": {
+        "sha256": "8c07b20e8900633771275b7cd87f2ed3b4627dadb047694b3f28ac169e5d67c4",
+        "path": "media/daily/2026-12-24/cdd-br-pra-image/runtime.webp"
+      }
+    },
+    "cdd-br-pra-recipient:pt-BR": {
+      "entry": {
+        "id": "cdd-br-pra-recipient",
+        "lemma": "para",
+        "gloss": "for; to someone",
+        "pos": "preposition",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Separei uma fatia pra você.",
+          "translation": "I set aside a slice for you.",
+          "answer": "pra"
+        },
+        "pronunciation": {
+          "ipa": "/ˈpaɾɐ/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "para"
+        ]
+      },
+      "word": {
+        "sha256": "d422ad1c72fea875c5bcff43c34ddb72b7936c51e3bb1b8ce4c10de3cb0d8524",
+        "path": "media/daily/2026-12-24/cdd-br-pra-recipient-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "cf1c97ed3859196e21511a3e12fbcd08b5b6450258f3b79314b979af93f2af06",
+        "path": "media/daily/2026-12-24/cdd-br-pra-recipient-br-example/audio.mp3"
+      },
+      "image": {
+        "sha256": "4f57ce8ed58e0563d1eadcf23503796e831ca53e146f9ffe6d857e771e3fd704",
+        "path": "media/daily/2026-12-24/cdd-br-pra-recipient-image/runtime.webp"
+      }
+    },
+    "cdd-br-que-focus:pt-BR": {
+      "entry": {
+        "id": "cdd-br-que-focus",
+        "lemma": "que",
+        "gloss": "focus marker, often untranslated",
+        "pos": "particle",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Foi a Lia que achou a chave.",
+          "translation": "It was Lia who found the key.",
+          "answer": "que"
+        },
+        "pronunciation": {
+          "ipa": "/ki/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "que"
+        ]
+      },
+      "word": {
+        "sha256": "bddfb8e8dd91503fd5a555a5b6991f8311339d88ed152ca3e120fb7c017eb5a1",
+        "path": "media/daily/2026-12-24/cdd-br-que-focus-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "1000da993c4fd95d6e6958f1ed6fa78de906fe070b39c5b136543f132b666ccf",
+        "path": "media/daily/2026-12-24/cdd-br-que-focus-br-example/audio.mp3"
+      },
+      "contextReason": "The sentence shows que as part of a construction emphasizing who found the key."
+    },
+    "cdd-br-que-interrogative:pt-BR": {
+      "entry": {
+        "id": "cdd-br-que-interrogative",
+        "lemma": "que",
+        "gloss": "what",
+        "pos": "pronoun",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "O que você colocou na mochila?",
+          "translation": "What did you put in the backpack?",
+          "answer": "que"
+        },
+        "pronunciation": {
+          "ipa": "/ki/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "que"
+        ]
+      },
+      "word": {
+        "sha256": "bdf3b73732ccd3cecf7e892bf8b59ef3245bb172b265bdc923f62902202299a7",
+        "path": "media/daily/2026-12-24/cdd-br-que-interrogative-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "4bb6cf4b13ac2cf1cf2e14581476d983b9d9e40e600d47dc8e6cc1dc83e0974a",
+        "path": "media/daily/2026-12-24/cdd-br-que-interrogative-br-example/audio.mp3"
+      },
+      "image": {
+        "sha256": "64debd431158530ff56c7a1d6108cc64afc574bc039d5619951f258ade4af71b",
+        "path": "media/daily/2026-12-24/cdd-br-que-interrogative-image/runtime.webp"
+      }
     }
   }
 }

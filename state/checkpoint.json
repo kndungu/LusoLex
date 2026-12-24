@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Shared exercise profiles, full enrichment audit, progress display and daily enrichment queue deployed; live app index and exact JavaScript digest verified. O Mundo Sabe Que 30/30 enriched.",
-  "next_action": "Run current private production priorities and the learning audit; enrich Vitória next (29 missing), then A Marcha (49 missing), then Cidade, prioritising complete-card buffer repairs.",
+  "last_completed_unit": "24 December batch verified locally: four illustrations, twenty technically validated audio recordings, ten completed Cidade meanings (0.3.5), twenty enriched Vitória profiles.",
+  "next_action": "Publish Pages and verify complete-card overlay. Next daily request: use new fifteen-sense reviewed film queue, complete nine remaining Vitória enrichments before A Marcha, and prioritise review repairs and two-day reserve.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
   "blockers": [],
@@ -202,6 +202,6 @@
     "tests/test_media_day.py",
     "tests/test_source_media.py"
   ],
-  "updated_at": "2026-12-24T10:55:25.296512+00:00",
+  "updated_at": "2026-12-24T11:02:29.623732+00:00",
   "status": "running"
 }
