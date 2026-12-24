@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Complete-card gate, two-day reserve, repair-first daily workflow and shared-card publication deployed and verified live; grouped offline recordings hash-checked.",
-  "next_action": "On next daily media request, refresh account production priorities (python3 -m author.production_priority refresh when authorized DB connection exists; otherwise current private app export). Run python3 -m author.source_media reserve; finish nine remaining Sporting visuals when reserve permits, then use remaining film budget for up to 30 audio clips and 15 recording pairs. Extend the reviewed queue as needed; publish verified bundles to shared-complete-cards.json using app/tools/publish-complete-cards.mjs VERIFIED_BUNDLE --apply, enrich up to 20 teaching profiles, build and deploy Pages.",
+  "last_completed_unit": "All nine remaining Sporting visuals and twenty central teaching profiles (60 examples) verified in local build and collection audits.",
+  "next_action": "Finish publishing this batch to Pages. Then prioritize private review repairs and two-day reserve shortfalls, followed by Cidade de Deus complete-card recording pairs and planned illustrations. Run python3 -m author.source_media reserve before the film workbench and resume pending reservations.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
   "blockers": [],
@@ -101,6 +101,7 @@
     "media/daily/2026-12-20/manifest.json",
     "media/daily/2026-12-21/manifest.json",
     "media/daily/2026-12-22/manifest.json",
+    "media/daily/2026-12-23/manifest.json",
     "media/shared-complete-cards.json",
     "media/shared-visuals.json",
     "media/source-pack-visual-plan.json",
@@ -201,6 +202,6 @@
     "tests/test_media_day.py",
     "tests/test_source_media.py"
   ],
-  "updated_at": "2026-12-23T23:29:54.420661+00:00",
+  "updated_at": "2026-12-24T09:35:34.921496+00:00",
   "status": "running"
 }

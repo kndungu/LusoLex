@@ -118,40 +118,40 @@
     {
       "title": "Sporting CP · A Marcha do Sporting",
       "total": 58,
-      "ready": 49,
+      "ready": 58,
       "counts": {
-        "meaning": 49,
+        "meaning": 58,
         "listening": 0,
-        "listening-pt-PT": 49,
-        "context": 49,
+        "listening-pt-PT": 58,
+        "context": 58,
         "production": 0,
         "listening-meaning": 0,
-        "listening-meaning-pt-PT": 49,
-        "production-native": 23,
+        "listening-meaning-pt-PT": 58,
+        "production-native": 32,
         "sentence-listening": 0,
-        "sentence-listening-pt-PT": 49,
+        "sentence-listening-pt-PT": 58,
         "pronunciation": 0,
-        "pronunciation-pt-PT": 49,
-        "sentence-production": 23
+        "pronunciation-pt-PT": 58,
+        "sentence-production": 32
       },
-      "scaffolding": 13,
-      "illustrated": 12,
-      "extraContexts": 13,
+      "scaffolding": 18,
+      "illustrated": 21,
+      "extraContexts": 18,
       "formats": {
         "picture": 3,
         "picture-recognition": 3,
-        "definition": 5,
-        "situation": 3,
-        "spelling": 7,
-        "grammar": 11,
-        "collocation": 0,
-        "shadowing": 49
+        "definition": 8,
+        "situation": 4,
+        "spelling": 10,
+        "grammar": 13,
+        "collocation": 2,
+        "shadowing": 58
       },
       "enhancementCounts": {
-        "additional-original-example": 36,
-        "portuguese-definition": 18
+        "additional-original-example": 40,
+        "portuguese-definition": 24
       },
-      "pendingRequiredEnrichment": 9
+      "pendingRequiredEnrichment": 0
     }
   ]
 }

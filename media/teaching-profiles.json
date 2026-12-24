@@ -453,6 +453,512 @@
           "answer": "janela"
         }
       ]
+    },
+    "cdd-br-definite": {
+      "explanation": "The masculine singular definite article identifies a specific noun.",
+      "grammar": "Use o with a masculine singular noun; os is its plural.",
+      "memoryAid": "Think of o livro, a particular book.",
+      "syllables": "o",
+      "examples": [
+        {
+          "sentence": "O relógio está atrasado.",
+          "translation": "The clock is slow.",
+          "answer": "O"
+        },
+        {
+          "sentence": "Fechei o portão.",
+          "translation": "I closed the gate.",
+          "answer": "o"
+        },
+        {
+          "sentence": "O rapaz comprou fruta.",
+          "translation": "The boy bought fruit.",
+          "answer": "O"
+        }
+      ]
+    },
+    "cdd-br-ficar-remain": {
+      "explanation": "Ficar means to stay or remain in a place or state. Fiques is the present subjunctive form used with tu.",
+      "grammar": "Use fiques after an expression such as espero que, and ficar after poder or querer.",
+      "memoryAid": "Picture someone staying where they are while other people leave.",
+      "syllables": "fi-car",
+      "stress": "car",
+      "examples": [
+        {
+          "sentence": "Quero que fiques aqui mais um pouco.",
+          "translation": "I want you to stay here a little longer.",
+          "answer": "fiques"
+        },
+        {
+          "sentence": "Podes ficar em casa.",
+          "translation": "You can stay at home.",
+          "answer": "ficar"
+        },
+        {
+          "sentence": "É melhor que fiques no hotel.",
+          "translation": "It is better for you to stay at the hotel.",
+          "answer": "fiques"
+        }
+      ]
+    },
+    "cdd-br-frente-front": {
+      "explanation": "Frente means the front of something or the direction ahead.",
+      "grammar": "A frente is feminine. À frente de means in front of. Em frente can mean straight ahead.",
+      "memoryAid": "Imagine the front entrance of a building.",
+      "syllables": "fren-te",
+      "stress": "fren",
+      "examples": [
+        {
+          "sentence": "A frente da loja tem duas janelas.",
+          "translation": "The front of the shop has two windows.",
+          "answer": "frente"
+        },
+        {
+          "sentence": "O carrinho está à frente da fila.",
+          "translation": "The trolley is at the front of the queue.",
+          "answer": "frente"
+        },
+        {
+          "sentence": "A frente do autocarro ficou suja.",
+          "translation": "The front of the bus got dirty.",
+          "answer": "frente"
+        }
+      ],
+      "related": [
+        {
+          "id": "cdd-br-atras-position",
+          "relationship": "antonym"
+        }
+      ]
+    },
+    "cdd-br-ir-directive": {
+      "explanation": "Vai is the familiar singular command to go. It is also used to urge someone to begin a task.",
+      "grammar": "Vai is the affirmative imperative of ir with tu. Use vamos when including yourself in the action.",
+      "memoryAid": "Picture a friend encouraging you to take the first step.",
+      "syllables": "vai",
+      "stress": "vai",
+      "examples": [
+        {
+          "sentence": "Vai buscar o casaco, por favor.",
+          "translation": "Go and get the coat, please.",
+          "answer": "Vai"
+        },
+        {
+          "sentence": "Vai pela rua principal.",
+          "translation": "Go along the main street.",
+          "answer": "Vai"
+        },
+        {
+          "sentence": "Vai, experimenta a bicicleta.",
+          "translation": "Go on, try the bicycle.",
+          "answer": "Vai"
+        }
+      ]
+    },
+    "cdd-br-mais-degree": {
+      "explanation": "Mais expresses a greater amount or degree.",
+      "grammar": "Use mais before an adjective or adverb and mais de before a numerical quantity where appropriate.",
+      "memoryAid": "Picture a slider moving upwards to indicate more.",
+      "syllables": "mais",
+      "stress": "mais",
+      "examples": [
+        {
+          "sentence": "Preciso de mais água.",
+          "translation": "I need more water.",
+          "answer": "mais"
+        },
+        {
+          "sentence": "Esta sala é mais ampla.",
+          "translation": "This room is more spacious.",
+          "answer": "mais"
+        },
+        {
+          "sentence": "Podes falar mais alto?",
+          "translation": "Can you speak louder?",
+          "answer": "mais"
+        }
+      ]
+    },
+    "cdd-br-meu": {
+      "explanation": "Meu is the masculine singular possessive meaning my.",
+      "grammar": "Agree with the possessed noun: meu, minha, meus, minhas. European Portuguese commonly uses an article before these possessives.",
+      "memoryAid": "Connect meu to an object you own, such as a notebook.",
+      "syllables": "meu",
+      "stress": "meu",
+      "examples": [
+        {
+          "sentence": "O meu telemóvel está na mesa.",
+          "translation": "My mobile phone is on the table.",
+          "answer": "meu"
+        },
+        {
+          "sentence": "Perdi o meu bilhete.",
+          "translation": "I lost my ticket.",
+          "answer": "meu"
+        },
+        {
+          "sentence": "Este é o meu quarto.",
+          "translation": "This is my room.",
+          "answer": "meu"
+        }
+      ],
+      "related": [
+        {
+          "id": "cdd-br-teu",
+          "relationship": "related"
+        }
+      ]
+    },
+    "cdd-br-nao": {
+      "explanation": "Não negates a statement or means no as a response.",
+      "grammar": "Place não immediately before the finite verb in ordinary negation.",
+      "memoryAid": "Think of the nasal sound and a gentle shake of the head.",
+      "syllables": "não",
+      "stress": "não",
+      "examples": [
+        {
+          "sentence": "Não tenho pressa.",
+          "translation": "I am not in a hurry.",
+          "answer": "Não"
+        },
+        {
+          "sentence": "Ela não vende flores.",
+          "translation": "She does not sell flowers.",
+          "answer": "não"
+        },
+        {
+          "sentence": "Não, prefiro chá.",
+          "translation": "No, I prefer tea.",
+          "answer": "Não"
+        }
+      ]
+    },
+    "cdd-br-sempre": {
+      "explanation": "Sempre expresses that something happens consistently or at all relevant times.",
+      "grammar": "Sempre is an invariable adverb and often follows the verb or appears before the main clause.",
+      "memoryAid": "Imagine the same event on every day of a calendar.",
+      "syllables": "sem-pre",
+      "stress": "sem",
+      "examples": [
+        {
+          "sentence": "Ele chega sempre cedo.",
+          "translation": "He always arrives early.",
+          "answer": "sempre"
+        },
+        {
+          "sentence": "A minha avó fez sempre pão em casa.",
+          "translation": "My grandmother always made bread at home.",
+          "answer": "sempre"
+        },
+        {
+          "sentence": "Guardo sempre a chave no bolso.",
+          "translation": "I always keep the key in my pocket.",
+          "answer": "sempre"
+        }
+      ]
+    },
+    "cdd-br-ser-description": {
+      "explanation": "Ser expresses identity, classification, origins and descriptions, including many inherent traits.",
+      "grammar": "Conjugate ser for the subject: sou, és, é, somos, são. Estar often expresses a state or location.",
+      "memoryAid": "Use ser when identifying what someone or something is.",
+      "syllables": "ser",
+      "stress": "ser",
+      "examples": [
+        {
+          "sentence": "Quero ser médico.",
+          "translation": "I want to be a doctor.",
+          "answer": "ser"
+        },
+        {
+          "sentence": "O cão é pequeno.",
+          "translation": "The dog is small.",
+          "answer": "é"
+        },
+        {
+          "sentence": "Somos vizinhos.",
+          "translation": "We are neighbours.",
+          "answer": "Somos"
+        }
+      ]
+    },
+    "cdd-br-tail-alto-ade60c40e3": {
+      "explanation": "Alto used as an adverb means loudly or at high volume.",
+      "grammar": "In falar alto and rir alto, alto is invariable. The adjective alto means tall or high and agrees with a noun.",
+      "memoryAid": "Imagine raising the volume on a radio.",
+      "syllables": "al-to",
+      "stress": "al",
+      "examples": [
+        {
+          "sentence": "Não fales tão alto.",
+          "translation": "Do not speak so loudly.",
+          "answer": "alto"
+        },
+        {
+          "sentence": "A criança riu alto.",
+          "translation": "The child laughed loudly.",
+          "answer": "alto"
+        },
+        {
+          "sentence": "O rádio toca demasiado alto.",
+          "translation": "The radio plays too loudly.",
+          "answer": "alto"
+        }
+      ]
+    },
+    "cdd-br-ter-possess": {
+      "explanation": "Ter means to have or possess. Tens is the familiar singular present form with tu.",
+      "grammar": "Present forms include tenho, tens, tem, temos, têm. Ter can also express age, hunger and other states.",
+      "memoryAid": "Picture something you have in your hands.",
+      "syllables": "ter",
+      "stress": "ter",
+      "examples": [
+        {
+          "sentence": "Tens uma caneta?",
+          "translation": "Do you have a pen?",
+          "answer": "Tens"
+        },
+        {
+          "sentence": "Quero ter um jardim.",
+          "translation": "I want to have a garden.",
+          "answer": "ter"
+        },
+        {
+          "sentence": "Tens dois bilhetes na mala.",
+          "translation": "You have two tickets in your bag.",
+          "answer": "Tens"
+        }
+      ]
+    },
+    "cdd-br-teu": {
+      "explanation": "Teu and tua are familiar singular possessives meaning your. Tua agrees with a feminine singular noun.",
+      "grammar": "Agree with the thing possessed: teu, tua, teus, tuas. European Portuguese commonly uses the definite article with possessives.",
+      "memoryAid": "Picture returning something belonging to a friend.",
+      "syllables": "teu",
+      "stress": "teu",
+      "examples": [
+        {
+          "sentence": "A tua bicicleta está aqui.",
+          "translation": "Your bicycle is here.",
+          "answer": "tua"
+        },
+        {
+          "sentence": "Trouxe o teu livro.",
+          "translation": "I brought your book.",
+          "answer": "teu"
+        },
+        {
+          "sentence": "Onde está a tua chave?",
+          "translation": "Where is your key?",
+          "answer": "tua"
+        }
+      ],
+      "related": [
+        {
+          "id": "cdd-br-meu",
+          "relationship": "related"
+        }
+      ]
+    },
+    "pt-conjunction-e": {
+      "explanation": "E joins words, phrases or clauses and means and.",
+      "grammar": "E is a conjunction without an accent. É, with an accent, is a form of ser.",
+      "memoryAid": "Imagine a plus sign joining two objects.",
+      "syllables": "e",
+      "examples": [
+        {
+          "sentence": "Comi arroz e feijão.",
+          "translation": "I ate rice and beans.",
+          "answer": "e"
+        },
+        {
+          "sentence": "Ela canta e dança.",
+          "translation": "She sings and dances.",
+          "answer": "e"
+        },
+        {
+          "sentence": "O café e o chá estão quentes.",
+          "translation": "The coffee and tea are hot.",
+          "answer": "e"
+        }
+      ],
+      "confusions": [
+        {
+          "lemma": "é",
+          "meaning": "is",
+          "distinction": "E without an accent joins ideas. É with an acute accent comes from ser."
+        }
+      ]
+    },
+    "pt-contraction-da": {
+      "explanation": "Da combines de and the feminine singular definite article a.",
+      "grammar": "Use da for possession or origin with a feminine singular noun: da rua, da escola.",
+      "memoryAid": "Remember de + a combines to form da.",
+      "syllables": "da",
+      "examples": [
+        {
+          "sentence": "A porta da cozinha está aberta.",
+          "translation": "The kitchen door is open.",
+          "answer": "da"
+        },
+        {
+          "sentence": "Voltei da praia.",
+          "translation": "I came back from the beach.",
+          "answer": "da"
+        },
+        {
+          "sentence": "O casaco da Ana ficou aqui.",
+          "translation": "Ana’s coat was left here.",
+          "answer": "da"
+        }
+      ]
+    },
+    "pt-contraction-do": {
+      "explanation": "Do combines de and the masculine singular definite article o.",
+      "grammar": "Use do with masculine singular nouns to express possession, origin or relationships.",
+      "memoryAid": "Remember de + o combines to form do.",
+      "syllables": "do",
+      "examples": [
+        {
+          "sentence": "A chave do carro desapareceu.",
+          "translation": "The car key disappeared.",
+          "answer": "do"
+        },
+        {
+          "sentence": "Saí do mercado cedo.",
+          "translation": "I left the market early.",
+          "answer": "do"
+        },
+        {
+          "sentence": "O telhado do prédio é vermelho.",
+          "translation": "The building’s roof is red.",
+          "answer": "do"
+        }
+      ]
+    },
+    "pt-contraction-na": {
+      "explanation": "Na combines em and the feminine singular definite article a, often expressing in or on the.",
+      "grammar": "Use na with feminine singular nouns; no is masculine singular, nas feminine plural.",
+      "memoryAid": "Remember em + a combines to form na.",
+      "syllables": "na",
+      "examples": [
+        {
+          "sentence": "Deixei o jornal na mesa.",
+          "translation": "I left the newspaper on the table.",
+          "answer": "na"
+        },
+        {
+          "sentence": "Encontrámo-nos na estação.",
+          "translation": "We met at the station.",
+          "answer": "na"
+        },
+        {
+          "sentence": "Pus a roupa na mala.",
+          "translation": "I put the clothes in the suitcase.",
+          "answer": "na"
+        }
+      ]
+    },
+    "pt-core-inconfundivel": {
+      "explanation": "Inconfundível describes something so distinctive that it cannot readily be confused with another.",
+      "grammar": "The adjective has the same singular form for masculine and feminine nouns. Its plural is inconfundíveis.",
+      "memoryAid": "Break it into in + confundível, something that cannot be confused.",
+      "syllables": "in-con-fun-dí-vel",
+      "stress": "dí",
+      "examples": [
+        {
+          "sentence": "O cheiro a pão fresco é inconfundível.",
+          "translation": "The smell of fresh bread is unmistakable.",
+          "answer": "inconfundível"
+        },
+        {
+          "sentence": "Aquele sotaque é inconfundível.",
+          "translation": "That accent is unmistakable.",
+          "answer": "inconfundível"
+        },
+        {
+          "sentence": "A torre tem uma forma inconfundível.",
+          "translation": "The tower has an unmistakable shape.",
+          "answer": "inconfundível"
+        }
+      ]
+    },
+    "pt-core-verdade": {
+      "explanation": "Verdade means truth or something that is actually the case.",
+      "grammar": "A verdade is feminine. Dizer a verdade means to tell the truth; de verdade means genuinely.",
+      "memoryAid": "Contrast truth with a lie, mentira.",
+      "syllables": "ver-da-de",
+      "stress": "da",
+      "examples": [
+        {
+          "sentence": "Diz-me a verdade.",
+          "translation": "Tell me the truth.",
+          "answer": "verdade"
+        },
+        {
+          "sentence": "A verdade acabou por aparecer.",
+          "translation": "The truth eventually came out.",
+          "answer": "verdade"
+        },
+        {
+          "sentence": "Quero saber toda a verdade.",
+          "translation": "I want to know the whole truth.",
+          "answer": "verdade"
+        }
+      ]
+    },
+    "pt-de-mais": {
+      "explanation": "De mais expresses an excessive amount in European Portuguese, especially after a noun or in contrast with de menos.",
+      "grammar": "In Brazilian Portuguese, demais is often used for too much. European Portuguese also uses demasiado.",
+      "memoryAid": "Imagine a glass overflowing because there is too much water.",
+      "syllables": "de mais",
+      "stress": "mais",
+      "examples": [
+        {
+          "sentence": "Há sal de mais na sopa.",
+          "translation": "There is too much salt in the soup.",
+          "answer": "de mais"
+        },
+        {
+          "sentence": "Compraste pão de mais.",
+          "translation": "You bought too much bread.",
+          "answer": "de mais"
+        },
+        {
+          "sentence": "Acho que há cadeiras de mais nesta sala.",
+          "translation": "I think there are too many chairs in this room.",
+          "answer": "de mais"
+        }
+      ]
+    },
+    "pt-definite-a": {
+      "explanation": "A is the feminine singular definite article meaning the.",
+      "grammar": "Use a with a feminine singular noun; as is its plural. A can also be a preposition in other contexts.",
+      "memoryAid": "Think of a casa and a window in a house.",
+      "syllables": "a",
+      "examples": [
+        {
+          "sentence": "A porta está fechada.",
+          "translation": "The door is closed.",
+          "answer": "A"
+        },
+        {
+          "sentence": "Encontrei a carta.",
+          "translation": "I found the letter.",
+          "answer": "a"
+        },
+        {
+          "sentence": "A professora chegou cedo.",
+          "translation": "The teacher arrived early.",
+          "answer": "A"
+        }
+      ],
+      "confusions": [
+        {
+          "lemma": "à",
+          "meaning": "to the",
+          "distinction": "A alone can be the article. À combines the preposition a and the article a."
+        }
+      ]
     }
   }
 }

@@ -244,6 +244,78 @@
       "batch": "2026-12-22",
       "word": "ouvir",
       "gloss": "to hear"
+    },
+    "cdd-br-trazer-bring": {
+      "sha256": "cdafed940baa98258058a3b280f98ab4f1bf684b8706141e65cdf6ea263039ee",
+      "path": "media/daily/2026-12-23/cdd-br-trazer-bring-image/runtime.webp",
+      "master_sha256": "9403f8a39a23caa951c786ff17a9502fe5af9f29e1b26ef20b5a1e67d82f71ef",
+      "batch": "2026-12-23",
+      "word": "trazer",
+      "gloss": "to bring"
+    },
+    "pt-vitoria-win": {
+      "sha256": "d8c268e211b5171c7a459bc7edf44bf2cec9b9e879e3af25b4c45c8b1ddcded8",
+      "path": "media/daily/2026-12-23/pt-vitoria-win-image/runtime.webp",
+      "master_sha256": "dd649dddba7796b7009a23b595d22ec6990eb8a4b6bccfbaaf82a3d170ebeec7",
+      "batch": "2026-12-23",
+      "word": "vitória",
+      "gloss": "victory"
+    },
+    "cdd-br-esperanca-hope": {
+      "sha256": "419bbf5487534ed4baa5fce147a486931d992c10a2acb22a28b68027e85d3f41",
+      "path": "media/daily/2026-12-23/cdd-br-esperanca-hope-image/runtime.webp",
+      "master_sha256": "bb09454b28c0ef4c42c03ce4eacbe00adf3312c72e0a79afa36b1687b2258305",
+      "batch": "2026-12-23",
+      "word": "esperança",
+      "gloss": "hope"
+    },
+    "cdd-br-tail-fe-2d04120a8a": {
+      "sha256": "bcea85fa940f1b5c31dc49e162093d311d41dc4186dfa59e799684102506e1f1",
+      "path": "media/daily/2026-12-23/cdd-br-tail-fe-2d04120a8a-image/runtime.webp",
+      "master_sha256": "edfe154d6aba9e750166c8bd2b215cd3ee1788d52c3908ca0cfcb020aecf35a4",
+      "batch": "2026-12-23",
+      "word": "fé",
+      "gloss": "faith"
+    },
+    "pt-signo-symbol": {
+      "sha256": "52d8190418129d5d7fd28d26c0b9e2882d5bfc58a619e28d7ab16eb00ed5a9f3",
+      "path": "media/daily/2026-12-23/pt-signo-symbol-image/runtime.webp",
+      "master_sha256": "3eacf0dd5bc833156f2169091c074fd197ad9f5247e99d978a52463f1a90f21a",
+      "batch": "2026-12-23",
+      "word": "signo",
+      "gloss": "sign"
+    },
+    "pt-marcha-song": {
+      "sha256": "0b0166f4e9c0e0af938038825c991e66cbdd9d6407f5bc0daef1bbcec53eb60f",
+      "path": "media/daily/2026-12-23/pt-marcha-song-image/runtime.webp",
+      "master_sha256": "b63d73b8722cee7cdf92dc87973719655624bf112915f5552ea9502272af108d",
+      "batch": "2026-12-23",
+      "word": "marcha",
+      "gloss": "march (music)"
+    },
+    "pt-sportinguista-supporter": {
+      "sha256": "9a1c449fe46850906e85ed0403043cfc05a56f102946b36f18b72f19c697360d",
+      "path": "media/daily/2026-12-23/pt-sportinguista-supporter-image/runtime.webp",
+      "master_sha256": "105ef7347c472a7c5bc1543f23246d67d4959d0c355012adc0176b1aab6fe75d",
+      "batch": "2026-12-23",
+      "word": "sportinguista",
+      "gloss": "Sporting supporter"
+    },
+    "pt-core-aprender": {
+      "sha256": "fdedd554cd4f24ca401f090bc07f4817d86364b6aac91b0377a6f7ceec0d93ad",
+      "path": "media/daily/2026-12-23/pt-core-aprender-image/runtime.webp",
+      "master_sha256": "075f7d07efae13578d4c7b4d2c3090650eac54df6a3a7e87dde306fade2f7db3",
+      "batch": "2026-12-23",
+      "word": "aprender",
+      "gloss": "to learn"
+    },
+    "cdd-br-amar-love": {
+      "sha256": "7be33e0ee3429675ae5524c3f6e7a0bd5bd31fe2e073ffba2c9a9e5585f7d618",
+      "path": "media/daily/2026-12-23/cdd-br-amar-love-image/runtime.webp",
+      "master_sha256": "85a8c2e8a3ad1ef3f0951a7650a4662b55954bd2777beff875e83cff07047231",
+      "batch": "2026-12-23",
+      "word": "amar",
+      "gloss": "to love"
     }
   }
 }
