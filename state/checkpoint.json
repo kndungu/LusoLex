@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Context-dependent ir meanings and form-specific production repaired. Verified movement, future, imperative vai, exhortative vamos, sentence audio and saved prompt migration.",
-  "next_action": "Deploy and verify context-dependent meaning update. Continue daily media and nine remaining Vitória enrichments.",
+  "last_completed_unit": "Context-dependent ir and vamos exercises deployed. Actual Cidade, Vitória and Sporting bundles confirmed contextual answers and sentence audio, saved prompt migration tested, live JS digest verified.",
+  "next_action": "Continue daily media production and the remaining nine Vitória enrichments.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
   "blockers": [],
@@ -202,6 +202,6 @@
     "tests/test_media_day.py",
     "tests/test_source_media.py"
   ],
-  "updated_at": "2026-12-24T12:35:51.975347+00:00",
+  "updated_at": "2026-12-24T12:37:08.540479+00:00",
   "status": "running"
 }
