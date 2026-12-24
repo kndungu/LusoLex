@@ -1,16 +1,15 @@
 {
-  "batch_date": "2026-12-22",
-  "verified_at": "2026-12-21T00:39:09.912173+00:00",
+  "batch_date": "2026-12-23",
+  "verified_at": "2026-12-24T09:38:13.109416+00:00",
   "url": "https://kndungu.github.io/LusoLex/",
-  "source_commit": "bddaaab15b044d047a9199861264e901bfe121f2",
-  "pages_commit": "35b074dbc1af9f44e2902ced2b65155011320089",
-  "published_images": 10,
+  "source_commit": "7082ca6",
+  "pages_commit": "43ffc64ddfd0ffde49ad75026239b742e1013a2d",
+  "published_images": 9,
   "new_audio": 0,
   "checks": [
     "Pages build completed",
-    "30 live WebP SHA-256 digests verified",
-    "Public guest with synthetic leão sense displayed shared illustration and retained it offline",
-    "42 runtime tests, TypeScript, 26 authoring tests and verified bundle coverage audit"
+    "38 canonical live WebP SHA-256 digests verified; remaining sportinguista WebP verified at equivalent percent-encoded live path and exact deployed Git blob; canonical route temporarily cached HTTP 404",
+    "52 runtime tests, TypeScript, 27 author tests and verified bundle coverage audit"
   ],
   "source_priority": [
     {
@@ -30,9 +29,11 @@
     {
       "title": "Sporting CP · A Marcha do Sporting",
       "count": 58,
-      "approved_planned_visuals": 12,
-      "pending_planned_visuals": 9,
+      "approved_planned_visuals": 21,
+      "pending_planned_visuals": 0,
       "audio_complete": true
     }
-  ]
+  ],
+  "teaching_profiles": 20,
+  "original_examples": 60
 }
