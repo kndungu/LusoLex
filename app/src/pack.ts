@@ -26,6 +26,7 @@ const pronunciation = z.object({
 }).strict();
 
 export const teachingProfileSchema = z.object({ explanation: prose.optional(), syllables: term.optional(), stress: term.optional(),
+    definition: prose.optional(), situation: prose.optional(), distractors: z.array(term).max(12).optional(), pictureEligible: z.boolean().optional(),
     grammar: prose.optional(), level: z.enum(['A1','A2','B1','B2','C1','C2']).optional(),
     conjugations: z.array(z.object({ tense: term, forms: z.array(term).max(12) }).strict()).max(12).optional(),
     related: z.array(z.object({ id, relationship: z.enum(['confusable','related','antonym','expression','form']) }).strict()).max(30).optional(),

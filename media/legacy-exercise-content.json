@@ -1,0 +1,722 @@
+{
+  "contrastGroups": [
+    [
+      "black",
+      "white",
+      "green",
+      "red",
+      "blue",
+      "yellow"
+    ],
+    [
+      "always",
+      "never",
+      "sometimes",
+      "rarely"
+    ],
+    [
+      "front",
+      "back",
+      "side",
+      "middle"
+    ],
+    [
+      "heart",
+      "head",
+      "hand",
+      "foot"
+    ],
+    [
+      "love",
+      "fear",
+      "hope",
+      "anger",
+      "joy"
+    ],
+    [
+      "flag",
+      "sword",
+      "shield",
+      "crown",
+      "emblem"
+    ],
+    [
+      "world",
+      "day",
+      "night",
+      "year"
+    ],
+    [
+      "lion",
+      "dog",
+      "cat",
+      "horse"
+    ],
+    [
+      "grandson",
+      "grandparents",
+      "brother",
+      "uncle"
+    ],
+    [
+      "to sing",
+      "to shout",
+      "to whisper",
+      "to listen",
+      "to see"
+    ],
+    [
+      "to bring",
+      "to take",
+      "to leave",
+      "to stay"
+    ],
+    [
+      "to learn",
+      "to teach",
+      "to forget",
+      "to remember"
+    ],
+    [
+      "more",
+      "less",
+      "enough",
+      "too much"
+    ],
+    [
+      "victory",
+      "defeat",
+      "draw"
+    ],
+    [
+      "truth",
+      "lie",
+      "question",
+      "answer"
+    ],
+    [
+      "ill",
+      "healthy",
+      "tired",
+      "awake"
+    ],
+    [
+      "window",
+      "door",
+      "roof",
+      "wall"
+    ],
+    [
+      "beach",
+      "mountain",
+      "river",
+      "forest"
+    ],
+    [
+      "to be born",
+      "to grow",
+      "to sleep",
+      "to die"
+    ],
+    [
+      "to do",
+      "to undo",
+      "to repair",
+      "to break"
+    ],
+    [
+      "to know",
+      "to guess",
+      "to doubt",
+      "to forget"
+    ],
+    [
+      "to be",
+      "to become",
+      "to disappear",
+      "to remain"
+    ],
+    [
+      "to go",
+      "to return",
+      "to arrive",
+      "to wait"
+    ],
+    [
+      "to say",
+      "to ask",
+      "to answer",
+      "to explain"
+    ],
+    [
+      "glory",
+      "shame",
+      "honour",
+      "disgrace"
+    ],
+    [
+      "unity",
+      "division",
+      "conflict",
+      "agreement"
+    ],
+    [
+      "march (music)",
+      "waltz",
+      "tango",
+      "lullaby"
+    ],
+    [
+      "colour",
+      "shape",
+      "size",
+      "weight"
+    ],
+    [
+      "unmistakable",
+      "uncertain",
+      "invisible",
+      "unknown"
+    ],
+    [
+      "loudly",
+      "quietly",
+      "slowly",
+      "carefully"
+    ],
+    [
+      "behind",
+      "ahead",
+      "above",
+      "below"
+    ],
+    [
+      "end",
+      "beginning",
+      "middle",
+      "pause"
+    ]
+  ],
+  "examples": [
+    [
+      "coração",
+      "heart",
+      "O coração bate depressa.",
+      "The heart beats fast.",
+      "coração"
+    ],
+    [
+      "amor",
+      "love",
+      "Ela fala com amor.",
+      "She speaks with love.",
+      "amor"
+    ],
+    [
+      "bandeira",
+      "flag",
+      "As bandeiras estão no mastro.",
+      "The flags are on the flagpole.",
+      "bandeiras"
+    ],
+    [
+      "mundo",
+      "world",
+      "Quero conhecer o mundo.",
+      "I want to see the world.",
+      "mundo"
+    ],
+    [
+      "verdade",
+      "truth",
+      "Ele disse a verdade.",
+      "He told the truth.",
+      "verdade"
+    ],
+    [
+      "esperança",
+      "hope",
+      "Ainda temos esperança.",
+      "We still have hope.",
+      "esperança"
+    ],
+    [
+      "fé",
+      "faith",
+      "Ela tem muita fé.",
+      "She has a lot of faith.",
+      "fé"
+    ],
+    [
+      "vitória",
+      "victory",
+      "Todos celebraram duas vitórias.",
+      "Everyone celebrated two victories.",
+      "vitórias"
+    ],
+    [
+      "gritar",
+      "to shout",
+      "Não é preciso gritar.",
+      "There is no need to shout.",
+      "gritar"
+    ],
+    [
+      "cantar",
+      "to sing",
+      "Gostamos de cantar juntos.",
+      "We like to sing together.",
+      "cantar"
+    ],
+    [
+      "aprender",
+      "to learn",
+      "Quero aprender mais.",
+      "I want to learn more.",
+      "aprender"
+    ],
+    [
+      "ouvir",
+      "to hear",
+      "Ontem ouvi a música.",
+      "I heard the music yesterday.",
+      "ouvi"
+    ],
+    [
+      "ver",
+      "to see",
+      "Ontem vi o mar.",
+      "I saw the sea yesterday.",
+      "vi"
+    ],
+    [
+      "fazer",
+      "to do",
+      "Ontem fiz o trabalho.",
+      "I did the work yesterday.",
+      "fiz"
+    ],
+    [
+      "dizer",
+      "to say",
+      "Ela disse a verdade.",
+      "She told the truth.",
+      "disse"
+    ],
+    [
+      "sempre",
+      "always",
+      "Chego sempre cedo.",
+      "I always arrive early.",
+      "sempre"
+    ],
+    [
+      "praia",
+      "beach",
+      "A praia fica perto daqui.",
+      "The beach is near here.",
+      "praia"
+    ],
+    [
+      "dia",
+      "day",
+      "Foi um dia longo.",
+      "It was a long day.",
+      "dia"
+    ],
+    [
+      "leão",
+      "lion",
+      "O leão dorme à sombra.",
+      "The lion sleeps in the shade.",
+      "leão"
+    ],
+    [
+      "cor",
+      "colour",
+      "Qual é a tua cor preferida?",
+      "What is your favourite colour?",
+      "cor"
+    ],
+    [
+      "saber",
+      "to know",
+      "Quero saber a resposta.",
+      "I want to know the answer.",
+      "saber"
+    ],
+    [
+      "levar",
+      "to take",
+      "Vou levar um casaco.",
+      "I will take a jacket.",
+      "levar"
+    ],
+    [
+      "trazer",
+      "to bring",
+      "Vamos trazer água?",
+      "Shall we bring water?",
+      "trazer"
+    ],
+    [
+      "andar",
+      "to walk",
+      "Gostamos de andar a pé.",
+      "We like to walk.",
+      "andar"
+    ],
+    [
+      "a",
+      "the (feminine singular)",
+      "A casa fica aqui.",
+      "The house is here.",
+      "A"
+    ],
+    [
+      "a",
+      "the (feminine)",
+      "A janela está aberta.",
+      "The window is open.",
+      "A"
+    ],
+    [
+      "o",
+      "the",
+      "O livro está fechado.",
+      "The book is closed.",
+      "O"
+    ],
+    [
+      "sem",
+      "without",
+      "Saí sem o casaco.",
+      "I left without the jacket.",
+      "sem"
+    ],
+    [
+      "em frente",
+      "forward",
+      "Segue em frente.",
+      "Keep going forward.",
+      "em frente"
+    ],
+    [
+      "ser",
+      "to be",
+      "O jogo foi difícil.",
+      "The game was difficult.",
+      "foi"
+    ],
+    [
+      "ir",
+      "to go",
+      "Ontem fomos ao estádio.",
+      "We went to the stadium yesterday.",
+      "fomos"
+    ],
+    [
+      "poder",
+      "can",
+      "Ela pode vir amanhã.",
+      "She can come tomorrow.",
+      "pode"
+    ],
+    [
+      "fazer",
+      "to do or perform",
+      "Ontem fiz o trabalho.",
+      "I did the work yesterday.",
+      "fiz"
+    ],
+    [
+      "querer",
+      "to want",
+      "Eles querem jogar.",
+      "They want to play.",
+      "querem"
+    ],
+    [
+      "falar",
+      "to talk; to speak",
+      "Eles falam muito.",
+      "They talk a lot.",
+      "falam"
+    ],
+    [
+      "dar um jeito",
+      "to sort it out; find a way",
+      "Vou dar um jeito nisso.",
+      "I will find a way to sort that out.",
+      "dar um jeito"
+    ],
+    [
+      "dar um jeito",
+      "find a way",
+      "Vou dar um jeito nisso.",
+      "I will find a way to sort that out.",
+      "dar um jeito"
+    ],
+    [
+      "atenção",
+      "attention",
+      "Presta atenção ao aviso.",
+      "Pay attention to the warning.",
+      "atenção"
+    ],
+    [
+      "decisão",
+      "decision",
+      "Temos de tomar uma decisão.",
+      "We need to make a decision.",
+      "decisão"
+    ],
+    [
+      "medo",
+      "fear",
+      "Ela tem medo do escuro.",
+      "She is afraid of the dark.",
+      "medo"
+    ],
+    [
+      "saudade",
+      "longing",
+      "Sinto saudade de casa.",
+      "I miss home.",
+      "saudade"
+    ],
+    [
+      "jeito",
+      "way",
+      "Vamos encontrar um jeito de resolver isso.",
+      "We will find a way to solve it.",
+      "jeito"
+    ]
+  ],
+  "definitions": {
+    "praia": [
+      "beach",
+      "Lugar junto ao mar onde as pessoas podem nadar.",
+      "You want to spend a sunny afternoon by the sea. Name the place."
+    ],
+    "coração": [
+      "heart",
+      "Órgão que faz circular o sangue pelo corpo.",
+      "You feel it beating faster after a run. Name the organ."
+    ],
+    "bandeira": [
+      "flag",
+      "Pano com cores ou símbolos que representa um país ou um grupo.",
+      "Supporters wave a cloth with their club colours. Name that object."
+    ],
+    "janela": [
+      "window",
+      "Abertura na parede que deixa entrar luz e ar.",
+      "The room is hot. Open the glass-covered opening in the wall. Name it."
+    ],
+    "chuva": [
+      "rain",
+      "Água que cai das nuvens."
+    ],
+    "mercado": [
+      "market",
+      "Lugar onde se compram e vendem produtos."
+    ],
+    "leão": [
+      "lion",
+      "Grande felino que vive em África."
+    ],
+    "escola": [
+      "school",
+      "Lugar onde as pessoas vão para aprender."
+    ],
+    "cantar": [
+      "to sing",
+      "Fazer música com a voz."
+    ],
+    "gritar": [
+      "to shout",
+      "Falar ou chamar alguém com a voz muito alta.",
+      "Someone is far away and cannot hear you. What do you do with your voice?"
+    ],
+    "aprender": [
+      "to learn",
+      "Adquirir um conhecimento ou uma habilidade nova."
+    ],
+    "verdade": [
+      "truth",
+      "Aquilo que corresponde aos factos ou fatos."
+    ],
+    "dar um jeito": [
+      "find a way",
+      "Encontrar uma solução para um problema.",
+      "A problem has come up. Recall the informal expression for finding a way to solve it."
+    ],
+    "esperança": [
+      "hope",
+      "Sentimento de que algo bom pode acontecer."
+    ],
+    "água": [
+      "water",
+      "Líquido que bebemos quando temos sede."
+    ],
+    "ano": [
+      "year",
+      "Período de doze meses."
+    ],
+    "avião": [
+      "airplane",
+      "Meio de transporte que voa e tem asas."
+    ],
+    "banana": [
+      "banana",
+      "Fruta comprida, geralmente amarela quando madura."
+    ],
+    "boca": [
+      "mouth",
+      "Parte do rosto por onde comemos e falamos."
+    ],
+    "bola": [
+      "ball used in play",
+      "Objeto redondo usado em muitos jogos."
+    ],
+    "braço": [
+      "arm",
+      "Membro superior entre o ombro e a mão."
+    ],
+    "caminhão": [
+      "truck",
+      "Veículo grande utilizado para transportar cargas."
+    ],
+    "camisa": [
+      "shirt",
+      "Peça de roupa que cobre o tronco, normalmente com mangas."
+    ],
+    "carro": [
+      "car",
+      "Veículo de quatro rodas usado para transportar pessoas."
+    ],
+    "casa": [
+      "house or home",
+      "Edifício ou lugar onde alguém vive."
+    ],
+    "dedo": [
+      "finger",
+      "Uma das cinco partes da mão."
+    ],
+    "dinheiro": [
+      "money",
+      "Aquilo que usamos para pagar produtos e serviços."
+    ],
+    "foto": [
+      "photograph",
+      "Imagem captada por uma câmara ou câmera."
+    ],
+    "fotógrafo": [
+      "photographer",
+      "Pessoa cujo trabalho é tirar fotografias."
+    ],
+    "galinha": [
+      "hen",
+      "Ave doméstica que põe ovos."
+    ],
+    "hospital": [
+      "hospital",
+      "Lugar onde pessoas doentes recebem cuidados médicos."
+    ],
+    "mão": [
+      "hand",
+      "Parte do corpo na extremidade do braço."
+    ],
+    "máquina": [
+      "camera",
+      "Aparelho usado para tirar fotografias."
+    ],
+    "ônibus": [
+      "bus",
+      "Veículo grande de transporte coletivo."
+    ],
+    "padaria": [
+      "bakery",
+      "Estabelecimento onde se faz ou vende pão."
+    ],
+    "pé": [
+      "foot",
+      "Parte inferior do corpo que apoia o peso ao andar."
+    ],
+    "peixe": [
+      "fish",
+      "Animal que vive na água e respira geralmente por brânquias."
+    ],
+    "porta": [
+      "door",
+      "Parte móvel que permite entrar ou sair de um espaço."
+    ],
+    "presente": [
+      "gift",
+      "Objeto oferecido a outra pessoa."
+    ],
+    "relógio": [
+      "watch",
+      "Objeto usado no pulso para ver as horas."
+    ],
+    "roupa": [
+      "clothing",
+      "Conjunto de peças que usamos para vestir o corpo."
+    ],
+    "rua": [
+      "street",
+      "Via pública por onde circulam pessoas e veículos."
+    ],
+    "vitória": [
+      "victory",
+      "Resultado de quem vence uma competição.",
+      "Your team wins the final. Name the result."
+    ]
+  },
+  "pictures": [
+    "beach",
+    "heart",
+    "flag",
+    "window",
+    "market",
+    "lion",
+    "horse",
+    "dog",
+    "cat",
+    "car",
+    "bus",
+    "book",
+    "house",
+    "cup",
+    "door",
+    "photographer",
+    "world",
+    "water",
+    "airplane",
+    "banana",
+    "mouth",
+    "ball used in play",
+    "arm",
+    "truck",
+    "shirt",
+    "house or home",
+    "finger",
+    "money",
+    "school",
+    "photograph",
+    "hen",
+    "hospital",
+    "hand",
+    "camera",
+    "bakery",
+    "foot",
+    "fish",
+    "gift",
+    "watch",
+    "clothing",
+    "street",
+    "sword",
+    "emblem"
+  ]
+}

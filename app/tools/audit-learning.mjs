@@ -2,8 +2,9 @@
 // Usage: node tools/audit-learning.mjs bundle.json [source-content.json]
 import { readFile } from 'node:fs/promises';
 import { missingCardRequirements } from '../src/card-readiness.ts';
+import { missingEnrichment } from '../src/enrichment.ts';
 import { verifyBundle } from '../src/pack.ts';
-import { additionalExample, availableSkills, exerciseFormats, imageForEntry, isStudyReady, makePrompt, pictureGlosses, skills } from '../src/study.ts';
+import { additionalExample, availableSkills, exerciseFormats, imageForEntry, isStudyReady, makePrompt, pictureEligible, skills } from '../src/study.ts';
 
 const [bundlePath, sourcePath] = process.argv.slice(2);
 if (!bundlePath) throw new Error('Provide a vocabulary bundle and optionally a source selection file.');
@@ -57,10 +58,7 @@ const result = collections.map((collection) => {
     if (makePrompt(entry, 'meaning', collection, { scaffold: true }).choices) scaffolding++;
     if (imageForEntry(entry)) illustrated++;
     if (additionalExample(entry)) extraContexts++;
-    const optional = [];
-    if (!imageForEntry(entry) && pictureGlosses.has(entry.gloss.toLowerCase().trim())) optional.push('concrete-word-illustration');
-    if (!additionalExample(entry)) optional.push('additional-original-example');
-    if (applicable.includes('production-native') && !supportedFormats.has('definition')) optional.push('portuguese-definition');
+    const optional = missingEnrichment(entry, collection);
     if (optional.length) enhancements.push({ id: entry.id, frequency: entry.frequency ?? 0, needs: optional });
   }
   for (const entry of collection.entries) {
@@ -70,6 +68,6 @@ const result = collections.map((collection) => {
   enrichment.sort((a, b) => b.frequency - a.frequency || a.id.localeCompare(b.id));
   enhancements.sort((a, b) => b.frequency - a.frequency || a.id.localeCompare(b.id));
   return { title: collection.title, total: collection.entries.length, ready: ready.length, counts,
-    scaffolding, illustrated, extraContexts, formats, enhancementCounts: Object.fromEntries([...new Set(enhancements.flatMap(({ needs }) => needs))].map((need) => [need, enhancements.filter(({ needs }) => needs.includes(need)).length])), enhancements, enrichment };
+    fullyEnriched: ready.length - enhancements.length, scaffolding, illustrated, extraContexts, formats, enhancementCounts: Object.fromEntries([...new Set(enhancements.flatMap(({ needs }) => needs))].map((need) => [need, enhancements.filter(({ needs }) => needs.includes(need)).length])), enhancements, enrichment };
 });
 console.log(JSON.stringify(result, null, 2));

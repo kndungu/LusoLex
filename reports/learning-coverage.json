@@ -20,22 +20,29 @@
         "pronunciation-pt-PT": 0,
         "sentence-production": 59
       },
-      "scaffolding": 49,
+      "fullyEnriched": 9,
+      "scaffolding": 55,
       "illustrated": 37,
-      "extraContexts": 9,
+      "extraContexts": 14,
       "formats": {
         "picture": 29,
         "picture-recognition": 29,
-        "definition": 30,
-        "situation": 1,
+        "definition": 34,
+        "situation": 5,
         "spelling": 23,
-        "grammar": 7,
-        "collocation": 1,
+        "grammar": 8,
+        "collocation": 7,
         "shadowing": 82
       },
       "enhancementCounts": {
-        "additional-original-example": 73,
-        "portuguese-definition": 29
+        "three-distractors": 50,
+        "portuguese-definition": 25,
+        "situational-recall": 54,
+        "combinations": 73,
+        "mistake-guidance": 73,
+        "three-original-examples": 72,
+        "grammar": 72,
+        "teaching-explanation": 72
       },
       "pendingRequiredEnrichment": 1733
     },
@@ -58,22 +65,29 @@
         "pronunciation-pt-PT": 38,
         "sentence-production": 28
       },
-      "scaffolding": 19,
+      "fullyEnriched": 9,
+      "scaffolding": 24,
       "illustrated": 14,
-      "extraContexts": 10,
+      "extraContexts": 32,
       "formats": {
         "picture": 3,
         "picture-recognition": 3,
-        "definition": 3,
-        "situation": 2,
+        "definition": 7,
+        "situation": 6,
         "spelling": 6,
-        "grammar": 2,
-        "collocation": 2,
+        "grammar": 5,
+        "collocation": 6,
         "shadowing": 38
       },
       "enhancementCounts": {
-        "portuguese-definition": 25,
-        "additional-original-example": 28
+        "three-original-examples": 13,
+        "three-distractors": 14,
+        "grammar": 17,
+        "combinations": 29,
+        "mistake-guidance": 28,
+        "teaching-explanation": 6,
+        "portuguese-definition": 21,
+        "situational-recall": 22
       },
       "pendingRequiredEnrichment": 0
     },
@@ -96,23 +110,21 @@
         "pronunciation-pt-PT": 30,
         "sentence-production": 17
       },
-      "scaffolding": 13,
+      "fullyEnriched": 30,
+      "scaffolding": 30,
       "illustrated": 9,
-      "extraContexts": 13,
+      "extraContexts": 30,
       "formats": {
         "picture": 2,
         "picture-recognition": 2,
-        "definition": 1,
-        "situation": 1,
+        "definition": 17,
+        "situation": 17,
         "spelling": 1,
-        "grammar": 7,
-        "collocation": 0,
+        "grammar": 8,
+        "collocation": 17,
         "shadowing": 30
       },
-      "enhancementCounts": {
-        "portuguese-definition": 16,
-        "additional-original-example": 17
-      },
+      "enhancementCounts": {},
       "pendingRequiredEnrichment": 0
     },
     {
@@ -134,22 +146,29 @@
         "pronunciation-pt-PT": 58,
         "sentence-production": 32
       },
-      "scaffolding": 18,
+      "fullyEnriched": 9,
+      "scaffolding": 25,
       "illustrated": 21,
-      "extraContexts": 18,
+      "extraContexts": 28,
       "formats": {
         "picture": 3,
         "picture-recognition": 3,
-        "definition": 8,
-        "situation": 4,
+        "definition": 11,
+        "situation": 7,
         "spelling": 10,
         "grammar": 13,
-        "collocation": 2,
+        "collocation": 4,
         "shadowing": 58
       },
       "enhancementCounts": {
-        "additional-original-example": 40,
-        "portuguese-definition": 24
+        "three-original-examples": 39,
+        "three-distractors": 34,
+        "portuguese-definition": 21,
+        "situational-recall": 25,
+        "grammar": 45,
+        "combinations": 49,
+        "mistake-guidance": 46,
+        "teaching-explanation": 35
       },
       "pendingRequiredEnrichment": 0
     }

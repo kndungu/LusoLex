@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "entries": {
     "cdd-br-coracao-heart": {
-      "explanation": "The heart is the organ that pumps blood. Figuratively it can refer to feelings.",
+      "explanation": "The heart pumps blood; it also represents emotion.",
       "syllables": "co-ra-ção",
       "stress": "ção",
       "memoryAid": "Imagine the heart beating faster as you say the final nasal syllable.",
@@ -15,11 +15,32 @@
           "sentence": "O meu coração bate depressa.",
           "translation": "My heart beats fast.",
           "answer": "coração"
+        },
+        {
+          "sentence": "O coração bate muito depressa.",
+          "translation": "The heart beats very fast.",
+          "answer": "coração"
+        },
+        {
+          "sentence": "A médica ouviu o coração do paciente.",
+          "translation": "The doctor listened to the patient's heart.",
+          "answer": "coração"
         }
-      ]
+      ],
+      "grammar": "Masculine noun; plural corações.",
+      "hints": [
+        "Coração has a nasal final syllable."
+      ],
+      "distractors": [
+        "lung",
+        "stomach",
+        "brain"
+      ],
+      "definition": "Órgão que bombeia o sangue.",
+      "situation": "Name the organ beating in your chest."
     },
     "cdd-br-levar-carry": {
-      "explanation": "Carry or take an object with you. The direction is often away from the speaker’s current location.",
+      "explanation": "Take something along to another place.",
       "syllables": "le-var",
       "stress": "var",
       "memoryAid": "Imagine leaving home and taking a bag with you.",
@@ -38,6 +59,16 @@
           "sentence": "Precisamos de levar água.",
           "translation": "We need to take water.",
           "answer": "levar"
+        },
+        {
+          "sentence": "Vou levar um casaco.",
+          "translation": "I will take a coat.",
+          "answer": "levar"
+        },
+        {
+          "sentence": "Ela levou o saco para casa.",
+          "translation": "She took the bag home.",
+          "answer": "levou"
         }
       ],
       "confusions": [
@@ -65,11 +96,20 @@
           ]
         }
       ],
-      "grammar": "Use with a direct object and optionally a destination introduced by para.",
+      "grammar": "Regular verb; levo, levei.",
       "hints": [
-        "Think about the direction of movement.",
-        "Connect the movement with the first syllable: le."
-      ]
+        "Trazer often describes movement towards the speaker."
+      ],
+      "combinations": [
+        "levar um casaco"
+      ],
+      "distractors": [
+        "to bring",
+        "to leave behind",
+        "to receive"
+      ],
+      "definition": "Transportar algo para outro lugar.",
+      "situation": "You are leaving and taking your bag with you. Name the action."
     },
     "cdd-br-trazer-bring": {
       "explanation": "Bring something or someone towards the relevant place.",
@@ -125,7 +165,7 @@
       ]
     },
     "pt-receio-fear": {
-      "explanation": "Apprehension or fear about what might happen.",
+      "explanation": "Fear or apprehension about a possible event.",
       "syllables": "re-cei-o",
       "stress": "cei",
       "memoryAid": "Picture someone hesitating before doing something worrying.",
@@ -134,11 +174,35 @@
           "sentence": "Tenho receio de chegar tarde.",
           "translation": "I am afraid of arriving late.",
           "answer": "receio"
+        },
+        {
+          "sentence": "Tenho receio de cair.",
+          "translation": "I am afraid of falling.",
+          "answer": "receio"
+        },
+        {
+          "sentence": "Ela falou sem receio.",
+          "translation": "She spoke without fear.",
+          "answer": "receio"
         }
-      ]
+      ],
+      "grammar": "Masculine noun.",
+      "combinations": [
+        "ter receio de"
+      ],
+      "hints": [
+        "Receio is a noun here; recear is the verb."
+      ],
+      "distractors": [
+        "courage",
+        "relief",
+        "joy"
+      ],
+      "definition": "Sentimento de preocupação perante um perigo possível.",
+      "situation": "You are apprehensive about the outcome. Name the feeling."
     },
     "pt-doente-adjective": {
-      "explanation": "Describes a person who is ill.",
+      "explanation": "Someone who is ill or sick.",
       "syllables": "do-en-te",
       "stress": "en",
       "memoryAid": "Imagine someone resting with a fever.",
@@ -147,11 +211,35 @@
           "sentence": "Ela está doente hoje.",
           "translation": "She is ill today.",
           "answer": "doente"
+        },
+        {
+          "sentence": "O meu irmão está doente.",
+          "translation": "My brother is ill.",
+          "answer": "doente"
+        },
+        {
+          "sentence": "Ela ficou doente durante a viagem.",
+          "translation": "She became ill during the trip.",
+          "answer": "doente"
         }
-      ]
+      ],
+      "grammar": "Adjective; same form for masculine and feminine.",
+      "combinations": [
+        "estar doente"
+      ],
+      "hints": [
+        "Doente describes illness, while cansado describes fatigue."
+      ],
+      "distractors": [
+        "healthy",
+        "awake",
+        "hungry"
+      ],
+      "definition": "Que não está de boa saúde.",
+      "situation": "You have a fever and feel unwell. Describe yourself."
     },
     "cdd-br-mundo-world": {
-      "explanation": "The world, either the planet or a sphere of human experience.",
+      "explanation": "The world or the Earth as a whole.",
       "syllables": "mun-do",
       "stress": "mun",
       "memoryAid": "Imagine a globe.",
@@ -160,11 +248,35 @@
           "sentence": "Há muitas línguas no mundo.",
           "translation": "There are many languages in the world.",
           "answer": "mundo"
+        },
+        {
+          "sentence": "Quero viajar pelo mundo.",
+          "translation": "I want to travel around the world.",
+          "answer": "mundo"
+        },
+        {
+          "sentence": "O mundo está sempre a mudar.",
+          "translation": "The world is always changing.",
+          "answer": "mundo"
         }
-      ]
+      ],
+      "grammar": "Masculine noun.",
+      "combinations": [
+        "viajar pelo mundo"
+      ],
+      "hints": [
+        "Mundo can also mean a particular sphere of life."
+      ],
+      "distractors": [
+        "city",
+        "country",
+        "continent"
+      ],
+      "definition": "O planeta e a humanidade que nele vive.",
+      "situation": "Name the place shared by all humanity."
     },
     "cdd-br-amor-feeling": {
-      "explanation": "Love or affection for someone or something.",
+      "explanation": "Affection or love felt for someone or something.",
       "syllables": "a-mor",
       "stress": "mor",
       "memoryAid": "Think of someone you love.",
@@ -173,8 +285,32 @@
           "sentence": "O amor pela família é forte.",
           "translation": "Love for family is strong.",
           "answer": "amor"
+        },
+        {
+          "sentence": "O amor pela família dá-lhe força.",
+          "translation": "Love for the family gives them strength.",
+          "answer": "amor"
+        },
+        {
+          "sentence": "Ela cuida do jardim com amor.",
+          "translation": "She cares for the garden with love.",
+          "answer": "amor"
         }
-      ]
+      ],
+      "grammar": "Masculine noun.",
+      "combinations": [
+        "amor pela família"
+      ],
+      "hints": [
+        "Do not confuse amor with friendship alone."
+      ],
+      "distractors": [
+        "fear",
+        "anger",
+        "envy"
+      ],
+      "definition": "Sentimento de carinho profundo.",
+      "situation": "Name the feeling of deep affection for someone."
     },
     "pt-core-bandeira": {
       "explanation": "A flag, a cloth that represents a group or country.",
@@ -455,8 +591,8 @@
       ]
     },
     "cdd-br-definite": {
-      "explanation": "The masculine singular definite article identifies a specific noun.",
-      "grammar": "Use o with a masculine singular noun; os is its plural.",
+      "explanation": "Masculine singular definite article.",
+      "grammar": "Article agrees with noun; o, a, os, as.",
       "memoryAid": "Think of o livro, a particular book.",
       "syllables": "o",
       "examples": [
@@ -474,7 +610,28 @@
           "sentence": "O rapaz comprou fruta.",
           "translation": "The boy bought fruit.",
           "answer": "O"
+        },
+        {
+          "sentence": "O livro está fechado.",
+          "translation": "The book is closed.",
+          "answer": "O"
+        },
+        {
+          "sentence": "Abri o armário.",
+          "translation": "I opened the cupboard.",
+          "answer": "o"
         }
+      ],
+      "combinations": [
+        "o livro"
+      ],
+      "hints": [
+        "Match grammatical gender and number."
+      ],
+      "distractors": [
+        "a (indefinite)",
+        "this",
+        "some"
       ]
     },
     "cdd-br-ficar-remain": {
@@ -502,8 +659,8 @@
       ]
     },
     "cdd-br-frente-front": {
-      "explanation": "Frente means the front of something or the direction ahead.",
-      "grammar": "A frente is feminine. À frente de means in front of. Em frente can mean straight ahead.",
+      "explanation": "The front of something.",
+      "grammar": "Feminine noun.",
       "memoryAid": "Imagine the front entrance of a building.",
       "syllables": "fren-te",
       "stress": "fren",
@@ -522,6 +679,16 @@
           "sentence": "A frente do autocarro ficou suja.",
           "translation": "The front of the bus got dirty.",
           "answer": "frente"
+        },
+        {
+          "sentence": "A frente do edifício tem duas portas.",
+          "translation": "The front of the building has two doors.",
+          "answer": "frente"
+        },
+        {
+          "sentence": "Ficámos à frente da fila.",
+          "translation": "We stayed at the front of the queue.",
+          "answer": "frente"
         }
       ],
       "related": [
@@ -529,7 +696,20 @@
           "id": "cdd-br-atras-position",
           "relationship": "antonym"
         }
-      ]
+      ],
+      "combinations": [
+        "à frente"
+      ],
+      "hints": [
+        "Frente is the front; atrás means behind."
+      ],
+      "distractors": [
+        "back",
+        "side",
+        "bottom"
+      ],
+      "definition": "Parte que fica voltada para diante.",
+      "situation": "Name the part opposite the back."
     },
     "cdd-br-ir-directive": {
       "explanation": "Vai is the familiar singular command to go. It is also used to urge someone to begin a task.",
@@ -580,8 +760,8 @@
       ]
     },
     "cdd-br-meu": {
-      "explanation": "Meu is the masculine singular possessive meaning my.",
-      "grammar": "Agree with the possessed noun: meu, minha, meus, minhas. European Portuguese commonly uses an article before these possessives.",
+      "explanation": "First-person possessive determiner.",
+      "grammar": "Agrees with the possessed noun: meu, minha, meus, minhas.",
       "memoryAid": "Connect meu to an object you own, such as a notebook.",
       "syllables": "meu",
       "stress": "meu",
@@ -600,6 +780,16 @@
           "sentence": "Este é o meu quarto.",
           "translation": "This is my room.",
           "answer": "meu"
+        },
+        {
+          "sentence": "O meu livro está aqui.",
+          "translation": "My book is here.",
+          "answer": "meu"
+        },
+        {
+          "sentence": "Perdi a minha chave.",
+          "translation": "I lost my key.",
+          "answer": "minha"
         }
       ],
       "related": [
@@ -607,6 +797,17 @@
           "id": "cdd-br-teu",
           "relationship": "related"
         }
+      ],
+      "combinations": [
+        "o meu livro"
+      ],
+      "hints": [
+        "Gender follows the object, not the owner."
+      ],
+      "distractors": [
+        "your",
+        "his",
+        "our"
       ]
     },
     "cdd-br-nao": {
@@ -634,8 +835,8 @@
       ]
     },
     "cdd-br-sempre": {
-      "explanation": "Sempre expresses that something happens consistently or at all relevant times.",
-      "grammar": "Sempre is an invariable adverb and often follows the verb or appears before the main clause.",
+      "explanation": "At all times or on every occasion.",
+      "grammar": "Invariable adverb.",
       "memoryAid": "Imagine the same event on every day of a calendar.",
       "syllables": "sem-pre",
       "stress": "sem",
@@ -654,12 +855,35 @@
           "sentence": "Guardo sempre a chave no bolso.",
           "translation": "I always keep the key in my pocket.",
           "answer": "sempre"
+        },
+        {
+          "sentence": "Chego sempre cedo.",
+          "translation": "I always arrive early.",
+          "answer": "sempre"
+        },
+        {
+          "sentence": "Ela traz sempre água.",
+          "translation": "She always brings water.",
+          "answer": "sempre"
         }
-      ]
+      ],
+      "combinations": [
+        "sempre cedo"
+      ],
+      "hints": [
+        "Nunca means never."
+      ],
+      "distractors": [
+        "never",
+        "sometimes",
+        "rarely"
+      ],
+      "definition": "Em todas as ocasiões.",
+      "situation": "Something happens every single day. Recall the frequency word."
     },
     "cdd-br-ser-description": {
-      "explanation": "Ser expresses identity, classification, origins and descriptions, including many inherent traits.",
-      "grammar": "Conjugate ser for the subject: sou, és, é, somos, são. Estar often expresses a state or location.",
+      "explanation": "To be when describing identity or a characteristic.",
+      "grammar": "Irregular verb: sou, és, é, somos.",
       "memoryAid": "Use ser when identifying what someone or something is.",
       "syllables": "ser",
       "stress": "ser",
@@ -678,8 +902,31 @@
           "sentence": "Somos vizinhos.",
           "translation": "We are neighbours.",
           "answer": "Somos"
+        },
+        {
+          "sentence": "Ela é médica.",
+          "translation": "She is a doctor.",
+          "answer": "é"
+        },
+        {
+          "sentence": "Nós somos vizinhos.",
+          "translation": "We are neighbours.",
+          "answer": "somos"
         }
-      ]
+      ],
+      "combinations": [
+        "ser médico"
+      ],
+      "hints": [
+        "Estar often describes temporary states or location."
+      ],
+      "distractors": [
+        "to have",
+        "to do",
+        "to go"
+      ],
+      "definition": "Ter determinada identidade ou característica.",
+      "situation": "Identify someone's profession. Recall the verb."
     },
     "cdd-br-tail-alto-ade60c40e3": {
       "explanation": "Alto used as an adverb means loudly or at high volume.",
@@ -730,8 +977,8 @@
       ]
     },
     "cdd-br-teu": {
-      "explanation": "Teu and tua are familiar singular possessives meaning your. Tua agrees with a feminine singular noun.",
-      "grammar": "Agree with the thing possessed: teu, tua, teus, tuas. European Portuguese commonly uses the definite article with possessives.",
+      "explanation": "Familiar second-person possessive determiner.",
+      "grammar": "Agrees with possessed noun: teu, tua, teus, tuas.",
       "memoryAid": "Picture returning something belonging to a friend.",
       "syllables": "teu",
       "stress": "teu",
@@ -750,6 +997,16 @@
           "sentence": "Onde está a tua chave?",
           "translation": "Where is your key?",
           "answer": "tua"
+        },
+        {
+          "sentence": "O teu casaco está aqui.",
+          "translation": "Your coat is here.",
+          "answer": "teu"
+        },
+        {
+          "sentence": "Gosto da tua mochila.",
+          "translation": "I like your backpack.",
+          "answer": "tua"
         }
       ],
       "related": [
@@ -757,11 +1014,22 @@
           "id": "cdd-br-meu",
           "relationship": "related"
         }
+      ],
+      "combinations": [
+        "o teu casaco"
+      ],
+      "hints": [
+        "Teu is possessive; te is an object pronoun."
+      ],
+      "distractors": [
+        "my",
+        "our",
+        "their"
       ]
     },
     "pt-conjunction-e": {
-      "explanation": "E joins words, phrases or clauses and means and.",
-      "grammar": "E is a conjunction without an accent. É, with an accent, is a form of ser.",
+      "explanation": "Joins words or clauses.",
+      "grammar": "Coordinating conjunction.",
       "memoryAid": "Imagine a plus sign joining two objects.",
       "syllables": "e",
       "examples": [
@@ -779,6 +1047,16 @@
           "sentence": "O café e o chá estão quentes.",
           "translation": "The coffee and tea are hot.",
           "answer": "e"
+        },
+        {
+          "sentence": "Comprei pão e queijo.",
+          "translation": "I bought bread and cheese.",
+          "answer": "e"
+        },
+        {
+          "sentence": "A Rita canta e dança.",
+          "translation": "Rita sings and dances.",
+          "answer": "e"
         }
       ],
       "confusions": [
@@ -787,6 +1065,17 @@
           "meaning": "is",
           "distinction": "E without an accent joins ideas. É with an acute accent comes from ser."
         }
+      ],
+      "combinations": [
+        "pão e queijo"
+      ],
+      "hints": [
+        "E joins things; é is a form of ser."
+      ],
+      "distractors": [
+        "or",
+        "but",
+        "because"
       ]
     },
     "pt-contraction-da": {
@@ -836,8 +1125,8 @@
       ]
     },
     "pt-contraction-na": {
-      "explanation": "Na combines em and the feminine singular definite article a, often expressing in or on the.",
-      "grammar": "Use na with feminine singular nouns; no is masculine singular, nas feminine plural.",
+      "explanation": "Contraction of em and a, meaning in the or on the.",
+      "grammar": "Em plus feminine singular article a.",
       "memoryAid": "Remember em + a combines to form na.",
       "syllables": "na",
       "examples": [
@@ -855,7 +1144,28 @@
           "sentence": "Pus a roupa na mala.",
           "translation": "I put the clothes in the suitcase.",
           "answer": "na"
+        },
+        {
+          "sentence": "Ela está na escola.",
+          "translation": "She is at the school.",
+          "answer": "na"
+        },
+        {
+          "sentence": "O livro ficou na mesa.",
+          "translation": "The book stayed on the table.",
+          "answer": "na"
         }
+      ],
+      "combinations": [
+        "na escola"
+      ],
+      "hints": [
+        "Use no with a masculine singular noun."
+      ],
+      "distractors": [
+        "from the",
+        "for the",
+        "with the"
       ]
     },
     "pt-core-inconfundivel": {
@@ -957,6 +1267,454 @@
           "lemma": "à",
           "meaning": "to the",
           "distinction": "A alone can be the article. À combines the preposition a and the article a."
+        }
+      ]
+    },
+    "cdd-br-eu": {
+      "explanation": "First-person singular subject pronoun.",
+      "grammar": "Subject pronoun before a first-person verb; often omitted.",
+      "combinations": [
+        "eu sei"
+      ],
+      "hints": [
+        "Eu is a subject; me is an object."
+      ],
+      "distractors": [
+        "you",
+        "he",
+        "they"
+      ],
+      "examples": [
+        {
+          "sentence": "Eu sei a resposta.",
+          "translation": "I know the answer.",
+          "answer": "Eu"
+        },
+        {
+          "sentence": "Hoje eu trabalho em casa.",
+          "translation": "Today I work at home.",
+          "answer": "eu"
+        }
+      ]
+    },
+    "cdd-br-fazer-do": {
+      "explanation": "To do or carry out an action.",
+      "grammar": "Irregular verb: faço, faz, fiz.",
+      "combinations": [
+        "fazer o trabalho"
+      ],
+      "hints": [
+        "Fiz is the past form, not fazi."
+      ],
+      "distractors": [
+        "to wait",
+        "to sleep",
+        "to lose"
+      ],
+      "definition": "Realizar uma ação ou tarefa.",
+      "situation": "You need to carry out a task. Recall the verb.",
+      "examples": [
+        {
+          "sentence": "Vou fazer o trabalho agora.",
+          "translation": "I will do the work now.",
+          "answer": "fazer"
+        },
+        {
+          "sentence": "Ontem fiz as compras.",
+          "translation": "Yesterday I did the shopping.",
+          "answer": "fiz"
+        }
+      ]
+    },
+    "cdd-br-ir-movement": {
+      "explanation": "To go or move towards a destination.",
+      "grammar": "Irregular verb: vou, vais, vai, fui.",
+      "combinations": [
+        "ir ao mercado"
+      ],
+      "hints": [
+        "Vir is movement towards the speaker."
+      ],
+      "distractors": [
+        "to arrive",
+        "to stay",
+        "to return"
+      ],
+      "definition": "Deslocar-se para outro lugar.",
+      "situation": "You are leaving for the station. Recall the movement verb.",
+      "examples": [
+        {
+          "sentence": "Tenho de ir ao mercado.",
+          "translation": "I have to go to the market.",
+          "answer": "ir"
+        },
+        {
+          "sentence": "Amanhã vamos à praia.",
+          "translation": "Tomorrow we are going to the beach.",
+          "answer": "vamos"
+        }
+      ]
+    },
+    "cdd-br-me-direct": {
+      "explanation": "First-person singular direct object pronoun.",
+      "grammar": "Unstressed object pronoun; placement depends on dialect and clause.",
+      "combinations": [
+        "viu-me"
+      ],
+      "hints": [
+        "Eu is the subject; me is the object."
+      ],
+      "distractors": [
+        "him",
+        "her",
+        "them"
+      ],
+      "examples": [
+        {
+          "sentence": "A Ana viu-me ontem.",
+          "translation": "Ana saw me yesterday.",
+          "answer": "me"
+        },
+        {
+          "sentence": "Ele não me conhece.",
+          "translation": "He does not know me.",
+          "answer": "me"
+        }
+      ]
+    },
+    "pt-melhor-best": {
+      "explanation": "Highest in quality in a comparison with an article.",
+      "grammar": "Comparative or superlative of bom; o melhor means the best.",
+      "combinations": [
+        "o melhor aluno"
+      ],
+      "hints": [
+        "Melhor can mean better; the article supplies the superlative."
+      ],
+      "distractors": [
+        "worst",
+        "first",
+        "last"
+      ],
+      "definition": "Que tem a qualidade mais elevada entre várias opções.",
+      "situation": "Pick the highest-quality option. Describe it.",
+      "examples": [
+        {
+          "sentence": "Foi o melhor dia do ano.",
+          "translation": "It was the best day of the year.",
+          "answer": "melhor"
+        },
+        {
+          "sentence": "Escolhemos a melhor proposta.",
+          "translation": "We chose the best proposal.",
+          "answer": "melhor"
+        }
+      ]
+    },
+    "cdd-br-o-relative": {
+      "explanation": "Expression meaning what or the thing that.",
+      "grammar": "O que introduces questions or relative content.",
+      "combinations": [
+        "o que queres"
+      ],
+      "hints": [
+        "Que alone has other grammatical functions."
+      ],
+      "distractors": [
+        "who",
+        "where",
+        "when"
+      ],
+      "definition": "Aquilo que alguém pergunta ou refere.",
+      "situation": "Ask what someone wants by using the two-word expression.",
+      "examples": [
+        {
+          "sentence": "O que queres comer?",
+          "translation": "What do you want to eat?",
+          "answer": "O que"
+        },
+        {
+          "sentence": "Não sei o que aconteceu.",
+          "translation": "I don't know what happened.",
+          "answer": "o que"
+        }
+      ]
+    },
+    "cdd-br-onde-position": {
+      "explanation": "Asks about or identifies a location.",
+      "grammar": "Interrogative or relative adverb of place.",
+      "combinations": [
+        "onde fica"
+      ],
+      "hints": [
+        "Onde asks about a place; quando asks about time."
+      ],
+      "distractors": [
+        "when",
+        "why",
+        "how"
+      ],
+      "definition": "Em que lugar.",
+      "situation": "Ask for the location of something.",
+      "examples": [
+        {
+          "sentence": "Onde fica a estação?",
+          "translation": "Where is the station?",
+          "answer": "Onde"
+        },
+        {
+          "sentence": "Não sei onde mora.",
+          "translation": "I don't know where they live.",
+          "answer": "onde"
+        }
+      ]
+    },
+    "cdd-br-pra": {
+      "explanation": "Preposition indicating destination or purpose; para is the full form.",
+      "grammar": "Para introduces destination, recipient or purpose.",
+      "combinations": [
+        "para casa"
+      ],
+      "hints": [
+        "Informal Brazilian pra corresponds to para."
+      ],
+      "distractors": [
+        "from",
+        "with",
+        "without"
+      ],
+      "examples": [
+        {
+          "sentence": "Vou para casa.",
+          "translation": "I am going home.",
+          "answer": "para"
+        },
+        {
+          "sentence": "Este presente é para ti.",
+          "translation": "This gift is for you.",
+          "answer": "para"
+        }
+      ]
+    },
+    "pt-contraction-pelo": {
+      "explanation": "Contraction of por and o, here expressing for the.",
+      "grammar": "Por plus masculine singular article o.",
+      "combinations": [
+        "pelo esforço"
+      ],
+      "hints": [
+        "Pela is the feminine form of pelo."
+      ],
+      "distractors": [
+        "in the",
+        "from the",
+        "with the"
+      ],
+      "examples": [
+        {
+          "sentence": "Obrigado pelo esforço.",
+          "translation": "Thank you for the effort.",
+          "answer": "pelo"
+        },
+        {
+          "sentence": "Lutamos pelo direito à educação.",
+          "translation": "We fight for the right to education.",
+          "answer": "pelo"
+        }
+      ]
+    },
+    "cdd-br-poder-ability": {
+      "explanation": "Can or be able to do something.",
+      "grammar": "Irregular modal: posso, podes, pode.",
+      "combinations": [
+        "poder ajudar"
+      ],
+      "hints": [
+        "Poder describes ability or permission; saber may describe knowing how."
+      ],
+      "distractors": [
+        "must",
+        "want",
+        "need"
+      ],
+      "definition": "Ter capacidade ou possibilidade de fazer algo.",
+      "situation": "You are able to finish the task. Recall the modal verb.",
+      "examples": [
+        {
+          "sentence": "Posso ajudar-te?",
+          "translation": "Can I help you?",
+          "answer": "Posso"
+        },
+        {
+          "sentence": "Ela pode nadar muito bem.",
+          "translation": "She can swim very well.",
+          "answer": "pode"
+        }
+      ]
+    },
+    "cdd-br-que-complement": {
+      "explanation": "Introduces a subordinate clause corresponding to English that.",
+      "grammar": "Conjunction introduces a complement clause.",
+      "combinations": [
+        "acho que"
+      ],
+      "hints": [
+        "English can omit that; Portuguese often retains que."
+      ],
+      "distractors": [
+        "if",
+        "although",
+        "while"
+      ],
+      "examples": [
+        {
+          "sentence": "Acho que tens razão.",
+          "translation": "I think that you are right.",
+          "answer": "que"
+        },
+        {
+          "sentence": "Ele disse que vinha cedo.",
+          "translation": "He said that he was coming early.",
+          "answer": "que"
+        }
+      ]
+    },
+    "cdd-br-saber-know": {
+      "explanation": "To know a fact or know how to do something.",
+      "grammar": "Irregular verb: sei, sabes, sabe.",
+      "combinations": [
+        "saber a resposta"
+      ],
+      "hints": [
+        "Conhecer often means knowing a person or place."
+      ],
+      "distractors": [
+        "to forget",
+        "to doubt",
+        "to guess"
+      ],
+      "definition": "Ter conhecimento de um facto ou saber fazer algo.",
+      "situation": "You know the answer to a factual question. Recall the verb.",
+      "examples": [
+        {
+          "sentence": "Sei a resposta.",
+          "translation": "I know the answer.",
+          "answer": "Sei"
+        },
+        {
+          "sentence": "Quero saber a verdade.",
+          "translation": "I want to know the truth.",
+          "answer": "saber"
+        }
+      ]
+    },
+    "cdd-br-sem": {
+      "explanation": "Preposition expressing absence.",
+      "grammar": "Preposition before a noun or infinitive.",
+      "combinations": [
+        "sem açúcar"
+      ],
+      "hints": [
+        "Sem is the opposite of com in this sense."
+      ],
+      "distractors": [
+        "with",
+        "before",
+        "after"
+      ],
+      "examples": [
+        {
+          "sentence": "Bebo café sem açúcar.",
+          "translation": "I drink coffee without sugar.",
+          "answer": "sem"
+        },
+        {
+          "sentence": "Saiu sem dizer adeus.",
+          "translation": "They left without saying goodbye.",
+          "answer": "sem"
+        }
+      ]
+    },
+    "cdd-br-te-direct": {
+      "explanation": "Familiar second-person direct object pronoun.",
+      "grammar": "Unstressed object pronoun used with tu.",
+      "combinations": [
+        "vi-te"
+      ],
+      "hints": [
+        "Tu is a subject; te is an object."
+      ],
+      "distractors": [
+        "me",
+        "him",
+        "them"
+      ],
+      "examples": [
+        {
+          "sentence": "Vi-te na estação.",
+          "translation": "I saw you at the station.",
+          "answer": "te"
+        },
+        {
+          "sentence": "Não te conheço.",
+          "translation": "I don't know you.",
+          "answer": "te"
+        }
+      ]
+    },
+    "cdd-br-todo-all": {
+      "explanation": "Refers to the entirety of a group or thing.",
+      "grammar": "Inflects for gender and number: todo, toda, todos, todas.",
+      "combinations": [
+        "todo o dia"
+      ],
+      "hints": [
+        "Tudo is an invariable pronoun; todo agrees with the noun."
+      ],
+      "distractors": [
+        "some",
+        "none",
+        "few"
+      ],
+      "examples": [
+        {
+          "sentence": "Li todo o livro.",
+          "translation": "I read the whole book.",
+          "answer": "todo"
+        },
+        {
+          "sentence": "Todos os alunos chegaram.",
+          "translation": "All the students arrived.",
+          "answer": "Todos"
+        }
+      ]
+    },
+    "cdd-br-ver-sight": {
+      "explanation": "To see or perceive with the eyes.",
+      "grammar": "Irregular verb: vejo, vês, vi.",
+      "combinations": [
+        "ver o mar"
+      ],
+      "hints": [
+        "Olhar describes directing your gaze."
+      ],
+      "distractors": [
+        "to hear",
+        "to touch",
+        "to smell"
+      ],
+      "definition": "Perceber algo com os olhos.",
+      "situation": "You notice a bird through the window. Recall the visual verb.",
+      "examples": [
+        {
+          "sentence": "Quero ver o mar.",
+          "translation": "I want to see the sea.",
+          "answer": "ver"
+        },
+        {
+          "sentence": "Ontem vi um pássaro.",
+          "translation": "Yesterday I saw a bird.",
+          "answer": "vi"
         }
       ]
     }

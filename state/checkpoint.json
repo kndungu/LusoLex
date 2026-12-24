@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "All three source song packs complete in local audits, nine new visuals and twenty teaching profiles deployed to Pages. One canonical image URL was temporarily cached as 404; alternate equivalent live path and Git blob verified.",
-  "next_action": "Recheck canonical sportinguista image route. Prioritize private review repairs and two-day reserve shortfalls, followed by Cidade de Deus complete-card recording pairs and planned illustrations. Run python3 -m author.source_media reserve before the film workbench and resume pending reservations.",
+  "last_completed_unit": "Shared exercise profiles, full enrichment audit, progress display and daily enrichment queue implemented. O Mundo Sabe Que 30/30 enriched.",
+  "next_action": "Finish publishing enrichment to Pages. Then run current private production priorities and the learning audit; enrich Vitória next (29 missing), then A Marcha (49 missing), then Cidade, prioritising complete-card buffer repairs.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
   "blockers": [],
@@ -202,6 +202,6 @@
     "tests/test_media_day.py",
     "tests/test_source_media.py"
   ],
-  "updated_at": "2026-12-24T09:38:13.109416+00:00",
+  "updated_at": "2026-12-24T10:54:06.716939+00:00",
   "status": "running"
 }

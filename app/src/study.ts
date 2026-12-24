@@ -3,6 +3,8 @@ import type { Card, Grade } from 'ts-fsrs';
 import { missingCardRequirements } from './card-readiness.ts';
 import type { TuitionStage } from './tuition';
 import type { Entry, Locale, Pack } from './pack';
+import { curatedTeachingProfile } from './teaching.ts';
+import legacyExercises from '../../media/legacy-exercise-content.json' with { type: 'json' };
 import sharedVisualCatalog from '../../media/shared-visuals.json' with { type: 'json' };
 
 const sharedVisuals: Record<string, { sha256: string; gloss: string; word: string; supersedes?: string[] }> = sharedVisualCatalog.entries;
@@ -268,7 +270,7 @@ export function isStudyReady(entry: Entry, pack: Pick<Pack, 'kind'>): boolean {
   return missingCardRequirements(entry, pack).length === 0;
 }
 
-function canProduce(entry: Entry) {
+export function canProduce(entry: Entry) {
   // Function words require a contextual cue. A bare English translation is often ambiguous.
   return /^(noun|verb|adjective|adverb|expression|interjection|numeral)$/i.test(entry.pos);
 }
@@ -291,42 +293,6 @@ export function availableSkills(entry: Entry, practiceAudio: boolean, sourceCont
   });
 }
 
-// Explicitly contrasting meanings, usable in any collection without generating unverified options.
-const contrastGroups = [
-  ['black', 'white', 'green', 'red', 'blue', 'yellow'],
-  ['always', 'never', 'sometimes', 'rarely'],
-  ['front', 'back', 'side', 'middle'],
-  ['heart', 'head', 'hand', 'foot'],
-  ['love', 'fear', 'hope', 'anger', 'joy'],
-  ['flag', 'sword', 'shield', 'crown', 'emblem'],
-  ['world', 'day', 'night', 'year'],
-  ['lion', 'dog', 'cat', 'horse'],
-  ['grandson', 'grandparents', 'brother', 'uncle'],
-  ['to sing', 'to shout', 'to whisper', 'to listen', 'to see'],
-  ['to bring', 'to take', 'to leave', 'to stay'],
-  ['to learn', 'to teach', 'to forget', 'to remember'],
-  ['more', 'less', 'enough', 'too much'],
-  ['victory', 'defeat', 'draw'],
-  ['truth', 'lie', 'question', 'answer'],
-  ['ill', 'healthy', 'tired', 'awake'],
-  ['window', 'door', 'roof', 'wall'],
-  ['beach', 'mountain', 'river', 'forest'],
-  ['to be born', 'to grow', 'to sleep', 'to die'],
-  ['to do', 'to undo', 'to repair', 'to break'],
-  ['to know', 'to guess', 'to doubt', 'to forget'],
-  ['to be', 'to become', 'to disappear', 'to remain'],
-  ['to go', 'to return', 'to arrive', 'to wait'],
-  ['to say', 'to ask', 'to answer', 'to explain'],
-  ['glory', 'shame', 'honour', 'disgrace'],
-  ['unity', 'division', 'conflict', 'agreement'],
-  ['march (music)', 'waltz', 'tango', 'lullaby'],
-  ['colour', 'shape', 'size', 'weight'],
-  ['unmistakable', 'uncertain', 'invisible', 'unknown'],
-  ['loudly', 'quietly', 'slowly', 'carefully'],
-  ['behind', 'ahead', 'above', 'below'],
-  ['end', 'beginning', 'middle', 'pause'],
-];
-
 export function meaningAnswers(entry: Entry) {
   const values = [entry.gloss, ...(entry.gloss_variants ?? [])];
   for (const value of [...values]) {
@@ -338,8 +304,8 @@ export function meaningAnswers(entry: Entry) {
 
 function curatedChoices(entry: Entry) {
   const base = normalize(entry.gloss);
-  const group = contrastGroups.find((items) => items.includes(base));
-  return (group ?? []).filter((item) => gradeAnswer(item, meaningAnswers(entry)) !== 'correct');
+  const group = legacyExercises.contrastGroups.find((items) => items.includes(base));
+  return (curatedTeachingProfile(entry).distractors ?? group ?? []).filter((item) => gradeAnswer(item, meaningAnswers(entry)) !== 'correct');
 }
 
 function choices(entry: Entry, pack: Pack) {
@@ -354,116 +320,35 @@ function choices(entry: Entry, pack: Pack) {
   return result.length > 1 ? [entry.gloss, ...result.filter((value) => value !== entry.gloss).slice(0, 3)].sort((a, b) => a.localeCompare(b, 'en')) : undefined;
 }
 
-// Original examples keyed by spelling and meaning so polysemous words do not inherit irrelevant contexts.
-const addedExamples: [string, string, string, string, string][] = [
-  ['coração', 'heart', 'O coração bate depressa.', 'The heart beats fast.', 'coração'],
-  ['amor', 'love', 'Ela fala com amor.', 'She speaks with love.', 'amor'],
-  ['bandeira', 'flag', 'As bandeiras estão no mastro.', 'The flags are on the flagpole.', 'bandeiras'],
-  ['mundo', 'world', 'Quero conhecer o mundo.', 'I want to see the world.', 'mundo'],
-  ['verdade', 'truth', 'Ele disse a verdade.', 'He told the truth.', 'verdade'],
-  ['esperança', 'hope', 'Ainda temos esperança.', 'We still have hope.', 'esperança'],
-  ['fé', 'faith', 'Ela tem muita fé.', 'She has a lot of faith.', 'fé'],
-  ['vitória', 'victory', 'Todos celebraram duas vitórias.', 'Everyone celebrated two victories.', 'vitórias'],
-  ['gritar', 'to shout', 'Não é preciso gritar.', 'There is no need to shout.', 'gritar'],
-  ['cantar', 'to sing', 'Gostamos de cantar juntos.', 'We like to sing together.', 'cantar'],
-  ['aprender', 'to learn', 'Quero aprender mais.', 'I want to learn more.', 'aprender'],
-  ['ouvir', 'to hear', 'Ontem ouvi a música.', 'I heard the music yesterday.', 'ouvi'],
-  ['ver', 'to see', 'Ontem vi o mar.', 'I saw the sea yesterday.', 'vi'],
-  ['fazer', 'to do', 'Ontem fiz o trabalho.', 'I did the work yesterday.', 'fiz'],
-  ['dizer', 'to say', 'Ela disse a verdade.', 'She told the truth.', 'disse'],
-  ['sempre', 'always', 'Chego sempre cedo.', 'I always arrive early.', 'sempre'],
-  ['praia', 'beach', 'A praia fica perto daqui.', 'The beach is near here.', 'praia'],
-  ['dia', 'day', 'Foi um dia longo.', 'It was a long day.', 'dia'],
-  ['leão', 'lion', 'O leão dorme à sombra.', 'The lion sleeps in the shade.', 'leão'],
-  ['cor', 'colour', 'Qual é a tua cor preferida?', 'What is your favourite colour?', 'cor'],
-  ['saber', 'to know', 'Quero saber a resposta.', 'I want to know the answer.', 'saber'],
-  ['levar', 'to take', 'Vou levar um casaco.', 'I will take a jacket.', 'levar'],
-  ['trazer', 'to bring', 'Vamos trazer água?', 'Shall we bring water?', 'trazer'],
-  ['andar', 'to walk', 'Gostamos de andar a pé.', 'We like to walk.', 'andar'],
-  ['a', 'the (feminine singular)', 'A casa fica aqui.', 'The house is here.', 'A'],
-  ['a', 'the (feminine)', 'A janela está aberta.', 'The window is open.', 'A'],
-  ['o', 'the', 'O livro está fechado.', 'The book is closed.', 'O'],
-  ['sem', 'without', 'Saí sem o casaco.', 'I left without the jacket.', 'sem'],
-  ['em frente', 'forward', 'Segue em frente.', 'Keep going forward.', 'em frente'],
-  ['ser', 'to be', 'O jogo foi difícil.', 'The game was difficult.', 'foi'],
-  ['ir', 'to go', 'Ontem fomos ao estádio.', 'We went to the stadium yesterday.', 'fomos'],
-  ['poder', 'can', 'Ela pode vir amanhã.', 'She can come tomorrow.', 'pode'],
-  ['fazer', 'to do or perform', 'Ontem fiz o trabalho.', 'I did the work yesterday.', 'fiz'],
-  ['querer', 'to want', 'Eles querem jogar.', 'They want to play.', 'querem'],
-  ['falar', 'to talk; to speak', 'Eles falam muito.', 'They talk a lot.', 'falam'],
-  ['dar um jeito', 'to sort it out; find a way', 'Vou dar um jeito nisso.', 'I will find a way to sort that out.', 'dar um jeito'],
-  ['dar um jeito', 'find a way', 'Vou dar um jeito nisso.', 'I will find a way to sort that out.', 'dar um jeito'],
-  ['atenção', 'attention', 'Presta atenção ao aviso.', 'Pay attention to the warning.', 'atenção'],
-  ['decisão', 'decision', 'Temos de tomar uma decisão.', 'We need to make a decision.', 'decisão'],
-  ['medo', 'fear', 'Ela tem medo do escuro.', 'She is afraid of the dark.', 'medo'],
-  ['saudade', 'longing', 'Sinto saudade de casa.', 'I miss home.', 'saudade'],
-  ['jeito', 'way', 'Vamos encontrar um jeito de resolver isso.', 'We will find a way to solve it.', 'jeito'],
-];
-
-export function additionalExample(entry: Entry): Entry['example'] {
-  const match = addedExamples.find(([lemma, gloss]) => lemma === entry.lemma && normalize(gloss) === normalize(entry.gloss));
-  if (!match) return undefined;
-  const [, , sentence, translation, answer] = match;
-  return { sentence, translation, answer };
+export function additionalExamples(entry: Entry): NonNullable<Entry['example']>[] {
+  const profile = curatedTeachingProfile(entry);
+  const legacy = legacyExercises.examples.filter(([lemma, gloss]) => lemma === entry.lemma && normalize(gloss) === normalize(entry.gloss))
+    .map(([, , sentence, translation, answer]) => ({ sentence, translation, answer }));
+  return [...new Map([...profile.examples ?? [], ...legacy].filter(example => example.sentence !== entry.example?.sentence)
+    .map(example => [example.sentence, example])).values()];
 }
 
-const definitions: Record<string, [string, string, string?]> = {
-  'praia': ['beach', 'Lugar junto ao mar onde as pessoas podem nadar.', 'You want to spend a sunny afternoon by the sea. Name the place.'],
-  'coração': ['heart', 'Órgão que faz circular o sangue pelo corpo.', 'You feel it beating faster after a run. Name the organ.'],
-  'bandeira': ['flag', 'Pano com cores ou símbolos que representa um país ou um grupo.', 'Supporters wave a cloth with their club colours. Name that object.'],
-  'janela': ['window', 'Abertura na parede que deixa entrar luz e ar.', 'The room is hot. Open the glass-covered opening in the wall. Name it.'],
-  'chuva': ['rain', 'Água que cai das nuvens.'],
-  'mercado': ['market', 'Lugar onde se compram e vendem produtos.'],
-  'leão': ['lion', 'Grande felino que vive em África.'],
-  'escola': ['school', 'Lugar onde as pessoas vão para aprender.'],
-  'cantar': ['to sing', 'Fazer música com a voz.'],
-  'gritar': ['to shout', 'Falar ou chamar alguém com a voz muito alta.', 'Someone is far away and cannot hear you. What do you do with your voice?'],
-  'aprender': ['to learn', 'Adquirir um conhecimento ou uma habilidade nova.'],
-  'verdade': ['truth', 'Aquilo que corresponde aos factos ou fatos.'],
-  'dar um jeito': ['find a way', 'Encontrar uma solução para um problema.', 'A problem has come up. Recall the informal expression for finding a way to solve it.'],
-  'esperança': ['hope', 'Sentimento de que algo bom pode acontecer.'],
-  'água': ['water', 'Líquido que bebemos quando temos sede.'],
-  'ano': ['year', 'Período de doze meses.'],
-  'avião': ['airplane', 'Meio de transporte que voa e tem asas.'],
-  'banana': ['banana', 'Fruta comprida, geralmente amarela quando madura.'],
-  'boca': ['mouth', 'Parte do rosto por onde comemos e falamos.'],
-  'bola': ['ball used in play', 'Objeto redondo usado em muitos jogos.'],
-  'braço': ['arm', 'Membro superior entre o ombro e a mão.'],
-  'caminhão': ['truck', 'Veículo grande utilizado para transportar cargas.'],
-  'camisa': ['shirt', 'Peça de roupa que cobre o tronco, normalmente com mangas.'],
-  'carro': ['car', 'Veículo de quatro rodas usado para transportar pessoas.'],
-  'casa': ['house or home', 'Edifício ou lugar onde alguém vive.'],
-  'dedo': ['finger', 'Uma das cinco partes da mão.'],
-  'dinheiro': ['money', 'Aquilo que usamos para pagar produtos e serviços.'],
-  'foto': ['photograph', 'Imagem captada por uma câmara ou câmera.'],
-  'fotógrafo': ['photographer', 'Pessoa cujo trabalho é tirar fotografias.'],
-  'galinha': ['hen', 'Ave doméstica que põe ovos.'],
-  'hospital': ['hospital', 'Lugar onde pessoas doentes recebem cuidados médicos.'],
-  'mão': ['hand', 'Parte do corpo na extremidade do braço.'],
-  'máquina': ['camera', 'Aparelho usado para tirar fotografias.'],
-  'ônibus': ['bus', 'Veículo grande de transporte coletivo.'],
-  'padaria': ['bakery', 'Estabelecimento onde se faz ou vende pão.'],
-  'pé': ['foot', 'Parte inferior do corpo que apoia o peso ao andar.'],
-  'peixe': ['fish', 'Animal que vive na água e respira geralmente por brânquias.'],
-  'porta': ['door', 'Parte móvel que permite entrar ou sair de um espaço.'],
-  'presente': ['gift', 'Objeto oferecido a outra pessoa.'],
-  'relógio': ['watch', 'Objeto usado no pulso para ver as horas.'],
-  'roupa': ['clothing', 'Conjunto de peças que usamos para vestir o corpo.'],
-  'rua': ['street', 'Via pública por onde circulam pessoas e veículos.'],
-  'vitória': ['victory', 'Resultado de quem vence uma competição.', 'Your team wins the final. Name the result.'],
-};
+export function additionalExample(entry: Entry): Entry['example'] {
+  return additionalExamples(entry)[0];
+}
 
 function semanticCue(entry: Entry, repetition: number): Pick<Prompt, 'cue' | 'format'> | undefined {
-  const match = definitions[entry.lemma];
-  if (!match || normalize(entry.gloss) !== normalize(match[0])) return undefined;
-  if (repetition % 4 === 3 && match[2]) return { cue: match[2], format: 'situation' };
-  if (repetition % 4 === 2) return { cue: match[1], format: 'definition' };
+  const profile = curatedTeachingProfile(entry);
+  const legacy = (legacyExercises.definitions as Record<string, string[]>)[entry.lemma];
+  const match = legacy && normalize(entry.gloss) === normalize(legacy[0]) ? legacy : [];
+  const definition = profile.definition ?? match[1];
+  const situation = profile.situation ?? match[2];
+  if (repetition % 4 === 3 && situation) return { cue: situation, format: 'situation' };
+  if (repetition % 4 === 2 && definition) return { cue: definition, format: 'definition' };
   return undefined;
 }
 
-export const pictureGlosses = new Set(['beach', 'heart', 'flag', 'window', 'market', 'lion', 'horse', 'dog', 'cat', 'car', 'bus', 'book', 'house', 'cup', 'door', 'photographer', 'world', 'water', 'airplane', 'banana', 'mouth', 'ball used in play', 'arm', 'truck', 'shirt', 'house or home', 'finger', 'money', 'school', 'photograph', 'hen', 'hospital', 'hand', 'camera', 'bakery', 'foot', 'fish', 'gift', 'watch', 'clothing', 'street', 'sword', 'emblem']);
+export const pictureGlosses = new Set(legacyExercises.pictures);
+export function pictureEligible(entry: Entry) {
+  return curatedTeachingProfile(entry).pictureEligible ?? pictureGlosses.has(normalize(entry.gloss));
+}
 
-export function makePrompt(entry: Entry, skill: Prompt['skill'], pack: Pack, options: { scaffold?: boolean; contextVariant?: number; repetition?: number; spelling?: boolean } = {}): Prompt {
+export function makePrompt(entry: Entry, skill: Prompt['skill'], pack: Pack, options: { scaffold?: boolean; contextVariant?: number; repetition?: number; spelling?: boolean; textChoices?: boolean } = {}): Prompt {
   const { id: entryId, locale, example } = entry;
   const source = pack.sourceContexts?.[entryId];
   const observed = source ? source.text.slice(source.start, source.end) : entry.lemma;
@@ -474,12 +359,12 @@ export function makePrompt(entry: Entry, skill: Prompt['skill'], pack: Pack, opt
       const result: Prompt = { entryId, skill, locale: source ? pack.locale : locale, cue: observed,
         answers: meaningAnswers(entry), choices: options.scaffold ? choices(entry, pack) : undefined };
       const image = imageForEntry(entry);
-      if (options.scaffold && image && pictureGlosses.has(normalize(entry.gloss))) {
+      if (options.scaffold && !options.textChoices && image && pictureEligible(entry)) {
         const distinct = new Map<string, { label: string; image: string }>();
         distinct.set(normalize(entry.gloss), { label: entry.gloss, image });
         for (const other of pack.entries) {
           const otherImage = imageForEntry(other);
-          if (other.id === entryId || !otherImage || !pictureGlosses.has(normalize(other.gloss)) ||
+          if (other.id === entryId || !otherImage || !pictureEligible(other) ||
             gradeAnswer(other.gloss, result.answers) === 'correct' || [...distinct.values()].some(({ image }) => image === otherImage)) continue;
           distinct.set(normalize(other.gloss), { label: other.gloss, image: otherImage });
           if (distinct.size === 4) break;
@@ -488,7 +373,7 @@ export function makePrompt(entry: Entry, skill: Prompt['skill'], pack: Pack, opt
           if (distinct.size >= 4) break;
           const otherImage = 'shared-visual:' + visual.sha256;
           const label = visual.gloss;
-          if (sense === entryId || !pictureGlosses.has(normalize(label)) || distinct.has(normalize(label)) ||
+          if (sense === entryId || !(curatedTeachingProfile({ id: sense }).pictureEligible ?? pictureGlosses.has(normalize(label))) || distinct.has(normalize(label)) ||
             gradeAnswer(label, result.answers) === 'correct' || [...distinct.values()].some(({ image }) => image === otherImage)) continue;
           distinct.set(normalize(label), { label, image: otherImage });
         }
@@ -517,7 +402,7 @@ export function makePrompt(entry: Entry, skill: Prompt['skill'], pack: Pack, opt
       const repetition = options.repetition ?? 0;
       const base = { entryId, skill, locale: dialect, cue: entry.gloss, supporting, answers: [...new Set([entry.lemma, ...entry.accepted])] };
       const image = imageForEntry(entry);
-      if (repetition % 4 === 1 && image && pictureGlosses.has(normalize(entry.gloss))) {
+      if (repetition % 4 === 1 && image && pictureEligible(entry)) {
         return { ...base, cue: '', supporting: entry.pos, format: 'picture', image };
       }
       const variant = semanticCue(entry, repetition);
@@ -539,14 +424,15 @@ export function makePrompt(entry: Entry, skill: Prompt['skill'], pack: Pack, opt
         ...(shadowing ? { format: 'shadowing' as const } : {}) };
     }
     case 'sentence-production': {
-      const model = additionalExample(entry) ?? example;
+      const models = [example, ...additionalExamples(entry)].filter((value): value is NonNullable<Entry['example']> => Boolean(value));
+      const model = models[(options.repetition ?? 0) % models.length];
       if (!model) throw new Error('Missing model example for ' + entryId);
       return { entryId, skill, locale: pack.sourceAudioLocales?.[entryId] ?? locale,
-        cue: entry.lemma, supporting: entry.gloss, answers: [model.sentence], reference: model.translation, contextKind: additionalExample(entry) ? 'additional' : 'original' };
+        cue: entry.lemma, supporting: entry.gloss, answers: [model.sentence], reference: model.translation, contextKind: model === example ? 'original' : 'additional' };
     }
     case 'context': {
-      const extra = additionalExample(entry);
-      const contexts = [source ? 'source' : undefined, example, extra].filter(Boolean);
+      const extras = additionalExamples(entry);
+      const contexts = [source ? 'source' : undefined, example, ...extras].filter(Boolean);
       const selected = contexts[(options.contextVariant ?? 0) % contexts.length];
       if (selected === 'source' && source) {
         return { entryId, skill, locale: pack.locale,
@@ -557,12 +443,12 @@ export function makePrompt(entry: Entry, skill: Prompt['skill'], pack: Pack, opt
       if (!chosen) throw new Error(`No study example for ${entryId}`);
       const pattern = chosen.answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const cloze = chosen.sentence.replace(new RegExp(`(?<![\\p{L}\\p{M}])${pattern}(?![\\p{L}\\p{M}])`, 'giu'), '______');
-      const collocation = selected === extra && (entry.pos.toLowerCase() === 'expression' ||
-        ['atenção', 'decisão', 'medo', 'saudade', 'jeito', 'verdade', 'esperança', 'fé'].includes(entry.lemma));
+      const collocation = extras.includes(selected as NonNullable<Entry['example']>) && (entry.pos.toLowerCase() === 'expression' ||
+        Boolean(curatedTeachingProfile(entry).combinations?.some(combination => chosen.sentence.toLocaleLowerCase('pt').includes(combination.toLocaleLowerCase('pt')))));
       const format: ExerciseFormat | undefined = normalize(chosen.answer) !== normalize(entry.lemma) ? 'grammar'
         : collocation ? 'collocation' : undefined;
       return { entryId, skill, locale: pack.sourceAudioLocales?.[entryId] ?? locale, cue: cloze,
-        supporting: chosen.translation, answers: [chosen.answer], contextKind: selected === extra ? 'additional' : 'original', format };
+        supporting: chosen.translation, answers: [chosen.answer], contextKind: extras.includes(selected as NonNullable<Entry['example']>) ? 'additional' : 'original', format };
     }
   }
 }
@@ -571,7 +457,7 @@ export function makeReviewPrompt(item: SkillReview, pack: Pack) {
   return makePrompt(item.entry, item.skill, pack, {
     // After a lapse, offer vetted recognition support occasionally. Independent recall remains primary.
     scaffold: item.skill === 'meaning' && (item.lapses > 0 || item.learning) && item.repetitions > 1 && item.repetitions % 3 === 0,
-    contextVariant: item.repetitions, repetition: item.repetitions, spelling: item.lapses > 0 && item.repetitions % 2 === 0,
+    textChoices: item.repetitions % 2 === 0, contextVariant: item.repetitions, repetition: item.repetitions, spelling: item.lapses > 0 && item.repetitions % 2 === 0,
   });
 }
 

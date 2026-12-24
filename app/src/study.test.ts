@@ -468,6 +468,16 @@ describe('advanced exercise formats', () => {
       format: 'spelling', choices: expect.arrayContaining(['xícara', 'xicara']),
     });
   });
+  it('uses shared sense teaching profiles for independent recall and varied context', () => {
+    const entry = { ...practice.entries[0], id: 'cdd-br-coracao-heart', lemma: 'coração', gloss: 'heart',
+      accepted: ['coração'], example: { sentence: 'O coração bate.', translation: 'The heart beats.', answer: 'coração' } };
+    const pack = { ...practice, entries: [entry] };
+    expect(makePrompt(entry, 'production-native', pack, { repetition: 2 }).cue).toBe('Órgão que bombeia o sangue.');
+    expect(makePrompt(entry, 'production-native', pack, { repetition: 3 }).format).toBe('situation');
+    expect(makePrompt(entry, 'meaning', pack, { scaffold: true, textChoices: true }).choices).toHaveLength(4);
+    expect(makePrompt(entry, 'context', pack, { contextVariant: 1 }).contextKind).toBe('additional');
+    expect(makePrompt(entry, 'context', pack, { contextVariant: 2 }).cue).not.toBe(makePrompt(entry, 'context', pack, { contextVariant: 1 }).cue);
+  });
   it('records self-assessed production independently and never creates objective mastery evidence', async () => {
     const database = newDb();
     await initialize(database);

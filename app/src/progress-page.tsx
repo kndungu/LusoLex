@@ -5,6 +5,7 @@ import type { Entry, Pack } from './pack';
 import { summarizeProgress, type LearningDimension } from './progress-summary';
 import { SourceExplorer } from './source-authoring';
 import { PackCrest } from './pack-cover';
+import { missingEnrichment } from './enrichment';
 import { coverage, skillLabels, type Skill } from './study';
 import { ActivityCalendar } from './study-activity';
 import { TodayPlanCards } from './today-plan-cards';
@@ -187,6 +188,10 @@ export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPra
                 {pack.id !== active?.id && action(item)}
                 <button className="button secondary compact" type="button" disabled={busy} onClick={() => onBrowse(pack)}>Browse this pack</button>
               </div>
+              {pack.kind !== 'practice' && <section className="pack-comprehension">
+                <h4>Exercise materials</h4>
+                <p className="small muted">{number.format(pack.entries.filter(entry => missingEnrichment(entry, pack).length === 0).length)} of {number.format(pack.entries.length)} meanings fully enriched</p>
+              </section>}
               {item.comprehension.total > 0 && <section className="pack-comprehension">
                 <h4>Vocabulary coverage</h4>
                 {([['Reading', item.comprehension.reading], ['Listening', item.comprehension.listening],
