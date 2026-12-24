@@ -125,6 +125,7 @@ For cloud configuration, production deployment and the private pack catalog, see
 
 ## Documentation
 
+- [How to study vocabulary — recall methods, worked examples and research](docs/studying-vocabulary.md)
 - [Create and study a media pack](docs/source-packs.md)
 - [Shared lexicon, collection format and recovery](docs/shared-lexicon.md)
 - [Hosting, account configuration and device installation](docs/hosting.md)
