@@ -89,12 +89,48 @@ const themes = {
   triple: { title: 'Perfect study day!', label: 'All three goals', unit: 'daily goals', subtitle: 'Words, reviews, and sentences. You did it all!', greeting: 'Incrível!', Icon: Trophy },
 };
 
-const particles = Array.from({ length: 34 }, (_, index) => {
-  const angle = index * Math.PI * 2 / 34;
-  const distance = 115 + index * 23 % 100;
-  return { '--x': Math.cos(angle) * distance + 'px', '--y': Math.sin(angle) * distance + 'px',
-    '--delay': (index % 6) * 38 + 'ms', '--spin': (index % 2 ? 110 : -110) + 'deg' } as CSSProperties;
-});
+const palette = ['#7df6bf', '#ffd566', '#ff789a', '#76c7ff', '#e7acff', '#fff4ce'];
+
+function celebrationParticles(count: number, finale: boolean) {
+  return Array.from({ length: count }, (_, index) => {
+    const side = index % 2 === 0;
+    const spread = (index * 37 % 97) / 97;
+    const flight = (index * 53 % 89) / 89;
+    const wave = finale && index >= count / 2;
+    return {
+      '--origin': side ? '3%' : '97%',
+      '--dx': (side ? 1 : -1) * (18 + 82 * spread) + 'vw',
+      '--rise': -(38 + 75 * flight) + 'vh',
+      '--fall': (18 + 35 * flight) + 'vh',
+      '--delay': (wave ? 650 : 0) + index % 12 * 33 + 'ms',
+      '--duration': 2400 + index % 9 * 135 + 'ms',
+      '--spin': (side ? 1 : -1) * (360 + index % 7 * 125) + 'deg',
+      '--piece': palette[index % palette.length],
+      '--size': 5 + index % 6 + 'px',
+    } as CSSProperties;
+  });
+}
+
+function AnimatedCount({ value, goal, combined }: { value: number; goal: number; combined: boolean }) {
+  const [shown, setShown] = useState(value);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setShown(value);
+      return;
+    }
+    const start = performance.now();
+    const duration = combined ? 1450 : 1050;
+    let frame = 0;
+    function tick(now: number) {
+      const elapsed = Math.min(1, (now - start) / duration);
+      setShown(Math.floor(value * (1 - (1 - elapsed) ** 2)));
+      if (elapsed < 1) frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [value, combined]);
+  return <strong aria-label={value + ' of ' + goal}><span aria-hidden="true">{shown}<small>/{goal}</small></span></strong>;
+}
 
 export function GoalCelebration({ achievement, onDismiss }: { achievement?: Achievement; onDismiss: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -108,13 +144,16 @@ export function GoalCelebration({ achievement, onDismiss }: { achievement?: Achi
   const theme = themes[achievement.kind];
   const { Icon } = theme;
   const combined = achievement.kind === "double" || achievement.kind === "triple";
+  const finale = achievement.kind === "triple";
+  const particles = celebrationParticles(finale ? 132 : combined ? 90 : 68, finale);
   return <dialog ref={dialog} className="achievement-screen" data-kind={achievement.kind}
     aria-labelledby="achievement-title" onCancel={event => {event.preventDefault();onDismiss();}}>
-    <div className="achievement-background" aria-hidden="true"/>
     <section className="achievement-content" key={achievement.date + achievement.kind}>
+      <div className="achievement-background" aria-hidden="true"><div className="achievement-rays"/><div className="achievement-halo"/></div>
+      <div className="achievement-burst" aria-hidden="true">{particles.map((style,index) => <i style={style} key={index}/>)}</div>
       <div className="achievement-label"><Icon size={18}/>{theme.label}</div>
       <div className="achievement-orbit">
-        <div className="achievement-burst" aria-hidden="true">{particles.map((style,index) => <i style={style} key={index}/>)}</div>
+        <div className="achievement-impact" aria-hidden="true"><i/><i/></div>
         {combined ? <div className="achievement-three-rings" aria-label={achievement.count + ' of 3 goals complete'}>
           {(['words','reviews','sentences'] as const).map((kind,index) => {
             const complete = achievement.completed?.includes(kind);
@@ -126,14 +165,14 @@ export function GoalCelebration({ achievement, onDismiss }: { achievement?: Achi
               <GoalIcon size={28}/><small>{themes[kind].label}</small>
             </div>;
           })}
-          <div className="achievement-combined-count"><strong>{achievement.count}<small>/3</small></strong><span>daily goals complete</span></div>
+          <div className="achievement-combined-count"><AnimatedCount value={achievement.count} goal={3} combined/><span>daily goals complete</span></div>
         </div> : <>
           <svg className="achievement-ring" viewBox="0 0 240 240" aria-hidden="true">
             <circle className="achievement-outer" cx="120" cy="120" r="115"/>
             <circle className="achievement-track" cx="120" cy="120" r="99"/>
-            <circle className="achievement-fill" cx="120" cy="120" r="99" pathLength="100" style={{'--start': Math.max(36,100-(achievement.count-1)/achievement.goal*100)} as CSSProperties}/>
+            <circle className="achievement-fill" cx="120" cy="120" r="99" pathLength="100"/>
           </svg>
-          <div className="achievement-number"><span className="achievement-check"><Check size={26} strokeWidth={3}/></span><strong>{achievement.count}<small>/{achievement.goal}</small></strong><span>{theme.unit}</span></div>
+          <div className="achievement-number"><span className="achievement-check"><Check size={26} strokeWidth={3}/></span><AnimatedCount value={achievement.count} goal={achievement.goal} combined={false}/><span>{theme.unit}</span></div>
         </>}
       </div>
       <div className="achievement-copy"><p lang="pt">{theme.greeting}</p><h1 id="achievement-title">{theme.title}</h1><p>{theme.subtitle}</p></div>
