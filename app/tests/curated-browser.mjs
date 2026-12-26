@@ -71,6 +71,8 @@ try {
   await button(/Continue with Sporting CP · A Marcha/).click();
   await button(/^Continue$/).click();
   await page.getByText('10 / 10 ✓',{exact:true}).waitFor();
+  await page.getByRole('dialog',{name:'New word goal reached!'}).waitFor();
+  await button('Keep going').click();
   await link('Today');
   await page.getByText('30 of 30 studied',{exact:true}).waitFor();
   await button(/^New words 1/).click();

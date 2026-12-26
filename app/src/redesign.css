@@ -152,8 +152,8 @@ h2 {font-size:1.26rem;font-weight:650;letter-spacing:-.035em}
   .feature-art img.pack-crest:not(.pack-cover-art) {padding:12px}
   .daily-summary {display:block;background:none;padding:0;border:none}
   .daily-summary h2 {display:none}
-  .daily-summary .daily-bars {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-  .daily-summary .daily-bars .ll-values {font-size:.82rem}
+  .daily-summary .daily-bars {grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .daily-summary .daily-bars .ll-values {font-size:.82rem;display:grid;gap:4px}
   .daily-summary .ll-track {height:5px;margin-top:7px}
   .agenda h2 {font-size:1.12rem;margin:5px 0 3px}
   .agenda-extra {min-height:69px;padding:11px 0;gap:9px}

@@ -26,7 +26,7 @@ it('keeps new words separate from answers across local midnight and deduplicates
   const config = {...defaultSettings,timezone:'Europe/Lisbon',dailyNew:0,activityGoals:{'2026-07-02':100}};
   const review = {id:'one',at:now.toISOString()} as Review;
   const introductions = [{entryId:'a',introducedAt:'2026-07-01T22:59:00Z'}, {entryId:'b',introducedAt:review.at}];
-  expect(dailyTotals({reviews:[review,review],config,introductions},now)).toEqual({date:'2026-07-02',count:1,goal:100,target:0,learned:1});
+  expect(dailyTotals({reviews:[review,review],config,introductions},now)).toEqual({date:'2026-07-02',count:1,goal:100,target:0,learned:1,sentenceGoal:3,sentences:0});
 });
 
 it('only crosses a threshold on the way up, including tiny packs and large vocabularies', () => {

@@ -7,9 +7,10 @@
 .ll-values, .ll-toggle, .ll-lifetime { display:flex; align-items:center; justify-content:space-between; gap:10px; }
 .ll-values { font-size:.9rem; font-variant-numeric:tabular-nums; flex-wrap:wrap; gap:2px 9px; }
 .ll-values b, .ll-more { color:var(--action); }
-.daily-bars { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(14px,4vw,36px); padding:16px 20px; margin-bottom:16px; }
+.daily-bars { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,4vw,36px); padding:16px 20px; margin-bottom:16px; }
 .daily-bars small, .pack-meter small { font-size:.8rem; color:var(--muted); }
-.daily-bars>div+div .ll-track i+i { background:light-dark(#b9533e,#ff9989); }
+.daily-bars>div:first-child .ll-track i+i { background:light-dark(#a36a32,#ffce8b); }
+.daily-bars>div:nth-child(3) .ll-track i+i { background:light-dark(#2469aa,#a7d9ff); }
 .daily-bars.in-session { max-width:720px; margin:0 auto 12px; padding:0; }
 .in-session .ll-values { font-size:.78rem; }
 .in-session .ll-track { height:4px; }

@@ -11,7 +11,8 @@ import type { Skill } from './study';
 const lessonSteps = ['Diagnose', 'Understand', 'Guided practice', 'Independent recall', 'Confirm'];
 const delayedLabels = { day: 'Next-day check', week: 'Seven-day check', month: 'Thirty-day check' } as const;
 
-export function DeepDive({ item, snapshot, voices, busy, pending, onPause, onStep, onResume }: {
+export function DeepDive({ item, snapshot, voices, busy, pending, onPause, onStep, onResume, onSentenceComplete }: {
+  onSentenceComplete?: (id: string) => Promise<void>;
   item: TuitionCase; snapshot: StudySnapshot; voices: SpeechSynthesisVoice[]; busy: boolean; pending: number;
   onPause: () => void; onStep: (stage: TuitionStage, answer?: string) => void; onResume: () => void;
 }) {
@@ -64,7 +65,7 @@ export function DeepDive({ item, snapshot, voices, busy, pending, onPause, onSte
     }
     onStep(nextStage, answer);
   }
-  if (build && sentenceCandidate) return <div className="session-container"><button className="button subtle" onClick={() => setBuild(false)}>Back to Deep Dive</button><SentenceBuilder candidate={sentenceCandidate} onNext={() => setBuild(false)} onSkip={() => setBuild(false)}/></div>;
+  if (build && sentenceCandidate) return <div className="session-container"><button className="button subtle" onClick={() => setBuild(false)}>Back to Deep Dive</button><SentenceBuilder onSentenceComplete={onSentenceComplete} candidate={sentenceCandidate} onNext={() => setBuild(false)} onSkip={() => setBuild(false)}/></div>;
   return <div className="session-container tuition-container">
     <header className="session-header tuition-header"><button className="button subtle back-link" onClick={onPause}><ChevronLeft size={18} /> Today</button>
       <span className="muted small">{pending ? `${pending} ${pending === 1 ? 'lesson' : 'lessons'} due` : 'Deep Dive'}</span></header>

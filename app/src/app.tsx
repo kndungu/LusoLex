@@ -14,7 +14,7 @@ import {
   CircleHelp, Clapperboard, CloudDownload, DatabaseBackup, FolderInput, LayoutGrid, LibraryBig,
   ListFilter, Search, Settings2, WifiOff, X,
 } from 'lucide-react';
-import { activatePack, db, endSession, initialize, installPack, readStudy, selectCloudCollection, startMixedReview, startSession, StudyDatabase, updateSettings, type StudySnapshot } from './db';
+import { activatePack, db, endSession, initialize, installPack, readStudy, recordSentenceCompletion, selectCloudCollection, startMixedReview, startSession, StudyDatabase, updateSettings, type StudySnapshot } from './db';
 import { makeBackup, previewBackup, restoreBackup, settingsSchema, type Backup } from './backup';
 import { AssetImage, AudioButton, localeVoice, useVoices } from './media';
 import { syncPackCatalog } from './pack-catalog';
@@ -110,7 +110,7 @@ export function App() {
 
 function StudyWorkspace({ account, authError }: { account?: AuthSession; authError: string }) {
   const database = useStudyDatabase();
-  const { achievement, celebrateReview } = useGoalCelebration(database);
+  const { achievement, celebrateReview, dismiss } = useGoalCelebration(database);
   const [snapshot, setSnapshot] = useState<StudySnapshot>();
   const [fatal, setFatal] = useState('');
   const [{ page, studyCollection }, setRoute] = useState(currentRoute);
@@ -216,9 +216,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
   const session = snapshot?.sessions.find(({ id }) => id === (studyCollection ?? (selectionUnavailable ? selected : pack?.id)))
     ?? (!studyCollection ? snapshot?.sessions.find(({ id }) => id === mixedReviewId) : undefined);
   const sessionPack = snapshot?.releases.find((candidate) => candidate.key === (session?.prompts[session.cursor]?.packKey ?? session?.packKey));
-  const performReview: Perform = (action) => perform(() => celebrateReview(action,
-    page === 'study' && session?.type === 'learn' && session.prompts[session.cursor]?.skill === 'introduce' ? sessionPack : undefined,
-    snapshot?.progress));
+  const performReview: Perform = (action) => perform(() => celebrateReview(action));
   const sessionEntry = sessionPack?.entries.find(entry => entry.id === session?.prompts[session.cursor]?.entryId);
   const sessionReady = Boolean(sessionPack && sessionEntry && isStudyReady(sessionEntry,sessionPack));
   useEffect(() => {
@@ -328,7 +326,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
 
   const title = page === 'library' ? 'Library' : page === 'progress' ? 'Progress' : page === 'settings' ? 'Settings' : page === 'practice' ? 'Practice' : 'Today';
   return <div className="app-shell" data-page={page}>
-    <GoalCelebration achievement={achievement} />
+    <GoalCelebration achievement={achievement} onDismiss={dismiss} />
     <UpdateNotice safe={page === 'today' && !busy && !achievement} />
     <a className="skip-link" href="#main-content" onClick={(event) => {
       event.preventDefault();
@@ -366,7 +364,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
           busy={busy} onStudy={() => { learn('learn', studyOffer); setStudyOffer(undefined); }} />}
         {snapshot && page === 'today' && <Today vocabulary={vocabulary!} pack={focus} snapshot={snapshot} now={now}
           busy={busy} audio={practiceAudio} tuition={activeTuition} onTuition={() => openTuition()} onStart={startDaily} onAlternative={continueElsewhere} onLibrary={() => go('library')} />}
-        {snapshot && page === 'practice' && <SentencePractice snapshot={snapshot} focus={focus} now={now} />}
+        {snapshot && page === 'practice' && <SentencePractice snapshot={snapshot} focus={focus} now={now} onSentenceComplete={id => celebrateReview(() => recordSentenceCompletion(id, database))} />}
         {snapshot && page === 'tuition' && !visibleTuition && <Blank icon={<Check size={24} />} title="Deep Dives are caught up"><a href="#today">Back to Today</a></Blank>}
         {snapshot && pack && page === 'library' && <>
           {account && cloudSourceAuthoring && creatingSource && <SourceCreator account={account} busy={busy} perform={perform} onClose={() => setCreatingSource(false)}
@@ -406,6 +404,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
             }} />} />}
         {snapshot && ((page === 'tuition' && visibleTuition) || (page === 'study' && sessionReady)) && <DailyBars compact snapshot={snapshot} now={now}/>}
         {snapshot && page === 'tuition' && visibleTuition && <DeepDive key={`${visibleTuition.key}:${visibleTuition.previous}:${visibleTuition.stage}`} item={visibleTuition} snapshot={snapshot} voices={voices} busy={busy} pending={tuition.filter(needsTuition).length}
+          onSentenceComplete={id => celebrateReview(() => recordSentenceCompletion(id, database))}
           onPause={() => {setCompletedTuition(undefined); go('today');}} onResume={() => {setCompletedTuition(activeTuition?.key); if (!activeTuition) go('today');}}
           onStep={(stage, answer = '') => performReview(async () => { if (await recordTuition(visibleTuition.key, visibleTuition.previous, stage, answer, practiceAudio, database)) setCompletedTuition(visibleTuition.key); else throw new Error('This lesson changed on another device. Please check the current step and try again.'); })} />}
         {snapshot && page === 'study' && !visibleTuition && session && sessionPack && sessionReady && <SessionView key={`${session.sessionId}:${session.cursor}:${session.prompts[session.cursor]?.reference ?? ''}`}
@@ -745,6 +744,10 @@ function Preferences({ snapshot, busy, perform, notify, select, accountPanel }: 
           <input required type="number" min={1} max={1000} value={activityGoal}
             onChange={(event) => setActivityGoal(event.currentTarget.valueAsNumber)} />
           <small className="muted">Changes apply today. Earlier days keep their original goals.</small>
+        </label>
+        <label className="input-label">Daily sentence goal
+          <input required type="number" min={0} max={100} value={form.dailySentences ?? 3}
+            onChange={(event) => setForm({ ...form, dailySentences: event.currentTarget.valueAsNumber })} />
         </label>
         <label className="input-label">Target retention
           <input required type="number" min={70} max={99} step={1} value={Math.round(form.retention * 100)}

@@ -619,21 +619,6 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 10px; }
 .tuition-row > div { min-width: 0; overflow-wrap: anywhere; }
 .tuition-row small { display: block; color: var(--muted); }
 
-/* A brief, non-blocking celebration at the moment the daily ring closes. */
-.goal-celebration-live { position: fixed; inset: 0; pointer-events: none; z-index: 35; }
-.goal-celebration { position: absolute; inset: 0; overflow: hidden; }
-.goal-celebration-banner { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 50%; width: max-content; max-width: calc(100% - 28px); display: flex; align-items: center; gap: 14px; padding: 14px 22px 14px 14px; border-radius: 22px; background: #092f35; border: 1px solid #6be7c49c; box-shadow: 0 10px 42px #052d3460; color: #f0fff9; transform: translateX(-50%); animation: goal-banner 4.2s ease both; }
-.goal-celebration-banner strong { font-family: var(--display-type); font-weight: 400; font-size: clamp(1.25rem,4vw,1.65rem); line-height: 1.15; }
-.goal-celebration-banner p { color: #a7e7d8; margin-top: 4px; font-size: .82rem; }
-.goal-celebration-ring { width: 52px; height: 52px; flex-shrink: 0; border: 4px solid #91e8d4; color: #91e8d4; border-radius: 50%; display: grid; place-items: center; animation: goal-ring 650ms cubic-bezier(.15,.83,.3,1.35) both; }
-.goal-confetti { position: absolute; inset: 0; overflow: hidden; }
-.goal-confetti i { position: absolute; top: 9vh; left: 50%; width: var(--size); height: calc(var(--size) * 1.85); display: block; border-radius: 2px; background: var(--color); opacity: 0; animation: goal-confetti var(--duration) cubic-bezier(.12,.6,.35,1) var(--delay) both; }
-.goal-confetti i:nth-child(3n) { border-radius: 50%; height: var(--size); }
-@keyframes goal-banner { 0% { opacity: 0; transform: translate(-50%,-16px) scale(.96); } 9%, 88% { opacity: 1; transform: translate(-50%,0) scale(1); } 100% { opacity: 0; transform: translate(-50%,-10px); } }
-@keyframes goal-ring { 0% { transform: scale(.55); } 65% { transform: scale(1.13); box-shadow: 0 0 0 9px #8cebc735; } 100% { transform: scale(1); box-shadow: 0 0 0 0 #8cebc700; } }
-@keyframes goal-confetti { 0% { opacity: 0; transform: translate(0,0) rotate(0); } 8% { opacity: 1; } 35% { transform: translate(var(--drift),-6vh) rotate(calc(var(--turn) / 3)); } 80% { opacity: .8; } 100% { opacity: 0; transform: translate(var(--x),var(--fall)) rotate(var(--turn)); } }
-@media (prefers-reduced-motion: reduce) { .goal-confetti { display: none; } .goal-celebration-banner, .goal-celebration-ring { animation: none !important; } }
-
 .study-buffer { display: grid; gap: 8px; margin-bottom: 18px; }
 .study-buffer .buffer-metric { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
 .study-buffer .buffer-metric strong { font-family: var(--display-type); font-size: 2rem; color: var(--action); }

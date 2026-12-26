@@ -24,9 +24,9 @@ function Track({ value, max, solid = value, label }: { value: number; max: numbe
 }
 
 export function DailyBars({ snapshot, now, compact }: { snapshot: StudySnapshot; now: Date; compact?: boolean }) {
-  const {count, goal, learned, target} = dailyTotals(snapshot, now);
+  const {count, goal, learned, target, sentences, sentenceGoal} = dailyTotals(snapshot, now);
   return <section className={'daily-bars' + (compact ? ' in-session' : ' panel')} aria-label="Today’s goals">
-    {([['Answers',count,goal],['New words',learned,target]] as const).map(([label,value,max]) =>
+    {([['Answers',count,goal],['New words',learned,target],['Sentences',sentences,sentenceGoal]] as const).map(([label,value,max]) =>
       <div key={label}><div className="ll-values"><strong>{label}</strong><b>{max ? fmt(value) + ' / ' + fmt(max) : 'Paused'}{max > 0 && value >= max && ' ✓'}</b></div>
         <Track value={value} max={max} label={'Today · ' + label}/>
 

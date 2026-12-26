@@ -5,7 +5,7 @@ import type { ProductionPriority } from './study-buffer';
 import { enrichSharedPack } from './shared-cards';
 import type { SourceMap } from './source-pack';
 import { isTuitionMarker, needsTuition, tuitionCases, tuitionPrompt, tuitionTransition, tuitionGuidedPrompt, type TuitionStage } from './tuition';
-import { activityGoalKey, activatePendingGoal } from './activity';
+import { activityGoalKey, activatePendingGoal, sentenceCompletionKey } from './activity';
 import { practice } from './practice';
 import {
   cardId, dailyPlan, defaultSettings, globalDailyPlan, gradeAnswer, isListeningSkill, isSelfAssessment, isStudyReady, makeLearningPrompts, makeReviewPrompt, refreshContextualPrompt, mixedReviewId, mixedReviewKey, previewRating,
@@ -192,14 +192,28 @@ export async function updateSettings(value: Settings, database = db) {
   await database.transaction('rw', database.settings, database.outbox, async () => {
     const previous = (await database.settings.get('settings'))?.value ?? defaultSettings;
     const goals = { ...previous.activityGoals, ...value.activityGoals };
-    const updated = { ...value, ...(Object.keys(goals).length ? { activityGoals: goals } : {}) };
+    const sentenceCompletions = { ...value.sentenceCompletions, ...previous.sentenceCompletions };
+    const updated = { ...value, ...(Object.keys(goals).length ? { activityGoals: goals } : {}),
+      ...(Object.keys(sentenceCompletions).length ? { sentenceCompletions } : {}) };
     await database.settings.put({ key: 'settings', value: updated });
     for (const key of Object.keys(updated) as (keyof Settings)[]) {
-      if (key !== 'activityGoals' && updated[key] !== previous[key]) await queueCloud(database, 'setting', key, updated[key]);
+      if (key !== 'activityGoals' && key !== 'sentenceCompletions' && updated[key] !== previous[key]) await queueCloud(database, 'setting', key, updated[key]);
+    }
+    for (const [id, at] of Object.entries(sentenceCompletions)) {
+      if (!previous.sentenceCompletions?.[id]) await queueCloud(database, "setting", sentenceCompletionKey + id, at);
     }
     for (const [date, goal] of Object.entries(goals)) {
       if (goal !== previous.activityGoals?.[date]) await queueCloud(database, 'setting', activityGoalKey + date, goal);
     }
+  });
+}
+
+// Each solved exercise is an immutable event, so offline devices can merge without losing counts.
+export async function recordSentenceCompletion(id: string, database = db, now = new Date()) {
+  await database.transaction('rw', database.settings, database.outbox, async () => {
+    const current = (await database.settings.get('settings'))?.value ?? defaultSettings;
+    if (current.sentenceCompletions?.[id]) return;
+    await updateSettings({ ...current, sentenceCompletions: { [id]: now.toISOString() } }, database);
   });
 }
 

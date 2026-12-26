@@ -1,10 +1,10 @@
 import { ExerciseCue } from './exercise-cue';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Undo2 } from 'lucide-react';
 import { AudioButton } from './media';
 import { type Entry, type Pack } from './pack';
 import { dayKey, isStudyReady, isListeningSkill } from './study';
-import { type StudySnapshot } from './db';
+import { recordSentenceCompletion, type StudySnapshot } from './db';
 import { useStudyDatabase } from './study-database-context';
 
 export function sentenceWords(sentence: string) {
@@ -45,17 +45,17 @@ export function sentenceCandidates(packs: Pack[], ids: Set<string>) {
   return result;
 }
 
-type Attempt = { picked: number[]; misses: number; hint: boolean; done: boolean; guided: boolean; seed: number };
+type Attempt = { id?: string; picked: number[]; misses: number; hint: boolean; done: boolean; guided: boolean; seed: number };
 function initialAttempt(): Attempt {
-  return { picked: [], misses: 0, hint: false, done: false, guided: false, seed: Math.floor(Math.random() * 2 ** 32) };
+  return { id: crypto.randomUUID(), picked: [], misses: 0, hint: false, done: false, guided: false, seed: Math.floor(Math.random() * 2 ** 32) };
 }
-export function SentenceBuilder({ candidate, onNext, onSkip }: { candidate: Candidate; onNext: () => void; onSkip: () => void }) {
+export function SentenceBuilder({ candidate, onNext, onSkip, onSentenceComplete }: { candidate: Candidate; onNext: () => void; onSkip: () => void; onSentenceComplete?: (id: string) => Promise<void> }) {
   const database = useStudyDatabase();
   const storageKey = 'lusolex-build:' + database.name + ':' + candidate.key;
   const [attempt, setAttempt] = useState<Attempt>(() => {
     try {
       const previous = JSON.parse(localStorage.getItem(storageKey) ?? 'null') as Attempt | null;
-      if (previous && !previous.done && Array.isArray(previous.picked)) return previous;
+      if (previous && !previous.done && Array.isArray(previous.picked)) return { ...previous, id: previous.id ?? crypto.randomUUID() };
     } catch { /* New attempt when local persistence is unavailable. */ }
     return initialAttempt();
   });
@@ -63,6 +63,9 @@ export function SentenceBuilder({ candidate, onNext, onSkip }: { candidate: Cand
   const [selected, setSelected] = useState<number>();
   const [failed, setFailed] = useState(false);
   const [checked, setChecked] = useState(false);
+  const saving = useRef(false);
+  const [saveError, setSaveError] = useState("");
+  const [busy, setBusy] = useState(false);
   const audioFailed = useCallback(() => setFailed(true), []);
   const audioPlayed = useCallback(() => { setPlayed(true); setFailed(false); }, []);
   const { entry, pack } = candidate;
@@ -90,10 +93,22 @@ export function SentenceBuilder({ candidate, onNext, onSkip }: { candidate: Cand
     [picked[index], picked[index + direction]] = [picked[index + direction], picked[index]];
     setChecked(false); update({ picked });
   }
-  function check() {
+  async function check() {
+    if (saving.current || attempt.done) return;
     setChecked(true);
     if (mismatch < 0 && attempt.picked.length === tiles.length) {
-      update({ done: true });
+      saving.current = true;
+      setBusy(true);
+      setSaveError("");
+      try {
+        const id = attempt.id!;
+        if (onSentenceComplete) await onSentenceComplete(id);
+        else await recordSentenceCompletion(id, database);
+        update({ done: true });
+      } catch {
+        setSaveError("Your sentence could not be saved. Check it again to retry.");
+        return;
+      } finally { saving.current = false; setBusy(false); }
       try { localStorage.setItem(storageKey + ':result', JSON.stringify({ at: new Date().toISOString(), firstTry: attempt.misses === 0, assisted: attempt.hint || attempt.guided || failed, misses: attempt.misses })); } catch { /* Optional practice history. */ }
     }
     else update({ misses: attempt.misses + 1 });
@@ -112,6 +127,7 @@ export function SentenceBuilder({ candidate, onNext, onSkip }: { candidate: Cand
       {order.map(index => <button key={index} className="sentence-tile" disabled={!enabled || attempt.done || attempt.picked.includes(index)} onClick={() => toggle(index)}>{tiles[index]}</button>)}
     </div>
     <div aria-live="polite">
+      {saveError && <p role="alert">{saveError}</p>}
       {attempt.done ? <div className="example-box"><strong><Check size={18}/> {attempt.misses || attempt.hint || attempt.guided || failed ? 'Practice complete' : 'Correct order!'}</strong><p lang={locale}>{example.sentence}</p><p>{example.translation}</p><p><strong>{entry.lemma}</strong> · {entry.gloss}</p></div>
         : checked && mismatch >= 0 ? <p className="message">Listen again from block {mismatch + 1}. Tap a placed block to return it.</p> : null}
       {!attempt.done && attempt.hint && <div className="example-box">{attempt.misses >= 2 ? example.sentence : example.translation}</div>}
@@ -123,11 +139,11 @@ export function SentenceBuilder({ candidate, onNext, onSkip }: { candidate: Cand
       <button className="button subtle" onClick={() => update({ hint: !attempt.hint })}>{attempt.hint ? 'Hide hint' : 'Show hint'}</button>
       {!attempt.guided && attempt.misses > 0 && <button className="button secondary" onClick={() => { setChecked(false); update({ guided: true, picked: [], hint: false }); }}>Try word groups</button>}
       <button className="button subtle" onClick={onSkip}>Skip</button>
-      <button className="button primary" disabled={!enabled || attempt.picked.length !== tiles.length} onClick={check}>Check</button>
+      <button className="button primary" disabled={busy || !enabled || attempt.picked.length !== tiles.length} onClick={check}>Check</button>
     </div>}
   </article>;
 }
-export function SentencePractice({ snapshot, focus, now }: { snapshot: StudySnapshot; focus?: Pack; now: Date }) {
+export function SentencePractice({ snapshot, focus, now, onSentenceComplete }: { snapshot: StudySnapshot; focus?: Pack; now: Date; onSentenceComplete?: (id: string) => Promise<void> }) {
   const [scope, setScope] = useState('today');
   const [position, setPosition] = useState(0);
   const [round, setRound] = useState(0);
@@ -145,7 +161,7 @@ export function SentencePractice({ snapshot, focus, now }: { snapshot: StudySnap
   const candidate = candidates[round * 3 + position];
   return <section className="practice-room">
     <div className="view-switch practice-switch" role="group" aria-label="Practice scope">{[['today','Today’s words'],['focus','Current pack'],['all','All studied words'],['missed','Trouble spots']].map(([value,label]) => <button aria-pressed={scope === value} key={value} onClick={() => {setScope(value);setPosition(0);setRound(0);}}>{label}</button>)}</div>
-    {candidate && position < total ? <><div className="session-progress"><span>{candidate.pack.title}</span><span>{position + 1} of {total}</span></div><progress max={total} value={position} aria-label="Sentence round progress"/><SentenceBuilder key={candidate.key} candidate={candidate} onNext={() => setPosition(p => p + 1)} onSkip={() => setPosition(p => p + 1)}/></> :
+    {candidate && position < total ? <><div className="session-progress"><span>{candidate.pack.title}</span><span>{position + 1} of {total}</span></div><progress max={total} value={position} aria-label="Sentence round progress"/><SentenceBuilder key={candidate.key} candidate={candidate} onSentenceComplete={onSentenceComplete} onNext={() => setPosition(p => p + 1)} onSkip={() => setPosition(p => p + 1)}/></> :
       <div className="panel practice-empty"><div className="waveform" aria-hidden="true">{[10,18,32,14,24,46,28,12,30,18,9].map((h,i)=><i key={i} style={{height:h}}/>)}</div><h2>{candidates.length ? 'Round complete' : 'Build what you hear'}</h2><p>{candidates.length ? 'Try another round or return to your daily plan.' : 'Choose a group with recorded examples, or learn a few words to unlock sentence practice.'}</p>{candidates.length > (round + 1) * 3 && <button className="button primary" onClick={() => {setPosition(0);setRound(r => r + 1);}}>Another round</button>} <a className="button secondary" href="#today">Back to Today</a></div>}
   </section>;
 }

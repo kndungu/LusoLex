@@ -18,6 +18,8 @@ export const activityGoalSchema = z.number().int().min(1).max(1000);
 
 export const settingsSchema = z.object({
   dailyNew: z.number().int().min(0).max(60),
+  dailySentences: z.number().int().min(0).max(100).optional(),
+  sentenceCompletions: z.record(z.uuid(), z.iso.datetime()).optional(),
   retention: z.number().min(0.7).max(0.99),
   timezone: timePeriod,
   spoilers: z.boolean(),
@@ -82,6 +84,10 @@ export async function restoreBackup(input: Backup, restoreSettings: boolean, dat
     if (await database.sessions.get('active')) throw new Error('Finish or end the current session before restoring');
     const count = await mergeStudyHistory(database, backup, true);
     if (restoreSettings) await updateSettings(backup.settings, database);
+    else if (backup.settings.sentenceCompletions) {
+      const current = (await database.settings.get("settings"))?.value;
+      if (current) await updateSettings({ ...current, sentenceCompletions: backup.settings.sentenceCompletions }, database);
+    }
     return count;
   });
 }

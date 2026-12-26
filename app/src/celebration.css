@@ -1,0 +1,61 @@
+.achievement-screen {
+  --award: #92f5cb; --award-soft: #1d6458; --award-glow: #236a59;
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: 100%; max-height: 100%;
+  margin: 0; padding: 0; border: 0; overflow: auto; color: #f3fcf7;
+  background: #061d23; font-family: system-ui, sans-serif;
+}
+.achievement-screen[data-kind="reviews"] { --award: #ffce8b; --award-soft: #895b3e; --award-glow: #7d5036; background: #261b24; }
+.achievement-screen[data-kind="sentences"] { --award: #a7d9ff; --award-soft: #375d91; --award-glow: #264c83; background: #0c1932; }
+.achievement-screen::backdrop { background: #071d23; }
+.achievement-background { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 40%,var(--award-glow),transparent 64%); opacity: .8; }
+.achievement-content {
+  position: relative; min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; gap: clamp(18px, 3.2vh, 32px);
+  padding: max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));
+}
+.achievement-label { display: flex; align-items: center; gap: 9px; color: var(--award); font-size: .82rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; }
+.achievement-orbit { width: min(250px, 68vw, 37vh); aspect-ratio: 1; position: relative; isolation: isolate; }
+.achievement-ring { width: 100%; height: 100%; overflow: visible; transform: rotate(-90deg); filter: drop-shadow(0 0 14px color-mix(in srgb,var(--award) 30%,transparent)); }
+.achievement-ring circle { fill: none; }
+.achievement-outer { stroke: var(--award); stroke-opacity: .18; stroke-width: 1; stroke-dasharray: 1 5; }
+.achievement-track { stroke: var(--award-soft); stroke-width: 14; }
+.achievement-fill { stroke: var(--award); stroke-width: 14; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 0; animation: achievement-close 1.25s .12s cubic-bezier(.25,.8,.24,1) both; }
+.achievement-number { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--award); }
+.achievement-number strong { font-size: clamp(47px,9vw,66px); line-height: 1; font-weight: 650; letter-spacing: -.07em; font-variant-numeric: tabular-nums; }
+.achievement-number small { font-size: .53em; opacity: .63; letter-spacing: -.04em; }
+.achievement-number > span:last-child { color: #e8f4ef; font-size: .82rem; }
+.achievement-check { display:grid; place-items:center; width: 38px; height: 38px; border-radius: 50%; color: #132d2b; background: var(--award); animation: achievement-check .48s 1.26s cubic-bezier(.2,1.5,.4,1) both; }
+.achievement-burst { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.achievement-burst i { position: absolute; top: 50%; left: 50%; width: 7px; height: 14px; border-radius: 2px; background: var(--award); animation: achievement-burst 1.6s calc(1.25s + var(--delay)) cubic-bezier(.1,.6,.4,1) both; }
+.achievement-burst i:nth-child(3n) { height: 7px; border-radius: 50%; background: #fff3df; }
+.achievement-burst i:nth-child(4n) { background: #ff947f; }
+.achievement-copy { display: grid; gap: 8px; max-width: 460px; }
+.achievement-copy p { margin: 0; font-size: 1rem; color: #d3e2e1; }
+.achievement-copy p[lang] { font-weight: 650; color: var(--award); letter-spacing: .04em; }
+.achievement-copy h1 { margin: 0; font: 400 clamp(2.15rem, 7vw, 3.75rem)/1.04 Georgia,serif; color: #fff; letter-spacing: -.045em; }
+.achievement-continue { display:flex; align-items:center; justify-content:center; gap: 20px; border: 0; border-radius: 15px; background: var(--award); color: #142a2a; padding: 16px 27px; width: min(100%, 300px); font: 700 1rem system-ui; cursor: pointer; }
+.achievement-continue:focus-visible { outline: 2px solid white; outline-offset: 5px; }
+@keyframes achievement-close { from { stroke-dashoffset: var(--start); } to { stroke-dashoffset: 0; } }
+@keyframes achievement-check { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes achievement-burst { 0% { opacity:0; transform:scale(.3); } 12% { opacity:1; } 80% { opacity:.9; } 100% { opacity:0; transform:translate(var(--x),var(--y)) rotate(var(--spin)); } }
+@media(prefers-reduced-motion: reduce) { .achievement-screen *, .achievement-screen *::before { animation: none !important; } .achievement-burst { display:none; } }
+.achievement-screen[data-kind="double"] { --award:#ddc5ff; --award-soft:#6b538d; --award-glow:#533777; background:#1b142b; }
+.achievement-screen[data-kind="triple"] { --award:#ffe29e; --award-soft:#77552e; --award-glow:#73542b; background:#231c16; }
+.achievement-screen:is([data-kind="double"],[data-kind="triple"]) .achievement-orbit { width:min(340px,86vw,48vh); aspect-ratio: 1.24; display:grid; align-items:center; }
+.achievement-three-rings { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; align-items:start; }
+.achievement-mini { --ring-color:#92f5cb; color:var(--ring-color); display:grid; justify-items:center; position:relative; gap:9px; }
+.achievement-mini[data-goal="reviews"] { --ring-color:#ffce8b; }
+.achievement-mini[data-goal="sentences"] { --ring-color:#a7d9ff; }
+.achievement-mini svg:first-child { width:100%; overflow:visible; transform:rotate(-90deg); }
+.achievement-mini svg circle { fill:none; stroke-width:9; }
+.achievement-mini .achievement-track { stroke:color-mix(in srgb,var(--ring-color) 20%,transparent); }
+.achievement-mini-fill { stroke:var(--ring-color); stroke-linecap:round; stroke-dasharray:100; stroke-dashoffset:100; }
+.achievement-mini[data-complete="true"] .achievement-mini-fill { stroke-dashoffset:0; filter:drop-shadow(0 0 8px var(--ring-color)); animation: achievement-mini-close 1.2s var(--ring-delay) ease-out both; }
+.achievement-mini>svg:nth-child(2) {position:absolute; top:calc((min(340px,86vw,48vh) - 16px)/6); transform:translateY(-50%);}
+.achievement-mini[data-complete="false"] { opacity:.5; }
+.achievement-mini>small { font-size:.72rem; color:#e7e6ea; }
+.achievement-combined-count { grid-column:1/-1; display:grid; justify-items:center; padding-top:13px; color:var(--award); }
+.achievement-combined-count strong {font-size:clamp(46px,9vw,66px);line-height:1;letter-spacing:-.07em;}
+.achievement-combined-count strong small {font-size:.52em;opacity:.65;}
+.achievement-combined-count>span {font-size:.86rem;color:#eee8df;}
+@keyframes achievement-mini-close {from{stroke-dashoffset:100}to{stroke-dashoffset:0}}

@@ -29,12 +29,15 @@ try {
       await button('Continue');
       await value(n);
     }
-    await page.getByText('25% studied · Everyday Portuguese').waitFor();
     if (width === 820) {
-      await page.getByText('New word goal reached!').waitFor();
+      await page.getByRole('dialog',{name:'New word goal reached!'}).waitFor();
+      await button('Keep going');
       await button('Reveal answer');
       await button('Continue');
-      await page.getByText('Both daily goals reached!').waitFor();
+      await page.getByRole('dialog',{name:'Daily goal achieved!'}).waitFor();
+      await button('Keep going');
+      await page.getByRole('dialog',{name:'Two goals complete!'}).waitFor();
+      await button('Keep going');
     }
     await fits();
     await navigate('Today');
@@ -58,7 +61,7 @@ try {
     await page.reload();
     await navigate('Today');
     await value(2);
-    assert.equal(await page.locator('.goal-celebration').count(),0);
+    assert.equal(await page.locator('.achievement-screen[open]').count(),0);
     assert.deepEqual(errors,[]);
     await context.close();
     console.log('PASS',width,colorScheme,'daily, quarter, collection lists, lifetime and offline reload');

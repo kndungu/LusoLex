@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { activityDateSchema, activityGoalSchema, introductionSchema, mergeStudyHistory, reviewSchema, seedSchema, settingsSchema } from './backup';
-import { activityGoalKey } from './activity';
+import { activityGoalKey, sentenceCompletionKey } from './activity';
 import { activatePendingActivityGoal, reconcileStudySession, collectionId, initialCloudState, type CloudOperation, type StudyDatabase } from './db';
 import { cardId, defaultSettings, mixedReviewId, mixedReviewKey, contextKinds, exerciseFormats, skills, type Settings } from './study';
 
@@ -122,7 +122,10 @@ export async function syncStudy(database: StudyDatabase, exchange: Exchange, sig
             if (key.startsWith(activityGoalKey)) {
               const date = activityDateSchema.parse(key.slice(activityGoalKey.length));
               settings.activityGoals = { ...settings.activityGoals, [date]: activityGoalSchema.parse(value) };
-            } else if (key !== 'activityGoals' && settingsSchema.keyof().safeParse(key).success) {
+            } else if (key.startsWith(sentenceCompletionKey)) {
+              const id = z.uuid().parse(key.slice(sentenceCompletionKey.length));
+              settings.sentenceCompletions = { ...settings.sentenceCompletions, [id]: z.iso.datetime().parse(value) };
+            } else if (key !== 'activityGoals' && key !== 'sentenceCompletions' && settingsSchema.keyof().safeParse(key).success) {
               Object.assign(settings, { [key]: value });
             }
             break;

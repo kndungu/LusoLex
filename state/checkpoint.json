@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Redesigned Today, study, practice, library, progress and settings. Verified saved-round previews, offline continuation and responsive layouts.",
+  "last_completed_unit": "Added configurable daily sentence goals with cloud-synced completions, three daily progress bars, five full-screen achievements and responsive validation.",
   "next_action": "Continue daily media production with next 15 prepared Cidade candidates and A Marcha do Sporting teaching enrichments.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
@@ -17,6 +17,7 @@
     "app/src/backup.ts",
     "app/src/buffer-panel.tsx",
     "app/src/card-readiness.ts",
+    "app/src/celebration.css",
     "app/src/cloud-account.tsx",
     "app/src/cloud-sync.test.ts",
     "app/src/cloud-sync.ts",
@@ -24,6 +25,7 @@
     "app/src/cloud.ts",
     "app/src/db.ts",
     "app/src/deep-dive.tsx",
+    "app/src/goal-celebration.test.ts",
     "app/src/goal-celebration.tsx",
     "app/src/launch.css",
     "app/src/main.tsx",
@@ -66,6 +68,7 @@
     "app/tests/curated-browser.mjs",
     "app/tests/goal-celebration-browser.mjs",
     "app/tests/progress-bars-browser.mjs",
+    "app/tests/sentence-browser.mjs",
     "app/tests/sync-alerts-browser.mjs",
     "app/tests/tuition-browser.mjs",
     "app/tools/audit-learning.mjs",
@@ -211,6 +214,6 @@
     "tests/test_media_day.py",
     "tests/test_source_media.py"
   ],
-  "updated_at": "2026-12-26T17:18:44.324971+00:00",
+  "updated_at": "2026-12-26T21:28:07.172943+00:00",
   "status": "running"
 }

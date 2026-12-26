@@ -5,7 +5,7 @@ import { afterEach, expect, it } from 'vitest';
 import { Rating } from 'ts-fsrs';
 import { previewBackup, makeBackup, restoreBackup } from './backup';
 import { syncStudy, type Exchange } from './cloud-sync';
-import { advanceSession, endSession, initialize, installPack, readStudy, saveDraft, selectCloudCollection, startMixedReview, startSession, StudyDatabase, submitAnswer, updateSettings, type CloudOperation } from './db';
+import { advanceSession, endSession, initialize, installPack, readStudy, recordSentenceCompletion, saveDraft, selectCloudCollection, startMixedReview, startSession, StudyDatabase, submitAnswer, updateSettings, type CloudOperation } from './db';
 import { practice } from './practice';
 import { defaultSettings, globalDailyPlan, mixedReviewId } from './study';
 
@@ -294,4 +294,27 @@ it('preserves a paused legacy review when starting new words in the same pack an
   expect(saved).toHaveLength(2);
   expect(saved.find(item => item.type === 'review')).toMatchObject({ sessionId: review.sessionId, draft: 'unfinished' });
   expect(saved.find(item => item.type === 'learn')?.id).toBe(practice.id);
+});
+
+it('merges sentence progress and the configurable target across offline devices without double counting', async () => {
+  const [a,b] = await Promise.all([device(),device()]);
+  const exchange = server();
+  await updateSettings({...defaultSettings,timezone:'UTC',dailySentences:4},a);
+  await syncStudy(a,exchange);
+  await syncStudy(b,exchange);
+  const first = crypto.randomUUID(), second = crypto.randomUUID();
+  await recordSentenceCompletion(first,a,now);
+  await recordSentenceCompletion(first,a,now);
+  await recordSentenceCompletion(second,b,now);
+  await syncStudy(a,exchange);
+  await syncStudy(b,exchange);
+  await syncStudy(a,exchange);
+  for (const database of [a,b]) {
+    expect(dailyTotals(await readStudy(database),now)).toMatchObject({sentences:2,sentenceGoal:4});
+    expect(dailyTotals(await readStudy(database),new Date(now.getTime()+86400000)).sentences).toBe(0);
+  }
+  const backup = await makeBackup(a);
+  const restored = await device();
+  await restoreBackup(backup,false,restored);
+  expect(Object.keys((await readStudy(restored)).config.sentenceCompletions ?? {})).toHaveLength(2);
 });
