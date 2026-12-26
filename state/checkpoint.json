@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Shared exercise icons and colour cues, persistent language labels, and ungraded wrong-language listening retries. 61 app tests and Chromium listening and offline Deep Dive checks passed.",
+  "last_completed_unit": "Six progress phases across Today, study, Library and Progress. Shared dictionary coverage, offline totals and celebrations verified with 65 app tests and Chromium.",
   "next_action": "Continue daily media production with next 15 prepared Cidade candidates and A Marcha do Sporting teaching enrichments.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
@@ -31,6 +31,10 @@
     "app/src/pack-cover.tsx",
     "app/src/pack.ts",
     "app/src/portuguese-core.ts",
+    "app/src/progress-bars.css",
+    "app/src/progress-bars.tsx",
+    "app/src/progress-model.test.ts",
+    "app/src/progress-model.ts",
     "app/src/progress-page.tsx",
     "app/src/progress-summary.test.ts",
     "app/src/progress-summary.ts",
@@ -58,6 +62,7 @@
     "app/tests/browser.mjs",
     "app/tests/complete-buffer-browser.mjs",
     "app/tests/goal-celebration-browser.mjs",
+    "app/tests/progress-bars-browser.mjs",
     "app/tests/sync-alerts-browser.mjs",
     "app/tests/tuition-browser.mjs",
     "app/tools/audit-learning.mjs",
@@ -202,6 +207,6 @@
     "tests/test_media_day.py",
     "tests/test_source_media.py"
   ],
-  "updated_at": "2026-12-24T12:37:08.540479+00:00",
+  "updated_at": "2026-12-26T12:17:16.566960+00:00",
   "status": "running"
 }

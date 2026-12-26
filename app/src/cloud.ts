@@ -114,9 +114,10 @@ async function fetchPublishedPack(session: AuthSession, row: PublishedPack, sign
   return result;
 }
 
-async function loadLexiconPack(database: StudyDatabase, session: AuthSession, packKey: string, signal?: AbortSignal) {
+async function loadLexiconPack(database: StudyDatabase, session: AuthSession, packKey: string, signal?: AbortSignal, cachedOnly = false) {
   const [installed, cached] = await Promise.all([database.packs.get(packKey), database.lexiconPacks.get(packKey)]);
   if (installed ?? cached) return enrichSharedPack((installed ?? cached)!);
+  if (cachedOnly) throw new Error('Dictionary download required');
   const [row] = await listPublishedPacks(session, signal, packKey);
   if (!row) throw new Error('An authorized shared lexicon release is unavailable.');
   const { pack, assets } = await fetchPublishedPack(session, row, signal);
@@ -127,7 +128,7 @@ async function loadLexiconPack(database: StudyDatabase, session: AuthSession, pa
   return enrichSharedPack(pack);
 }
 
-export async function loadSharedLexicon(database: StudyDatabase, session: AuthSession, signal?: AbortSignal) {
+export async function loadSharedLexicon(database: StudyDatabase, session: AuthSession, signal?: AbortSignal, cachedOnly = false) {
   const [result, published] = await Promise.all([
     request('/rest/v1/study_lexicon_sources?select=pack_key&order=priority.asc', session, { signal }),
     listPublishedPacks(session, signal),
@@ -137,7 +138,7 @@ export async function loadSharedLexicon(database: StudyDatabase, session: AuthSe
   const senses = new Map<string, LexiconSense>();
   for (const { pack_key } of rows) {
     const newest = current.get(pack_key.split('@')[0]) ?? pack_key;
-    const pack = await loadLexiconPack(database, session, newest, signal);
+    const pack = await loadLexiconPack(database, session, newest, signal, cachedOnly);
     for (const entry of pack.entries) {
       if (!senses.has(entry.id)) senses.set(entry.id, { entry, packKey: pack.key });
     }

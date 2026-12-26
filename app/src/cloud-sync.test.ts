@@ -1,3 +1,5 @@
+import { dailyTotals } from './progress-model';
+import { vocabularyProgress } from './progress-summary';
 import 'fake-indexeddb/auto';
 import { afterEach, expect, it } from 'vitest';
 import { Rating } from 'ts-fsrs';
@@ -89,6 +91,10 @@ it('keeps independently completed answers from two offline devices and converges
   expect(first.progress).toEqual(second.progress);
   expect(first.sessions).toEqual(second.sessions);
   expect(first.introductions[0].introducedAt).toBe(now.toISOString());
+  for (const snapshot of [first, second]) {
+    expect(dailyTotals(snapshot, now)).toMatchObject({learned:1, target:1, count:2});
+    expect(vocabularyProgress(snapshot, now, false).startedIds.size).toBe(1);
+  }
 });
 
 it('switches collections without replacing a paused lesson or clearing it when another lesson ends', async () => {

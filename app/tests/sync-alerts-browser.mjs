@@ -42,10 +42,18 @@ try {
   assert.equal(await page.getByText('Synced', { exact: true }).count(), 0);
   await page.getByRole('link', { name: 'Settings', exact: true }).click();
   await page.getByText('Progress syncs automatically.', { exact: true }).waitFor();
+  await page.getByRole('link', { name: 'Progress', exact: true }).click();
+  await page.getByText('Shared LusoLex vocabulary', { exact: true }).waitFor({ timeout: 5000 });
+  const dictionarySize = await page.locator('.ll-vocabulary .ll-track').getAttribute('aria-valuemax');
+  assert.ok(Number(dictionarySize) > 1);
   await context.setOffline(true);
   await page.getByRole('link', { name: 'Today', exact: true }).click();
   await page.getByText('Offline', { exact: true }).waitFor();
   assert.equal(await alert.count(), 0);
+  await context.unrouteAll();
+  await page.getByRole('link', { name: 'Progress', exact: true }).click();
+  await page.getByText(/Last synced version/).waitFor({timeout:5000});
+  assert.equal(await page.locator('.ll-vocabulary .ll-track').getAttribute('aria-valuemax'),dictionarySize);
   assert.deepEqual(errors, []);
   console.log('PASS sync failure is visible on Today, successful retry clears the warning, ordinary sync and offline operation are quiet');
 } finally { await browser.close(); }

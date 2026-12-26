@@ -1,3 +1,5 @@
+import type { Session } from '@supabase/supabase-js';
+import { PackBar, VocabularyPanel } from './progress-bars';
 import { useMemo, useState, type ReactNode } from 'react';
 import { ArrowDown, ArrowRight, BookOpenText, Check, ChevronDown, RotateCcw } from 'lucide-react';
 import type { StudySnapshot } from './db';
@@ -48,8 +50,8 @@ function timestamp(ms: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPractice, onBrowse, onReview, tuitionPanel }: {
-  tuitionPanel?: ReactNode; active?: Pack; snapshot: StudySnapshot; now: Date; practiceAudio: boolean; busy: boolean;
+export function ProgressPage({ account, active, snapshot, now, practiceAudio, busy, onPractice, onBrowse, onReview, tuitionPanel }: {
+  account?: Session; tuitionPanel?: ReactNode; active?: Pack; snapshot: StudySnapshot; now: Date; practiceAudio: boolean; busy: boolean;
   onPractice: (pack: Pack, intent: 'learn' | 'review') => void;
   onBrowse: (pack: Pack) => void;
   onReview: (skills?: readonly Skill[]) => void;
@@ -84,6 +86,7 @@ export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPra
 
   return <div className="learner-progress">
     <ActivityCalendar snapshot={snapshot} now={now} />
+    <VocabularyPanel snapshot={snapshot} vocabulary={summary} account={account}/>
     <a className="panel practice-invite" href="#practice"><div><h2>Practise listening</h2><p>Rebuild sentences from words you’ve already studied.</p></div><ArrowRight size={20}/></a>
     {tuitionPanel}
     {activeProgress && <section className="panel progress-active" aria-labelledby="progress-active-title">
@@ -175,6 +178,7 @@ export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPra
               </span>
               <ChevronDown size={18} aria-hidden="true" />
             </button></h3>
+            <PackBar pack={pack} vocabulary={summary}/>
             <div className="pack-progress-counts">
               {packStatuses.map(([status, name]) => <button key={status} type="button" className="pack-count"
                 aria-expanded={open && packWords === status} aria-controls={open && packWords === status ? wordsId : undefined}

@@ -1,3 +1,4 @@
+import { studiedIds } from './progress-model';
 import type { StudySnapshot } from './db';
 import { availableSkills, cardId, dailyPlan, dayKey, globalDailyPlan, isStudyReady, isSelfAssessment, recalledMeanings, recalledSkills, skills, type Skill } from './study';
 
@@ -33,19 +34,10 @@ function delayedChecks(reviews: StudySnapshot['reviews'], interval: number) {
 }
 
 
-export function summarizeProgress(snapshot: StudySnapshot, now: Date, practiceAudio: boolean) {
-  const { introductions, progress, reviews, config } = snapshot;
-  const started = new Set(introductions.map(({ entryId }) => entryId));
-  const recall = recalledMeanings(progress, now, config.retention);
-  const global = globalDailyPlan(snapshot.packs, undefined, introductions, progress, config, now, practiceAudio);
-
-  const evidence = new Map(learningDimensions.map((dimension) => {
-    const selected: readonly Skill[] = dimension.skills;
-    const ids = dimension.self
-      ? new Set(reviews.filter((review) => review.selfAssessed && selected.includes(review.skill)).map(({ entryId }) => entryId))
-      : recalledSkills(progress, now, selected, config.retention);
-    return [dimension.id, ids] as const;
-  }));
+// Today and Library need the same skill thresholds without sorting the entire answer history.
+export function vocabularyProgress(snapshot: StudySnapshot, now: Date, practiceAudio: boolean) {
+  const { introductions, progress, config } = snapshot;
+  const started = studiedIds(introductions, progress);
   const activeReviewIds = new Set<string>();
   const requiredBySense = new Map<string, Set<Skill>>();
   const eligible = new Map(learningDimensions.map(({ id }) => [id, new Set<string>()] as const));
@@ -64,6 +56,25 @@ export function summarizeProgress(snapshot: StudySnapshot, now: Date, practiceAu
       }
     }
   }
+  const confirmedBySkill = new Map(skills.map((skill) => [skill, recalledSkills(progress, now, [skill], config.retention)]));
+  const established = new Set([...requiredBySense].filter(([id, required]) =>
+    required.size > 1 && [...required].every((skill) => confirmedBySkill.get(skill)?.has(id))).map(([id]) => id));
+  return { startedIds: started, established, eligible, activeReviewIds };
+}
+
+export function summarizeProgress(snapshot: StudySnapshot, now: Date, practiceAudio: boolean) {
+  const { introductions, progress, reviews, config } = snapshot;
+  const { startedIds: started, established, eligible, activeReviewIds } = vocabularyProgress(snapshot, now, practiceAudio);
+  const recall = recalledMeanings(progress, now, config.retention);
+  const global = globalDailyPlan(snapshot.packs, undefined, introductions, progress, config, now, practiceAudio);
+
+  const evidence = new Map(learningDimensions.map((dimension) => {
+    const selected: readonly Skill[] = dimension.skills;
+    const ids = dimension.self
+      ? new Set(reviews.filter((review) => review.selfAssessed && selected.includes(review.skill)).map(({ entryId }) => entryId))
+      : recalledSkills(progress, now, selected, config.retention);
+    return [dimension.id, ids] as const;
+  }));
   const dimensions = learningDimensions.map((dimension) => {
     const selected: readonly Skill[] = dimension.skills;
     const known = evidence.get(dimension.id)!;
@@ -72,9 +83,6 @@ export function summarizeProgress(snapshot: StudySnapshot, now: Date, practiceAu
     const confirmed = new Set([...known].filter((id) => available.has(id)));
     return { ...dimension, known: confirmed, eligible: available, due };
   });
-  const confirmedBySkill = new Map(skills.map((skill) => [skill, recalledSkills(progress, now, [skill], config.retention)]));
-  const established = new Set([...requiredBySense].filter(([id, required]) =>
-    required.size > 1 && [...required].every((skill) => confirmedBySkill.get(skill)?.has(id))).map(([id]) => id));
   const transferSeen = new Set<string>();
   const transfer = { total: 0, correct: 0 };
   for (const review of [...reviews].sort((a, b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id))) {
@@ -132,10 +140,9 @@ export function summarizeProgress(snapshot: StudySnapshot, now: Date, practiceAu
     bySkill.set(review.skill, skill);
   }
 
-  const startedIds = new Set([...started, ...recall]);
   return {
-    started: startedIds.size,
-    startedIds,
+    started: started.size,
+    startedIds: started,
     recall,
     due: global.due.length,
     upcoming: scheduledNext,
