@@ -1766,6 +1766,498 @@
         "sha256": "64debd431158530ff56c7a1d6108cc64afc574bc039d5619951f258ade4af71b",
         "path": "media/daily/2026-12-24/cdd-br-que-interrogative-image/runtime.webp"
       }
+    },
+    "cdd-br-com-complement:pt-BR": {
+      "entry": {
+        "id": "cdd-br-com-complement",
+        "lemma": "com",
+        "gloss": "with; about (required by the governing phrase)",
+        "pos": "preposition",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Ele sonha com uma viagem.",
+          "translation": "He dreams of a trip.",
+          "answer": "com"
+        },
+        "pronunciation": {
+          "ipa": "/kõ/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "com"
+        ]
+      },
+      "word": {
+        "sha256": "07825829dfb2762f4ba7126099cb5b5b1eefdcac67a81b12e575761082571b0b",
+        "path": "media/daily/2026-12-26/cdd-br-com-complement-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "926ee06f0bb66a6061127cd208b1ca67fbae6c64cd92615952d787ebef96b137",
+        "path": "media/daily/2026-12-26/cdd-br-com-complement-br-example/audio.mp3"
+      },
+      "contextReason": "Sonhar com introduces the subject of a dream."
+    },
+    "cdd-br-de-source:pt-BR": {
+      "entry": {
+        "id": "cdd-br-de-source",
+        "lemma": "de",
+        "gloss": "from; out of",
+        "pos": "preposition",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Ela veio de Recife ontem.",
+          "translation": "She came from Recife yesterday.",
+          "answer": "de"
+        },
+        "pronunciation": {
+          "ipa": "/dʒi/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "de"
+        ]
+      },
+      "word": {
+        "sha256": "ccb4b52410061c10c3863585d950d896a3bebeab21d5d46ff22b3b2467a49a28",
+        "path": "media/daily/2026-12-26/cdd-br-de-source-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "f7ef090a78ffc8bbfc6d0ac6c29c8e78a78a9efb00f561164c617213f129483b",
+        "path": "media/daily/2026-12-26/cdd-br-de-source-br-example/audio.mp3"
+      },
+      "image": {
+        "sha256": "9b03a1d5b47919526a01f72c9e0327703d2fdb2ddad9faff2939a099ddb196e1",
+        "path": "media/daily/2026-12-26/cdd-br-de-source-image/runtime.webp"
+      }
+    },
+    "cdd-br-de-verb-complement:pt-BR": {
+      "entry": {
+        "id": "cdd-br-de-verb-complement",
+        "lemma": "de",
+        "gloss": "of; required link after certain verbs such as gostar",
+        "pos": "preposition",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Eu gosto de cozinhar.",
+          "translation": "I like cooking.",
+          "answer": "de"
+        },
+        "pronunciation": {
+          "ipa": "/dʒi/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "de"
+        ]
+      },
+      "word": {
+        "sha256": "30f836de69b3b502e60c6dd0c135cb8a7cea3b99b7809fa431af576f69771522",
+        "path": "media/daily/2026-12-26/cdd-br-de-verb-complement-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "2a436aeb66335284d353066730c68a0bb1e072a47f73268e87dd2f799e726796",
+        "path": "media/daily/2026-12-26/cdd-br-de-verb-complement-br-example/audio.mp3"
+      },
+      "contextReason": "Gosto requires de before its complement."
+    },
+    "cdd-br-esse-pronoun:pt-BR": {
+      "entry": {
+        "id": "cdd-br-esse-pronoun",
+        "lemma": "esse",
+        "gloss": "that one; this one (contextual)",
+        "pos": "pronoun",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Esse é o que eu quero.",
+          "translation": "That is the one I want.",
+          "answer": "Esse"
+        },
+        "pronunciation": {
+          "ipa": "/ˈesi/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "esse"
+        ]
+      },
+      "word": {
+        "sha256": "43fa6edae2074821cbda6a8510840df370760194774d9346e72ed5cb3919d073",
+        "path": "media/daily/2026-12-26/cdd-br-esse-pronoun-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "c7f956e3165d2430bdb127570bc79e72a7fd99abf0741cd5fedd0be718f8f39e",
+        "path": "media/daily/2026-12-26/cdd-br-esse-pronoun-br-example/audio.mp3"
+      },
+      "image": {
+        "sha256": "adcc7990f1f8ee30a177f285c0f43bbe16ab7e2812ec9c5a898c6177413f18d6",
+        "path": "media/daily/2026-12-26/cdd-br-esse-pronoun-image/runtime.webp"
+      }
+    },
+    "cdd-br-irmao-vocative:pt-BR": {
+      "entry": {
+        "id": "cdd-br-irmao-vocative",
+        "lemma": "irmão",
+        "gloss": "brother; man (form of address)",
+        "pos": "noun",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Valeu pela ajuda, irmão.",
+          "translation": "Thanks for the help, man.",
+          "answer": "irmão"
+        },
+        "pronunciation": {
+          "ipa": "/iʁˈmɐ̃w̃/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "irmão"
+        ]
+      },
+      "word": {
+        "sha256": "0df0581c12524753cca9642626214f5facf35b80eb03cdb5c8d405b33ac729b6",
+        "path": "media/daily/2026-12-26/cdd-br-irmao-vocative-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "c3c713327162766d6e004a89c0e918e9d9e76da7988beac17a48dc37078c72f8",
+        "path": "media/daily/2026-12-26/cdd-br-irmao-vocative-br-example/audio.mp3"
+      },
+      "contextReason": "Informal vocative used to address a friend."
+    },
+    "cdd-br-matar-kill:pt-BR": {
+      "entry": {
+        "id": "cdd-br-matar-kill",
+        "lemma": "matar",
+        "gloss": "to kill",
+        "pos": "verb",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "A doença pode matar o animal.",
+          "translation": "The disease can kill the animal.",
+          "answer": "matar"
+        },
+        "pronunciation": {
+          "ipa": "/maˈtaʁ/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "matar"
+        ]
+      },
+      "word": {
+        "sha256": "ad369337701a8cacf5285c0d134a322026e6a3d6f7b41d7d4bce0cc5c79a8bfc",
+        "path": "media/daily/2026-12-26/cdd-br-matar-kill-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "ba8c864508c85f9d0d7e71193249cd63ebd02056d2c7b3a1ba2a70b714610e91",
+        "path": "media/daily/2026-12-26/cdd-br-matar-kill-br-example/audio.mp3"
+      },
+      "contextReason": "The verb describes causing death without depicting violence."
+    },
+    "cdd-br-o-question:pt-BR": {
+      "entry": {
+        "id": "cdd-br-o-question",
+        "lemma": "o",
+        "gloss": "what (with que or quê in questions)",
+        "pos": "particle",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "O que você quer comer?",
+          "translation": "What do you want to eat?",
+          "answer": "O"
+        },
+        "pronunciation": {
+          "ipa": "/u/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "o"
+        ]
+      },
+      "word": {
+        "sha256": "27d82320560c8f547538b944dca3abac3eda833369b66a190c231a4c02ade323",
+        "path": "media/daily/2026-12-26/cdd-br-o-question-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "30374d88c295b25e84384011eb6320188b7065ba517d627d64da571f77825c9a",
+        "path": "media/daily/2026-12-26/cdd-br-o-question-br-example/audio.mp3"
+      },
+      "contextReason": "O accompanies que in the interrogative expression."
+    },
+    "cdd-br-pra-direction:pt-BR": {
+      "entry": {
+        "id": "cdd-br-pra-direction",
+        "lemma": "para",
+        "gloss": "toward; out (motion complement)",
+        "pos": "preposition",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "O cachorro correu pra dentro da casa.",
+          "translation": "The dog ran inside the house.",
+          "answer": "pra"
+        },
+        "pronunciation": {
+          "ipa": "/ˈpaɾɐ/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "para"
+        ]
+      },
+      "word": {
+        "sha256": "63645f25cc74e4197d8fd4d36926d661904f7ff18e4a1072ba7fd54f5bf6363c",
+        "path": "media/daily/2026-12-26/cdd-br-pra-direction-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "d903d3dee258c6fbb8eb74803d96f0904cc0fe4c56435388fcae471a3db1f4e5",
+        "path": "media/daily/2026-12-26/cdd-br-pra-direction-br-example/audio.mp3"
+      },
+      "image": {
+        "sha256": "87d8c0d8f79bbaa183c2d896098e5f0521dba294960e239d28b9af7bf4bbb0e8",
+        "path": "media/daily/2026-12-26/cdd-br-pra-direction-image/runtime.webp"
+      }
+    },
+    "cdd-br-que-relative:pt-BR": {
+      "entry": {
+        "id": "cdd-br-que-relative",
+        "lemma": "que",
+        "gloss": "who; that; which",
+        "pos": "pronoun",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "O livro que você me deu é ótimo.",
+          "translation": "The book that you gave me is great.",
+          "answer": "que"
+        },
+        "pronunciation": {
+          "ipa": "/ki/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "que"
+        ]
+      },
+      "word": {
+        "sha256": "4e92467513768506cf52c7720f6c49e2c7e9936f837d2dab0e4bfc9b1cc7b5f3",
+        "path": "media/daily/2026-12-26/cdd-br-que-relative-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "1b7c46a68379b5b2f58457e3589bbdc9be73c15bd890f2199a075bab14c05a3e",
+        "path": "media/daily/2026-12-26/cdd-br-que-relative-br-example/audio.mp3"
+      },
+      "contextReason": "Relative pronoun links the book to its description."
+    },
+    "cdd-br-que-ter:pt-BR": {
+      "entry": {
+        "id": "cdd-br-que-ter",
+        "lemma": "que",
+        "gloss": "to (in have to)",
+        "pos": "conjunction",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Tenho que sair cedo.",
+          "translation": "I have to leave early.",
+          "answer": "que"
+        },
+        "pronunciation": {
+          "ipa": "/ki/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "que"
+        ]
+      },
+      "word": {
+        "sha256": "e18b7fd8b18c180964fe4dae21a75c94ea45394ea44d668658af5fcaee57ea98",
+        "path": "media/daily/2026-12-26/cdd-br-que-ter-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "fe9b9ecb1bde12cc425a4d718e3457e770602ad14b6603936d0c5441bedd3549",
+        "path": "media/daily/2026-12-26/cdd-br-que-ter-br-example/audio.mp3"
+      },
+      "contextReason": "Que links ter to an infinitive in the obligation construction."
+    },
+    "cdd-br-ser-focus:pt-BR": {
+      "entry": {
+        "id": "cdd-br-ser-focus",
+        "lemma": "ser",
+        "gloss": "focus marker in é que and related constructions",
+        "pos": "verb",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "É aqui que eu trabalho.",
+          "translation": "This is where I work.",
+          "answer": "É"
+        },
+        "pronunciation": {
+          "ipa": "/seʁ/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "ser"
+        ]
+      },
+      "word": {
+        "sha256": "051c3fb18e5cf5c44a394aefe115c9852f7909467d2442d901e68e7649b182f7",
+        "path": "media/daily/2026-12-26/cdd-br-ser-focus-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "14c45784552e9b001e0c4e56c13fa219dbf508b116897dd6becd8cbf16bf22e1",
+        "path": "media/daily/2026-12-26/cdd-br-ser-focus-br-example/audio.mp3"
+      },
+      "contextReason": "Cleft construction emphasizes a location."
+    },
+    "cdd-br-ter-obligation:pt-BR": {
+      "entry": {
+        "id": "cdd-br-ter-obligation",
+        "lemma": "ter",
+        "gloss": "to have to",
+        "pos": "verb",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Vou ter que estudar à noite.",
+          "translation": "I will have to study at night.",
+          "answer": "ter"
+        },
+        "pronunciation": {
+          "ipa": "/teʁ/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "ter"
+        ]
+      },
+      "word": {
+        "sha256": "5847869a333d70d48841f714ef34d416d805295cfd30eecfebe4376fdacf498f",
+        "path": "media/daily/2026-12-26/cdd-br-ter-obligation-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "899d5f9c9fb1131497cb5cf86401facb3a372a3273f4ba9385ba1df2a2ff643b",
+        "path": "media/daily/2026-12-26/cdd-br-ter-obligation-br-example/audio.mp3"
+      },
+      "contextReason": "Ter que expresses obligation."
+    },
+    "cdd-br-ter-possess:pt-BR": {
+      "entry": {
+        "id": "cdd-br-ter-possess",
+        "lemma": "ter",
+        "gloss": "to have; to possess",
+        "pos": "verb",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Ela tem três livros.",
+          "translation": "She has three books.",
+          "answer": "tem"
+        },
+        "pronunciation": {
+          "ipa": "/teʁ/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "ter"
+        ]
+      },
+      "word": {
+        "sha256": "f7f948ea285e0847fb7c22e897e9a3a0756fc17c0e4d78180c21162b1d945c45",
+        "path": "media/daily/2026-12-26/cdd-br-ter-possess-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "9dea9d77273843252559bce40be395fcacf82635d81be71e5c389fb5fb107b01",
+        "path": "media/daily/2026-12-26/cdd-br-ter-possess-br-example/audio.mp3"
+      },
+      "image": {
+        "sha256": "daa7ebd93ffd80b8c9af492010e0279875da77ac2e7efe05984e924f32ebf9e7",
+        "path": "media/daily/2026-12-26/cdd-br-ter-possess-image/runtime.webp"
+      }
+    },
+    "cdd-br-teu:pt-BR": {
+      "entry": {
+        "id": "cdd-br-teu",
+        "lemma": "teu",
+        "gloss": "your (singular, familiar)",
+        "pos": "determiner",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Onde está teu casaco?",
+          "translation": "Where is your coat?",
+          "answer": "teu"
+        },
+        "pronunciation": {
+          "ipa": "/tew/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "teu"
+        ]
+      },
+      "word": {
+        "sha256": "e4dae5a11f94955866c8c95b387f279078461f9ada84d00e0825503be43483be",
+        "path": "media/daily/2026-12-26/cdd-br-teu-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "8273dfe704cdc282fa0fb80bd56c60aeb3bb8830aefdc724aa1d29b0d4563030",
+        "path": "media/daily/2026-12-26/cdd-br-teu-br-example/audio.mp3"
+      },
+      "contextReason": "Possessive determiner agrees with casaco."
+    },
+    "cdd-expr-meu-irmao-address:pt-BR": {
+      "entry": {
+        "id": "cdd-expr-meu-irmao-address",
+        "lemma": "meu irmão",
+        "gloss": "man; bro, as a form of address",
+        "pos": "expression",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Meu irmão, que surpresa boa!",
+          "translation": "Bro, what a nice surprise!",
+          "answer": "Meu irmão"
+        },
+        "pronunciation": {
+          "ipa": "/mew iʁˈmɐ̃w̃/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+          "status": "verified"
+        },
+        "accepted": [
+          "meu irmão"
+        ]
+      },
+      "word": {
+        "sha256": "54d06153fd14aa00e027887d5e73b56f4470570847e3f630ebf72771a741d3f8",
+        "path": "media/daily/2026-12-26/cdd-expr-meu-irmao-address-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "7ab3eef9e4b58444368f36671bd9927b6d8d9cdfdfc5f6fab4994d55168d0397",
+        "path": "media/daily/2026-12-26/cdd-expr-meu-irmao-address-br-example/audio.mp3"
+      },
+      "contextReason": "Familiar vocative, used even outside family relationships."
     }
   }
 }

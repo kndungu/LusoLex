@@ -345,7 +345,7 @@
       "situation": "Name the cloth supporters wave at a match."
     },
     "pt-core-espada": {
-      "explanation": "A sword, a weapon with a long blade.",
+      "explanation": "A long handheld weapon with a blade.",
       "syllables": "es-pa-da",
       "stress": "pa",
       "memoryAid": "Picture the long blade of a fencing sword.",
@@ -354,8 +354,37 @@
           "sentence": "A espada está na bainha.",
           "translation": "The sword is in its sheath.",
           "answer": "espada"
+        },
+        {
+          "sentence": "A espada está no museu.",
+          "translation": "The sword is in the museum.",
+          "answer": "espada"
+        },
+        {
+          "sentence": "A espada de aço é pesada.",
+          "translation": "The steel sword is heavy.",
+          "answer": "espada"
+        },
+        {
+          "sentence": "Vi uma espada antiga.",
+          "translation": "I saw an old sword.",
+          "answer": "espada"
         }
-      ]
+      ],
+      "grammar": "Feminine noun, plural espadas.",
+      "combinations": [
+        "uma espada de aço"
+      ],
+      "hints": [
+        "An espada is a sword; faca is a knife."
+      ],
+      "distractors": [
+        "knife",
+        "shield",
+        "spear"
+      ],
+      "definition": "Arma de lâmina comprida.",
+      "situation": "A museum displays a knight's long-bladed weapon. Name it."
     },
     "pt-core-emblema": {
       "explanation": "A symbol that represents an organisation or group.",
@@ -437,7 +466,7 @@
       "situation": "Ask which visual property someone prefers."
     },
     "pt-core-preto": {
-      "explanation": "Black, with feminine form preta.",
+      "explanation": "Black, as a feminine adjective.",
       "syllables": "pre-to",
       "stress": "pre",
       "memoryAid": "Think of a black coat.",
@@ -446,8 +475,37 @@
           "sentence": "A mala é preta.",
           "translation": "The bag is black.",
           "answer": "preta"
+        },
+        {
+          "sentence": "A mala preta ficou em casa.",
+          "translation": "The black bag stayed at home.",
+          "answer": "preta"
+        },
+        {
+          "sentence": "Comprou uma saia preta.",
+          "translation": "She bought a black skirt.",
+          "answer": "preta"
+        },
+        {
+          "sentence": "A tinta preta acabou.",
+          "translation": "The black ink ran out.",
+          "answer": "preta"
         }
-      ]
+      ],
+      "grammar": "Preto, preta, pretos, pretas agree with the noun.",
+      "combinations": [
+        "mala preta"
+      ],
+      "hints": [
+        "Use preta with feminine singular nouns, preto with masculine."
+      ],
+      "distractors": [
+        "white",
+        "blue",
+        "green"
+      ],
+      "definition": "Da cor do carvão, no feminino.",
+      "situation": "Describe a black bag using the feminine adjective."
     },
     "pt-core-branco": {
       "explanation": "White, the colour of snow or milk.",
@@ -524,7 +582,7 @@
       "situation": "Someone is far away and cannot hear you. What do you do?"
     },
     "pt-em-frente": {
-      "explanation": "Straight ahead or onwards.",
+      "explanation": "Ahead or in a forward direction.",
       "syllables": "em fren-te",
       "stress": "fren",
       "memoryAid": "Imagine an arrow pointing straight ahead.",
@@ -533,8 +591,37 @@
           "sentence": "Continua em frente.",
           "translation": "Keep going straight ahead.",
           "answer": "em frente"
+        },
+        {
+          "sentence": "Segue em frente até à ponte.",
+          "translation": "Go straight ahead to the bridge.",
+          "answer": "em frente"
+        },
+        {
+          "sentence": "Vamos continuar em frente.",
+          "translation": "Let's keep moving forward.",
+          "answer": "em frente"
+        },
+        {
+          "sentence": "Olha em frente.",
+          "translation": "Look straight ahead.",
+          "answer": "em frente"
         }
-      ]
+      ],
+      "grammar": "Fixed adverbial expression.",
+      "combinations": [
+        "seguir em frente"
+      ],
+      "hints": [
+        "Em frente means forward; em frente de locates something opposite or in front."
+      ],
+      "distractors": [
+        "backward",
+        "to the left",
+        "to the right"
+      ],
+      "definition": "Na direção da frente.",
+      "situation": "Tell a driver to keep going straight ahead."
     },
     "cdd-br-atras-position": {
       "explanation": "In a position to the rear.",
@@ -574,7 +661,7 @@
       "situation": "Describe the position of a person standing at your back."
     },
     "pt-core-gloria": {
-      "explanation": "Glory or renown, often connected with achievement.",
+      "explanation": "Great honour or renown achieved through success.",
       "syllables": "gló-ria",
       "stress": "gló",
       "memoryAid": "Imagine an athlete receiving a trophy.",
@@ -583,11 +670,40 @@
           "sentence": "A vitória trouxe glória ao clube.",
           "translation": "The victory brought glory to the club.",
           "answer": "glória"
+        },
+        {
+          "sentence": "O atleta alcançou a glória.",
+          "translation": "The athlete achieved glory.",
+          "answer": "glória"
+        },
+        {
+          "sentence": "A glória não dura para sempre.",
+          "translation": "Glory does not last forever.",
+          "answer": "glória"
+        },
+        {
+          "sentence": "O artista conheceu a glória.",
+          "translation": "The artist experienced glory.",
+          "answer": "glória"
         }
-      ]
+      ],
+      "grammar": "Feminine noun, a glória.",
+      "combinations": [
+        "alcançar a glória"
+      ],
+      "hints": [
+        "Glória is glory or honour; vitória means a victory itself."
+      ],
+      "distractors": [
+        "defeat",
+        "shame",
+        "fear"
+      ],
+      "definition": "Grande honra obtida por um feito importante.",
+      "situation": "Describe the lasting honour an outstanding achievement brings."
     },
     "pt-core-unidade": {
-      "explanation": "Unity or the state of being united.",
+      "explanation": "Unity or cohesion among people.",
       "syllables": "u-ni-da-de",
       "stress": "da",
       "memoryAid": "Picture a team working together.",
@@ -596,8 +712,37 @@
           "sentence": "A unidade da equipa foi importante.",
           "translation": "The unity of the team was important.",
           "answer": "unidade"
+        },
+        {
+          "sentence": "A equipa manteve a unidade.",
+          "translation": "The team maintained its unity.",
+          "answer": "unidade"
+        },
+        {
+          "sentence": "A crise reforçou a unidade do grupo.",
+          "translation": "The crisis strengthened the group's unity.",
+          "answer": "unidade"
+        },
+        {
+          "sentence": "A unidade exige diálogo.",
+          "translation": "Unity requires dialogue.",
+          "answer": "unidade"
         }
-      ]
+      ],
+      "grammar": "Feminine noun, a unidade.",
+      "combinations": [
+        "manter a unidade"
+      ],
+      "hints": [
+        "Unidade can also mean a single unit; here it refers to cohesion."
+      ],
+      "distractors": [
+        "division",
+        "isolation",
+        "conflict"
+      ],
+      "definition": "União e coesão entre pessoas.",
+      "situation": "Describe a group that stays united despite disagreement."
     },
     "pt-leao-lion": {
       "explanation": "A lion, a large feline.",
@@ -657,7 +802,7 @@
       ]
     },
     "cdd-br-dia-calendar": {
-      "explanation": "A day, a calendar unit or the period of daylight.",
+      "explanation": "A day in the calendar.",
       "syllables": "di-a",
       "stress": "di",
       "memoryAid": "Think of a date circled on a calendar.",
@@ -666,8 +811,37 @@
           "sentence": "Hoje foi um bom dia.",
           "translation": "Today was a good day.",
           "answer": "dia"
+        },
+        {
+          "sentence": "Qual é o dia da reunião?",
+          "translation": "What is the day of the meeting?",
+          "answer": "dia"
+        },
+        {
+          "sentence": "Hoje é um dia especial.",
+          "translation": "Today is a special day.",
+          "answer": "dia"
+        },
+        {
+          "sentence": "O dia passou depressa.",
+          "translation": "The day went by quickly.",
+          "answer": "dia"
         }
-      ]
+      ],
+      "grammar": "Masculine noun despite the ending -a; plural dias.",
+      "combinations": [
+        "o dia da reunião"
+      ],
+      "hints": [
+        "Use o dia, not a dia; distinguish dia from noite."
+      ],
+      "distractors": [
+        "month",
+        "week",
+        "hour"
+      ],
+      "definition": "Período de vinte e quatro horas.",
+      "situation": "Ask on which calendar day a meeting is scheduled."
     },
     "pt-verde-colour": {
       "explanation": "Green, the colour of many leaves.",
@@ -1257,8 +1431,8 @@
       "situation": "Speak so everyone in the back of a large room can hear you. How do you speak?"
     },
     "cdd-br-ter-possess": {
-      "explanation": "Tens is the familiar second-person singular of ter, to have.",
-      "grammar": "Present indicative of ter: tenho, tens, tem.",
+      "explanation": "Ter expresses possession. Forms vary by person: eu tenho, tu tens, ele/ela tem.",
+      "grammar": "Present indicative: tenho, tens, tem, temos, tendes, têm. In Brazil você usually takes tem; in Portugal tu takes tens.",
       "memoryAid": "Picture something you have in your hands.",
       "syllables": "ter",
       "stress": "ter",
@@ -1301,7 +1475,35 @@
         "you buy"
       ],
       "definition": "Forma de ter usada com tu para indicar posse.",
-      "situation": "Tell a familiar person that they have the key; recall the tu form of ter."
+      "situation": "Tell a familiar person that they have the key; recall the tu form of ter.",
+      "contextualMeaning": true,
+      "contextualProduction": true,
+      "contextualAnswers": [
+        {
+          "form": "tem",
+          "answers": [
+            "has",
+            "have",
+            "to have",
+            "possesses"
+          ]
+        },
+        {
+          "form": "tens",
+          "answers": [
+            "you have",
+            "have",
+            "to have"
+          ]
+        },
+        {
+          "form": "ter",
+          "answers": [
+            "to have",
+            "have"
+          ]
+        }
+      ]
     },
     "cdd-br-teu": {
       "explanation": "Familiar second-person possessive determiner.",
@@ -1538,8 +1740,8 @@
       ]
     },
     "pt-core-inconfundivel": {
-      "explanation": "Inconfundível describes something so distinctive that it cannot readily be confused with another.",
-      "grammar": "The adjective has the same singular form for masculine and feminine nouns. Its plural is inconfundíveis.",
+      "explanation": "So distinctive that it cannot be confused with another.",
+      "grammar": "Adjective with same singular form across genders; plural inconfundíveis.",
       "memoryAid": "Break it into in + confundível, something that cannot be confused.",
       "syllables": "in-con-fun-dí-vel",
       "stress": "dí",
@@ -1558,12 +1760,40 @@
           "sentence": "A torre tem uma forma inconfundível.",
           "translation": "The tower has an unmistakable shape.",
           "answer": "inconfundível"
+        },
+        {
+          "sentence": "A voz dela é inconfundível.",
+          "translation": "Her voice is unmistakable.",
+          "answer": "inconfundível"
+        },
+        {
+          "sentence": "Tem um estilo inconfundível.",
+          "translation": "He has an unmistakable style.",
+          "answer": "inconfundível"
+        },
+        {
+          "sentence": "O cheiro é inconfundível.",
+          "translation": "The smell is unmistakable.",
+          "answer": "inconfundível"
         }
-      ]
+      ],
+      "combinations": [
+        "voz inconfundível"
+      ],
+      "hints": [
+        "Keep the acute accent and distinguish from confundível."
+      ],
+      "distractors": [
+        "ordinary",
+        "unclear",
+        "similar"
+      ],
+      "definition": "Que não se pode confundir com outra coisa.",
+      "situation": "Describe a voice you would recognize immediately."
     },
     "pt-core-verdade": {
-      "explanation": "Verdade means truth or something that is actually the case.",
-      "grammar": "A verdade is feminine. Dizer a verdade means to tell the truth; de verdade means genuinely.",
+      "explanation": "What is true or corresponds to reality.",
+      "grammar": "Feminine noun, plural verdades.",
       "memoryAid": "Contrast truth with a lie, mentira.",
       "syllables": "ver-da-de",
       "stress": "da",
@@ -1582,8 +1812,36 @@
           "sentence": "Quero saber toda a verdade.",
           "translation": "I want to know the whole truth.",
           "answer": "verdade"
+        },
+        {
+          "sentence": "Diz a verdade.",
+          "translation": "Tell the truth.",
+          "answer": "verdade"
+        },
+        {
+          "sentence": "Queremos saber a verdade.",
+          "translation": "We want to know the truth.",
+          "answer": "verdade"
+        },
+        {
+          "sentence": "A verdade veio ao de cima.",
+          "translation": "The truth came out.",
+          "answer": "verdade"
         }
-      ]
+      ],
+      "combinations": [
+        "dizer a verdade"
+      ],
+      "hints": [
+        "Verdade is truth; mentira is a lie."
+      ],
+      "distractors": [
+        "lie",
+        "doubt",
+        "rumour"
+      ],
+      "definition": "Aquilo que corresponde à realidade.",
+      "situation": "Ask someone to tell what actually happened."
     },
     "pt-de-mais": {
       "explanation": "An excessive amount.",
@@ -2377,6 +2635,558 @@
           "sentence": "Nós vamos visitar a biblioteca amanhã.",
           "translation": "We are going to visit the library tomorrow.",
           "answer": "vamos"
+        }
+      ]
+    },
+    "pt-preposition-em": {
+      "explanation": "Preposition indicating location or time, often English in or on.",
+      "grammar": "Invariable, contracts with definite articles as no, na, nos, nas.",
+      "combinations": [
+        "em casa"
+      ],
+      "hints": [
+        "Use em for location; de for origin and para for destination."
+      ],
+      "distractors": [
+        "from",
+        "without",
+        "toward"
+      ],
+      "examples": [
+        {
+          "sentence": "Ficámos em casa.",
+          "translation": "We stayed at home.",
+          "answer": "em"
+        },
+        {
+          "sentence": "Estudo em Lisboa.",
+          "translation": "I study in Lisbon.",
+          "answer": "em"
+        },
+        {
+          "sentence": "Chegamos em janeiro.",
+          "translation": "We arrive in January.",
+          "answer": "em"
+        }
+      ]
+    },
+    "pt-vocative-o": {
+      "explanation": "An interjection used to call or address someone.",
+      "grammar": "Invariable interjection, distinguished from the article o by the accent.",
+      "combinations": [
+        "Ó Pedro!"
+      ],
+      "hints": [
+        "Ó is an address and differs from the unaccented definite article o."
+      ],
+      "distractors": [
+        "yes",
+        "no",
+        "please"
+      ],
+      "definition": "Interjeição usada para chamar alguém.",
+      "situation": "Call a familiar person directly before asking for help.",
+      "examples": [
+        {
+          "sentence": "Ó Ana, espera um pouco!",
+          "translation": "Hey Ana, wait a moment!",
+          "answer": "Ó"
+        },
+        {
+          "sentence": "Ó Pedro, vem cá!",
+          "translation": "Hey Pedro, come here!",
+          "answer": "Ó"
+        },
+        {
+          "sentence": "Ó amigo, podes ajudar-me?",
+          "translation": "Hey friend, can you help me?",
+          "answer": "Ó"
+        }
+      ]
+    },
+    "cdd-br-ai-exclamation": {
+      "explanation": "An exclamation of sudden pain or distress.",
+      "grammar": "Invariable interjection.",
+      "combinations": [
+        "Ai, dói!"
+      ],
+      "hints": [
+        "Ai expresses an emotional reaction; aí is a location or time word."
+      ],
+      "distractors": [
+        "yes",
+        "hello",
+        "thanks"
+      ],
+      "definition": "Exclamação de dor ou aflição.",
+      "situation": "You stub your toe and cry out involuntarily.",
+      "examples": [
+        {
+          "sentence": "Ai, dói muito!",
+          "translation": "Ow, it hurts a lot!",
+          "answer": "Ai"
+        },
+        {
+          "sentence": "Ai, que susto!",
+          "translation": "Oh, what a fright!",
+          "answer": "Ai"
+        },
+        {
+          "sentence": "Ai, magoei o pé!",
+          "translation": "Ow, I hurt my foot!",
+          "answer": "Ai"
+        }
+      ]
+    },
+    "cdd-br-amar-love": {
+      "explanation": "To feel profound affection for someone or something.",
+      "grammar": "Regular verb in -ar: amo, amas, ama.",
+      "combinations": [
+        "amar alguém"
+      ],
+      "hints": [
+        "Amar is stronger than gostar de; it takes a direct object."
+      ],
+      "distractors": [
+        "to hate",
+        "to forget",
+        "to fear"
+      ],
+      "definition": "Sentir um amor profundo por alguém ou algo.",
+      "situation": "Describe how deeply you feel for your family.",
+      "examples": [
+        {
+          "sentence": "Ela ama os filhos.",
+          "translation": "She loves her children.",
+          "answer": "ama"
+        },
+        {
+          "sentence": "Amo a minha família.",
+          "translation": "I love my family.",
+          "answer": "Amo"
+        },
+        {
+          "sentence": "Eles amam a música.",
+          "translation": "They love music.",
+          "answer": "amam"
+        }
+      ]
+    },
+    "cdd-br-assim-manner": {
+      "explanation": "In this or that manner.",
+      "grammar": "Invariable adverb of manner.",
+      "combinations": [
+        "faz assim"
+      ],
+      "hints": [
+        "Assim indicates how something is done; aqui indicates where."
+      ],
+      "distractors": [
+        "here",
+        "never",
+        "tomorrow"
+      ],
+      "definition": "Desta ou dessa maneira.",
+      "situation": "Show someone the correct way to fold a napkin and say like this.",
+      "examples": [
+        {
+          "sentence": "Dobra o papel assim.",
+          "translation": "Fold the paper like this.",
+          "answer": "assim"
+        },
+        {
+          "sentence": "Não fales assim.",
+          "translation": "Do not talk like that.",
+          "answer": "assim"
+        },
+        {
+          "sentence": "Prefiro fazer assim.",
+          "translation": "I prefer to do it this way.",
+          "answer": "assim"
+        }
+      ]
+    },
+    "cdd-br-ate-limit": {
+      "explanation": "Marks the end point of a stretch of time or activity.",
+      "grammar": "Invariable preposition, may govern a time or place.",
+      "combinations": [
+        "até amanhã"
+      ],
+      "hints": [
+        "Até indicates the endpoint; desde gives the starting point."
+      ],
+      "distractors": [
+        "since",
+        "before",
+        "after"
+      ],
+      "examples": [
+        {
+          "sentence": "Trabalho até às seis.",
+          "translation": "I work until six.",
+          "answer": "até"
+        },
+        {
+          "sentence": "Esperámos até domingo.",
+          "translation": "We waited until Sunday.",
+          "answer": "até"
+        },
+        {
+          "sentence": "Fica aqui até amanhã.",
+          "translation": "Stay here until tomorrow.",
+          "answer": "até"
+        }
+      ]
+    },
+    "cdd-br-bem-well": {
+      "explanation": "In a good or satisfactory manner.",
+      "grammar": "Invariable adverb; comparative melhor.",
+      "combinations": [
+        "dormir bem"
+      ],
+      "hints": [
+        "Bem modifies a verb; bom normally describes a noun."
+      ],
+      "distractors": [
+        "badly",
+        "slowly",
+        "rarely"
+      ],
+      "definition": "De maneira satisfatória ou correta.",
+      "situation": "Describe how someone performed a task successfully.",
+      "examples": [
+        {
+          "sentence": "Dormiste bem?",
+          "translation": "Did you sleep well?",
+          "answer": "bem"
+        },
+        {
+          "sentence": "Ela canta bem.",
+          "translation": "She sings well.",
+          "answer": "bem"
+        },
+        {
+          "sentence": "O motor funciona bem.",
+          "translation": "The engine works well.",
+          "answer": "bem"
+        }
+      ]
+    },
+    "cdd-br-comigo": {
+      "explanation": "With me, using the first-person singular pronoun.",
+      "grammar": "Special prepositional pronoun composed historically of com and mim.",
+      "combinations": [
+        "vem comigo"
+      ],
+      "hints": [
+        "Use comigo rather than com mim in standard Portuguese."
+      ],
+      "distractors": [
+        "without me",
+        "with you",
+        "with them"
+      ],
+      "examples": [
+        {
+          "sentence": "Vem comigo ao mercado.",
+          "translation": "Come with me to the market.",
+          "answer": "comigo"
+        },
+        {
+          "sentence": "Queres almoçar comigo?",
+          "translation": "Do you want to have lunch with me?",
+          "answer": "comigo"
+        },
+        {
+          "sentence": "Ela falou comigo ontem.",
+          "translation": "She spoke with me yesterday.",
+          "answer": "comigo"
+        }
+      ]
+    },
+    "cdd-br-desde-since": {
+      "explanation": "Marks the starting point of a period or location.",
+      "grammar": "Invariable preposition; desde que introduces a clause in other uses.",
+      "combinations": [
+        "desde ontem"
+      ],
+      "hints": [
+        "Desde marks the beginning; até marks the end."
+      ],
+      "distractors": [
+        "until",
+        "during",
+        "before"
+      ],
+      "examples": [
+        {
+          "sentence": "Chove desde ontem.",
+          "translation": "It has been raining since yesterday.",
+          "answer": "desde"
+        },
+        {
+          "sentence": "Moro aqui desde maio.",
+          "translation": "I have lived here since May.",
+          "answer": "desde"
+        },
+        {
+          "sentence": "Conheço-a desde criança.",
+          "translation": "I have known her since childhood.",
+          "answer": "desde"
+        }
+      ]
+    },
+    "cdd-br-dizer-say": {
+      "explanation": "To communicate words orally.",
+      "grammar": "Irregular verb: digo, dizes, diz, disse.",
+      "combinations": [
+        "dizer a verdade"
+      ],
+      "hints": [
+        "Dizer usually introduces the content of speech; falar can mean to speak generally."
+      ],
+      "distractors": [
+        "to listen",
+        "to write",
+        "to read"
+      ],
+      "definition": "Expressar alguma coisa por palavras.",
+      "situation": "Ask someone to tell you their name.",
+      "examples": [
+        {
+          "sentence": "Podes dizer o teu nome?",
+          "translation": "Can you say your name?",
+          "answer": "dizer"
+        },
+        {
+          "sentence": "Ele disse a verdade.",
+          "translation": "He told the truth.",
+          "answer": "disse"
+        },
+        {
+          "sentence": "Não sei o que dizer.",
+          "translation": "I don't know what to say.",
+          "answer": "dizer"
+        }
+      ]
+    },
+    "cdd-br-esperanca-hope": {
+      "explanation": "A feeling that a desired outcome can happen.",
+      "grammar": "Feminine noun, a esperança.",
+      "combinations": [
+        "ter esperança"
+      ],
+      "hints": [
+        "Esperança is a noun; esperar is a verb that can mean to hope or wait."
+      ],
+      "distractors": [
+        "despair",
+        "anger",
+        "surprise"
+      ],
+      "definition": "Sentimento de que algo desejado poderá acontecer.",
+      "situation": "Name the feeling of expecting a favourable result.",
+      "examples": [
+        {
+          "sentence": "Ainda temos esperança.",
+          "translation": "We still have hope.",
+          "answer": "esperança"
+        },
+        {
+          "sentence": "A notícia trouxe esperança.",
+          "translation": "The news brought hope.",
+          "answer": "esperança"
+        },
+        {
+          "sentence": "Ela não perdeu a esperança.",
+          "translation": "She did not lose hope.",
+          "answer": "esperança"
+        }
+      ]
+    },
+    "cdd-br-fim-end": {
+      "explanation": "The final point of an event or period.",
+      "grammar": "Masculine noun, plural fins.",
+      "combinations": [
+        "o fim da história"
+      ],
+      "hints": [
+        "Fim is the end; início marks the beginning."
+      ],
+      "distractors": [
+        "beginning",
+        "middle",
+        "pause"
+      ],
+      "definition": "Parte final de um acontecimento ou período.",
+      "situation": "Name the point where a story is over.",
+      "examples": [
+        {
+          "sentence": "Este é o fim da história.",
+          "translation": "This is the end of the story.",
+          "answer": "fim"
+        },
+        {
+          "sentence": "O fim do curso aproxima-se.",
+          "translation": "The end of the course is approaching.",
+          "answer": "fim"
+        },
+        {
+          "sentence": "Ficámos até ao fim.",
+          "translation": "We stayed until the end.",
+          "answer": "fim"
+        }
+      ]
+    },
+    "cdd-br-ser-focus": {
+      "contextualMeaning": true,
+      "contextualProduction": true,
+      "explanation": "The é ... que construction emphasizes one part of a sentence.",
+      "contextualAnswers": [
+        {
+          "form": "É",
+          "cue": "É here introduces the emphasized location; the English translation may use “this is where”.",
+          "answers": [
+            "it is",
+            "this is",
+            "is",
+            "focus marker",
+            "emphasis"
+          ]
+        }
+      ]
+    },
+    "cdd-br-que-relative": {
+      "contextualMeaning": true,
+      "contextualProduction": true,
+      "explanation": "Que introduces a relative clause describing a preceding noun.",
+      "contextualAnswers": [
+        {
+          "form": "que",
+          "cue": "Here que links the book to what the speaker says about it.",
+          "answers": [
+            "that",
+            "which",
+            "relative pronoun"
+          ]
+        }
+      ]
+    },
+    "cdd-br-o-question": {
+      "contextualMeaning": true,
+      "contextualProduction": true,
+      "explanation": "O que forms a question meaning what.",
+      "contextualAnswers": [
+        {
+          "form": "O",
+          "cue": "The highlighted o is used together with que.",
+          "answers": [
+            "what",
+            "part of what",
+            "question marker"
+          ]
+        }
+      ]
+    },
+    "cdd-br-de-verb-complement": {
+      "contextualMeaning": true,
+      "contextualProduction": true,
+      "explanation": "Gostar requires de before a noun or an infinitive.",
+      "contextualAnswers": [
+        {
+          "form": "de",
+          "cue": "De links gostar to what is liked and often has no separate English translation.",
+          "answers": [
+            "of",
+            "required preposition",
+            "link after gostar",
+            "no direct translation",
+            "to"
+          ]
+        }
+      ]
+    },
+    "cdd-br-que-ter": {
+      "contextualMeaning": true,
+      "contextualProduction": true,
+      "explanation": "Ter que plus an infinitive expresses obligation.",
+      "contextualAnswers": [
+        {
+          "form": "que",
+          "cue": "Que connects the form of ter to the required action.",
+          "answers": [
+            "have to",
+            "to",
+            "obligation marker",
+            "must"
+          ]
+        }
+      ]
+    },
+    "cdd-br-ter-obligation": {
+      "contextualMeaning": true,
+      "contextualProduction": true,
+      "explanation": "Ter que plus an infinitive expresses obligation.",
+      "contextualAnswers": [
+        {
+          "form": "ter",
+          "cue": "Notice the infinitive after que.",
+          "answers": [
+            "have to",
+            "to have to",
+            "must"
+          ]
+        }
+      ]
+    },
+    "cdd-br-com-complement": {
+      "contextualMeaning": true,
+      "contextualProduction": true,
+      "explanation": "Sonhar com introduces the subject of a dream.",
+      "contextualAnswers": [
+        {
+          "form": "com",
+          "cue": "The English equivalent of com in this pattern is often of or about.",
+          "answers": [
+            "of",
+            "about",
+            "with"
+          ]
+        }
+      ]
+    },
+    "cdd-br-pra-direction": {
+      "contextualMeaning": true,
+      "contextualProduction": true,
+      "explanation": "Pra is a colloquial contraction of para, used for direction.",
+      "contextualAnswers": [
+        {
+          "form": "pra",
+          "cue": "Pra dentro means into or inside.",
+          "answers": [
+            "to",
+            "towards",
+            "toward",
+            "into",
+            "inside",
+            "in",
+            "to the inside"
+          ]
+        }
+      ]
+    },
+    "cdd-br-de-source": {
+      "contextualMeaning": true,
+      "contextualProduction": true,
+      "explanation": "De can indicate the source or starting point of movement.",
+      "contextualAnswers": [
+        {
+          "form": "de",
+          "cue": "The city marks where the traveller came from.",
+          "answers": [
+            "from",
+            "out of"
+          ]
         }
       ]
     }
