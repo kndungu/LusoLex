@@ -1,11 +1,12 @@
+import { AnswerField, ExerciseCue, exerciseMode, useLanguageRetry } from './exercise-cue';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import { BookOpen, Check, ChevronLeft, Ear, ImageIcon, Mic, PencilLine, Sparkles, X } from 'lucide-react';
+import { Check, ChevronLeft, Mic, X } from 'lucide-react';
 import { Rating, type Grade } from 'ts-fsrs';
 import { advanceSession, saveDraft, submitAnswer } from './db';
 import { AssetImage, AudioButton, localeVoice } from './media';
 import type { Pack } from './pack';
 import { useStudyDatabase } from './study-database-context';
-import { imageForEntry, isEnglishAnswer, isListeningMeaning, isListeningSkill, isProduction, isPronunciation, isSelfAssessment, isSentenceListening, mixedReviewId, skillLabels, type Session } from './study';
+import { imageForEntry, isEnglishAnswer, isListeningMeaning, isListeningSkill, isProduction, isPronunciation, isSelfAssessment, isSentenceListening, mixedReviewId, type Session } from './study';
 
 const ratingOptions = [
   [Rating.Again, 'Again'],
@@ -22,6 +23,8 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
   const { cursor, feedback, sessionId } = session;
   const prompt = session.prompts[cursor];
   const entry = pack.entries.find(({ id }) => id === prompt.entryId);
+  const guard = useLanguageRetry(prompt, entry);
+  const mode = exerciseMode(prompt);
   const illustration = entry ? imageForEntry(entry) : undefined;
   const [answer, setAnswer] = useState(session.draft);
   const [draftError, setDraftError] = useState('');
@@ -59,6 +62,7 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
 
   function submit(event: FormEvent) {
     event.preventDefault();
+    if (guard.intercept(answer)) return;
     perform(async () => { await submitAnswer(sessionId, cursor, answer, new Date(), database); });
   }
 
@@ -80,10 +84,9 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
     : prompt.format === 'collocation' ? 'Complete the expression'
     : prompt.format === 'grammar' ? 'Supply the correct form'
     : prompt.format === 'spelling' ? 'Choose the correct spelling'
-    : listening ? isListeningMeaning(prompt.skill) ? prompt.reference ? 'Listen for the meaning in context' : 'Listen and give the meaning' : 'Listen and type in Portuguese'
+    : listening ? isListeningMeaning(prompt.skill) ? prompt.reference ? 'What does it mean here?' : 'What does it mean?' : 'What did you hear?'
     : prompt.skill === 'meaning' ? prompt.reference ? 'Recall the meaning in context' : prompt.choices ? 'Choose the meaning' : 'Recall the meaning'
     : prompt.skill === 'context' ? 'Fill in the missing word' : 'Recall in Portuguese';
-  const Icon = intro ? BookOpen : pronunciation ? Mic : listening ? Ear : picture ? ImageIcon : self ? Sparkles : PencilLine;
   const variant = intro ? 'intro' : listening ? 'listening' : picture ? 'picture' : isProduction(prompt.skill) || self ? 'production' : 'reading';
   const visibleCue = !intro && !listening && !picture;
 
@@ -103,9 +106,10 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
       <span>{cursor + 1} of {session.prompts.length}</span>
     </div>
     <progress max={session.prompts.length} value={cursor} aria-label="Session progress" />
-    <article className={`panel session-panel study-card study-card-${variant}`}>
+    <article data-mode={mode} className={`panel session-panel study-card study-card-${variant}`}>
       <div className="study-stage">
-      <div className="prompt-icon"><Icon size={18} aria-hidden="true" /> <span>{skillLabels[prompt.skill]} · {prompt.locale}</span></div>
+      <ExerciseCue mode={mode}/>
+      {!listening && <small className="exercise-locale">{prompt.locale}</small>}
       <h1 ref={promptHeading} tabIndex={-1} className={intro ? 'study-term' : undefined}
         lang={intro ? prompt.locale : undefined}>{title}</h1>
       {intro && entry && <div className="study-introduction">
@@ -127,6 +131,7 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
         </div></div>}
       {listening && <AudioButton id={prompt.audio} text={prompt.cue} label="Play audio" voice={voice}
         onFailure={onAudioFailure} onPlayback={onPlayback} />}
+      {listening && <small className="exercise-locale">Audio · {prompt.locale === 'pt-BR' ? 'Brazilian Portuguese' : 'European Portuguese'}</small>}
       {picture && prompt.image && <AssetImage id={prompt.image} label="Vocabulary illustration" />}
       {visibleCue && <p className={prompt.skill === 'context' || prompt.format === 'grammar' || prompt.skill === 'meaning' && prompt.reference ? 'prompt-word context-cue' : 'prompt-word'}
         lang={prompt.format === 'definition' || prompt.format === 'grammar' || pronunciation || prompt.skill === 'sentence-production' ? prompt.locale : isProduction(prompt.skill) ? 'en' : prompt.locale}>{prompt.cue}</p>}
@@ -143,13 +148,7 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
             }} />
             {prompt.imageChoices ? <AssetImage id={prompt.imageChoices.find(({ label }) => label === choice)!.image} label={choice} /> : choice}
           </label>)}
-        </fieldset> : <label className="input-label">Your answer
-          <input value={answer} type="text" maxLength={500}
-            lang={isEnglishAnswer(prompt.skill) ? 'en' : prompt.locale} autoCapitalize="none" spellCheck={false}
-            disabled={busy || !audioReady} onChange={(event) => {
-              updateDraft(event.target.value);
-            }} />
-        </label>}
+        </fieldset> : <AnswerField prompt={prompt} value={answer} guard={guard} disabled={busy || !audioReady} onChange={updateDraft}/>}
         <button type="submit" className="button primary study-check" disabled={!answer.trim() || busy || !audioReady}>Check answer</button>
         <button type="button" className="button subtle" disabled={busy || !audioReady}
           onClick={() => perform(async () => { await submitAnswer(sessionId, cursor, '', new Date(), database, true); })}>Reveal answer</button>

@@ -1,5 +1,6 @@
+import { ExerciseCue } from './exercise-cue';
 import { useCallback, useMemo, useState } from 'react';
-import { ArrowRight, Check, Headphones, Undo2 } from 'lucide-react';
+import { ArrowRight, Check, Undo2 } from 'lucide-react';
 import { AudioButton } from './media';
 import { type Entry, type Pack } from './pack';
 import { dayKey, isStudyReady, isListeningSkill } from './study';
@@ -98,8 +99,8 @@ export function SentenceBuilder({ candidate, onNext, onSkip }: { candidate: Cand
     else update({ misses: attempt.misses + 1 });
   }
   const enabled = played || failed;
-  return <article className="panel sentence-builder">
-    <div className="prompt-icon"><Headphones size={18}/> {locale} · {attempt.guided ? 'Word groups' : 'Listening'}</div>
+  return <article className="panel sentence-builder" data-mode="blocks">
+    <ExerciseCue mode="blocks"/><small className="exercise-locale">{locale} · {attempt.guided ? 'Word groups' : 'Word blocks'}</small>
     <h2>Build what you hear</h2>
     <p className="muted">Listen to the recording, then tap the words in the same order.</p>
     <AudioButton id={entry.media.example_audio} text={example.sentence} label="Play sentence" onFailure={audioFailed} onPlayback={audioPlayed}/>

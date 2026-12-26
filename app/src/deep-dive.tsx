@@ -1,3 +1,4 @@
+import { AnswerField, ExerciseCue, exerciseMode, useLanguageRetry } from './exercise-cue';
 import { useCallback, useState } from 'react';
 import { ArrowRight, BookOpen, Check, ChevronLeft, Flag, Lightbulb } from 'lucide-react';
 import { AssetImage, AudioButton, localeVoice } from './media';
@@ -20,6 +21,8 @@ export function DeepDive({ item, snapshot, voices, busy, pending, onPause, onSte
   const prompt = guided ? tuitionGuidedPrompt(item) : tuitionPrompt(item);
   const [build, setBuild] = useState(false);
   const sentenceCandidate = guided && (skill.includes('listening') || skill === 'context') ? sentenceCandidates([pack], new Set([entry.id]))[0] : undefined;
+  const guard = useLanguageRetry(prompt, entry);
+  const mode = stage === 'diagnose' || stage === 'explain' || !needsTuition(item) ? undefined : exerciseMode(prompt);
   const [answer, setAnswer] = useState('');
   const [played, setPlayed] = useState(false);
   const [audioFailed, setAudioFailed] = useState(false);
@@ -53,6 +56,7 @@ export function DeepDive({ item, snapshot, voices, busy, pending, onPause, onSte
   function submit(event: React.FormEvent) {
     event.preventDefault();
     if (!nextStage || busy || listening && !played || !answer.trim()) return;
+    if (guard.intercept(answer)) return;
     if (guided && gradeAnswer(answer, prompt.answers) !== 'correct') {
       setFeedback(true);
       setHintIndex(index => index + 1);
@@ -68,8 +72,8 @@ export function DeepDive({ item, snapshot, voices, busy, pending, onPause, onSte
       <div className="session-progress"><span>{followup ?? (stage === 'guide' ? 'Guided practice · 1 of 2' : stage === 'guide-context' ? 'Guided practice · 2 of 2' : stage === 'interlude' ? 'Independent recall · connection' : lessonSteps[step - 1])}</span><span>{followup ? 'Retention check' : `Step ${step} of 5`}</span></div>
       <ol className="tuition-steps">{lessonSteps.map((label, index) => <li key={label} className={index + 1 === step && !followup ? 'current' : index + 1 < step || followup ? 'done' : ''} aria-current={index + 1 === step && !followup ? 'step' : undefined}><span /><small>{label}</small></li>)}</ol>
     </section>}
-    <article className="panel tuition-card">
-      <div className="tuition-hero"><p className="hero-kicker"><BookOpen size={16} /> {skillLabels[skill]}</p><h1>{title}</h1>
+    <article data-mode={mode} className="panel tuition-card">
+      <div className="tuition-hero"><div className="hero-kicker">{mode ? <ExerciseCue mode={mode}/> : <><BookOpen size={16} /> {skillLabels[skill]}</>}</div><h1>{title}</h1>
         <p>{complete ? 'Your regular practice has been saved.' : stage === 'diagnose' ? 'Let’s identify what has been difficult.' : stage === 'explain' ? 'Connect the word to something meaningful.' : guided ? 'Use the clue, then try the answer.' : 'Retrieve the answer independently.'}</p>
       </div>
       <div className="tuition-content">{sentenceCandidate && <button className="button secondary" onClick={() => setBuild(true)}>Build this example by ear</button>}
@@ -99,12 +103,12 @@ export function DeepDive({ item, snapshot, voices, busy, pending, onPause, onSte
             {profile.conjugations?.map(c => <p key={c.tense}><b>{c.tense}</b> · {c.forms.join(', ')}</p>)}</details>
           <button className="button primary tuition-primary" disabled={busy} onClick={() => onStep('explain')}>Start guided practice <ArrowRight size={18}/></button>
         </> : <form onSubmit={submit}>
-          {listening ? <><AudioButton id={prompt.audio} text={prompt.cue} voice={voice} label="Listen" onPlayback={onPlayback} onFailure={onAudioFailure}/><p>{isEnglishAnswer(prompt.skill) ? 'Give the meaning in English.' : 'Type what you hear in Portuguese.'}</p></> : <>
+          {listening ? <><AudioButton id={prompt.audio} text={prompt.cue} voice={voice} label="Listen" onPlayback={onPlayback} onFailure={onAudioFailure}/><small className="exercise-locale">Audio · {prompt.locale === 'pt-BR' ? 'Brazilian Portuguese' : 'European Portuguese'}</small><p>{isEnglishAnswer(prompt.skill) ? 'Give the meaning in English.' : 'Type what you hear in Portuguese.'}</p></> : <>
             <p className="tuition-cue" lang={isEnglishAnswer(prompt.skill) || prompt.skill === 'context' || (prompt.format === 'definition' || prompt.format === 'grammar') ? 'pt' : 'en'}>{prompt.cue}</p>{prompt.supporting && <p className="muted">{prompt.supporting}</p>}
             <p className="muted small">{isEnglishAnswer(prompt.skill) ? 'Answer in English.' : 'Answer in Portuguese.'}</p></>}
           {guided && <div className="tuition-note tuition-hint"><Lightbulb size={18}/><div><strong>{guidance.label}</strong><p>{guidance.text}</p><button type="button" className="button subtle compact" onClick={() => setHintIndex(index => index + 1)}>Another hint</button></div></div>}
           {guided && prompt.choices ? <fieldset className="tuition-choices"><legend>Choose an answer</legend>{prompt.choices.map(choice => <label key={choice} className={answer === choice ? 'selected' : ''}><input type="radio" name="tuition-choice" value={choice} checked={answer === choice} onChange={() => {setAnswer(choice);setFeedback(false);}}/>{choice}</label>)}</fieldset>
-            : <label className="input-label">Your answer<input required value={answer} maxLength={500} onChange={event => {setAnswer(event.target.value);setFeedback(false);}} autoComplete="off" autoCapitalize="none" spellCheck={false}/></label>}
+            : <AnswerField prompt={prompt} value={answer} guard={guard} disabled={busy || listening && !played} onChange={value => { setAnswer(value); setFeedback(false); }}/>}
           {feedback && <div className="tuition-feedback retry" role="status"><strong>Try again</strong><p>The target is <b>{prompt.answers[0]}</b>. Compare the clue, then enter or select the correct answer.</p></div>}
           {audioFailed && <p role="alert" className="muted small">Audio unavailable. Pause or flag this card to continue later.</p>}
           <button type="submit" disabled={busy || listening && !played || !answer.trim()} className="button primary tuition-primary">{guided ? 'Continue' : 'Check answer'}<ArrowRight size={17}/></button>
