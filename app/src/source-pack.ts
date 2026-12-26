@@ -9,6 +9,7 @@ export const sourceDocumentSchema = z.object({
   type: sourceType,
   cover: packCoverSchema.optional(),
   excludedTerms: z.array(z.string().trim().min(1).max(150)).max(100).optional(),
+  vocabularyMode: z.enum(['curated', 'extract']).optional(),
   extractor: z.string().max(200).optional(),
   segments: z.array(z.object({
     text: z.string().min(1).max(4000),
@@ -23,6 +24,12 @@ export const sourceDocumentSchema = z.object({
   })).min(1).max(3000),
 });
 export type SourceDocument = z.infer<typeof sourceDocumentSchema>;
+// Older editorial releases predate vocabularyMode. Their examples are teaching
+// material, and only the explicitly selected anchors belong to the collection.
+export function isCuratedSource(document: SourceDocument) {
+  return document.vocabularyMode === 'curated' || document.extractor?.startsWith('Original vocabulary study examples') === true
+    || document.cover === 'vitoria-sc' || document.cover === 'sporting-chant' || document.cover === 'sporting-march';
+}
 export type SourceType = z.infer<typeof sourceType>;
 export const sourceLabels: Record<SourceType, string> = { song: 'Song', poem: 'Poem', text: 'Plain text', subtitles: 'Subtitles',
   epub: 'EPUB book', pdf: 'PDF document', image: 'Image or photo', audio: 'Audio or video recording' };
@@ -110,6 +117,7 @@ const normalized = (word: string) => word.normalize('NFC').toLocaleLowerCase('pt
 const limit = 8;
 
 export function proposeSourceCards(source: SourceDocument, lexicon: LexiconSense[], locale: Locale): SourceCandidate[] {
+  if (isCuratedSource(source)) return [];
   const excluded = new Set(source.excludedTerms?.map(normalized));
   const forms = new Map<string, Map<string, LexiconSense>>();
   for (const sense of lexicon) {
@@ -265,6 +273,7 @@ export async function buildSourceSelection(
 }
 
 export async function refreshSourceSelection(map: SourceMap, lexicon: LexiconSense[], locale: Locale) {
+  if (isCuratedSource(map.document)) return map.cards;
   const updatedKeys = new Map(lexicon.map(({ entry, packKey }) => [entry.id, packKey]));
   const kept = map.cards.flatMap(({ sense, anchors }): SourceCard[] => {
     if (sense.kind === 'draft') return sense.meaning === pendingSourceMeaning ? [] : [{ sense, anchors }];

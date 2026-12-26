@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Six progress phases across Today, study, Library and Progress. Shared dictionary coverage, offline totals and celebrations verified with 65 app tests and Chromium.",
+  "last_completed_unit": "Corrected Mundo at 1.0.2. Protected curated sources, extended the shared lexicon and verified cross-collection daily continuation without changing focus.",
   "next_action": "Continue daily media production with next 15 prepared Cidade candidates and A Marcha do Sporting teaching enrichments.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
@@ -61,6 +61,7 @@
     "app/tests/advanced-browser.mjs",
     "app/tests/browser.mjs",
     "app/tests/complete-buffer-browser.mjs",
+    "app/tests/curated-browser.mjs",
     "app/tests/goal-celebration-browser.mjs",
     "app/tests/progress-bars-browser.mjs",
     "app/tests/sync-alerts-browser.mjs",
@@ -204,9 +205,10 @@
     "supabase/migrations/20261211000100_source_packs.sql",
     "supabase/migrations/20261215000100_collection_sessions.sql",
     "supabase/migrations/20261219000100_source_pack_covers.sql",
+    "supabase/migrations/20261226000100_curated_vocabulary.sql",
     "tests/test_media_day.py",
     "tests/test_source_media.py"
   ],
-  "updated_at": "2026-12-26T12:17:16.566960+00:00",
+  "updated_at": "2026-12-26T16:54:45.763392+00:00",
   "status": "running"
 }

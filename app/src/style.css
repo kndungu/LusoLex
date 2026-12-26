@@ -736,3 +736,5 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 10px; }
 .response-box input:focus { outline: none; }
 .response-field [role="status"] { color: var(--ink); margin: 10px 0 0; font-size: .92rem; }
 .sentence-builder[data-mode] .sentence-tile.placed:not(.misplaced) { color: var(--cue-ink); background: color-mix(in srgb, var(--cue) 16%, var(--paper)); }
+.weekly-hero .button.primary { max-width:100%; white-space:normal; overflow-wrap:anywhere; text-align:left; }
+.weekly-hero .button.primary svg { flex-shrink:0; }

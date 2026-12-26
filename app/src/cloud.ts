@@ -2,10 +2,10 @@ import { enrichSharedPack } from './shared-cards';
 import { createClient, type Session as AuthSession } from '@supabase/supabase-js';
 import { z } from 'zod';
 import { MAX_BUNDLE_BYTES, verifyPackFile } from './pack';
-import { portugueseCore, portugueseCoreKey } from './portuguese-core';
+import { isCoreRelease, portugueseCore, portugueseCoreKey } from './portuguese-core';
 import { installPack, type CloudOperation, type StudyDatabase } from './db';
 import { defaultSettings } from './study';
-import { hashSource, materializeSourcePack, sourceCardsSchema, sourceDocumentSchema, sourceReleaseSchema,
+import { isCuratedSource, hashSource, materializeSourcePack, sourceCardsSchema, sourceDocumentSchema, sourceReleaseSchema,
   type LexiconSense, type SourceCard, type SourceDocument, type SourceRelease } from './source-pack';
 import type { Locale, Pack } from './pack';
 
@@ -173,12 +173,12 @@ async function installSourceRelease(database: StudyDatabase, session: AuthSessio
   const source = sourceDocumentSchema.parse(rawSource?.source);
   const shards = new Map<string, Pack>();
   for (const { sense } of cards) {
-    if (sense.kind === 'canonical' && sense.packKey !== portugueseCoreKey && !shards.has(sense.packKey)) {
+    if (sense.kind === 'canonical' && !isCoreRelease(sense.packKey) && !shards.has(sense.packKey)) {
       shards.set(sense.packKey, await loadLexiconPack(database, session, sense.packKey, signal));
     }
   }
   const pack = await materializeSourcePack(row, source, cards,
-    (key, id) => (key === portugueseCoreKey ? portugueseCore : shards.get(key)?.entries)?.find((entry) => entry.id === id));
+    (key, id) => (isCoreRelease(key) ? portugueseCore : shards.get(key)?.entries)?.find((entry) => entry.id === id));
   signal?.throwIfAborted();
   await database.transaction('rw', [database.packs, database.assets, database.collections, database.sourceMaps], async () => {
     await installPack(pack, [], database);
@@ -199,6 +199,7 @@ export async function installCloudPack(database: StudyDatabase, session: AuthSes
 
 export async function saveSourcePack(database: StudyDatabase, session: AuthSession,
   title: string, locale: Locale, document: SourceDocument, cards: SourceCard[], existingId?: string) {
+  if (existingId && isCuratedSource(document)) throw new Error('This collection has a curated word list.');
   const sourceId = await hashSource(document);
   const collectionId = existingId ?? 'source-' + await hashSource({ sourceId, title, locale });
   const response = await request('/rest/v1/rpc/save_lusolex_source_pack', session, {

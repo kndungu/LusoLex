@@ -31,3 +31,22 @@ it('automatically adds matching cleared media while keeping source membership an
   expect(isStudyReady(hydrated.entries[0],hydrated)).toBe(true);
   expect(enrichSharedPack({...pack,kind:'source',locale:'pt-PT'}).entries[0].media.word_audio).toBeUndefined();
 });
+
+it('offers only complete, distinct words to fill today’s gap and keeps the selected pack intact',async()=>{
+  const {globalDailyPlan} = await import('./study');
+  const focus = {...source, entries:[complete]};
+  const addition = {...complete,id:'addition'};
+  const other = {...source,id:'other',entries:[complete,incomplete,addition]};
+  const packs = [focus,practice,other];
+  const settings = {...defaultSettings,dailyNew:2,timezone:'UTC'};
+  const introduced = [{entryId:complete.id,introducedAt:now.toISOString()}];
+  const plan = globalDailyPlan(packs,focus,[],[],settings,now);
+  expect(plan.next).toEqual([complete]);
+  expect(plan.alternative).toEqual({pack:other,entries:[addition]});
+  const after = globalDailyPlan(packs,focus,introduced,[],settings,now);
+  expect(after.next).toEqual([]);
+  expect(after.alternative?.entries).toEqual([addition]);
+  expect(globalDailyPlan(packs,focus,introduced,[],{...settings,dailyNew:1},now).alternative).toBeUndefined();
+  expect(globalDailyPlan([focus,practice],focus,introduced,[],settings,now).alternative).toBeUndefined();
+  expect(globalDailyPlan(packs,undefined,[],[],settings,now).alternative).toBeUndefined();
+});

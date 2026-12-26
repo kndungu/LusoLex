@@ -125,3 +125,27 @@ it('keeps European recordings on their own review track without changing a share
   expect(spoken).toMatchObject({ locale: 'pt-PT', audio: ready.media.word_audio });
   expect(cardId(entry.id, spoken.skill as 'listening-pt-PT')).not.toBe(cardId(ready.id, 'listening'));
 });
+
+it('keeps curated example sentences out of extraction and preserves selected anchors and pinned releases', async () => {
+  const document = importSource('text', 'Vi um banco no jardim.');
+  const lexicon = [{entry:ready,packKey:'shared@1.0.0'}];
+  const cards = [{sense:{kind:'canonical' as const,id:ready.id,packKey:'original@1.0.0'},anchors:[{segment:0,start:6,end:11}]}];
+  for (const metadata of [{vocabularyMode:'curated' as const}, {extractor:'Original vocabulary study examples · fixture'}, {cover:'vitoria-sc' as const}]) {
+    const source = {...document,...metadata};
+    expect(proposeSourceCards(source,lexicon,'pt-PT')).toEqual([]);
+    expect(await refreshSourceSelection({document:source,cards},lexicon,'pt-PT')).toEqual(cards);
+  }
+  expect(proposeSourceCards(document,lexicon,'pt-PT').length).toBeGreaterThan(1);
+});
+
+it('keeps both editions of the common dictionary readable and separates glossary entries from study-ready media', async () => {
+  const {portugueseCore,portugueseCoreKey,isCoreRelease} = await import('./portuguese-core');
+  expect(isCoreRelease('portuguese-core@1.0.0')).toBe(true);
+  expect(isCoreRelease(portugueseCoreKey)).toBe(true);
+  expect(isCoreRelease('unknown@1.0.0')).toBe(false);
+  expect(new Set(portugueseCore.map(e => e.id)).size).toBe(portugueseCore.length);
+  const lexicon = portugueseCore.map(entry => ({entry,packKey:portugueseCoreKey,general:true}));
+  const candidates = proposeSourceCards(importSource('text','Caminhámos jardins chaves soluções percebi alunos'),lexicon,'pt-PT');
+  expect(candidates.map(c=>c.senses[0]?.entry.lemma)).toEqual(['caminhar','jardim','chave','solução','perceber','aluno']);
+  expect(candidates.some(c=>isStudyReady(c.senses[0].entry,{kind:'source'}))).toBe(false);
+});

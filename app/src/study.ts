@@ -243,7 +243,16 @@ export function globalDailyPlan(packs: Pack[], focus: Pack | undefined, introduc
   const allowance = Math.max(0, settings.dailyNew - learnedToday);
   const target = settings.dailyNew;
   const next = (focusPlan?.next ?? []).slice(0, allowance);
-  return { due, next, allowance, learnedToday, target, studyReady: focusPlan?.studyReady ?? 0 };
+  // The suggestion is separate from the focus queue. Starting it never changes the weekly focus.
+  const remaining = allowance - next.length;
+  const reserved = new Set(next.map(entry => entry.id));
+  const alternative = focus && remaining > 0 ? plans
+    .filter(({pack}) => pack.id !== focus.id && pack.kind !== 'practice')
+    .map(({pack, plan}) => ({pack, entries: plan.next.filter(entry => !reserved.has(entry.id)).slice(0, remaining)}))
+    .filter(({entries}) => entries.length)
+    .sort((a,b) => b.entries.length - a.entries.length || a.pack.entries.length - b.pack.entries.length
+      || a.pack.id.localeCompare(b.pack.id))[0] : undefined;
+  return { due, next, alternative, allowance, learnedToday, target, studyReady: focusPlan?.studyReady ?? 0 };
 }
 
 // Bound additional skill tracks per day, across all collections, and introduce one per word at a time.

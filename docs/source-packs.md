@@ -32,3 +32,15 @@ For a recording, choose an audio or video file up to three minutes and 20 MB. Th
 3. From a signed-in device, import a source containing a known complete entry and an unmatched word. Verify that only the complete card is available in Study, the unmatched term appears for later review, and a second device can open the same source.
 
 The next stages are a broader licensed dictionary with inflection and sense coverage, separately versioned dialect-specific exercises, and a shared lexicon release independent of film bundles. Add private pack export and restore once source revisions and their lexicon references have a portable format.
+
+## Curated collections and daily continuity
+
+Set `vocabularyMode` to `curated` on new editorial source documents before hashing them. The selected meanings and anchors define the collection. Original teaching examples provide contexts and must never be treated as a transcript or as a source of additional words. Documents without the marker still support normal automatic extraction. Earlier Sporting example documents and the three legacy anthem cover types are recognized as curated for compatibility.
+
+The Library hides reprocessing for curated documents. The client also guards extraction and saving. Apply `supabase/migrations/20261226000100_curated_vocabulary.sql` after the source and cover migrations so authenticated clients running older builds cannot publish another revision of a curated collection. Publishers maintain these collections through explicit versioned releases. Retain every pinned version, preserve the collection ID, and publish corrections at a higher version so previously downloaded devices activate them. Check the original sense IDs and history before and after each repair.
+
+The common glossary 1.1.0 adds 22 meanings and extra forms. The loader accepts earlier 1.0.0 references. New glossary entries support matching during import and require the usual readiness checks before they can become study cards. Never promote pending drafts simply because they occurred in a teaching example.
+
+Today uses the same daily quota across collections. When a focus runs out, the app offers a downloaded collection with complete, unseen meanings. It prefers a collection that can fill more of the gap, then a smaller collection. The preview and one-tap lesson use that collection without writing a new focus preference. Reviews and history continue to use shared meaning IDs. If a meaning no longer belongs to any active pack, its history remains saved for future reuse.
+
+For the private release regression test, point `LUSOLEX_SPORTING_FIXTURE` to the authorized Sporting content fixture, set the Chrome, preview and test Supabase variables used in `app/tests/sync-alerts-browser.mjs`, and run `node tests/curated-browser.mjs` from `app`. The test intercepts cloud requests and uses local bundles.

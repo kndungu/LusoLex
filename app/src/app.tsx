@@ -4,7 +4,7 @@ import type { Session as AuthSession } from '@supabase/supabase-js';
 import { bringLocalProgress, CloudAccount, useCloudSession, useCloudSync } from './cloud-account';
 import { cloudAuth, cloudSourceAuthoring, installCloudPack, loadSharedLexicon, saveSourcePack, type CatalogPack } from './cloud';
 import { SourceCreator, SourceExplorer } from './source-authoring';
-import { refreshSourceSelection } from './source-pack';
+import { isCuratedSource, refreshSourceSelection } from './source-pack';
 import { StudyDatabaseContext, useStudyDatabase } from './study-database-context';
 import brandSymbol from '../../reference/lusolex-icon-library-v1.0.0/masters/symbol-gradient.svg?no-inline';
 import filmCover from '../../pilot-media/illustrations/cdd-br-fotografo-v1.webp?no-inline';
@@ -264,6 +264,21 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
     });
   }
 
+  function continueElsewhere(candidate: Pack) {
+    perform(async () => {
+      const current = await readStudy(database);
+      const active = current.packs.find(item => item.id === focus?.id);
+      const plan = globalDailyPlan(current.packs, active, current.introductions, current.progress, current.config, new Date(), practiceAudio);
+      const paused = current.sessions.find(s => s.id === candidate.id && s.type === 'learn');
+      if (paused) { go('study', candidate.id); return; }
+      if (plan.next.length || plan.alternative?.pack.key !== candidate.key) {
+        setNotice('Your daily plan changed. Check Today for the latest words.');
+        return;
+      }
+      if (await startSession(candidate.key, 'learn', practiceAudio, new Date(), database, true)) go('study', candidate.id);
+    });
+  }
+
   async function finishStudy() {
     go('today');
   }
@@ -284,6 +299,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
     perform(async () => {
       const map = await database.sourceMaps.get(target.key);
       if (!map) throw new Error('Open the source while online before reprocessing it.');
+      if (isCuratedSource(map.document)) return;
       const lexicon = await loadSharedLexicon(database, account);
       const cards = await refreshSourceSelection(map, lexicon, target.locale);
       const updated = await saveSourcePack(database, account, target.title, target.locale, map.document, cards, target.id);
@@ -350,7 +366,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
         {studyOffer && page === 'library' && <SourceStudyOffer pack={studyOffer} snapshot={snapshot}
           busy={busy} onStudy={() => { learn('learn', studyOffer); setStudyOffer(undefined); }} />}
         {snapshot && page === 'today' && <Today vocabulary={vocabulary!} pack={focus} snapshot={snapshot} now={now}
-          buffer={buffer} busy={busy} audio={practiceAudio} tuition={activeTuition} onTuition={() => openTuition()} onStart={startDaily} onLibrary={() => go('library')} />}
+          buffer={buffer} busy={busy} audio={practiceAudio} tuition={activeTuition} onTuition={() => openTuition()} onStart={startDaily} onAlternative={continueElsewhere} onLibrary={() => go('library')} />}
         {snapshot && page === 'practice' && <SentencePractice snapshot={snapshot} focus={focus} now={now} />}
         {snapshot && page === 'tuition' && !visibleTuition && <Blank icon={<Check size={24} />} title="Deep Dives are caught up"><a href="#today">Back to Today</a></Blank>}
         {snapshot && pack && page === 'library' && <>
@@ -370,11 +386,8 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
           {cloudAuth && <AvailablePacks account={Boolean(account)} online={online} state={cloud.catalogState}
             releases={cloud.catalog.filter((release) => !snapshot.packs.some((item) => item.id === release.collection_id))}
             busy={busy} downloading={downloading} onChoose={chooseOnlinePack} onRetry={cloud.syncNow} />}
-          {libraryPack?.kind === 'source' && <>
-            <SourceExplorer key={'source:' + libraryPack.key} pack={libraryPack} />
-            {account && cloudSourceAuthoring && <button className="button secondary compact source-refresh" type="button"
-              onClick={() => refreshSource(libraryPack)} disabled={busy || !online}>Reprocess vocabulary</button>}
-          </>}
+          {libraryPack?.kind === 'source' && <SourceExplorer key={'source:' + libraryPack.key} pack={libraryPack}
+            refresh={account && cloudSourceAuthoring ? { run: () => refreshSource(libraryPack), disabled: busy || !online } : undefined}/>}
           {libraryPack && <Library key={libraryPack.key} pack={libraryPack} snapshot={snapshot} voices={voices} />}
         </>}
         {snapshot && pack && page === 'progress' && <ProgressPage account={account} active={selectionUnavailable ? undefined : pack} snapshot={snapshot} now={now}
@@ -418,16 +431,22 @@ function SourceStudyOffer({ pack, snapshot, busy, onStudy }: {
   </section>;
 }
 
-function Today({ vocabulary, pack, snapshot, now, busy, audio, buffer, tuition, onTuition, onStart, onLibrary }: {
+function Today({ vocabulary, pack, snapshot, now, busy, audio, buffer, tuition, onTuition, onStart, onAlternative, onLibrary }: {
   vocabulary: Vocabulary; pack?: Pack; snapshot: StudySnapshot; now: Date; busy: boolean; audio: boolean;
   buffer?: import('./study-buffer').ProductionPriority; tuition?: import('./tuition').TuitionCase; onTuition: () => void;
-  onStart: (intent: 'review' | 'learn' | 'daily') => void; onLibrary: () => void;
+  onAlternative: (pack: Pack) => void; onStart: (intent: 'review' | 'learn' | 'daily') => void; onLibrary: () => void;
 }) {
   const plan = globalDailyPlan(snapshot.packs, pack, snapshot.introductions, snapshot.progress, snapshot.config, now, audio);
   const blocked = new Set(tuitionCases(snapshot, now, audio).filter(needsTuition).map(item => item.key));
   const availableReviews = plan.due.filter(item => !blocked.has(item.entry.id + ":" + item.skill)).length;
   const reviewSession = snapshot.sessions.find(({ type }) => type === 'review');
   const learningSession = snapshot.sessions.find(({ id, type }) => id === pack?.id && type === 'learn');
+  const offer = !learningSession && !plan.next.length ? plan.alternative : undefined;
+  const paused = !learningSession && !plan.next.length && pack ? snapshot.sessions
+    .filter(s => s.type === 'learn' && s.id !== pack.id)
+    .sort((a,b) => b.createdAt.localeCompare(a.createdAt))
+    .map(s => snapshot.packs.find(p => p.id === s.id && p.kind !== 'practice')).find(Boolean) : undefined;
+  const suggestion = paused || offer?.pack;
   const due = plan.due.length;
   const reviewPacks = new Set(plan.due.map(({ pack: source }) => source.id)).size;
   const started = vocabulary.startedIds;
@@ -443,11 +462,19 @@ function Today({ vocabulary, pack, snapshot, now, busy, audio, buffer, tuition, 
       {clubCover && pack && <div className="club-hero-cover"><PackCrest pack={pack} size={192} /></div>}
       <div className="hero-copy">
         <p className="hero-kicker">New words · {pack?.title ?? 'Choose a focus'}</p>
-        <h2 id="daily-practice">{plan.allowance} new words left</h2>
+        <h2 id="daily-practice">{plan.target === 0 ? 'New words paused' : plan.allowance === 0 ? 'New word goal reached' : `${plan.allowance} new ${plan.allowance === 1 ? 'word' : 'words'} left today`}</h2>
         {pack ? <>
-          <div className="button-group"><button className="button primary" disabled={busy || (!plan.next.length && !learningSession)} onClick={() => onStart('learn')}>{learningSession ? 'Resume learning' : 'Learn new words'} <ArrowRight size={18}/></button><button className="button hero-link" onClick={onLibrary}>Change focus</button></div>
-          {plan.next.length < plan.allowance && <p>{plan.next.length} complete words available now · {plan.allowance - plan.next.length} still needed</p>}
-          {plan.studyReady < pack.entries.length && <p className="small">{number.format(plan.studyReady)} cards ready to study</p>}
+          {paused ? <p>You have a learning round in progress. Your focus stays here.</p> : offer && <p>{offer.pack.title} has {offer.entries.length} {offer.entries.length === 1 ? 'word' : 'words'} ready for today. Your focus stays here.</p>}
+          <div className="button-group">
+            {suggestion ? <button className="button primary" disabled={busy} onClick={() => onAlternative(suggestion)}>
+              {paused ? 'Resume' : 'Continue with'} {suggestion.title} <ArrowRight size={18}/></button>
+              : (plan.next.length > 0 || learningSession) && <button className="button primary" disabled={busy} onClick={() => onStart('learn')}>{learningSession ? 'Resume learning' : 'Learn new words'} <ArrowRight size={18}/></button>}
+            <button className="button hero-link" onClick={onLibrary}>Change focus</button>
+          </div>
+          {!learningSession && plan.next.length > 0 && plan.next.length < plan.allowance && <p>{plan.next.length} ready here. {plan.alternative
+            ? `Next up · ${plan.alternative.pack.title}` : 'More complete cards are needed to reach today’s goal.'}</p>}
+          {!learningSession && !suggestion && !plan.next.length && plan.allowance > 0 && <p>No new cards are ready in your downloaded packs. Explore the library for more.</p>}
+          {plan.studyReady < pack.entries.length && <p className="small">{number.format(plan.studyReady)} of {number.format(pack.entries.length)} cards complete in this pack</p>}
         </> : <p>Open your library to choose or download a new learning focus.</p>}
       </div>
     </section>
@@ -464,7 +491,7 @@ function Today({ vocabulary, pack, snapshot, now, busy, audio, buffer, tuition, 
       <section className="panel section-panel"><p className="hero-kicker">Across your collections</p><h2>Reviews</h2><p>{due} prompts due · {availableReviews} available for regular review</p><button className="button primary" disabled={busy || (!availableReviews && !reviewSession)} onClick={() => onStart('review')}>{reviewSession ? 'Resume reviews' : 'Review a round'} <ArrowRight size={18}/></button></section>
       <section className="panel section-panel"><p className="hero-kicker">Focused tuition</p><h2>Deep Dive</h2><p>{tuition ? `${tuition.entry.lemma} · ${tuition.stage.replaceAll('-', ' ')}` : 'All caught up'}</p><button className="button secondary" disabled={busy || !tuition} onClick={onTuition}>Continue Deep Dive <ArrowRight size={18}/></button></section>
     </div>
-    <TodayPlanCards pack={pack} plan={plan} global reviewPacks={reviewPacks}/>
+    <TodayPlanCards pack={offer?.pack ?? pack} plan={offer ? {...plan, next:offer.entries} : plan} global reviewPacks={reviewPacks}/>
     <a className="panel practice-invite" href="#practice"><div><h2>Build what you hear</h2><p>Listen and arrange Portuguese words into sentences.</p></div><ArrowRight size={22}/></a>
     <TodayActivity snapshot={snapshot} now={now} />
     {missing.length > 0 && <p className="muted small">{missing.length} packs awaiting download.</p>}

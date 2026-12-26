@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { BookOpenText, FilePlus2 } from 'lucide-react';
 import type { Session } from '@supabase/supabase-js';
 import { loadSharedLexicon, saveSourcePack } from './cloud';
-import { automaticSourcePicks, buildSourceSelection, countSourcePicks, hashSource, importSource, pendingSourcePick, sourceCandidates,
+import { isCuratedSource, automaticSourcePicks, buildSourceSelection, countSourcePicks, hashSource, importSource, pendingSourcePick, sourceCandidates,
   SOURCE_CARD_LIMIT, SOURCE_MAX_BYTES, sourceLabels, type Anchor, type KeyedSourceCandidate, type LexiconSense,
   type SourceDocument, type SourceMap, type SourcePick, type SourceType } from './source-pack';
 import type { Locale, Pack } from './pack';
@@ -259,7 +259,7 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
   </section>;
 }
 
-export function SourceExplorer({ pack, recalled }: { pack: Pack; recalled?: ReadonlySet<string> }) {
+export function SourceExplorer({ pack, recalled, refresh }: { pack: Pack; recalled?: ReadonlySet<string>; refresh?: { disabled: boolean; run: () => void } }) {
   const database = useStudyDatabase();
   const [map, setMap] = useState<SourceMap>();
   const [limit, setLimit] = useState(24);
@@ -272,6 +272,7 @@ export function SourceExplorer({ pack, recalled }: { pack: Pack; recalled?: Read
     return () => { active = false; };
   }, [database, pack.key]);
   if (!map) return null;
+  const curated = isCuratedSource(map.document);
   const lineRecall = recalled !== undefined && (map.document.type === 'song' || map.document.type === 'poem');
   const bySegment = new Map<number, Map<string, Anchor>>();
   for (const { sense, anchors } of map.cards) {
@@ -295,7 +296,7 @@ export function SourceExplorer({ pack, recalled }: { pack: Pack; recalled?: Read
       <small>A line counts when you recall all its mapped study meanings.</small>
     </div>}
     <details className="panel section-panel source-explorer">
-      <summary><BookOpenText size={18} aria-hidden="true" /> {lines ? 'Read lines and meanings' : 'Explore source'}</summary>
+      <summary><BookOpenText size={18} aria-hidden="true" /> {lines ? 'Read lines and meanings' : curated && map.document.type === 'text' ? 'Explore study examples' : 'Explore source'}</summary>
       <div className="source-practice-controls">
         <button type="button" className="button secondary compact" aria-pressed={practice}
           onClick={() => { setPractice(!practice); setRevealedLines(new Set()); }}>{practice ? 'Show all meanings' : 'Practise the source'}</button>
@@ -322,5 +323,7 @@ export function SourceExplorer({ pack, recalled }: { pack: Pack; recalled?: Read
       {map.document.segments.length > limit && <button type="button" className="button subtle compact"
         onClick={() => setLimit(limit + 24)}>Show more source</button>}
     </details>
+    {refresh && (curated ? <p className="muted small">Curated vocabulary · Study examples don’t add extra words to this pack.</p>
+      : <button className="button secondary compact source-refresh" type="button" onClick={refresh.run} disabled={refresh.disabled}>Reprocess vocabulary</button>)}
   </section>;
 }

@@ -1,10 +1,11 @@
 import type { Entry } from './pack';
 
-export const portugueseCoreKey = 'portuguese-core@1.0.0';
+export const portugueseCoreKey = 'portuguese-core@1.1.0';
+export const isCoreRelease = (key: string) => key === portugueseCoreKey || key === 'portuguese-core@1.0.0';
 
 // Original glosses for shared Portuguese senses. IDs and definitions in this release are immutable.
 const vocabulary: [id: string, word: string, gloss: string, part: string, forms?: string[]][] = [
-  ['abrir', 'abrir', 'to open', 'verb', ['abre', 'abriu']],
+  ['abrir', 'abrir', 'to open', 'verb', ['abre', 'abriu', 'abri']],
   ['agua', 'água', 'water', 'noun'],
   ['alto', 'alto', 'high; tall', 'adjective', ['alta', 'altos', 'altas']],
   ['amor', 'amor', 'love; affection', 'noun', ['amores']],
@@ -15,13 +16,13 @@ const vocabulary: [id: string, word: string, gloss: string, part: string, forms?
   ['atras', 'atrás', 'behind', 'adverb'],
   ['bandeira', 'bandeira', 'flag', 'noun', ['bandeiras']],
   ['branco', 'branco', 'white', 'adjective', ['branca', 'brancos', 'brancas', 'branquinho', 'branquinhos', 'branquinha', 'branquinhas']],
-  ['caminhar', 'caminhar', 'to walk', 'verb', ['caminha', 'caminhamos']],
+  ['caminhar', 'caminhar', 'to walk', 'verb', ['caminha', 'caminhamos', 'caminhámos']],
   ['cantar', 'cantar', 'to sing', 'verb', ['canta', 'cantamos', 'cantou']],
   ['cidade', 'cidade', 'city', 'noun', ['cidades']],
   ['começar', 'começar', 'to begin', 'verb', ['começa', 'começou']],
   ['cor', 'cor', 'color', 'noun', ['cores']],
   ['dia', 'dia', 'day', 'noun', ['dias']],
-  ['dizer', 'dizer', 'to say; to tell', 'verb', ['digo', 'diz', 'disse', 'dizem']],
+  ['dizer', 'dizer', 'to say; to tell', 'verb', ['digo', 'diz', 'disse', 'dizem', 'disseste']],
   ['emblema', 'emblema', 'emblem; badge', 'noun', ['emblemas']],
   ['encontrar', 'encontrar', 'to find; to meet', 'verb', ['encontra', 'encontrei']],
   ['escrever', 'escrever', 'to write', 'verb', ['escreve', 'escrevi', 'escreveu']],
@@ -48,6 +49,28 @@ const vocabulary: [id: string, word: string, gloss: string, part: string, forms?
   ['teu', 'teu', 'your', 'possessive', ['tua', 'teus', 'tuas']],
   ['unidade', 'unidade', 'unity; unit', 'noun', ['unidades']],
   ['verdade', 'verdade', 'truth', 'noun', ['verdades']],
+  ['altura', 'altura', 'height', 'noun', ['alturas']],
+  ['aluno', 'aluno', 'student; pupil', 'noun', ['aluna', 'alunos', 'alunas']],
+  ['bater-heart', 'bater', 'to beat (of a heart)', 'verb', ['bate', 'batia', 'bateu']],
+  ['bilhete', 'bilhete', 'ticket', 'noun', ['bilhetes']],
+  ['breve', 'breve', 'brief; short in duration', 'adjective', ['breves']],
+  ['casaco', 'casaco', 'coat; jacket', 'noun', ['casacos']],
+  ['cha', 'chá', 'tea', 'noun', ['chás']],
+  ['chave', 'chave', 'key', 'noun', ['chaves']],
+  ['cozinha', 'cozinha', 'kitchen', 'noun', ['cozinhas']],
+  ['depressa', 'depressa', 'quickly; fast', 'adverb'],
+  ['desenhar', 'desenhar', 'to draw', 'verb', ['desenha', 'desenhou', 'desenhei']],
+  ['examinar', 'examinar', 'to examine', 'verb', ['examina', 'examinou', 'examinaram']],
+  ['fila', 'fila', 'queue; line of people', 'noun', ['filas']],
+  ['jardim', 'jardim', 'garden', 'noun', ['jardins']],
+  ['medico', 'médico', 'doctor; physician', 'noun', ['médica', 'médicos', 'médicas']],
+  ['mercado', 'mercado', 'market', 'noun', ['mercados']],
+  ['mesa', 'mesa', 'table', 'noun', ['mesas']],
+  ['paragem', 'paragem', 'stop (public transport)', 'noun', ['paragens']],
+  ['perceber-understand', 'perceber', 'to understand', 'verb', ['percebi', 'percebes', 'percebe', 'percebeu']],
+  ['solucao', 'solução', 'solution', 'noun', ['soluções']],
+  ['torrada', 'torrada', 'a slice of toast; toast', 'noun', ['torradas']],
+  ['visita', 'visita', 'visit', 'noun', ['visitas']],
   ['viagem', 'viagem', 'trip; journey', 'noun', ['viagens']],
   ['vida', 'vida', 'life', 'noun', ['vidas']],
 ];
@@ -62,7 +85,7 @@ export const portugueseCore = vocabulary.map(([id, lemma, meanings, pos, forms =
   const [gloss, ...gloss_variants] = meanings.split('; ');
   return {
     id: establishedIds[id] ?? 'pt-core-' + id.normalize('NFD').replace(/\p{M}/gu, ''),
-    lemma, gloss, gloss_variants, pos, forms, locale: 'pt-BR', register: 'Neutral',
+    lemma, gloss, gloss_variants, pos, forms, locale: id === 'paragem' ? 'pt-PT' : 'pt-BR', register: 'Neutral',
     accepted: [lemma], media: {},
   };
 });
