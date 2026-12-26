@@ -16,12 +16,17 @@ try {
   await page.getByLabel('Select a backup').setInputFiles({name:'tuition.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
   await page.getByRole('button',{name:'Merge backup'}).click();
   await page.getByRole('link',{name:'Today',exact:true}).click();
-  await page.getByRole('button',{name:'Start today’s practice'}).click();
+  await page.getByRole('button',{name:'Review a round'}).click();
   await page.getByRole('heading',{name:'Recall the meaning'}).waitFor();
   await page.getByText('janela',{exact:true}).waitFor();
   await page.getByLabel('Your answer').fill('door');
   await page.getByRole('button',{name:'Check answer'}).click();
   await page.getByRole('button',{name:'Continue',exact:true}).click();
+  await page.getByRole('button',{name:'Today',exact:true}).click();
+  await page.getByRole('button',{name:'Learn new words'}).click();
+  await page.getByText('Learn',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Today',exact:true}).click();
+  await page.getByRole('button',{name:'Continue Deep Dive'}).click();
   await page.getByRole('heading',{name:'Let’s work on janela'}).waitFor();
   const step = async number => {
     await page.getByText(`Step ${number} of 5`,{exact:true}).waitFor();
@@ -75,9 +80,10 @@ try {
   await page.getByRole('heading',{name:'Lesson complete'}).waitFor();
   await page.getByText(/Your next independent check is on/).waitFor();
   await page.getByRole('button',{name:'Resume practice'}).click();
+  await page.getByRole('button',{name:'Resume reviews'}).click();
   await page.getByText('2 of', {exact:false}).first().waitFor();
   await page.getByRole('link',{name:'Progress',exact:true}).click();
   await page.getByText(/Check due/).first().waitFor();
   assert.deepEqual(errors,[]);
-  console.log(`PASS automatic interruption, ${process.env.LUSOLEX_ONLINE_RESUME === 'true' ? 'online' : 'offline'} resume, retry, independent recall, saved review cursor and delayed check`);
+  console.log(`PASS independent learning and tuition routes, ${process.env.LUSOLEX_ONLINE_RESUME === 'true' ? 'online' : 'offline'} resume, retry, independent recall, saved review cursor and delayed check`);
 } finally {await browser.close();}

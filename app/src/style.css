@@ -283,7 +283,7 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 10px; }
 }
 @media (max-width: 740px) {
   .topbar-inner { grid-template-columns: auto minmax(0, 1fr); min-height: 62px; padding-inline: var(--page-gutter); }
-  .main-nav { position: fixed; z-index: 10; inset: auto 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+  .main-nav { position: fixed; z-index: 10; inset: auto 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
     padding: 4px 8px calc(5px + env(safe-area-inset-bottom)); border-top: 1px solid var(--edge); background: var(--paper); }
   .main-nav a { min-height: 49px; justify-content: center; flex-direction: column; gap: 3px; font-size: .73rem; padding: 3px; }
   .brand { font-size: 1.11rem; }
@@ -689,3 +689,21 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 10px; }
   .tuition-contrast { grid-template-columns: minmax(0,1fr); }
   .tuition-summary > div { padding: 8px; }
 }
+
+
+.activity-lanes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 18px 0; }
+.activity-lanes > section { display: grid; align-content: start; gap: 10px; }
+.activity-lanes .button { justify-self: start; }
+.practice-invite { display:flex; align-items:center; justify-content:space-between; gap:16px; padding: 22px; text-decoration:none; margin:20px 0; }
+.practice-invite h2, .practice-invite p { margin: 0; }
+.practice-room { max-width: 720px; margin: 0 auto; display:grid; gap:18px; }
+.segment-controls, .sentence-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.sentence-builder { padding: clamp(18px, 4vw, 36px); display:grid; gap:18px; }
+.sentence-builder h2,.sentence-builder p { margin:0; }
+.sentence-tray { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; }
+.sentence-answer { min-height:96px; padding:18px; background:var(--soft-neutral); border-radius:14px; }
+.sentence-tile { min-height:46px; min-width:44px; padding:10px 15px; border:1px solid var(--control-edge); border-radius:10px; color:var(--ink); background:var(--paper); box-shadow:0 3px 0 var(--edge); font-size:1.04rem; }
+.sentence-tile.placed { background:var(--soft-green); color:var(--action); }
+.sentence-tile.misplaced { background:var(--error-wash); color:var(--error-ink); text-decoration:underline; }
+.sentence-actions .primary { margin-left:auto; }
+@media (max-width:560px) { .activity-lanes { grid-template-columns:1fr; } .sentence-builder { padding:16px; } .sentence-tile { padding:9px 12px; } }

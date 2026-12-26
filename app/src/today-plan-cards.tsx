@@ -25,7 +25,7 @@ export function TodayPlanCards({ pack, plan, global = false, reviewPacks = 0 }: 
     preview === 'new' ? plan.next.map((entry) => ({ entry, skills: [], sourcePack: pack, titles: new Set<string>() })) : [];
   const cards = [
     { id: 'review', title: 'Due for review', detail: global ? `${reviewPacks} ${reviewPacks === 1 ? 'collection' : 'collections'} · review prompts` : 'Spaced repetition', count: plan.due.length, Icon: RotateCcw },
-    { id: 'new', title: 'New words', detail: global ? pack?.title ?? 'Choose a focus' : plan.due.length ? 'After reviews' : 'Available today', count: plan.next.length, Icon: Plus },
+    { id: 'new', title: 'New words', detail: global ? pack?.title ?? 'Choose a focus' : 'Available today', count: plan.next.length, Icon: Plus },
   ] as const;
 
   return <>

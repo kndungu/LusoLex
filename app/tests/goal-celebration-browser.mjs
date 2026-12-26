@@ -18,7 +18,7 @@ try {
     await page.getByLabel('Select a backup').setInputFiles({name:'activity.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
     await page.getByRole('button',{name:'Merge backup'}).click();
     await page.getByRole('link',{name:'Today',exact:true}).click();
-    await page.getByRole('button',{name:'Start today’s practice'}).click();
+    await page.getByRole('button',{name:'Review a round'}).click();
     await page.getByRole('button',{name:'Reveal answer'}).click();
     await page.getByRole('button',{name:'Continue',exact:true}).click();
     const message = page.getByText('Daily goal achieved!',{exact:true});

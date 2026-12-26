@@ -4,6 +4,7 @@ import { AssetImage, AudioButton, localeVoice } from './media';
 import { imageForEntry, isListeningSkill, isEnglishAnswer, isSelfAssessment, skillLabels, gradeAnswer } from './study';
 import { confusedEntry, needsTuition, teachingProfile, tuitionPrompt, tuitionGuidance, tuitionGuidedPrompt, tuitionDiagnosis, tuitionStageNumber, tuitionTransition, type TuitionCase, type TuitionStage } from './tuition';
 import type { StudySnapshot } from './db';
+import { SentenceBuilder, sentenceCandidates } from './sentence-practice';
 import type { Skill } from './study';
 
 const lessonSteps = ['Diagnose', 'Understand', 'Guided practice', 'Independent recall', 'Confirm'];
@@ -17,6 +18,8 @@ export function DeepDive({ item, snapshot, voices, busy, pending, onPause, onSte
   const profile = teachingProfile(entry);
   const guided = stage === 'guide' || stage === 'guide-context' || stage === 'interlude';
   const prompt = guided ? tuitionGuidedPrompt(item) : tuitionPrompt(item);
+  const [build, setBuild] = useState(false);
+  const sentenceCandidate = guided && (skill.includes('listening') || skill === 'context') ? sentenceCandidates([pack], new Set([entry.id]))[0] : undefined;
   const [answer, setAnswer] = useState('');
   const [played, setPlayed] = useState(false);
   const [audioFailed, setAudioFailed] = useState(false);
@@ -57,6 +60,7 @@ export function DeepDive({ item, snapshot, voices, busy, pending, onPause, onSte
     }
     onStep(nextStage, answer);
   }
+  if (build && sentenceCandidate) return <div className="session-container"><button className="button subtle" onClick={() => setBuild(false)}>Back to Deep Dive</button><SentenceBuilder candidate={sentenceCandidate} onNext={() => setBuild(false)} onSkip={() => setBuild(false)}/></div>;
   return <div className="session-container tuition-container">
     <header className="session-header tuition-header"><button className="button subtle back-link" onClick={onPause}><ChevronLeft size={18} /> Today</button>
       <span className="muted small">{pending ? `${pending} ${pending === 1 ? 'lesson' : 'lessons'} due` : 'Deep Dive'}</span></header>
@@ -68,7 +72,7 @@ export function DeepDive({ item, snapshot, voices, busy, pending, onPause, onSte
       <div className="tuition-hero"><p className="hero-kicker"><BookOpen size={16} /> {skillLabels[skill]}</p><h1>{title}</h1>
         <p>{complete ? 'Your regular practice has been saved.' : stage === 'diagnose' ? 'Let’s identify what has been difficult.' : stage === 'explain' ? 'Connect the word to something meaningful.' : guided ? 'Use the clue, then try the answer.' : 'Retrieve the answer independently.'}</p>
       </div>
-      <div className="tuition-content">
+      <div className="tuition-content">{sentenceCandidate && <button className="button secondary" onClick={() => setBuild(true)}>Build this example by ear</button>}
         {last && (stage === 'explain' || stage === 'interlude' || complete) && <div className={`tuition-feedback ${last.result === 'correct' ? 'positive' : 'retry'}`} role="status">
           <strong>{last.result === 'correct' ? 'Good recall!' : last.result === 'near_miss' ? 'Almost — check the spelling' : 'Let’s try a different approach'}</strong>
           {last.result !== 'correct' && <p>{last.answer ? `You answered “${last.answer}”. ` : 'You asked for help. '}{failedPrompt && <>The target was <b>{failedPrompt.answers[0]}</b>. </>}We’ll practise the difficult part again before the next test.</p>}

@@ -69,7 +69,7 @@ describe('grading and scheduling', () => {
     }
   });
 
-  it('reduces new introductions during review backlogs while keeping the daily quota account-wide', () => {
+  it('protects new introductions during review backlogs while keeping the daily quota account-wide', () => {
     const older = { ...practice, id: 'older', key: 'older@1.0.0', entries: Array.from({ length: 60 }, (_, index) => ({
       ...practice.entries[0], id: `older-${index}`, example: undefined,
     })) };
@@ -77,11 +77,11 @@ describe('grading and scheduling', () => {
     const settings = { ...defaultSettings, dailyNew: 10 };
     const backlog = globalDailyPlan([older, practice], practice, introductions, [], settings, FIRST_DAY);
     expect(backlog.due.length).toBe(60);
-    expect(backlog.target).toBe(3);
-    expect(backlog.next).toHaveLength(3);
+    expect(backlog.target).toBe(10);
+    expect(backlog.next).toHaveLength(8);
     const today = { entryId: practice.entries[0].id, introducedAt: FIRST_DAY.toISOString() };
     const continued = globalDailyPlan([older, practice], practice, [...introductions, today], [], settings, FIRST_DAY);
-    expect(continued.next).toHaveLength(2);
+    expect(continued.next).toHaveLength(7);
     expect(continued.next.every(({ id }) => id !== today.entryId)).toBe(true);
   });
 
@@ -135,7 +135,7 @@ describe('study storage', () => {
     expect((await readStudy(database)).sessions[0]?.feedback?.result).toBe('correct');
   });
 
-  it('saves draft and feedback, records a double submit once, and puts due review before learning', async () => {
+  it('saves draft and feedback, records a double submit once, and allows explicit review when learning quota is zero', async () => {
     const database = newDb();
     await Promise.all([initialize(database), initialize(database)]);
     await expect(startSession(practice.key, 'learn', false, FIRST_DAY, database)).resolves.toBe(true);
@@ -168,7 +168,8 @@ describe('study storage', () => {
     await expect(restoreBackup(backup, false, other)).resolves.toBe(1);
     await expect(restoreBackup(backup, false, other)).resolves.toBe(0);
     expect((await readStudy(other)).progress).toHaveLength(3);
-    await expect(startSession(practice.key, 'learn', false, FIRST_DAY, other)).resolves.toBe(true);
+    await expect(startSession(practice.key, 'learn', false, FIRST_DAY, other)).resolves.toBe(false);
+    await expect(startSession(practice.key, 'review', false, FIRST_DAY, other)).resolves.toBe(true);
     expect((await readStudy(other)).sessions[0]?.type).toBe('review');
   });
 });

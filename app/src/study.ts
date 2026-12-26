@@ -241,10 +241,8 @@ export function globalDailyPlan(packs: Pack[], focus: Pack | undefined, introduc
   const focusPlan = plans.find(({ pack }) => pack.id === focus?.id)?.plan;
   const learnedToday = introductions.filter(({ introducedAt }) => dayKey(new Date(introducedAt), settings.timezone) === dayKey(now, settings.timezone)).length;
   const allowance = Math.max(0, settings.dailyNew - learnedToday);
-  // High review workloads slow introductions while still making space for the new song.
-  const target = due.length >= 60 ? Math.ceil(settings.dailyNew / 4)
-    : due.length >= 30 ? Math.ceil(settings.dailyNew / 2) : settings.dailyNew;
-  const next = (focusPlan?.next ?? []).slice(0, Math.min(allowance, Math.max(0, target - learnedToday)));
+  const target = settings.dailyNew;
+  const next = (focusPlan?.next ?? []).slice(0, allowance);
   return { due, next, allowance, learnedToday, target, studyReady: focusPlan?.studyReady ?? 0 };
 }
 

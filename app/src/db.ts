@@ -4,7 +4,7 @@ import type { Asset, Pack } from './pack';
 import type { ProductionPriority } from './study-buffer';
 import { enrichSharedPack } from './shared-cards';
 import type { SourceMap } from './source-pack';
-import { isTuitionMarker, tuitionCases, tuitionPrompt, tuitionTransition, tuitionGuidedPrompt, type TuitionStage } from './tuition';
+import { isTuitionMarker, needsTuition, tuitionCases, tuitionPrompt, tuitionTransition, tuitionGuidedPrompt, type TuitionStage } from './tuition';
 import { activityGoalKey, activatePendingGoal } from './activity';
 import { practice } from './practice';
 import {
@@ -264,17 +264,31 @@ export async function startSession(packKey: string, intent: 'learn' | 'review', 
     const pack = await database.packs.get(packKey);
     if (!pack) throw new Error('This collection is unavailable');
     const existing = await database.sessions.get(pack.id);
-    if (existing) { await reconcileStudySession(database, existing); if (await database.sessions.get(pack.id)) return true; }
+    if (existing) {
+      await reconcileStudySession(database, existing);
+      const saved = await database.sessions.get(pack.id);
+      if (saved?.type === intent) return true;
+      if (saved?.type === 'review' && intent === 'learn') {
+        // Preserve the original attempt and cursor in an independent review slot.
+        const id = 'review-' + saved.sessionId;
+        const moved = { ...saved, id, packKey: id + '@1.0.0',
+          prompts: saved.prompts.map(prompt => ({ ...prompt, packKey: prompt.packKey ?? saved.packKey })) };
+        await database.sessions.delete(saved.id);
+        await queueCloud(database, 'pack-session', saved.id, null);
+        await database.sessions.put(moved);
+        await queueCloud(database, 'pack-session', id, moved);
+      } else if (saved) return false;
+    }
     const settings = (await database.settings.get('settings'))?.value ?? defaultSettings;
     const introductions = await database.introductions.toArray();
     const progress = await database.progress.toArray();
     const plan = dailyPlan(pack, introductions, progress, settings, now, practiceAudio);
-    const type = !focused && plan.due.length ? 'review' : intent;
+    const type = intent;
     const newWords = focused && type === 'learn'
       ? globalDailyPlan(await activePacks(database), pack, introductions, progress, settings, now, practiceAudio).next : plan.next;
     const prompts = type === 'review'
-      ? queueReviews(plan.due, 20).map((item) => makeReviewPrompt(item, pack))
-      : makeLearningPrompts(newWords.slice(0, 10), pack, pack.kind === 'practice' && practiceAudio);
+      ? queueReviews(plan.due, 5).map((item) => makeReviewPrompt(item, pack))
+      : makeLearningPrompts(newWords.slice(0, 3), pack, pack.kind === 'practice' && practiceAudio);
     if (!prompts.length) return false;
     const session: Session = {
       id: pack.id, sessionId: crypto.randomUUID(), packKey, type,
@@ -303,7 +317,10 @@ export async function startMixedReview(focusId: string | undefined, practiceAudi
     const settings = (await database.settings.get('settings'))?.value ?? defaultSettings;
     const plan = globalDailyPlan(packs, packs.find(({ id }) => id === focusId), await database.introductions.toArray(),
       await database.progress.toArray(), settings, now, practiceAudio);
-    const prompts = queueReviews(selectedSkills ? plan.due.filter(({ skill }) => selectedSkills.includes(skill)) : plan.due, 20).map((item) => ({ ...makeReviewPrompt(item, item.pack), packKey: item.pack.key }));
+    const snapshot = await readStudy(database);
+    const blocked = new Set(tuitionCases(snapshot, now, practiceAudio).filter(needsTuition).map(item => item.key));
+    const eligible = plan.due.filter(item => !blocked.has(item.entry.id + ':' + item.skill) && (!selectedSkills || selectedSkills.includes(item.skill)));
+    const prompts = queueReviews(eligible, 5).map((item) => ({ ...makeReviewPrompt(item, item.pack), packKey: item.pack.key }));
     if (!prompts.length) return undefined;
     const session: Session = { id: mixedReviewId, sessionId: crypto.randomUUID(), packKey: mixedReviewKey, type: 'review',
       prompts, cursor: 0, draft: '', createdAt: now.toISOString() };

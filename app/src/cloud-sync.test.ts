@@ -272,3 +272,20 @@ it('syncs private production priorities without changing learner settings', asyn
   expect((await readStudy(b)).config).toEqual(defaultSettings);
   expect(await a.outbox.count()).toBe(0);
 });
+
+it('preserves a paused legacy review when starting new words in the same pack and syncs both slots', async () => {
+  const [laptop, tablet] = await Promise.all([device(), device()]);
+  const exchange = server();
+  await laptop.introductions.add({ entryId: practice.entries[0].id, introducedAt: '2026-12-09T10:00:00Z' });
+  await startSession(practice.key, 'review', false, now, laptop);
+  const review = (await readStudy(laptop)).sessions[0]!;
+  await saveDraft(review.sessionId, 0, 'unfinished', laptop);
+  await syncStudy(laptop, exchange);
+  expect(await startSession(practice.key, 'learn', false, now, laptop)).toBe(true);
+  await syncStudy(laptop, exchange);
+  await syncStudy(tablet, exchange);
+  const saved = (await readStudy(tablet)).sessions;
+  expect(saved).toHaveLength(2);
+  expect(saved.find(item => item.type === 'review')).toMatchObject({ sessionId: review.sessionId, draft: 'unfinished' });
+  expect(saved.find(item => item.type === 'learn')?.id).toBe(practice.id);
+});

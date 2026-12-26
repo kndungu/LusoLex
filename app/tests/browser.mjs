@@ -21,7 +21,7 @@ try {
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto(url);
   await page.getByRole('heading', { name: 'Today', exact: true }).waitFor();
-  await page.getByRole('button', { name: 'Start today’s practice' }).waitFor();
+  await page.getByRole('button', { name: 'Learn new words' }).waitFor();
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 15_000 });
   const newWords = page.getByRole('button', { name: /^New words/ });
   await newWords.press('Enter');
@@ -45,7 +45,7 @@ try {
   await page.getByRole('heading', { name: 'autocarro' }).waitFor();
 
   await page.getByRole('link', { name: 'Today', exact: true }).click();
-  await page.getByRole('button', { name: 'Start today’s practice' }).click();
+  await page.getByRole('button', { name: 'Learn new words' }).click();
   await page.getByRole('heading', { name: 'janela' }).waitFor();
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await page.getByRole('heading', { name: 'chuva' }).waitFor();
@@ -113,7 +113,7 @@ try {
   const small = await mobile.newPage();
   small.on('pageerror', (error) => errors.push(error.message));
   await small.goto(url);
-  await small.getByRole('button', { name: 'Start today’s practice' }).waitFor();
+  await small.getByRole('button', { name: 'Learn new words' }).waitFor();
   await small.getByRole('button', { name: /^New words/ }).tap();
   await small.getByRole('region', { name: 'New word preview' }).getByText('janela', { exact: true }).waitFor();
   assert.ok(await small.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));

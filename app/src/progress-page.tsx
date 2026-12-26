@@ -84,6 +84,7 @@ export function ProgressPage({ active, snapshot, now, practiceAudio, busy, onPra
 
   return <div className="learner-progress">
     <ActivityCalendar snapshot={snapshot} now={now} />
+    <a className="panel practice-invite" href="#practice"><div><h2>Practise listening</h2><p>Rebuild sentences from words you’ve already studied.</p></div><ArrowRight size={20}/></a>
     {tuitionPanel}
     {activeProgress && <section className="panel progress-active" aria-labelledby="progress-active-title">
       <div className="progress-active-heading">

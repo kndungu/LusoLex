@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { StudySnapshot } from './db';
+import { dayKey } from './study';
 import { activityHistory, calendarDate, dayMs, dayTime, nextDate, type ActivityHistory } from './activity';
 
 const fmt = new Intl.NumberFormat('en');
@@ -86,7 +87,7 @@ function DayWords({ history, date, snapshot }: { history: ActivityHistory; date:
   for (const review of reviews) words.set(review.entryId, (words.get(review.entryId) ?? 0) + 1);
   const known = [...words].flatMap(([id, count]) => entries.has(id) ? [{ entry: entries.get(id)!, count }] : []);
   return <div className="activity-day-detail" aria-live="polite">
-    <div className="activity-heading"><strong>{fullDate.format(dayTime(date))}</strong><span>{answerLabel(reviews.length)}</span></div>
+    <div className="activity-heading"><strong>{fullDate.format(dayTime(date))}</strong><span>{answerLabel(reviews.length)} · {snapshot.introductions.filter(item => dayKey(new Date(item.introducedAt), snapshot.config.timezone) === date).length} new words</span></div>
     {words.size > 0 ? <details key={date}><summary>{fmt.format(words.size)} {words.size === 1 ? 'word' : 'words'} practised <ChevronRight size={16} /></summary>
       <ul>{known.map(({ entry, count }) => <li key={entry.id}><span><b lang="pt">{entry.lemma}</b> <small>{entry.gloss}</small></span><small>{answerLabel(count)}</small></li>)}</ul>
       {known.length < words.size && <p className="muted small">{words.size - known.length} more in collections that aren’t downloaded.</p>}
@@ -96,7 +97,7 @@ function DayWords({ history, date, snapshot }: { history: ActivityHistory; date:
 
 export function ActivityCalendar({ snapshot, now }: { snapshot: StudySnapshot; now: Date }) {
   const history = useMemo(() => activityHistory(snapshot.reviews, snapshot.config, now), [snapshot.reviews, snapshot.config, now]);
-  const [view, setView] = useState<View>('month');
+  const [view, setView] = useState<View>('lifetime');
   const [selection, setSelection] = useState(history.today);
   const selected = Math.min(dayTime(history.today), Math.max(dayTime(history.first), dayTime(selection)));
   const date = calendarDate(selected), year = new Date(selected).getUTCFullYear(), month = new Date(selected).getUTCMonth();
