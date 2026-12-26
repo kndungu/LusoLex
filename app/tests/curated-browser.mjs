@@ -73,6 +73,8 @@ try {
   await page.getByText('10 / 10 ✓',{exact:true}).waitFor();
   await link('Today');
   await page.getByText('30 of 30 studied',{exact:true}).waitFor();
+  await button(/^New words 1/).click();
+  assert.equal(await page.getByRole('region',{name:'New word preview'}).getByRole('listitem').count(),1);
   await button(/Resume Sporting CP · A Marcha/).click();
   await page.getByText('2 of 3',{exact:true}).waitFor();
   assert.deepEqual(errors,[]);

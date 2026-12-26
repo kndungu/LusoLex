@@ -43,6 +43,8 @@ try {
   await page.getByRole('button', { name: /ônibus/ }).click();
   await page.getByRole('button', { name: 'European Portuguese' }).click();
   await page.getByRole('heading', { name: 'autocarro' }).waitFor();
+  await page.keyboard.press('Escape');
+  await page.getByRole('dialog').waitFor({state:'hidden'});
 
   await page.getByRole('link', { name: 'Today', exact: true }).click();
   await page.getByRole('button', { name: 'Learn new words' }).click();
@@ -62,14 +64,17 @@ try {
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await page.getByRole('heading', { name: 'Recall the meaning' }).waitFor();
   await page.getByRole('link', { name: 'Progress', exact: true }).click();
-  const activePack = page.getByRole('region', { name: 'Everyday Portuguese', exact: true });
+  await page.getByRole('button',{name:'Packs',exact:true}).click();
+  const activePack = page.locator('.progress-active');
   await activePack.getByRole('button', { name: 'Resume lesson' }).waitFor();
+  await page.getByRole('button',{name:'Skills',exact:true}).click();
   await page.getByRole('button', { name: /Meanings started/ }).click();
   await page.getByRole('region', { name: 'Started meanings' }).getByText('janela', { exact: true }).waitFor();
-  await page.getByText('Accuracy by skill', { exact: true }).click();
+  await page.getByText(/Accuracy by skill/).click();
   await page.getByText('100%', { exact: true }).waitFor();
 
   await page.getByRole('link', { name: 'Settings', exact: true }).click();
+  await page.getByText('Backup and restore',{exact:true}).click();
   const downloadEvent = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Export backup' }).click();
   const download = await downloadEvent;

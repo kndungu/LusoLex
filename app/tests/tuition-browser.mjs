@@ -83,6 +83,7 @@ try {
   await page.getByRole('button',{name:'Resume reviews'}).click();
   await page.getByText('2 of', {exact:false}).first().waitFor();
   await page.getByRole('link',{name:'Progress',exact:true}).click();
+  await page.getByRole('group',{name:'Progress view'}).getByRole('button',{name:'Deep Dive'}).click();
   await page.getByText(/Check due/).first().waitFor();
   assert.deepEqual(errors,[]);
   console.log(`PASS independent learning and tuition routes, ${process.env.LUSOLEX_ONLINE_RESUME === 'true' ? 'online' : 'offline'} resume, retry, independent recall, saved review cursor and delayed check`);

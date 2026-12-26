@@ -1,6 +1,6 @@
 import { ExerciseCue } from './exercise-cue';
 import { useCallback, useMemo, useState } from 'react';
-import { ArrowRight, Check, Undo2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Undo2 } from 'lucide-react';
 import { AudioButton } from './media';
 import { type Entry, type Pack } from './pack';
 import { dayKey, isStudyReady, isListeningSkill } from './study';
@@ -100,13 +100,13 @@ export function SentenceBuilder({ candidate, onNext, onSkip }: { candidate: Cand
   }
   const enabled = played || failed;
   return <article className="panel sentence-builder" data-mode="blocks">
-    <ExerciseCue mode="blocks"/><small className="exercise-locale">{locale} · {attempt.guided ? 'Word groups' : 'Word blocks'}</small>
+    <div className="practice-cue"><ExerciseCue mode="blocks"/><small className="exercise-locale">{locale}{attempt.guided && ' · Word groups'}</small></div>
     <h2>Build what you hear</h2>
-    <p className="muted">Listen to the recording, then tap the words in the same order.</p>
+
     <AudioButton id={entry.media.example_audio} text={example.sentence} label="Play sentence" onFailure={audioFailed} onPlayback={audioPlayed}/>
     {failed && <div className="example-box" role="status">Recording unavailable. You can practise from the written sentence instead.<p lang={locale}>{example.sentence}</p></div>}
     <div className="sentence-tray sentence-answer" lang={locale} role="group" aria-label="Your sentence">
-      {attempt.picked.length ? attempt.picked.map((index, position) => <button key={index} type="button" className={'sentence-tile placed' + (checked && mismatch === position ? ' misplaced' : '')} onClick={() => toggle(index)} disabled={attempt.done} aria-label={tiles[index] + ', return to bank'}>{tiles[index]}</button>) : <span className="muted">Your sentence appears here</span>}
+      {attempt.picked.length ? attempt.picked.map((index, position) => <button key={index} type="button" className={'sentence-tile placed' + (checked && mismatch === position ? ' misplaced' : '')} onClick={() => toggle(index)} disabled={attempt.done} aria-label={tiles[index] + ', return to bank'}>{tiles[index]}</button>) : <span className="muted">Tap the words in the order you hear them</span>}
     </div>
     <div className="sentence-tray" lang={locale} role="group" aria-label="Word bank">
       {order.map(index => <button key={index} className="sentence-tile" disabled={!enabled || attempt.done || attempt.picked.includes(index)} onClick={() => toggle(index)}>{tiles[index]}</button>)}
@@ -117,8 +117,8 @@ export function SentenceBuilder({ candidate, onNext, onSkip }: { candidate: Cand
       {!attempt.done && attempt.hint && <div className="example-box">{attempt.misses >= 2 ? example.sentence : example.translation}</div>}
     </div>
     {attempt.done ? <button className="button primary" onClick={onNext}>Next sentence <ArrowRight size={18}/></button> : <div className="sentence-actions">
-      <button className="button subtle" disabled={selected === undefined || attempt.picked.indexOf(selected) <= 0} onClick={() => move(-1)}>Move last selected left</button>
-      <button className="button subtle" disabled={selected === undefined || !attempt.picked.includes(selected) || attempt.picked.indexOf(selected) === attempt.picked.length - 1} onClick={() => move(1)}>Move right</button>
+      {attempt.picked.length > 1 && <><button className="button subtle compact" aria-label="Move last selected left" disabled={selected === undefined || attempt.picked.indexOf(selected) <= 0} onClick={() => move(-1)}><ArrowLeft size={17}/></button>
+      <button className="button subtle compact" aria-label="Move right" disabled={selected === undefined || !attempt.picked.includes(selected) || attempt.picked.indexOf(selected) === attempt.picked.length - 1} onClick={() => move(1)}><ArrowRight size={17}/></button></>}
       <button className="button subtle" disabled={!attempt.picked.length} onClick={() => {setChecked(false); update({ picked: attempt.picked.slice(0, -1) });}}><Undo2 size={16}/> Undo</button>
       <button className="button subtle" onClick={() => update({ hint: !attempt.hint })}>{attempt.hint ? 'Hide hint' : 'Show hint'}</button>
       {!attempt.guided && attempt.misses > 0 && <button className="button secondary" onClick={() => { setChecked(false); update({ guided: true, picked: [], hint: false }); }}>Try word groups</button>}
@@ -144,8 +144,8 @@ export function SentencePractice({ snapshot, focus, now }: { snapshot: StudySnap
   const total = Math.min(3, Math.max(0, candidates.length - round * 3));
   const candidate = candidates[round * 3 + position];
   return <section className="practice-room">
-    <div className="segment-controls" aria-label="Practice scope">{[['today','Today’s words'],['focus','Current pack'],['all','All studied words'],['missed','Listening trouble spots']].map(([value,label]) => <button className={'button ' + (scope === value ? 'primary' : 'secondary')} aria-pressed={scope === value} key={value} onClick={() => {setScope(value);setPosition(0);setRound(0);}}>{label}</button>)}</div>
+    <div className="view-switch practice-switch" role="group" aria-label="Practice scope">{[['today','Today’s words'],['focus','Current pack'],['all','All studied words'],['missed','Trouble spots']].map(([value,label]) => <button aria-pressed={scope === value} key={value} onClick={() => {setScope(value);setPosition(0);setRound(0);}}>{label}</button>)}</div>
     {candidate && position < total ? <><div className="session-progress"><span>{candidate.pack.title}</span><span>{position + 1} of {total}</span></div><progress max={total} value={position} aria-label="Sentence round progress"/><SentenceBuilder key={candidate.key} candidate={candidate} onNext={() => setPosition(p => p + 1)} onSkip={() => setPosition(p => p + 1)}/></> :
-      <div className="panel section-panel"><h2>{candidates.length ? 'Round complete' : 'No recorded examples in this selection yet'}</h2><p>{candidates.length ? 'Try another round or return to your daily plan.' : 'Choose another practice scope or introduce a few new words first.'}</p>{candidates.length > (round + 1) * 3 && <button className="button primary" onClick={() => {setPosition(0);setRound(r => r + 1);}}>Another round</button>} <a className="button secondary" href="#today">Back to Today</a></div>}
+      <div className="panel practice-empty"><div className="waveform" aria-hidden="true">{[10,18,32,14,24,46,28,12,30,18,9].map((h,i)=><i key={i} style={{height:h}}/>)}</div><h2>{candidates.length ? 'Round complete' : 'Build what you hear'}</h2><p>{candidates.length ? 'Try another round or return to your daily plan.' : 'Choose a group with recorded examples, or learn a few words to unlock sentence practice.'}</p>{candidates.length > (round + 1) * 3 && <button className="button primary" onClick={() => {setPosition(0);setRound(r => r + 1);}}>Another round</button>} <a className="button secondary" href="#today">Back to Today</a></div>}
   </section>;
 }

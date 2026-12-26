@@ -42,16 +42,18 @@ function DailyRing({ history, date }: { history: ActivityHistory; date: string }
 export function TodayActivity({ snapshot, now }: { snapshot: StudySnapshot; now: Date }) {
   const history = useMemo(() => activityHistory(snapshot.reviews, snapshot.config, now), [snapshot.reviews, snapshot.config, now]);
   const dates = Array.from({ length: 7 }, (_, i) => calendarDate(dayTime(history.today) - (6 - i) * dayMs));
-  const max = Math.max(1, ...dates.map(history.count));
-  return <section className="today-activity" aria-label="Study activity">
-    <DailyRing history={history} date={history.today} />
-    <div className="panel section-panel activity-week">
-      <div className="activity-heading"><h3>Last seven days</h3><a href="#progress" className="activity-link">Full history <ArrowRight size={16} /></a></div>
-      <div className="activity-week-bars">{dates.map(date => <div key={date} aria-label={`${fullDate.format(dayTime(date))}, ${answerLabel(history.count(date))}`}>
-        <span>{history.count(date)}</span><span className="activity-bar"><span style={{ height: `${history.count(date) / max * 100}%` }} /></span>
-        <small className={date === history.today ? 'activity-current' : ''}>{weekday.format(dayTime(date))}</small>
-      </div>)}</div>
-    </div>
+  const left = history.goal(history.today) - history.count(history.today);
+  return <section className="week-activity" aria-label="Study activity">
+    <div className="activity-heading"><h2>Last seven days</h2><a href="#progress" className="activity-link">Full history <ArrowRight size={15}/></a></div>
+    <div className="week-days">{dates.map(date => {
+      const count = history.count(date);
+      const label = fullDate.format(dayTime(date)) + ', ' + answerLabel(count);
+      return <div key={date} aria-label={label} title={label} aria-current={date === history.today ? 'date' : undefined}>
+        <Ring count={count} goal={history.goal(date)}>{count || '·'}</Ring>
+        <small>{weekday.format(dayTime(date))}</small>
+      </div>;
+    })}</div>
+    <h3 className="sr-only">{left > 0 ? fmt.format(left) + ' answers to go' : 'Daily goal met'}</h3>
   </section>;
 }
 
@@ -136,10 +138,10 @@ export function ActivityCalendar({ snapshot, now }: { snapshot: StudySnapshot; n
     {view === 'lifetime' && <div className="panel section-panel activity-lifetime">
       <h3 className="activity-lifetime-total">{answerLabel(history.totals(history.first, nextDate(history.today)).answers)}</h3>
       <p className="muted small">{history.days.size ? `Since ${dateFormatter({ dateStyle: 'medium' }).format(dayTime(history.first))}` : 'Your study history starts with your first answer.'}</p>
-      <Totals history={history} start={history.first} end={nextDate(history.today)} />
-      {yearly.map(({ year: y, months }) => <section key={y} className="activity-year">
+      {history.days.size > 0 && <Totals history={history} start={history.first} end={nextDate(history.today)} />}
+      {history.days.size > 0 && yearly.map(({ year: y, months }) => <section key={y} className="activity-year">
         <div className="activity-heading"><h3>{y}</h3><button type="button" className="button subtle compact" onClick={() => selectYear(y)}>View calendar <ArrowRight size={15} /></button></div>
-        <Totals history={history} start={monthStart(y, 0)} end={monthStart(y + 1, 0)} />
+        {yearly.length > 1 && <Totals history={history} start={monthStart(y, 0)} end={monthStart(y + 1, 0)} />}
         <div className="activity-year-bars">{months.map((count, m) => {
           const a = monthStart(y, m), b = monthStart(y, m + 1), available = a <= history.today && b > history.first;
           return <button type="button" key={m} disabled={!available} aria-label={`${monthLabel.format(dayTime(a))}, ${answerLabel(count)}`} onClick={() => { setSelection(a); setView('month'); }}>

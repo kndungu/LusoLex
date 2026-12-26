@@ -56,6 +56,7 @@ export function ProgressPage({ account, active, snapshot, now, practiceAudio, bu
   onBrowse: (pack: Pack) => void;
   onReview: (skills?: readonly Skill[]) => void;
 }) {
+  const [view,setView] = useState('Overview');
   const summary = useMemo(() => summarizeProgress(snapshot, now, practiceAudio), [snapshot, now, practiceAudio]);
   const [expanded, setExpanded] = useState<string>();
   const [packWords, setPackWords] = useState<PackStatus>();
@@ -85,10 +86,15 @@ export function ProgressPage({ account, active, snapshot, now, practiceAudio, bu
   }
 
   return <div className="learner-progress">
+    <div className="view-switch" role="group" aria-label="Progress view">
+      {['Overview','Packs','Skills','Deep Dive'].map(name=><button key={name} type="button" aria-pressed={name===view} onClick={()=>setView(name)}>{name}</button>)}
+    </div>
+    {view === 'Overview' && <>
     <ActivityCalendar snapshot={snapshot} now={now} />
     <VocabularyPanel snapshot={snapshot} vocabulary={summary} account={account}/>
-    <a className="panel practice-invite" href="#practice"><div><h2>Practise listening</h2><p>Rebuild sentences from words you’ve already studied.</p></div><ArrowRight size={20}/></a>
-    {tuitionPanel}
+    </>}
+    {view === 'Deep Dive' && tuitionPanel}
+    {view === 'Packs' && <>
     {activeProgress && <section className="panel progress-active" aria-labelledby="progress-active-title">
       <div className="progress-active-heading">
         <div className="pack-progress-title">
@@ -104,61 +110,6 @@ export function ProgressPage({ account, active, snapshot, now, practiceAudio, bu
           : ' · New cards are paused in Settings')}
       </p>
     </section>}
-
-    <section aria-labelledby="portuguese-progress">
-      <div className="section-heading"><h2 id="portuguese-progress">Your Portuguese</h2></div>
-      <div className="metrics progress-metrics">
-        {([
-          { id: 'started', label: 'Meanings started', value: summary.started, detail: 'Across all your packs', Icon: BookOpenText },
-          { id: 'recalled', label: 'Recalled now', value: summary.recall.size, detail: 'Based on spaced review', Icon: Check },
-          { id: 'established', label: 'Established', value: summary.established.size, detail: 'Retained across available core skills', Icon: Check },
-        ] as const).map(({ id, label, value, detail, Icon }) => <button key={id} type="button" className="panel metric progress-metric"
-          aria-expanded={libraryWords === id} aria-controls={libraryWords === id ? 'progress-library-words' : undefined}
-          onClick={() => setLibraryWords(libraryWords === id ? undefined : id)}>
-          <span className="metric-label"><Icon size={18} aria-hidden="true" />{label}<ChevronDown size={16} aria-hidden="true" /></span>
-          <strong className="metric-value">{number.format(value)}</strong>
-          <small className="muted">{detail}</small>
-        </button>)}
-      </div>
-      {libraryWords && <WordList key={libraryWords} id="progress-library-words"
-        label={libraryWords === 'established' ? 'Established meanings' : libraryWords === 'recalled' ? 'Recalled meanings' : 'Started meanings'}
-        total={libraryWords === 'established' ? summary.established.size : libraryWords === 'recalled' ? summary.recall.size : summary.started}
-        entries={allWords.filter(({ id }) => (libraryWords === 'established' ? summary.established : libraryWords === 'recalled' ? summary.recall : summary.startedIds).has(id))} />}
-      <div className="section-heading skill-section-heading"><h3>Your vocabulary skills</h3><span className="small muted">Across downloaded packs</span></div>
-      <div className="competency-grid">
-        {summary.dimensions.map((dimension) => <button className="panel competency-card" key={dimension.id} type="button"
-          aria-expanded={selectedDimension === dimension.id}
-          onClick={() => setSelectedDimension(selectedDimension === dimension.id ? undefined : dimension.id)}>
-          <div className="competency-title"><strong>{dimension.label}</strong><ChevronDown size={16} aria-hidden="true" /></div>
-          <div className="competency-count"><strong>{number.format(dimension.known.size)}</strong><small> of {number.format(dimension.eligible.size)}</small></div>
-          <progress value={dimension.known.size} max={Math.max(1, dimension.eligible.size)}
-            aria-label={dimension.label + ' ' + (dimension.self ? 'self-assessed practice' : 'retained vocabulary')} />
-          <span className="muted small">{dimension.self ? 'Self-assessed practice' : 'Delayed recall at your target retention'}</span>
-        </button>)}
-      </div>
-      {selectedDimension && (() => {
-        const dimension = summary.dimensions.find(({ id }) => id === selectedDimension)!;
-        const remaining = allWords.filter(({ id }) => dimension.eligible.has(id) && !dimension.known.has(id));
-        return <section className="panel skill-detail">
-          <div className="section-heading"><h3>{dimension.label}</h3>
-            {dimension.due > 0 && <button className="button secondary compact" disabled={busy}
-              onClick={() => onReview(savedReview ? undefined : dimension.skills)}>{savedReview ? 'Resume review' : 'Practise due cards'} <ArrowRight size={16} /></button>}</div>
-          <p className="muted small">{dimension.self ? 'These words are available for self-assessed practice.' : 'These words can benefit from more practice in this skill.'}</p>
-          <WordList id="skill-words" key={dimension.id} label="Words to strengthen" entries={remaining} />
-        </section>;
-      })()}
-      {summary.opportunity && <section className="panel practice-opportunity">
-        <div><p className="muted small">Practice recommendation</p><h3>{summary.opportunity.label}</h3>
-          <p>{number.format(summary.opportunity.due)} due {summary.opportunity.due === 1 ? 'exercise' : 'exercises'} to strengthen this skill.</p></div>
-        <button className="button primary compact" type="button" disabled={busy} onClick={() => onReview(savedReview ? undefined : summary.opportunity!.skills)}>
-          {savedReview ? 'Resume review' : 'Practise this skill'} <ArrowRight size={16} /></button>
-      </section>}
-      <section className="panel global-review-progress" aria-label="Review workload">
-        <div><span className="metric-label"><RotateCcw size={18} aria-hidden="true" /> Review workload</span>
-          <strong>{number.format(summary.due)} due now</strong><p className="small muted">{number.format(summary.upcoming)} more scheduled in the next 7 days</p></div>
-        <button className="button secondary compact" type="button" disabled={busy || (!summary.due && !snapshot.sessions.some(({ type }) => type === 'review'))} onClick={() => onReview()}>Review all packs <ArrowRight size={16} /></button>
-      </section>
-    </section>
 
     <section aria-labelledby="progress-packs">
       <div className="section-heading"><h2 id="progress-packs">Your packs</h2></div>
@@ -238,6 +189,63 @@ export function ProgressPage({ account, active, snapshot, now, practiceAudio, bu
       </div>
     </section>
 
+    </>}
+    {view === 'Skills' && <>
+    <section aria-labelledby="portuguese-progress">
+      <div className="section-heading"><h2 id="portuguese-progress">Your Portuguese</h2></div>
+      <div className="metrics progress-metrics">
+        {([
+          { id: 'started', label: 'Meanings started', value: summary.started, detail: 'Across all your packs', Icon: BookOpenText },
+          { id: 'recalled', label: 'Recalled now', value: summary.recall.size, detail: 'Based on spaced review', Icon: Check },
+          { id: 'established', label: 'Established', value: summary.established.size, detail: 'Retained across available core skills', Icon: Check },
+        ] as const).map(({ id, label, value, detail, Icon }) => <button key={id} type="button" className="panel metric progress-metric"
+          aria-expanded={libraryWords === id} aria-controls={libraryWords === id ? 'progress-library-words' : undefined}
+          onClick={() => setLibraryWords(libraryWords === id ? undefined : id)}>
+          <span className="metric-label"><Icon size={18} aria-hidden="true" />{label}<ChevronDown size={16} aria-hidden="true" /></span>
+          <strong className="metric-value">{number.format(value)}</strong>
+          <small className="muted">{detail}</small>
+        </button>)}
+      </div>
+      {libraryWords && <WordList key={libraryWords} id="progress-library-words"
+        label={libraryWords === 'established' ? 'Established meanings' : libraryWords === 'recalled' ? 'Recalled meanings' : 'Started meanings'}
+        total={libraryWords === 'established' ? summary.established.size : libraryWords === 'recalled' ? summary.recall.size : summary.started}
+        entries={allWords.filter(({ id }) => (libraryWords === 'established' ? summary.established : libraryWords === 'recalled' ? summary.recall : summary.startedIds).has(id))} />}
+      <div className="section-heading skill-section-heading"><h3>Your vocabulary skills</h3><span className="small muted">Across downloaded packs</span></div>
+      <div className="competency-grid">
+        {summary.dimensions.map((dimension) => <button className="panel competency-card" key={dimension.id} type="button"
+          aria-expanded={selectedDimension === dimension.id}
+          onClick={() => setSelectedDimension(selectedDimension === dimension.id ? undefined : dimension.id)}>
+          <div className="competency-title"><strong>{dimension.label}</strong><ChevronDown size={16} aria-hidden="true" /></div>
+          <div className="competency-count"><strong>{number.format(dimension.known.size)}</strong><small> of {number.format(dimension.eligible.size)}</small></div>
+          <progress value={dimension.known.size} max={Math.max(1, dimension.eligible.size)}
+            aria-label={dimension.label + ' ' + (dimension.self ? 'self-assessed practice' : 'retained vocabulary')} />
+          <span className="muted small">{dimension.self ? 'Self-assessed practice' : 'Delayed recall at your target retention'}</span>
+        </button>)}
+      </div>
+      {selectedDimension && (() => {
+        const dimension = summary.dimensions.find(({ id }) => id === selectedDimension)!;
+        const remaining = allWords.filter(({ id }) => dimension.eligible.has(id) && !dimension.known.has(id));
+        return <section className="panel skill-detail">
+          <div className="section-heading"><h3>{dimension.label}</h3>
+            {dimension.due > 0 && <button className="button secondary compact" disabled={busy}
+              onClick={() => onReview(savedReview ? undefined : dimension.skills)}>{savedReview ? 'Resume review' : 'Practise due cards'} <ArrowRight size={16} /></button>}</div>
+          <p className="muted small">{dimension.self ? 'These words are available for self-assessed practice.' : 'These words can benefit from more practice in this skill.'}</p>
+          <WordList id="skill-words" key={dimension.id} label="Words to strengthen" entries={remaining} />
+        </section>;
+      })()}
+      {summary.opportunity && <section className="panel practice-opportunity">
+        <div><p className="muted small">Practice recommendation</p><h3>{summary.opportunity.label}</h3>
+          <p>{number.format(summary.opportunity.due)} due {summary.opportunity.due === 1 ? 'exercise' : 'exercises'} to strengthen this skill.</p></div>
+        <button className="button primary compact" type="button" disabled={busy} onClick={() => onReview(savedReview ? undefined : summary.opportunity!.skills)}>
+          {savedReview ? 'Resume review' : 'Practise this skill'} <ArrowRight size={16} /></button>
+      </section>}
+      <section className="panel global-review-progress" aria-label="Review workload">
+        <div><span className="metric-label"><RotateCcw size={18} aria-hidden="true" /> Review workload</span>
+          <strong>{number.format(summary.due)} due now</strong><p className="small muted">{number.format(summary.upcoming)} more scheduled in the next 7 days</p></div>
+        <button className="button secondary compact" type="button" disabled={busy || (!summary.due && !snapshot.sessions.some(({ type }) => type === 'review'))} onClick={() => onReview()}>Review all packs <ArrowRight size={16} /></button>
+      </section>
+    </section>
+
     <section className="panel section-panel retention-panel" aria-label="Delayed retention">
       <h3>Long-term recall</h3>
       <p className="muted small">Independent answers after a gap of at least 7 or 30 days since the previous practice of that skill.</p>
@@ -262,6 +270,7 @@ export function ProgressPage({ account, active, snapshot, now, practiceAudio, bu
             <small>{number.format(correct)} correct of {number.format(answers)}</small>
           </div>) : <p className="muted small">Accuracy appears after you answer review questions.</p>}
         </details>
+    </>}
   </div>;
 }
 

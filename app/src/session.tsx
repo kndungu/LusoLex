@@ -99,12 +99,10 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
       <button className="button subtle back-link" type="button" onClick={onBack}>
         <ChevronLeft size={18} aria-hidden="true" /> Today
       </button>
-      <span className="muted small">{session.id === mixedReviewId ? 'Review · all collections' : session.type === 'learn' ? 'Learn' : 'Review'}</span>
+      <span className="round-title">{pack.title}</span>
+      <span className="muted small">{cursor + 1} of {session.prompts.length}</span>
     </header>
-    <div className="session-progress">
-      <span>{pack.title}</span>
-      <span>{cursor + 1} of {session.prompts.length}</span>
-    </div>
+    <span className="sr-only">{session.id === mixedReviewId ? 'Review · all collections' : session.type === 'learn' ? 'Learn' : 'Review'}</span>
     <progress max={session.prompts.length} value={cursor} aria-label="Session progress" />
     <article data-mode={mode} className={`panel session-panel study-card study-card-${variant}`}>
       <div className="study-stage">

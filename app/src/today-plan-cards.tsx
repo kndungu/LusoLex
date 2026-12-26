@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState, type ReactNode } from 'react';
 import { ChevronDown, Plus, RotateCcw } from 'lucide-react';
 import type { Entry, Pack } from './pack';
 import { type dailyPlan, type Skill, skillLabels } from './study';
@@ -9,7 +9,7 @@ type Preview = 'review' | 'new';
 
 type Plan = Omit<ReturnType<typeof dailyPlan>, 'due'> & { due: (ReturnType<typeof dailyPlan>['due'][number] & { pack?: Pack })[] };
 
-export function TodayPlanCards({ pack, plan, global = false, reviewPacks = 0 }: { pack?: Pack; plan: Plan; global?: boolean; reviewPacks?: number }) {
+export function TodayPlanCards({ pack, plan, global = false, reviewPacks = 0, actions }: { actions?: Record<Preview, {detail:string;button:ReactNode}>; pack?: Pack; plan: Plan; global?: boolean; reviewPacks?: number }) {
   const [preview, setPreview] = useState<Preview>();
   const [limit, setLimit] = useState(pageSize);
   const review = preview === 'review';
@@ -28,18 +28,7 @@ export function TodayPlanCards({ pack, plan, global = false, reviewPacks = 0 }: 
     { id: 'new', title: 'New words', detail: global ? pack?.title ?? 'Choose a focus' : 'Available today', count: plan.next.length, Icon: Plus },
   ] as const;
 
-  return <>
-    <div className="plan-grid">
-      {cards.map(({ id, title, detail, count, Icon }) => <button key={id} type="button" className="panel plan-row"
-        aria-expanded={preview === id} aria-controls="today-plan-preview" onClick={() => {
-          setPreview(preview === id ? undefined : id);
-          setLimit(pageSize);
-        }}>
-        <span className={id === 'new' ? 'section-icon warm-icon' : 'section-icon'}><Icon size={19} aria-hidden="true" /></span>
-        <span><strong>{title}</strong><small>{detail}</small></span>
-        <span className="plan-row-count"><b>{number.format(count)}</b><ChevronDown size={16} aria-hidden="true" /></span>
-      </button>)}
-    </div>
+  const expanded = (
     <section id="today-plan-preview" className="panel plan-preview" aria-labelledby="today-preview-title" hidden={!preview}>
       {preview && <>
         <h3 id="today-preview-title">{review ? 'Review preview' : 'New word preview'}</h3>
@@ -63,5 +52,20 @@ export function TodayPlanCards({ pack, plan, global = false, reviewPacks = 0 }: 
           onClick={() => setLimit(limit + pageSize)}>Show more words</button>}
       </>}
     </section>
-  </>;
+  );
+  return <div className={actions ? 'agenda-list' : 'plan-grid'}>
+    {(actions ? [...cards].reverse() : cards).map(({id,title,detail,count,Icon}) => <Fragment key={id}>
+      <div className={actions ? 'agenda-extra' : 'plan-item'}>
+        <button type="button" className={actions ? 'agenda-preview' : 'panel plan-row'}
+          aria-expanded={preview === id} aria-controls={preview === id ? 'today-plan-preview' : undefined}
+          onClick={() => {setPreview(preview === id ? undefined : id);setLimit(pageSize);}}>
+          <span className={actions ? 'agenda-icon' : id === 'new' ? 'section-icon warm-icon' : 'section-icon'}><Icon size={19}/></span>
+          <span><strong>{title}{actions && <b> {number.format(count)}</b>}</strong><small>{actions?.[id].detail ?? detail}</small></span>
+          <span className="plan-row-count">{!actions && <b>{number.format(count)}</b>}<ChevronDown size={15} aria-hidden="true"/></span>
+        </button>
+        {actions?.[id].button}
+      </div>
+      {preview === id && expanded}
+    </Fragment>)}
+  </div>;
 }

@@ -29,7 +29,7 @@ export function DailyBars({ snapshot, now, compact }: { snapshot: StudySnapshot;
     {([['Answers',count,goal],['New words',learned,target]] as const).map(([label,value,max]) =>
       <div key={label}><div className="ll-values"><strong>{label}</strong><b>{max ? fmt(value) + ' / ' + fmt(max) : 'Paused'}{max > 0 && value >= max && ' ✓'}</b></div>
         <Track value={value} max={max} label={'Today · ' + label}/>
-        {!compact && <small>{!max ? 'Change in Settings' : value >= max ? 'Goal reached' : fmt(max-value) + ' to go'}</small>}
+
       </div>)}
   </section>;
 }
@@ -45,7 +45,7 @@ function Legend({stats}: {stats: Stats}) {
     <span key={key}>{groups[key]} <b>{fmt(stats[key])}</b></span>)}</div>;
 }
 
-export function PackBar({ pack, vocabulary }: { pack: Pack; vocabulary: Vocabulary }) {
+export function PackBar({ pack, vocabulary, compact }: { pack: Pack; vocabulary: Vocabulary; compact?:boolean }) {
   const [filter,setFilter] = useState<keyof typeof groups>('learning');
   const [limit,setLimit] = useState(12);
   const [open,setOpen] = useState(false);
@@ -57,7 +57,7 @@ export function PackBar({ pack, vocabulary }: { pack: Pack; vocabulary: Vocabula
     <button className="ll-toggle" type="button" aria-expanded={open} aria-label={pack.title + ' vocabulary breakdown, ' + stats.studied + ' of ' + stats.total + ' studied'}
       onClick={() => { if (!open) {setFilter(stats.learning ? 'learning' : stats.unseen ? 'unseen' : 'established'); setLimit(12);} setOpen(!open); }}>
       <span><Segments stats={stats} title={pack.title}/></span><ChevronDown size={16}/></button>
-    {source.total > 0 && <small>{percent(source.studied,source.total)} of mapped occurrences covered</small>}
+    {!compact && source.total > 0 && <small>{percent(source.studied,source.total)} of mapped occurrences covered</small>}
     {open && <div className="ll-detail">
       {source.total > 0 && <small>{fmt(source.studied)} of {fmt(source.total)} mapped occurrences use meanings you’ve studied. Repetitions count here.</small>}
       <div className="ll-options">{(Object.keys(groups) as Array<keyof typeof groups>).map(key =>
@@ -71,7 +71,7 @@ export function PackBar({ pack, vocabulary }: { pack: Pack; vocabulary: Vocabula
 
 export function Lifetime({count}: {count: number}) {
   const next = nextStep(count);
-  return <a className="panel ll-lifetime" href="#progress"><div><div className="ll-values"><strong>{fmt(count)} meanings studied</strong><b>{fmt(next-count)} to {fmt(next)}</b></div>
+  return <a className="panel ll-lifetime" href="#progress"><div><div className="ll-values"><strong>{fmt(count)} meanings studied</strong><b>Next goal · {fmt(next)}</b></div>
     <Track label="Vocabulary milestone" value={count} max={next}/></div><ChevronRight size={20}/></a>;
 }
 
