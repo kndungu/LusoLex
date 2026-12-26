@@ -257,7 +257,6 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
   }
 
   async function finishStudy() {
-    if (session?.type === 'learn') setNotice('Learning round complete. Build a sentence in Practice, or continue with another group.');
     go('today');
   }
 
