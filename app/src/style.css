@@ -257,7 +257,7 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 10px; }
 .session-panel .word-image { margin-inline: auto; }
 .session-panel > .audio-wrap { margin-top: 12px; justify-items: center; }
 .session-panel > .button.primary { margin-top: 17px; }
-.session-panel .answer-form, .session-panel .feedback, .session-panel .rating-options { max-width: 480px; margin-inline: auto; text-align: left; }
+.session-panel .answer-form, .session-panel .feedback, .session-panel .rating-options, .session-panel .answer-hint { max-width: 480px; margin-inline: auto; text-align: left; }
 .session-panel .answer-form > .primary { justify-self: center; }
 .session-panel .rating-options { justify-content: center; }
 .session-panel .rating-options legend { text-align: center; }
@@ -458,7 +458,7 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 10px; }
 .study-intro-details { min-width: 0; display: grid; gap: 9px; }
 .study-intro-details .session-gloss { font-size: 1.25rem; }
 .study-intro-details .example-box { margin: 0; background: var(--paper); }
-.study-card .answer-form, .study-card .feedback, .study-card .rating-options, .study-card .self-assessment { width: min(calc(100% - 40px), 500px); margin-inline: auto; }
+.study-card .answer-form, .study-card .feedback, .study-card .rating-options, .study-card .self-assessment, .study-card .answer-hint { width: min(calc(100% - 40px), 500px); margin-inline: auto; }
 .study-card .answer-form { margin-top: 24px; }
 .study-card .answer-form input[type=text], .self-assessment textarea { min-height: 54px; font-size: 1.05rem; width: 100%; padding: 12px; border: 1px solid var(--control-edge); border-radius: 11px; background: var(--paper); color: var(--ink); }
 .study-card .button.study-check { min-height: 50px; width: min(calc(100% - 40px), 500px); margin-inline: auto; }
@@ -474,7 +474,7 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 10px; }
   .study-stage { padding: 22px 18px; gap: 9px; }
   .study-introduction:has(> .word-image) { grid-template-columns: 1fr; }
   .study-introduction .word-image { max-height: 220px; width: auto; }
-  .study-card .answer-form, .study-card .feedback, .study-card .rating-options, .study-card .self-assessment { width: calc(100% - 32px); }
+  .study-card .answer-form, .study-card .feedback, .study-card .rating-options, .study-card .self-assessment, .study-card .answer-hint { width: calc(100% - 32px); }
   .study-card .answer-form input[type=text], .self-assessment textarea { font-size: 16px; }
 }
 .image-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -649,6 +649,7 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 10px; }
 .tuition-term { display: grid; gap: 9px; }
 .tuition-note { display: flex; gap: 10px; align-items: flex-start; }
 .tuition-note > div { min-width: 0; }
+.study-card .answer-hint { display: block; margin-block: 10px 0; padding: 11px 13px; overflow-wrap: anywhere; }
 .tuition-hint .button { margin-top: 6px; padding-inline: 0; }
 .tuition-contrast { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
 .tuition-contrast > div { display: grid; gap: 4px; }

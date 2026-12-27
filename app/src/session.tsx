@@ -201,7 +201,7 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
           <div><strong>{feedback.selfAssessed ? 'Self-assessment recorded' : feedback.result === 'correct' ? level ? 'Correct with a hint' : feedback.assisted ? 'Correct with choices' : 'Correct' : feedback.result === 'near_miss' ? 'Check the accents' : 'Try this answer'}</strong>
             <span lang={isEnglishAnswer(prompt.skill) ? 'en' : prompt.locale}>{prompt.answers[0]}</span></div>
         </div>
-        {hint && feedback.result !== 'correct' && <p className="tuition-note">{hint}</p>}
+        {hint && feedback.result !== 'correct' && <p className="tuition-note answer-hint">{hint}</p>}
         {isListeningMeaning(prompt.skill) && <p className="muted" lang={prompt.locale}>{prompt.cue}</p>}
         {!feedback.selfAssessed && feedback.result !== 'incorrect' && <fieldset className="rating-options">
           <legend>How well did you remember?</legend>
