@@ -29,6 +29,11 @@ try {
   await page.getByRole('dialog',{name:'Sentence goal reached!'}).waitFor();
   await page.getByRole('button',{name:'Keep going'}).click();
   await page.getByText('We’re going to make coffee later.',{exact:true}).waitFor();
+  const spoken = page.locator('.timed-words button');
+  await spoken.first().waitFor();
+  await spoken.first().click();
+  await page.waitForFunction(()=>document.querySelector('.sentence-builder audio')?.currentTime>0);
+  await spoken.nth(1).click();
   await page.getByRole('button',{name:'Loop',exact:true}).click();
   await page.waitForFunction(()=>document.querySelector('.sentence-builder audio')?.loop && !document.querySelector('.sentence-builder audio').paused);
   await page.getByRole('button',{name:'Stop loop'}).click();

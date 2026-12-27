@@ -61,3 +61,13 @@ The enrichment audit includes `semantic-clue` and `pronunciation-clue`. Add a sh
 The original shared cards are revision zero. A pack keeps its installed recording until a newer cleared recording is published. Add a row to the recordings array in media/pronunciations.json for each replacement. Include the central sense ID in sense, locale (pt-BR or pt-PT), kind (word or example), exact Portuguese text, speaker, positive integer revision, sha256 and path to the cleared daily audio.mp3. Retain the distribution evidence in the daily workflow. Never publish private listening tests here.
 
 The highest revision for the exact sense, locale, kind and text wins. Changing an example needs its own recording. Matching preserves punctuation and accents. The build checks file hashes, and the offline worker stores the daily bundles. The player falls back to the original recording on download or verification failure. A new performance of the same sentence leaves its review history intact. After completing a sentence, use Loop to repeat the recording for shadowing. Stop loop pauses playback.
+
+## Independent audio production
+
+Run the audio-only lane before the regular illustration batch. It uses existing original teaching recipes and the frequency and private review priorities. It can publish recordings independently of a finished card, and exact matching recordings are resolved by the application when an existing entry includes its teaching example. Existing card readiness rules still apply. The lane also aligns existing shared examples for interactive playback.
+
+```sh
+python3 -m author.audio_batch --limit 30 --align-existing --asr-python /path/to/asr/bin/python --model /path/to/pinned/whisper/base
+```
+
+The pinned Piper Cadu model is eligible for public publication when model and config hashes match the existing CC0 evaluation record. Dii candidates without distribution evidence are retained privately. The voice preflight checks signal quality and normalises recording levels. Whisper must recover the expected text before an audio-only release is made. Word timing estimates use the verified recording and are omitted when text or timing checks fail. Recognition can fail even for valid pronunciations, particularly isolated short words. Unsuccessful candidates are stored in the private audio-only report for later listening or an explicit retry. `--align-only --align-existing` prioritises updating existing shared recordings. `--retry` rechecks failed candidates. Practice reveals the timed words only after answering, and supports sentence loops and tapping a range to replay a phrase.

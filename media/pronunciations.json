@@ -1,4 +1,1182 @@
 {
   "schemaVersion": 1,
-  "recordings": []
+  "recordings": [
+    {
+      "sense": "cdd-br-rapaz-address",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Rapaz, você chegou cedo!",
+      "speaker": "pt_BR-cadu-medium",
+      "sha256": "35afe9837253cb41a373d3c42fb8ff9be110c2f00c7420edcf7d4799786a4d5a",
+      "path": "media/daily/2026-12-27/audio-only-35afe9837253cb41a373d3c4/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Rapaz,",
+          "start": 0.0,
+          "end": 0.62
+        },
+        {
+          "word": "você",
+          "start": 0.76,
+          "end": 0.94
+        },
+        {
+          "word": "chegou",
+          "start": 0.94,
+          "end": 1.24
+        },
+        {
+          "word": "cedo.",
+          "start": 1.24,
+          "end": 1.72
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-se-conditional",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Se chover, eu fico em casa.",
+      "speaker": "pt_BR-cadu-medium",
+      "sha256": "7d7ebec918729e212a4202caf9b55c27bf4fa214db80301f71fcae569b053dae",
+      "path": "media/daily/2026-12-27/audio-only-7d7ebec918729e212a4202ca/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Se",
+          "start": 0.0,
+          "end": 0.22
+        },
+        {
+          "word": "chover,",
+          "start": 0.22,
+          "end": 0.68
+        },
+        {
+          "word": "eu",
+          "start": 0.98,
+          "end": 1.06
+        },
+        {
+          "word": "fico",
+          "start": 1.06,
+          "end": 1.32
+        },
+        {
+          "word": "em",
+          "start": 1.32,
+          "end": 1.44
+        },
+        {
+          "word": "casa.",
+          "start": 1.44,
+          "end": 1.9
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-ter-existential",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Tem um gato na varanda.",
+      "speaker": "pt_BR-cadu-medium",
+      "sha256": "0c2bf5daa941761d18545e2e71c9f19eae7bf689717f62026ac78dc386611e91",
+      "path": "media/daily/2026-12-27/audio-only-0c2bf5daa941761d18545e2e/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Tem",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "um",
+          "start": 0.18,
+          "end": 0.34
+        },
+        {
+          "word": "gato",
+          "start": 0.34,
+          "end": 0.64
+        },
+        {
+          "word": "na",
+          "start": 0.64,
+          "end": 0.74
+        },
+        {
+          "word": "varanda.",
+          "start": 0.74,
+          "end": 1.28
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-dar-transfer",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Ela vai dar um presente à amiga.",
+      "speaker": "pt_BR-cadu-medium",
+      "sha256": "60330c2e53c7c55be3ebd4c6c9d90fb8dbd7a5c42880b80fca9a0556064eaedd",
+      "path": "media/daily/2026-12-27/audio-only-60330c2e53c7c55be3ebd4c6/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Ela",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "vai",
+          "start": 0.24,
+          "end": 0.38
+        },
+        {
+          "word": "dar",
+          "start": 0.38,
+          "end": 0.56
+        },
+        {
+          "word": "um",
+          "start": 0.56,
+          "end": 0.68
+        },
+        {
+          "word": "presente",
+          "start": 0.68,
+          "end": 0.98
+        },
+        {
+          "word": "à",
+          "start": 0.98,
+          "end": 1.2
+        },
+        {
+          "word": "amiga.",
+          "start": 1.2,
+          "end": 1.54
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-nada",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Não encontrei nada na gaveta.",
+      "speaker": "pt_BR-cadu-medium",
+      "sha256": "385d279bc4e6463c60c85d887ac39139fde14143f93e0b2f63aa2722773f6398",
+      "path": "media/daily/2026-12-27/audio-only-385d279bc4e6463c60c85d88/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Não",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "encontrei",
+          "start": 0.24,
+          "end": 0.68
+        },
+        {
+          "word": "nada",
+          "start": 0.68,
+          "end": 0.94
+        },
+        {
+          "word": "na",
+          "start": 0.94,
+          "end": 1.08
+        },
+        {
+          "word": "gaveta.",
+          "start": 1.08,
+          "end": 1.56
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-nada",
+      "kind": "word",
+      "locale": "pt-BR",
+      "text": "nada",
+      "speaker": "pt_BR-cadu-medium",
+      "sha256": "a985b0bf3ddeb6b4f172738e0b7f53d2d902d8fb40bb682522066bfc19d8ac27",
+      "path": "media/daily/2026-12-27/audio-only-a985b0bf3ddeb6b4f172738e/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "cdd-br-sair-leave",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Preciso sair antes das oito.",
+      "speaker": "pt_BR-cadu-medium",
+      "sha256": "122a1b5cb36b7deabb13d7d5abd1618dec935ab20a79a5ef348a0b8c573837c9",
+      "path": "media/daily/2026-12-27/audio-only-122a1b5cb36b7deabb13d7d5/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Preciso",
+          "start": 0.0,
+          "end": 0.44
+        },
+        {
+          "word": "sair",
+          "start": 0.44,
+          "end": 0.76
+        },
+        {
+          "word": "antes",
+          "start": 0.76,
+          "end": 1.06
+        },
+        {
+          "word": "das",
+          "start": 1.06,
+          "end": 1.26
+        },
+        {
+          "word": "oito.",
+          "start": 1.26,
+          "end": 1.68
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-ficar-remain",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Vou ficar em casa hoje.",
+      "speaker": "pt_BR-cadu-medium",
+      "sha256": "a4601079036058e3e3241f9cd126d9bfe798d4fa03e7ca10293596c96b818aad",
+      "path": "media/daily/2026-12-27/audio-only-a4601079036058e3e3241f9c/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Vou",
+          "start": 0.0,
+          "end": 0.2
+        },
+        {
+          "word": "ficar",
+          "start": 0.2,
+          "end": 0.54
+        },
+        {
+          "word": "em",
+          "start": 0.54,
+          "end": 0.72
+        },
+        {
+          "word": "casa",
+          "start": 0.72,
+          "end": 0.98
+        },
+        {
+          "word": "hoje.",
+          "start": 0.98,
+          "end": 1.32
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-me-indirect",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Ela me contou uma novidade.",
+      "speaker": "pt_BR-cadu-medium",
+      "sha256": "a855111b26a3c2e29b720a1584d8856358076536baf6680f3f4ab41f18fae38f",
+      "path": "media/daily/2026-12-27/audio-only-a855111b26a3c2e29b720a15/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Ela",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "me",
+          "start": 0.24,
+          "end": 0.38
+        },
+        {
+          "word": "contou",
+          "start": 0.38,
+          "end": 0.78
+        },
+        {
+          "word": "uma",
+          "start": 0.78,
+          "end": 0.92
+        },
+        {
+          "word": "novidade.",
+          "start": 0.92,
+          "end": 1.44
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-moleque-address",
+      "kind": "word",
+      "locale": "pt-BR",
+      "text": "moleque",
+      "speaker": "pt_BR-cadu-medium",
+      "sha256": "8ace788178bd71505f26ec76c84436932260ddc786f5a8bf43c3120ae7593e39",
+      "path": "media/daily/2026-12-27/audio-only-8ace788178bd71505f26ec76/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "cdd-br-quem",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Quem deixou a luz acesa?",
+      "speaker": "pt_BR-cadu-medium",
+      "sha256": "c6bc8b2d0f0595bfc64c2a5bc5b5dc84dfee467c9a0276c0df1a9456d77f4d7f",
+      "path": "media/daily/2026-12-27/audio-only-c6bc8b2d0f0595bfc64c2a5b/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Quem",
+          "start": 0.0,
+          "end": 0.22
+        },
+        {
+          "word": "deixou",
+          "start": 0.22,
+          "end": 0.64
+        },
+        {
+          "word": "a",
+          "start": 0.64,
+          "end": 0.7
+        },
+        {
+          "word": "luz",
+          "start": 0.7,
+          "end": 0.88
+        },
+        {
+          "word": "acesa?",
+          "start": 0.88,
+          "end": 1.52
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-saber-know",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Quero saber a resposta.",
+      "speaker": "pt_BR-cadu-medium",
+      "sha256": "f6e14738d39c0e54f8ee9316585f98a121b1deb62fc6b387df5520ee21a89fbf",
+      "path": "media/daily/2026-12-27/audio-only-f6e14738d39c0e54f8ee9316/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Quero",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "saber",
+          "start": 0.26,
+          "end": 0.56
+        },
+        {
+          "word": "a",
+          "start": 0.56,
+          "end": 0.7
+        },
+        {
+          "word": "resposta.",
+          "start": 0.7,
+          "end": 1.2
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-e-follow-up",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "E o seu irmão?",
+      "speaker": "pt_BR-cadu-medium",
+      "sha256": "6e1234fc82030e7e75f6dce0c06a413d9bbb62bfc75897c79d2cb03d95268d3f",
+      "path": "media/daily/2026-12-27/audio-only-6e1234fc82030e7e75f6dce0/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "E",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "o",
+          "start": 0.18,
+          "end": 0.22
+        },
+        {
+          "word": "seu",
+          "start": 0.22,
+          "end": 0.4
+        },
+        {
+          "word": "irmão.",
+          "start": 0.4,
+          "end": 0.86
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-e-follow-up",
+      "kind": "word",
+      "locale": "pt-BR",
+      "text": "e",
+      "speaker": "pt_BR-cadu-medium",
+      "sha256": "85ae2d413030ec513951c6ac336a9b74aa9989c4d845824dabf76ceb2c4bdb02",
+      "path": "media/daily/2026-12-27/audio-only-85ae2d413030ec513951c6ac/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "cdd-br-ir-future",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Nós vamos preparar o café mais tarde.",
+      "speaker": "Original",
+      "sha256": "c7da91cd07bc779aa536cf916fb155d8b5569c54b78042474cc8f0cd81b68980",
+      "path": "media/daily/2026-12-11/cdd-br-ir-future-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Nós",
+          "start": 0.0,
+          "end": 0.2
+        },
+        {
+          "word": "vamos",
+          "start": 0.2,
+          "end": 0.36
+        },
+        {
+          "word": "preparar",
+          "start": 0.36,
+          "end": 0.84
+        },
+        {
+          "word": "o",
+          "start": 0.84,
+          "end": 0.94
+        },
+        {
+          "word": "café",
+          "start": 0.94,
+          "end": 1.14
+        },
+        {
+          "word": "mais",
+          "start": 1.14,
+          "end": 1.32
+        },
+        {
+          "word": "tarde.",
+          "start": 1.32,
+          "end": 1.76
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-em-place",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "O gato dorme em uma caixa de papelão.",
+      "speaker": "Original",
+      "sha256": "a66e29857b4aab939a9a117afb33384657865fb401cfa578140c898cc7ad5766",
+      "path": "media/daily/2026-12-16/cdd-br-em-place-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "gato",
+          "start": 0.16,
+          "end": 0.44
+        },
+        {
+          "word": "dorme",
+          "start": 0.44,
+          "end": 0.84
+        },
+        {
+          "word": "em",
+          "start": 0.84,
+          "end": 0.86
+        },
+        {
+          "word": "uma",
+          "start": 0.86,
+          "end": 0.98
+        },
+        {
+          "word": "caixa",
+          "start": 0.98,
+          "end": 1.34
+        },
+        {
+          "word": "de",
+          "start": 1.34,
+          "end": 1.48
+        },
+        {
+          "word": "papelão.",
+          "start": 1.48,
+          "end": 1.96
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-e-addition",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Comprei pão e queijo para o café da manhã.",
+      "speaker": "Original",
+      "sha256": "27590d68c02b96465941a469ea04cff1e97dcfc2457747968f15f0f0f4551aa7",
+      "path": "media/daily/2026-12-16/cdd-br-e-addition-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "comprei",
+          "start": 0.0,
+          "end": 0.42
+        },
+        {
+          "word": "pão",
+          "start": 0.42,
+          "end": 0.74
+        },
+        {
+          "word": "e",
+          "start": 0.74,
+          "end": 0.9
+        },
+        {
+          "word": "queijo",
+          "start": 0.9,
+          "end": 1.18
+        },
+        {
+          "word": "para",
+          "start": 1.18,
+          "end": 1.36
+        },
+        {
+          "word": "o",
+          "start": 1.36,
+          "end": 1.46
+        },
+        {
+          "word": "café",
+          "start": 1.46,
+          "end": 1.68
+        },
+        {
+          "word": "da",
+          "start": 1.68,
+          "end": 1.82
+        },
+        {
+          "word": "manhã.",
+          "start": 1.82,
+          "end": 2.16
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-esse",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Você pode me emprestar esse lápis?",
+      "speaker": "Original",
+      "sha256": "26d669ef326ef879a27af178f38d1bf4adf7adda5034d69d6a901999d604aad7",
+      "path": "media/daily/2026-12-16/cdd-br-esse-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Você",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "pode",
+          "start": 0.26,
+          "end": 0.54
+        },
+        {
+          "word": "me",
+          "start": 0.54,
+          "end": 0.64
+        },
+        {
+          "word": "emprestar",
+          "start": 0.64,
+          "end": 1.08
+        },
+        {
+          "word": "esse",
+          "start": 1.08,
+          "end": 1.28
+        },
+        {
+          "word": "lápis.",
+          "start": 1.28,
+          "end": 1.72
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-que-complement",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "A professora explicou que a biblioteca fecharia cedo.",
+      "speaker": "Original",
+      "sha256": "4eb1da99cb61a8382d27a3e2c2912606c5bb3415a98b71d81b594cd4843f0463",
+      "path": "media/daily/2026-12-16/cdd-br-que-complement-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "professora",
+          "start": 0.16,
+          "end": 0.74
+        },
+        {
+          "word": "explicou",
+          "start": 0.74,
+          "end": 1.22
+        },
+        {
+          "word": "que",
+          "start": 1.22,
+          "end": 1.38
+        },
+        {
+          "word": "a",
+          "start": 1.38,
+          "end": 1.44
+        },
+        {
+          "word": "biblioteca",
+          "start": 1.44,
+          "end": 2.04
+        },
+        {
+          "word": "fecharia",
+          "start": 2.04,
+          "end": 2.52
+        },
+        {
+          "word": "cedo.",
+          "start": 2.52,
+          "end": 2.94
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-meu",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Meu caderno ficou na mesa.",
+      "speaker": "Original",
+      "sha256": "feab6837325357c2a289b2f40b4771259c77df12de41f616c8a3fb98294e61a8",
+      "path": "media/daily/2026-12-16/cdd-br-meu-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Meu",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "caderno",
+          "start": 0.18,
+          "end": 0.68
+        },
+        {
+          "word": "ficou",
+          "start": 0.68,
+          "end": 0.82
+        },
+        {
+          "word": "na",
+          "start": 0.82,
+          "end": 1.02
+        },
+        {
+          "word": "mesa.",
+          "start": 1.02,
+          "end": 1.32
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-estar-progressive",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "As crianças estão pintando a parede do pátio.",
+      "speaker": "Original",
+      "sha256": "684b1d23e98c1838fc5a643c984fe64851defd3a2e13ecbc7f903d1895729213",
+      "path": "media/daily/2026-12-16/cdd-br-estar-progressive-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "As",
+          "start": 0.0,
+          "end": 0.22
+        },
+        {
+          "word": "crianças",
+          "start": 0.22,
+          "end": 0.62
+        },
+        {
+          "word": "estão",
+          "start": 0.62,
+          "end": 1.02
+        },
+        {
+          "word": "pintando",
+          "start": 1.02,
+          "end": 1.5
+        },
+        {
+          "word": "a",
+          "start": 1.5,
+          "end": 1.6
+        },
+        {
+          "word": "parede",
+          "start": 1.6,
+          "end": 1.96
+        },
+        {
+          "word": "do",
+          "start": 1.96,
+          "end": 2.08
+        },
+        {
+          "word": "pátio.",
+          "start": 2.08,
+          "end": 2.62
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-estar-condition",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Hoje a sala está fria.",
+      "speaker": "Original",
+      "sha256": "5e0cefbe05b50801a2e79e01e14c6dd58a2e6bf9481fa14693adae341cc0c974",
+      "path": "media/daily/2026-12-10/cdd-br-estar-condition-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Hoje",
+          "start": 0.0,
+          "end": 0.28
+        },
+        {
+          "word": "a",
+          "start": 0.28,
+          "end": 0.4
+        },
+        {
+          "word": "sala",
+          "start": 0.4,
+          "end": 0.68
+        },
+        {
+          "word": "está",
+          "start": 0.68,
+          "end": 0.96
+        },
+        {
+          "word": "fria.",
+          "start": 0.96,
+          "end": 1.46
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-querer",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Eu quero aprender a fazer pão.",
+      "speaker": "Original",
+      "sha256": "b7fdd45c8446f7d35768bcf3e55ab8e348ea289c92d1ca4031cd2cff1d92b3d7",
+      "path": "media/daily/2026-12-10/cdd-br-querer-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Eu",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "quero",
+          "start": 0.16,
+          "end": 0.4
+        },
+        {
+          "word": "aprender",
+          "start": 0.4,
+          "end": 0.8
+        },
+        {
+          "word": "a",
+          "start": 0.8,
+          "end": 0.96
+        },
+        {
+          "word": "fazer",
+          "start": 0.96,
+          "end": 1.26
+        },
+        {
+          "word": "pão.",
+          "start": 1.26,
+          "end": 1.62
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-ai-intro",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Aí, deixa eu te contar uma coisa.",
+      "speaker": "Original",
+      "sha256": "20bc3752aa2e9b13c1498c850e78300f92369e09ea2dab7a35c58455d874a62d",
+      "path": "media/daily/2026-12-16/cdd-br-ai-intro-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Aí,",
+          "start": 0.0,
+          "end": 0.36
+        },
+        {
+          "word": "deixa",
+          "start": 0.7,
+          "end": 0.9
+        },
+        {
+          "word": "eu",
+          "start": 0.9,
+          "end": 1.06
+        },
+        {
+          "word": "te",
+          "start": 1.06,
+          "end": 1.14
+        },
+        {
+          "word": "contar",
+          "start": 1.14,
+          "end": 1.38
+        },
+        {
+          "word": "uma",
+          "start": 1.38,
+          "end": 1.56
+        },
+        {
+          "word": "coisa.",
+          "start": 1.56,
+          "end": 2.0
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-ai-place",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Deixe o copo aí, perto de você.",
+      "speaker": "Original",
+      "sha256": "7d6ab598dc3fe16f9ec31e4e7899670613c34aeba342dc26a22c5e3692de2e3d",
+      "path": "media/daily/2026-12-16/cdd-br-ai-place-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Deixe",
+          "start": 0.0,
+          "end": 0.42
+        },
+        {
+          "word": "o",
+          "start": 0.42,
+          "end": 0.5
+        },
+        {
+          "word": "copo",
+          "start": 0.5,
+          "end": 0.8
+        },
+        {
+          "word": "aí,",
+          "start": 0.8,
+          "end": 1.0
+        },
+        {
+          "word": "perto",
+          "start": 1.3,
+          "end": 1.52
+        },
+        {
+          "word": "de",
+          "start": 1.52,
+          "end": 1.72
+        },
+        {
+          "word": "você.",
+          "start": 1.72,
+          "end": 2.0
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-pra-recipient",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Separei uma fatia pra você.",
+      "speaker": "Original",
+      "sha256": "cf1c97ed3859196e21511a3e12fbcd08b5b6450258f3b79314b979af93f2af06",
+      "path": "media/daily/2026-12-24/cdd-br-pra-recipient-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Separei",
+          "start": 0.0,
+          "end": 0.6
+        },
+        {
+          "word": "uma",
+          "start": 0.6,
+          "end": 0.68
+        },
+        {
+          "word": "fatia",
+          "start": 0.68,
+          "end": 1.06
+        },
+        {
+          "word": "pra",
+          "start": 1.06,
+          "end": 1.22
+        },
+        {
+          "word": "você.",
+          "start": 1.22,
+          "end": 1.54
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-meu-address",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Calma, meu amigo, ainda dá tempo.",
+      "speaker": "Original",
+      "sha256": "e7eaf7e8fbb4b989d4f157a0a57255896ef91d587c3f4aa24a879fb97ff3cdde",
+      "path": "media/daily/2026-12-24/cdd-br-meu-address-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Calma,",
+          "start": 0.0,
+          "end": 0.46
+        },
+        {
+          "word": "meu",
+          "start": 0.6,
+          "end": 0.72
+        },
+        {
+          "word": "amigo,",
+          "start": 0.72,
+          "end": 1.1
+        },
+        {
+          "word": "ainda",
+          "start": 1.4,
+          "end": 1.58
+        },
+        {
+          "word": "dá",
+          "start": 1.58,
+          "end": 1.76
+        },
+        {
+          "word": "tempo.",
+          "start": 1.76,
+          "end": 2.12
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-mas",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "O passeio foi curto, mas valeu a pena.",
+      "speaker": "Original",
+      "sha256": "3c2a6f665fbd887e6dab15a42973ba21ed926d7553c1a69bb6a91fa308282183",
+      "path": "media/daily/2026-12-10/cdd-br-mas-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.14
+        },
+        {
+          "word": "passeio",
+          "start": 0.14,
+          "end": 0.58
+        },
+        {
+          "word": "foi",
+          "start": 0.58,
+          "end": 0.76
+        },
+        {
+          "word": "curto,",
+          "start": 0.76,
+          "end": 1.2
+        },
+        {
+          "word": "mas",
+          "start": 1.38,
+          "end": 1.48
+        },
+        {
+          "word": "valeu",
+          "start": 1.48,
+          "end": 1.88
+        },
+        {
+          "word": "a",
+          "start": 1.88,
+          "end": 1.96
+        },
+        {
+          "word": "pena.",
+          "start": 1.96,
+          "end": 2.26
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-isso",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Você pode guardar isso na segunda gaveta?",
+      "speaker": "Original",
+      "sha256": "5fc6c260f5b44030b1d586395ebe34c52c0b460a7423376caa452f679edcb535",
+      "path": "media/daily/2026-12-11/cdd-br-isso-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Você",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "pode",
+          "start": 0.26,
+          "end": 0.52
+        },
+        {
+          "word": "guardar",
+          "start": 0.52,
+          "end": 0.86
+        },
+        {
+          "word": "isso",
+          "start": 0.86,
+          "end": 1.06
+        },
+        {
+          "word": "na",
+          "start": 1.06,
+          "end": 1.16
+        },
+        {
+          "word": "segunda",
+          "start": 1.16,
+          "end": 1.48
+        },
+        {
+          "word": "gaveta?",
+          "start": 1.48,
+          "end": 2.0
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-ir-directive",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Vamos montar a mesa antes que escureça.",
+      "speaker": "Original",
+      "sha256": "6a0f6b50b4a20ca8ed07ba4d57095b2afcbf71e977785b9bcb0049c0ed15a190",
+      "path": "media/daily/2026-12-24/cdd-br-ir-directive-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Vamos",
+          "start": 0.0,
+          "end": 0.3
+        },
+        {
+          "word": "montar",
+          "start": 0.3,
+          "end": 0.66
+        },
+        {
+          "word": "a",
+          "start": 0.66,
+          "end": 0.78
+        },
+        {
+          "word": "mesa",
+          "start": 0.78,
+          "end": 0.94
+        },
+        {
+          "word": "antes",
+          "start": 0.94,
+          "end": 1.34
+        },
+        {
+          "word": "que",
+          "start": 1.34,
+          "end": 1.48
+        },
+        {
+          "word": "escureça.",
+          "start": 1.48,
+          "end": 2.04
+        }
+      ]
+    }
+  ]
 }

@@ -7,6 +7,7 @@ const recording = z.object({
   kind: z.enum(['word', 'example']), text: z.string().min(1),
   speaker: z.string().min(1), revision: z.number().int().positive(),
   sha256: z.string().regex(/^[a-f0-9]{64}$/),
+  timings: z.array(z.object({word:z.string(),start:z.number().nonnegative(),end:z.number().positive()})).optional(),
   path: z.string().regex(/^media\/daily\/\d{4}-\d{2}-\d{2}\/[a-z0-9-]+\/audio\.mp3$/),
 }).strict();
 type Recording = z.infer<typeof recording>;

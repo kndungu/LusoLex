@@ -107,6 +107,11 @@ export function AudioButton({ sense, locale, kind, repeatable, id, text, label, 
   const shared = useSharedAudio(sharedAudio);
   const { url, loading } = sharedAudio && (shared.url || shared.loading || original) ? shared : local;
   const [loop, setLoop] = useState(false);
+  const [position,setPosition] = useState(-1);
+  const timings = repeatable && match && match.sha256 === sharedAudio ? match.timings : undefined;
+  const [phraseStart,setPhraseStart] = useState<number>();
+  const phraseEnd = useRef<number | undefined>(undefined);
+  useEffect(() => { setPosition(-1); setPhraseStart(undefined); phraseEnd.current=undefined; }, [url]);
   useEffect(() => { setLoop(false); setError(false); }, [id, text]);
   useEffect(() => {
     if (upgrade && !shared.loading && !shared.url) reject(upgrade);
@@ -136,7 +141,7 @@ export function AudioButton({ sense, locale, kind, repeatable, id, text, label, 
     onFailure?.();
   }
 
-  function play(automatic = false) {
+  function play(automatic = false, range?: {start:number;end:number}) {
     setError(false);
     const audioSession = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
     if (audioSession) audioSession.type = 'playback';
@@ -146,6 +151,8 @@ export function AudioButton({ sense, locale, kind, repeatable, id, text, label, 
       // Reload the clip on the tap so WebKit can restart playback after a Home Screen relaunch.
       audio.defaultPlaybackRate = slow ? 0.8 : 1;
       audio.src = url;
+      phraseEnd.current=range?.end;
+      if (range) { audio.currentTime=range.start; setLoop(false); }
       audio.playbackRate = audio.defaultPlaybackRate;
       const attempt = window.setTimeout(() => {
         audio.pause();
@@ -181,7 +188,11 @@ export function AudioButton({ sense, locale, kind, repeatable, id, text, label, 
 
   return <div className="audio-wrap">
     {url && <audio key={url} ref={player} loop={Boolean(repeatable && loop)} preload="none" onError={failed}
-      onTimeUpdate={({ currentTarget }) => {
+      onPause={() => setPosition(-1)} onEnded={() => setPosition(-1)} onTimeUpdate={({ currentTarget }) => {
+        setPosition(currentTarget.currentTime);
+        if (phraseEnd.current !== undefined && currentTarget.currentTime >= phraseEnd.current) {
+          phraseEnd.current=undefined; currentTarget.pause();
+        }
         if (startTimer.current === undefined || currentTarget.currentTime <= 0) return;
         clearStartTimer();
         onPlayback?.();
@@ -199,6 +210,14 @@ export function AudioButton({ sense, locale, kind, repeatable, id, text, label, 
           setLoop(!loop);
         }}>{loop ? 'Stop loop' : 'Loop'}</button>}
     </div>
+    {timings && timings.length > 0 && url && <div className="timed-words" aria-label="Tap a word to hear it in the sentence">
+      {timings.map((word,index) => <button key={index} type="button" className={position >= word.start && position < word.end ? 'spoken' : ''}
+        aria-pressed={phraseStart===index} onClick={() => {
+          if (phraseStart===undefined) { play(false,word); setPhraseStart(index); }
+          else { const first=timings[Math.min(phraseStart,index)], last=timings[Math.max(phraseStart,index)]; setPhraseStart(undefined); play(false,{start:first.start,end:last.end}); }
+        }}>{word.word}</button>)}
+      <small>Tap a word, then another to replay a phrase.</small>
+    </div>}
     {!id && voice && <span className="muted small">Device voice preview</span>}
     {error && <span role="alert" className="muted small">Audio couldn’t play. Tap to try again.</span>}
   </div>;

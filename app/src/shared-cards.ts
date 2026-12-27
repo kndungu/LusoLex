@@ -1,4 +1,4 @@
-import { releases } from './pronunciations.ts';
+import { releases, pronunciationFor } from './pronunciations.ts';
 import { z } from 'zod';
 import { entrySchema, type Entry, type Pack, type Locale } from './pack.ts';
 import catalog from '../../media/shared-complete-cards.json' with { type: 'json' };
@@ -35,8 +35,17 @@ export function enrichSharedPack(pack: Pack): Pack {
   if (pack.kind === 'practice' || pack.kind === 'draft') return pack;
   const audioLocales = { ...pack.sourceAudioLocales };
   const entries = pack.entries.map(entry => {
-    const enriched = enrichSharedEntry(entry, pack.kind === 'source' ? pack.locale : entry.locale);
-    if (pack.kind === 'source' && enriched !== entry && enriched.media.word_audio) audioLocales[entry.id] = pack.locale;
+    const locale = pack.sourceAudioLocales?.[entry.id] ?? (pack.kind === 'source' ? pack.locale : entry.locale);
+    let enriched = enrichSharedEntry(entry, locale);
+    if (enriched.example && (!enriched.media.word_audio || !enriched.media.example_audio)) {
+      const word = pronunciationFor({sense:entry.id,locale,kind:'word',text:enriched.lemma});
+      const example = pronunciationFor({sense:entry.id,locale,kind:'example',text:enriched.example.sentence});
+      const wordAudio = enriched.media.word_audio ?? (word && 'shared-audio:'+word.sha256);
+      const exampleAudio = enriched.media.example_audio ?? (example && 'shared-audio:'+example.sha256);
+      if (wordAudio !== enriched.media.word_audio || exampleAudio !== enriched.media.example_audio)
+        enriched = {...enriched,media:{...enriched.media,word_audio:wordAudio,example_audio:exampleAudio}};
+    }
+    if (pack.kind === 'source' && enriched !== entry && enriched.media.word_audio) audioLocales[entry.id] = locale;
     return enriched;
   });
   return entries.every((entry,index) => entry === pack.entries[index]) ? pack : { ...pack, entries, ...(pack.kind === 'source' ? { sourceAudioLocales: audioLocales } : {}) };
