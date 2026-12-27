@@ -91,8 +91,8 @@ export function AssetImage({ id, label }: { id: string; label: string }) {
     : loading ? null : <p className="muted small">Image unavailable.</p>;
 }
 
-export function AudioButton({ id, text, label, voice, onFailure, onPlayback, slowHint }: {
-  slowHint?: boolean; id?: string; text: string; label: string; voice?: SpeechSynthesisVoice; onFailure?: () => void; onPlayback?: () => void;
+export function AudioButton({ id, text, label, voice, onFailure, onPlayback, slowHint, autoPlay }: {
+  autoPlay?: boolean; slowHint?: boolean; id?: string; text: string; label: string; voice?: SpeechSynthesisVoice; onFailure?: () => void; onPlayback?: () => void;
 }) {
   const sharedAudio = sharedAudioDigest(id);
   const local = useAsset(sharedAudio ? undefined : id);
@@ -122,7 +122,7 @@ export function AudioButton({ id, text, label, voice, onFailure, onPlayback, slo
     onFailure?.();
   }
 
-  function play() {
+  function play(automatic = false) {
     setError(false);
     const audioSession = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
     if (audioSession) audioSession.type = 'playback';
@@ -138,7 +138,11 @@ export function AudioButton({ id, text, label, voice, onFailure, onPlayback, slo
         failed();
       }, 8000);
       startTimer.current = attempt;
-      void audio.play().catch(() => { if (startTimer.current === attempt) failed(); });
+      void audio.play().catch(error => {
+        if (startTimer.current !== attempt) return;
+        if (automatic && error.name === 'NotAllowedError') clearStartTimer();
+        else failed();
+      });
     } else if (voice) {
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.voice = voice;
@@ -153,6 +157,14 @@ export function AudioButton({ id, text, label, voice, onFailure, onPlayback, slo
     }
   }
 
+  useEffect(() => {
+    if (!autoPlay || !url) return;
+    const timer = window.setTimeout(() => {
+      if (!document.hidden && player.current?.paused && startTimer.current === undefined) play(true);
+    }, 150);
+    return () => window.clearTimeout(timer);
+  }, [autoPlay, url]);
+
   return <div className="audio-wrap">
     {url && <audio key={url} ref={player} preload="none" onError={failed}
       onTimeUpdate={({ currentTarget }) => {
@@ -161,7 +173,7 @@ export function AudioButton({ id, text, label, voice, onFailure, onPlayback, slo
         onPlayback?.();
       }} />}
     <div className="audio-controls">
-      <button className="button secondary compact" type="button" onClick={play} disabled={!canPlay}>
+      <button className="button secondary compact" type="button" onClick={() => play()} disabled={!canPlay}>
         <Volume2 size={17} /> {loading ? 'Loading audio' : canPlay ? label : 'Audio unavailable'}
       </button>
       {canPlay && <button className="button subtle compact speed" type="button" aria-pressed={slow}

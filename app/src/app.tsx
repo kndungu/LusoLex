@@ -430,7 +430,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
           busy={busy} onStudy={() => { learn('learn', studyOffer); setStudyOffer(undefined); }} />}
         {snapshot && page === 'today' && <Today vocabulary={vocabulary!} pack={focus} snapshot={snapshot} now={now}
           busy={busy} audio={practiceAudio} saved={saved} onPractice={() => {if (!recommend(() => go('practice'))) go('practice');}} onTuition={() => openTuition()} onStart={startDaily} onAlternative={continueElsewhere} onLibrary={() => go('library')} />}
-        {snapshot && page === 'practice' && <SentencePractice snapshot={snapshot} focus={focus} now={now} onSentenceComplete={id => celebrateReview(() => recordSentenceCompletion(id, database))} />}
+        {snapshot && page === 'practice' && <SentencePractice snapshot={snapshot} now={now} onSentenceComplete={(id,result) => celebrateReview(() => recordSentenceCompletion(id, database, new Date(), result))} />}
         {snapshot && page === 'tuition' && !visibleTuition && <Blank icon={<Check size={24} />} title="Deep Dives are caught up"><a href="#today">Back to Today</a></Blank>}
         {snapshot && pack && page === 'library' && <>
           {account && cloudSourceAuthoring && creatingSource && <SourceCreator account={account} busy={busy} perform={perform} onClose={() => setCreatingSource(false)}

@@ -48,6 +48,14 @@ Advanced exercises become due after the learner establishes delayed written reca
 
 The study interface distinguishes audio, recognition, production and introduction cards and is designed for keyboard and touch use. Source collections offer an ungraded passage practice mode that hides glosses until the learner reveals them. Film coverage can suggest a segment to rewatch using the learner's own copy.
 
+## Sentence practice
+
+Practice selects recorded examples for studied vocabulary across installed packs. Overdue sentences come first. New examples favour listening and context difficulties, then other mistakes and recent introductions. Equivalent sentences with the same spoken locale share a schedule even when their recordings change.
+
+Each completed reconstruction gets its own FSRS result at the learner’s retention target. A clean first attempt earns Good, help earns Hard, and an incorrect order followed by correction earns Again. Skipping postpones the exercise for the current visit. The daily target is a milestone. Practice continues until all available work is complete and then shows the next due time.
+
+Sentence reviews sync as timestamped events with a stable sentence identifier. They contribute to the daily sentence count independently of word reviews. Earlier completion timestamps still count towards daily totals. Guided Deep Dive exercises count towards the target without rescheduling standalone practice.
+
 ## Progress
 
 Today displays a daily activity ring and seven-day answer bars. Progress opens the full month calendar, with year calendars and comparable lifetime monthly bars. Selecting a past date reveals the practised words. Every committed review counts once across collections, including incorrect answers and self-assessed exercises. The default daily answer goal is 30. Settings can set a new goal beginning today in the account time zone. Date-effective goal changes sync as individual settings events and are included in backups, so changing a goal preserves earlier earned rings.

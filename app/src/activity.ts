@@ -2,6 +2,7 @@ import { dayKey, type Review, type Settings } from './study';
 
 export const defaultActivityGoal = 30;
 export const defaultSentenceGoal = 3;
+export const sentenceReviewKey = 'sentence-review:';
 export const sentenceCompletionKey = "sentence-completion:";
 export const dayMs = 86_400_000;
 export const calendarDate = (time: number) => new Date(time).toISOString().slice(0, 10);

@@ -5,11 +5,11 @@ import type { ProductionPriority } from './study-buffer';
 import { enrichSharedPack } from './shared-cards';
 import type { SourceMap } from './source-pack';
 import { isTuitionMarker, manualStart, manualRemove, tuitionCases, tuitionPrompt, tuitionTransition, tuitionGuidedPrompt, type TuitionStage } from './tuition';
-import { activityGoalKey, activatePendingGoal, sentenceCompletionKey } from './activity';
+import { activityGoalKey, activatePendingGoal, sentenceCompletionKey, sentenceReviewKey } from './activity';
 import { practice } from './practice';
 import {
   cardId, dailyPlan, defaultSettings, globalDailyPlan, gradeAnswer, isListeningSkill, isSelfAssessment, isStudyReady, makeLearningPrompts, makeReviewPrompt, refreshContextualPrompt, mixedReviewId, mixedReviewKey, previewRating,
-  queueReviews, schedule, type Introduction, type Progress, type Review, type Session, type Settings, type Skill,
+  queueReviews, schedule, type Introduction, type Progress, type Review, type Session, type SentenceReview, type Settings, type Skill,
 } from './study';
 
 type Setting = { key: 'settings'; value: Settings };
@@ -193,12 +193,17 @@ export async function updateSettings(value: Settings, database = db) {
   await database.transaction('rw', database.settings, database.outbox, async () => {
     const previous = (await database.settings.get('settings'))?.value ?? defaultSettings;
     const goals = { ...previous.activityGoals, ...value.activityGoals };
+    const sentenceReviews = { ...value.sentenceReviews, ...previous.sentenceReviews };
     const sentenceCompletions = { ...value.sentenceCompletions, ...previous.sentenceCompletions };
     const updated = { ...value, ...(Object.keys(goals).length ? { activityGoals: goals } : {}),
+      ...(Object.keys(sentenceReviews).length ? { sentenceReviews } : {}),
       ...(Object.keys(sentenceCompletions).length ? { sentenceCompletions } : {}) };
     await database.settings.put({ key: 'settings', value: updated });
     for (const key of Object.keys(updated) as (keyof Settings)[]) {
-      if (key !== 'activityGoals' && key !== 'sentenceCompletions' && updated[key] !== previous[key]) await queueCloud(database, 'setting', key, updated[key]);
+      if (key !== 'activityGoals' && key !== 'sentenceCompletions' && key !== 'sentenceReviews' && updated[key] !== previous[key]) await queueCloud(database, 'setting', key, updated[key]);
+    }
+    for (const [id, review] of Object.entries(sentenceReviews)) {
+      if (!previous.sentenceReviews?.[id]) await queueCloud(database, 'setting', sentenceReviewKey + id, review);
     }
     for (const [id, at] of Object.entries(sentenceCompletions)) {
       if (!previous.sentenceCompletions?.[id]) await queueCloud(database, "setting", sentenceCompletionKey + id, at);
@@ -210,11 +215,19 @@ export async function updateSettings(value: Settings, database = db) {
 }
 
 // Each solved exercise is an immutable event, so offline devices can merge without losing counts.
-export async function recordSentenceCompletion(id: string, database = db, now = new Date()) {
+export async function recordSentenceCompletion(id: string, database = db, now = new Date(), result?: Pick<SentenceReview, 'sentenceId' | 'rating'>) {
   await database.transaction('rw', database.settings, database.outbox, async () => {
     const current = (await database.settings.get('settings'))?.value ?? defaultSettings;
     if (current.sentenceCompletions?.[id]) return;
-    await updateSettings({ ...current, sentenceCompletions: { [id]: now.toISOString() } }, database);
+    const at = now.toISOString();
+    const updated = { ...current, sentenceCompletions: { ...current.sentenceCompletions, [id]: at } };
+    if (result) {
+      const review = { ...result, at, retention: current.retention };
+      updated.sentenceReviews = { ...current.sentenceReviews, [id]: review };
+      await queueCloud(database, 'setting', sentenceReviewKey + id, review);
+    }
+    await database.settings.put({key:'settings', value:updated});
+    await queueCloud(database, 'setting', sentenceCompletionKey + id, at);
   });
 }
 

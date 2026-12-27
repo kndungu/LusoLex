@@ -16,7 +16,13 @@ const timePeriod = z.string().refine((value) => {
 export const activityDateSchema = z.iso.date();
 export const activityGoalSchema = z.number().int().min(1).max(1000);
 
+export const sentenceReviewSchema = z.object({
+  sentenceId: z.string().regex(/^[a-f0-9]{64}$/), at: z.iso.datetime(),
+  rating: z.union([z.literal(1), z.literal(2), z.literal(3)]), retention: z.number().min(.7).max(.99),
+}).strict();
+
 export const settingsSchema = z.object({
+  sentenceReviews: z.record(z.uuid(), sentenceReviewSchema).optional(),
   dailyNew: z.number().int().min(0).max(60),
   dailySentences: z.number().int().min(0).max(100).optional(),
   sentenceCompletions: z.record(z.uuid(), z.iso.datetime()).optional(),
@@ -84,9 +90,9 @@ export async function restoreBackup(input: Backup, restoreSettings: boolean, dat
     if (await database.sessions.get('active')) throw new Error('Finish or end the current session before restoring');
     const count = await mergeStudyHistory(database, backup, true);
     if (restoreSettings) await updateSettings(backup.settings, database);
-    else if (backup.settings.sentenceCompletions) {
+    else if (backup.settings.sentenceCompletions || backup.settings.sentenceReviews) {
       const current = (await database.settings.get("settings"))?.value;
-      if (current) await updateSettings({ ...current, sentenceCompletions: backup.settings.sentenceCompletions }, database);
+      if (current) await updateSettings({ ...current, sentenceReviews: backup.settings.sentenceReviews, sentenceCompletions: backup.settings.sentenceCompletions }, database);
     }
     return count;
   });

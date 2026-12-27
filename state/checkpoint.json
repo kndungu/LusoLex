@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Disambiguated a gente and nós with targeted hints and no-penalty retries. Improved general production hints.",
+  "last_completed_unit": "Automatic cross-pack sentence practice with independent FSRS scheduling, offline resume, daily goals, backup and cloud history.",
   "next_action": "Continue daily media production with next 15 prepared Cidade candidates and A Marcha do Sporting teaching enrichments.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
@@ -45,7 +45,9 @@
     "app/src/progress-summary.test.ts",
     "app/src/progress-summary.ts",
     "app/src/redesign.css",
+    "app/src/sentence-practice.test.ts",
     "app/src/sentence-practice.tsx",
+    "app/src/sentence-schedule.ts",
     "app/src/session.tsx",
     "app/src/shared-cards.ts",
     "app/src/source-audio-worker.ts",
@@ -219,6 +221,6 @@
     "tests/test_media_day.py",
     "tests/test_source_media.py"
   ],
-  "updated_at": "2026-12-27T11:10:28.510185+00:00",
+  "updated_at": "2026-12-27T11:18:40.007278+00:00",
   "status": "running"
 }

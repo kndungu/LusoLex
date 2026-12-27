@@ -303,18 +303,23 @@ it('merges sentence progress and the configurable target across offline devices 
   await syncStudy(a,exchange);
   await syncStudy(b,exchange);
   const first = crypto.randomUUID(), second = crypto.randomUUID();
-  await recordSentenceCompletion(first,a,now);
-  await recordSentenceCompletion(first,a,now);
-  await recordSentenceCompletion(second,b,now);
+  await recordSentenceCompletion(first,a,now,{sentenceId:'a'.repeat(64),rating:Rating.Good});
+  await recordSentenceCompletion(first,a,now,{sentenceId:'a'.repeat(64),rating:Rating.Good});
+  await recordSentenceCompletion(second,b,now,{sentenceId:'b'.repeat(64),rating:Rating.Hard});
   await syncStudy(a,exchange);
   await syncStudy(b,exchange);
   await syncStudy(a,exchange);
   for (const database of [a,b]) {
-    expect(dailyTotals(await readStudy(database),now)).toMatchObject({sentences:2,sentenceGoal:4});
+    const snapshot = await readStudy(database);
+    expect(Object.keys(snapshot.config.sentenceReviews ?? {})).toHaveLength(2);
+    expect(snapshot.reviews).toHaveLength(0);
+    expect(snapshot.progress).toHaveLength(0);
+    expect(dailyTotals(snapshot,now)).toMatchObject({sentences:2,sentenceGoal:4});
     expect(dailyTotals(await readStudy(database),new Date(now.getTime()+86400000)).sentences).toBe(0);
   }
   const backup = await makeBackup(a);
   const restored = await device();
   await restoreBackup(backup,false,restored);
+  expect((await readStudy(restored)).config.sentenceReviews).toEqual(backup.settings.sentenceReviews);
   expect(Object.keys((await readStudy(restored)).config.sentenceCompletions ?? {})).toHaveLength(2);
 });
