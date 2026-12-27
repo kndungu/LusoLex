@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Enhanced the five daily achievement animations with count-up, full-screen colour confetti, pulses and a larger finale; verified standard and reduced-motion behavior.",
+  "last_completed_unit": "Manual Deep Dive queue, mixed recall and graduation, progressive hints with assisted scheduling, and daily enrichment audit.",
   "next_action": "Continue daily media production with next 15 prepared Cidade candidates and A Marcha do Sporting teaching enrichments.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
@@ -16,6 +16,7 @@
     "app/src/app.tsx",
     "app/src/backup.ts",
     "app/src/buffer-panel.tsx",
+    "app/src/card-hints.ts",
     "app/src/card-readiness.ts",
     "app/src/celebration.css",
     "app/src/cloud-account.tsx",
@@ -25,6 +26,7 @@
     "app/src/cloud.ts",
     "app/src/db.ts",
     "app/src/deep-dive.tsx",
+    "app/src/enrichment.ts",
     "app/src/goal-celebration.test.ts",
     "app/src/goal-celebration.tsx",
     "app/src/launch.css",
@@ -67,6 +69,7 @@
     "app/tests/complete-buffer-browser.mjs",
     "app/tests/curated-browser.mjs",
     "app/tests/goal-celebration-browser.mjs",
+    "app/tests/manual-dive-browser.mjs",
     "app/tests/progress-bars-browser.mjs",
     "app/tests/sentence-browser.mjs",
     "app/tests/sync-alerts-browser.mjs",
@@ -214,6 +217,6 @@
     "tests/test_media_day.py",
     "tests/test_source_media.py"
   ],
-  "updated_at": "2026-12-26T21:34:22.441439+00:00",
+  "updated_at": "2026-12-27T11:03:48.671555+00:00",
   "status": "running"
 }

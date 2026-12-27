@@ -91,15 +91,16 @@ export function AssetImage({ id, label }: { id: string; label: string }) {
     : loading ? null : <p className="muted small">Image unavailable.</p>;
 }
 
-export function AudioButton({ id, text, label, voice, onFailure, onPlayback }: {
-  id?: string; text: string; label: string; voice?: SpeechSynthesisVoice; onFailure?: () => void; onPlayback?: () => void;
+export function AudioButton({ id, text, label, voice, onFailure, onPlayback, slowHint }: {
+  slowHint?: boolean; id?: string; text: string; label: string; voice?: SpeechSynthesisVoice; onFailure?: () => void; onPlayback?: () => void;
 }) {
   const sharedAudio = sharedAudioDigest(id);
   const local = useAsset(sharedAudio ? undefined : id);
   const shared = useSharedAudio(sharedAudio);
   const { url, loading } = sharedAudio ? shared : local;
   const [error, setError] = useState(false);
-  const [slow, setSlow] = useState(false);
+  const [slow, setSlow] = useState(Boolean(slowHint));
+  useEffect(() => { if (slowHint) setSlow(true); }, [slowHint]);
   const player = useRef<HTMLAudioElement>(null);
   const startTimer = useRef<number | undefined>(undefined);
   const canPlay = Boolean(url || voice);

@@ -1,14 +1,14 @@
 import 'fake-indexeddb/auto';
 import { expect, it } from 'vitest';
 import { Rating } from 'ts-fsrs';
-import { StudyDatabase, initialize, readStudy, recordTuition } from './db';
+import { StudyDatabase, initialize, readStudy, recordTuition, startTuition, submitAnswer, useCardHint, advanceSession, startSession } from './db';
 import { makeBackup, mergeStudyHistory, previewBackup } from './backup';
 import { tuitionCases, tuitionGuidance, tuitionGuidedPrompt, tuitionStageNumber } from './tuition';
 import { activityHistory } from './activity';
 import { syncStudy, type Exchange } from './cloud-sync';
 import type { CloudOperation } from './db';
 
-it('interrupts at the threshold, persists guidance, restarts on a miss, and confirms delayed retention across devices', async () => {
+it('requires an explicit save, persists guidance, restarts on a miss, and confirms delayed retention across devices', async () => {
   const a = new StudyDatabase(crypto.randomUUID(), 'account');
   const b = new StudyDatabase(crypto.randomUUID(), 'account');
   const initial = new Date('2026-03-10T12:00:00Z');
@@ -23,6 +23,8 @@ it('interrupts at the threshold, persists guidance, restarts on a miss, and conf
       return {changes:events.slice(after),sessions:[]};
     };
     const current = async (db = a, date = at(3)) => tuitionCases(await readStudy(db),date)[0];
+    expect(await current()).toBeUndefined();
+    await startTuition('demo-janela','meaning',a,at(2.5));
     expect((await current()).stage).toBe('diagnose');
     const step = async (stage: Parameters<typeof recordTuition>[2], answer: string, hour: number, db = a) => {
       const item = await current(db, at(hour));
@@ -45,11 +47,11 @@ it('interrupts at the threshold, persists guidance, restarts on a miss, and conf
     await syncStudy(a,exchange); await syncStudy(b,exchange);
     expect((await current(b)).stage).toBe('interlude');
     const connection = tuitionGuidedPrompt(await current(b,at(7)));
-    await step('interlude',connection.answers[0],7,b); await step('second','window',8,b);
+    await step('interlude',connection.answers[0],7,b); await step('second','janela',8,b);
     const snapshot = await readStudy(b);
     expect(activityHistory(snapshot.reviews,snapshot.config,at(8)).count('2026-03-10')).toBe(6);
     expect((await current(b,at(8))).stage).toBe('waiting-day');
-    expect(previewBackup(await makeBackup(b)).reviews).toHaveLength(14);
+    expect(previewBackup(await makeBackup(b)).reviews).toHaveLength(15);
     await step('day','window',32,b); expect((await current(b,at(32))).stage).toBe('waiting-week');
     await step('week','window',32+168,b); expect((await current(b,at(200))).stage).toBe('waiting-month');
     await step('month','window',200+720,b); expect((await current(b,at(920))).stage).toBe('established');
@@ -65,7 +67,7 @@ it('reconstructs the deepest synchronized lesson branch even when event timestam
     const snapshot = await readStudy(database);
     const at = new Date('2026-03-10T12:00:00Z').toISOString();
     const event = (id: string, tuition: Parameters<typeof recordTuition>[2], previous?: string) => ({
-      id, sessionId: id, entryId: 'demo-janela', skill: 'meaning' as const, at, answer: '', result: 'correct' as const,
+      id, sessionId: id, entryId: 'demo-janela', skill: 'meaning' as const, at, answer: tuition === 'start' ? 'manual-v2' : '', result: 'correct' as const,
       rating: Rating.Hard as const, retention: .9, assisted: true, tuition, tuitionPrevious: previous,
     });
     const events = [event('z','start'),event('y','diagnose','z'),event('x','explain','y'),
@@ -76,4 +78,22 @@ it('reconstructs the deepest synchronized lesson branch even when event timestam
     expect(item.previous).toBe('c');
     expect(tuitionCases({...state,tuitionEvents:[...events].reverse()},new Date(at))[0]!.previous).toBe('c');
   } finally { await database.delete(); }
+});
+
+it('limits hinted recall to Hard and clears help on the next prompt', async () => {
+  const db = new StudyDatabase(crypto.randomUUID());
+  try {
+    await initialize(db);
+    const pack = (await readStudy(db)).packs[0];
+    await startSession(pack.key,'learn',false,new Date(),db);
+    const {sessionId} = (await readStudy(db)).sessions[0];
+    for (let cursor = 0; cursor < 3; cursor++) await advanceSession(sessionId,cursor,{},new Date(),db);
+    await useCardHint(sessionId,3,db);
+    await submitAnswer(sessionId,3,'window',new Date(),db);
+    expect((await readStudy(db)).sessions[0].feedback).toMatchObject({result:'correct',assisted:true,rating:Rating.Hard});
+    await advanceSession(sessionId,3,{rating:Rating.Easy},new Date(),db);
+    const state = await readStudy(db);
+    expect(state.sessions[0].hintLevel).toBeUndefined();
+    expect(state.reviews[0].rating).toBe(Rating.Hard);
+  } finally { await db.delete(); }
 });

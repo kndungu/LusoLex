@@ -32,7 +32,7 @@ export const teachingProfileSchema = z.object({ explanation: prose.optional(), s
     grammar: prose.optional(), level: z.enum(['A1','A2','B1','B2','C1','C2']).optional(),
     conjugations: z.array(z.object({ tense: term, forms: z.array(term).max(12) }).strict()).max(12).optional(),
     related: z.array(z.object({ id, relationship: z.enum(['confusable','related','antonym','expression','form']) }).strict()).max(30).optional(),
-    memoryAid: prose.optional(), hints: z.array(prose).max(10).optional(),
+    semanticClue: prose.optional(), pronunciationClue: prose.optional(), memoryAid: prose.optional(), hints: z.array(prose).max(10).optional(),
     confusions: z.array(z.object({ lemma: term, meaning: prose, distinction: prose }).strict()).max(12).optional(),
     combinations: z.array(term).max(20).optional(), examples: z.array(example).max(20).optional(),
   }).strict();

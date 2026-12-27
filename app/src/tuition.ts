@@ -7,8 +7,11 @@ export { teachingProfile } from './teaching';
 export const tuitionStages = ['start', 'diagnose', 'explain', 'guided-choice', 'guided', 'interlude', 'first', 'second', 'day', 'week', 'month', 'flag'] as const;
 export type TuitionStage = typeof tuitionStages[number];
 export const isTuitionMarker = (review: Review) => Boolean(review.tuition && ['start', 'diagnose', 'explain', 'guided-choice', 'guided', 'interlude', 'flag'].includes(review.tuition));
-export type LessonStage = 'diagnose' | 'explain' | 'guide' | 'guide-context' | 'first' | 'interlude' | 'second' | 'day' | 'week' | 'waiting-day' | 'waiting-week' | 'month' | 'waiting-month' | 'established' | 'flagged';
-export type TuitionCase = { key: string; entry: Entry; pack: Pack; skill: Skill; stage: LessonStage; misses: Review[]; retries: number; engagedAt: number; lastAttempt?: Review; due?: number; previous: string; };
+export type LessonStage = 'diagnose' | 'explain' | 'guide' | 'guide-context' | 'first' | 'interlude' | 'second' | 'day' | 'week' | 'waiting-day' | 'waiting-week' | 'month' | 'waiting-month' | 'established' | 'review-again' | 'flagged';
+export type TuitionCase = { startedAt: string; key: string; entry: Entry; pack: Pack; skill: Skill; stage: LessonStage; misses: Review[]; retries: number; engagedAt: number; lastAttempt?: Review; due?: number; previous: string; };
+export const manualStart = 'manual-v2';
+export const manualRemove = 'removed-v2';
+export const inQueue = (item: TuitionCase) => needsTuition(item) && !['day','week','month'].includes(item.stage);
 const DAY = 86_400_000;
 
 export function tuitionCases(snapshot: StudySnapshot, now: Date, practiceAudio = false): TuitionCase[] {
@@ -22,13 +25,17 @@ export function tuitionCases(snapshot: StudySnapshot, now: Date, practiceAudio =
   const records = new Map([...snapshot.reviews, ...(snapshot.tuitionEvents ?? [])].map(r => [r.id, r]));
   for (const review of [...records.values()].sort((a,b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id))) {
     if (isSelfAssessment(review.skill) || review.selfAssessed) continue;
-    const key = cardId(review.entryId, review.skill);
+    const key = review.entryId;
     const rows = history.get(key) ?? [];
     rows.push(review); history.set(key, rows);
   }
   const cases: TuitionCase[] = [];
-  for (const [key, rows] of history) {
-    const skill = rows[0].skill;
+  for (const [entryId, rows] of history) {
+    // Older automatic lessons and legacy starts stay in history only.
+    const root = rows.findLast(row => row.tuition === 'start' && [manualStart, manualRemove].includes(row.answer));
+    if (root?.answer !== manualStart) continue;
+    const skill = root.skill;
+    const key = cardId(entryId, skill);
     const source = entries.get(rows[0].entryId);
     if (!source) continue;
     // Prefer a locally available release that can actually produce the failed exercise.
@@ -41,10 +48,8 @@ export function tuitionCases(snapshot: StudySnapshot, now: Date, practiceAudio =
     // Follow parent links, so sibling transitions from concurrently open devices cannot
     // cause a completed lesson to jump backwards when timestamp order differs.
     const events = rows.filter(review => review.tuition);
-    const roots = events.filter(review => review.tuition === 'start' || !events.some(parent => parent.id === review.tuitionPrevious));
-    const root = roots.at(-1);
-    let chain: Review[] = root ? [root] : [];
-    const paths = root ? [[root]] : [];
+    let chain: Review[] = [root];
+    const paths = [[root]];
     while (paths.length) {
       const path = paths.pop()!;
       const parent = path.at(-1)!;
@@ -56,10 +61,7 @@ export function tuitionCases(snapshot: StudySnapshot, now: Date, practiceAudio =
       }
     }
     const latest = chain.at(-1);
-    const errors = rows.filter(r => !r.tuition && (!latest || r.at > latest.at) && (!r.assisted || r.result !== 'correct'));
-    const recent = errors.slice(-10);
-    const misses = recent.filter(r => r.result !== 'correct');
-    const qualifies = recent.slice(-5).filter(r => r.result !== 'correct').length >= 3 || misses.length >= 5;
+    const misses = rows.filter(r => !r.tuition && r.skill === skill && r.result !== 'correct').slice(-5);
     let stage: LessonStage | undefined;
     let due: number | undefined;
     if (latest) {
@@ -72,28 +74,28 @@ export function tuitionCases(snapshot: StudySnapshot, now: Date, practiceAudio =
         case 'first': stage = latest.result === 'correct' ? 'interlude' : 'explain'; break;
         case 'interlude': stage = 'second'; break;
         case 'second': case 'day':
-          if (latest.result !== 'correct') { stage = 'explain'; break; }
+          if (latest.result !== 'correct' && latest.tuition === 'second') { stage = 'explain'; break; }
           due = Date.parse(latest.at) + (latest.tuition === 'second' ? DAY : 7 * DAY);
           stage = latest.tuition === 'second' ? (now.getTime() >= due ? 'day' : 'waiting-day') : (now.getTime() >= due ? 'week' : 'waiting-week');
           break;
         case 'week':
-          if (latest.result !== 'correct') { stage = 'explain'; break; }
           due = Date.parse(latest.at) + 30 * DAY;
           stage = now.getTime() >= due ? 'month' : 'waiting-month';
           break;
-        case 'month': stage = latest.result === 'correct' ? 'established' : 'explain'; break;
+        case 'month': stage = latest.result === 'correct' ? 'established' : 'review-again'; break;
         case 'flag': stage = 'flagged'; break;
       }
     }
-    if (qualifies && (!stage || ['waiting-day','waiting-week','waiting-month','established'].includes(stage))) stage = 'diagnose';
     if (!stage) continue;
-    cases.push({ ...candidate, key, skill, stage, misses: misses.length ? misses : rows.filter(r => !isTuitionMarker(r) && r.result !== 'correct').slice(-5), engagedAt: latest ? Date.parse(latest.at) : 0, retries: chain.filter(r => !isTuitionMarker(r) && r.result !== 'correct').length, lastAttempt: latest && !isTuitionMarker(latest) ? latest : undefined, due, previous: latest?.id ?? rows.at(-1)!.id });
+    cases.push({ ...candidate, startedAt: root.at, key, skill, stage, misses: misses.length ? misses : rows.filter(r => !isTuitionMarker(r) && r.result !== 'correct').slice(-5), engagedAt: latest ? Date.parse(latest.at) : 0, retries: chain.filter(r => !isTuitionMarker(r) && r.result !== 'correct').length, lastAttempt: latest && !isTuitionMarker(latest) ? latest : undefined, due, previous: latest?.id ?? rows.at(-1)!.id });
   }
-  return cases.sort((a,b) => Number(!needsTuition(a)) - Number(!needsTuition(b)) || b.engagedAt - a.engagedAt || b.misses.length - a.misses.length || a.key.localeCompare(b.key));
+  return cases.sort((a,b) => Number(!needsTuition(a)) - Number(!needsTuition(b)) || a.engagedAt - b.engagedAt || b.misses.length - a.misses.length || a.key.localeCompare(b.key));
 }
-export function needsTuition(item: TuitionCase) { return !['waiting-day','waiting-week','waiting-month','established','flagged'].includes(item.stage); }
+export function needsTuition(item: TuitionCase) { return !['waiting-day','waiting-week','waiting-month','established','review-again','flagged'].includes(item.stage); }
 export function tuitionPrompt(item: TuitionCase): Prompt {
-  const { entry, pack, skill, stage } = item;
+  const { entry, pack, stage } = item;
+  const alternate = item.skill === 'meaning' ? 'production-native' : 'meaning';
+  const skill = stage === 'second' && availableSkills(entry, false).includes(alternate) ? alternate : item.skill;
   const variant = (stage === 'second' || stage === 'interlude' || stage === 'guide-context' ? 1 : stage === 'day' ? 2 : stage === 'week' ? 3 : stage === 'month' ? 4 : 0) + item.retries;
   const prompt = makePrompt(entry, skill, pack, { contextVariant: variant, repetition: variant });
   const examples = [entry.example, ...additionalExamples(entry)].filter((value): value is NonNullable<Entry['example']> => Boolean(value));

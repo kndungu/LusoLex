@@ -2,11 +2,11 @@ import { AnswerField, ExerciseCue, exerciseMode, useLanguageRetry } from './exer
 import { useCallback, useState } from 'react';
 import { ArrowRight, BookOpen, Check, ChevronLeft, Flag, Lightbulb } from 'lucide-react';
 import { AssetImage, AudioButton, localeVoice } from './media';
-import { imageForEntry, isListeningSkill, isEnglishAnswer, isSelfAssessment, skillLabels, gradeAnswer } from './study';
-import { confusedEntry, needsTuition, teachingProfile, tuitionPrompt, tuitionGuidance, tuitionGuidedPrompt, tuitionDiagnosis, tuitionStageNumber, tuitionTransition, type TuitionCase, type TuitionStage } from './tuition';
+import { imageForEntry, isListeningSkill, isEnglishAnswer, skillLabels, gradeAnswer } from './study';
+import { confusedEntry, inQueue, needsTuition, teachingProfile, tuitionPrompt, tuitionGuidance, tuitionGuidedPrompt, tuitionDiagnosis, tuitionStageNumber, tuitionTransition, type TuitionCase, type TuitionStage } from './tuition';
 import type { StudySnapshot } from './db';
 import { SentenceBuilder, sentenceCandidates } from './sentence-practice';
-import type { Skill } from './study';
+
 
 const lessonSteps = ['Diagnose', 'Understand', 'Guided practice', 'Independent recall', 'Confirm'];
 const delayedLabels = { day: 'Next-day check', week: 'Seven-day check', month: 'Thirty-day check' } as const;
@@ -21,7 +21,7 @@ export function DeepDive({ item, snapshot, voices, busy, pending, onPause, onSte
   const guided = stage === 'guide' || stage === 'guide-context' || stage === 'interlude';
   const prompt = guided ? tuitionGuidedPrompt(item) : tuitionPrompt(item);
   const [build, setBuild] = useState(false);
-  const sentenceCandidate = guided && (skill.includes('listening') || skill === 'context') ? sentenceCandidates([pack], new Set([entry.id]))[0] : undefined;
+  const sentenceCandidate = guided ? sentenceCandidates([pack], new Set([entry.id]))[0] : undefined;
   const guard = useLanguageRetry(prompt, entry);
   const mode = stage === 'diagnose' || stage === 'explain' || !needsTuition(item) ? undefined : exerciseMode(prompt);
   const [answer, setAnswer] = useState('');
@@ -50,7 +50,7 @@ export function DeepDive({ item, snapshot, voices, busy, pending, onPause, onSte
   const separateExample = example && !guidance.text.includes(example.sentence) ? example : examples.find(value => !guidance.text.includes(value.sentence));
   const due = item.due ? new Date(item.due).toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' }) : '';
   const nextStage = tuitionTransition(stage);
-  const title = complete ? stage === 'established' ? 'Recall confirmed' : stage === 'flagged' ? 'Card flagged' : 'Lesson complete'
+  const title = complete ? stage === 'review-again' ? 'Keep practising in reviews' : stage === 'established' ? 'Recall confirmed' : stage === 'flagged' ? 'Card flagged' : 'Lesson complete'
     : stage === 'diagnose' ? `Let’s work on ${entry.lemma}` : stage === 'explain' ? 'Understand the difference'
       : stage === 'guide' ? 'Practise with help' : stage === 'guide-context' ? 'Try another clue'
         : stage === 'interlude' ? 'Make a connection' : stage === 'first' ? 'Recall from memory' : stage === 'second' ? 'Confirm your recall' : 'What stuck?';
@@ -75,7 +75,7 @@ export function DeepDive({ item, snapshot, voices, busy, pending, onPause, onSte
     </section>}
     <article data-mode={mode} className="panel tuition-card">
       <div className="tuition-hero"><div className="hero-kicker">{mode ? <ExerciseCue mode={mode}/> : <><BookOpen size={16} /> {skillLabels[skill]}</>}</div><h1>{title}</h1>
-        <p>{complete ? 'Your regular practice has been saved.' : stage === 'diagnose' ? 'Let’s identify what has been difficult.' : stage === 'explain' ? 'Connect the word to something meaningful.' : guided ? 'Use the clue, then try the answer.' : 'Retrieve the answer independently.'}</p>
+        <p>{complete ? 'Your regular practice has been saved.' : stage === 'diagnose' ? 'Choose a connection to remember this word.' : stage === 'explain' ? 'Connect the word to something meaningful.' : guided ? 'Use the clue, then try the answer.' : 'Retrieve the answer independently.'}</p>
       </div>
       <div className="tuition-content">{sentenceCandidate && <button className="button secondary" onClick={() => setBuild(true)}>Build this example by ear</button>}
         {last && (stage === 'explain' || stage === 'interlude' || complete) && <div className={`tuition-feedback ${last.result === 'correct' ? 'positive' : 'retry'}`} role="status">
@@ -121,17 +121,31 @@ export function DeepDive({ item, snapshot, voices, busy, pending, onPause, onSte
   </div>;
 }
 
-export function TuitionProgress({ cases, snapshot, onStudy, onManual }: { cases: TuitionCase[]; snapshot: StudySnapshot; onStudy: (key?: string) => void; onManual: (entryId: string, skill: Skill) => void }) {
-  const failed = new Map<string, {entryId: string; skill: Skill}>();
-  for (const review of [...snapshot.reviews].reverse()) if (review.result !== 'correct' && !review.selfAssessed && !isSelfAssessment(review.skill) && !cases.some(c => c.entry.id === review.entryId && c.skill === review.skill)) failed.set(`${review.entryId}:${review.skill}`,review);
-  const entries = new Map(snapshot.packs.flatMap(pack => pack.entries.map(entry => [entry.id, entry] as const)));
-  const due = cases.filter(needsTuition).length;
-  const confirmed = cases.filter(item => item.stage === 'established').length;
-  const waiting = cases.filter(item => item.stage.startsWith('waiting-')).length;
-  return <section className="panel section-panel tuition-progress"><h2>Words that need attention</h2>
-    <div className="tuition-summary"><div><b>{due}</b><small>Due now</small></div><div><b>{waiting}</b><small>Retention checks</small></div><div><b>{confirmed}</b><small>Confirmed</small></div></div>
-    {cases.length === 0 && failed.size === 0 && <p className="muted">Repeated difficulties will appear here as you study.</p>}
-    {cases.map(item => <div className="tuition-row" key={item.key}><div><b>{item.entry.lemma}</b><small>{skillLabels[item.skill]} · {needsTuition(item) ? 'Tuition due' : item.stage === 'flagged' ? 'Flagged' : item.stage === 'established' ? 'Recall confirmed' : `Check due ${new Date(item.due!).toLocaleDateString()}`}</small></div>{needsTuition(item) ? <button className="button secondary compact" onClick={() => onStudy(item.key)}>Continue</button> : <button className="button subtle compact" onClick={() => onManual(item.entry.id,item.skill)}>Practise</button>}</div>)}
-    {[...failed.values()].slice(0,10).map(row => {const entry = entries.get(row.entryId);return entry && <div className="tuition-row" key={`${row.entryId}:${row.skill}`}><div><b>{entry.lemma}</b><small>{skillLabels[row.skill]} · Recent miss</small></div><button className="button secondary compact" onClick={() => onManual(row.entryId,row.skill)}>Deep Dive</button></div>;})}
+export function TuitionProgress({ cases, onStudy, onRemove, snapshot }: {
+  cases: TuitionCase[]; snapshot: StudySnapshot; onStudy: (key?: string) => void; onRemove: (item: TuitionCase) => void;
+}) {
+  const saved = cases.filter(inQueue);
+  const graduates = cases.filter(item => !inQueue(item) && item.stage !== 'flagged');
+  const checks = snapshot.reviews.filter(row => row.tuition && ['day','week','month'].includes(row.tuition)
+    && graduates.some(item => item.entry.id === row.entryId && row.at >= item.startedAt));
+  const retention = checks.length ? Math.round(100 * checks.filter(row => row.result === 'correct').length / checks.length) + '%' : '—';
+  return <section className="panel section-panel tuition-progress">
+    <h2>My Deep Dive</h2>
+    <div className="tuition-summary"><div><b>{saved.length}</b><small>Saved</small></div>
+      <div><b>{graduates.length}</b><small>Graduated</small></div><div><b>{retention}</b><small>Delayed recall</small></div></div>
+    {saved.length ? <button className="button primary" onClick={() => onStudy()}>Start Deep Dive · {Math.min(saved.length,5)} {saved.length === 1 ? 'word' : 'words'}</button>
+      : <p className="muted">Tap “Add to Deep Dive” on a study card to practise it here.</p>}
+    {saved.map(item => <div className="tuition-row" key={item.key}>
+      <div><b>{item.entry.lemma}</b> · {item.entry.gloss}<small>{skillLabels[item.skill]} · {item.pack.title}</small>
+        <details><summary>Word details</summary><p>{teachingProfile(item.entry).explanation}</p>
+          <p>{item.entry.example?.sentence}</p><small>{item.entry.example?.translation}</small></details>
+      </div>
+      <div><button className="button secondary compact" onClick={() => onStudy(item.key)}>Practise</button>
+        <button className="button subtle compact" onClick={() => onRemove(item)}>Remove</button></div>
+    </div>)}
+    {graduates.length > 0 && <><h3>Graduated</h3>{graduates.map(item => <div key={item.key} className="tuition-row">
+      <div><b>{item.entry.lemma}</b><small>{item.due ? 'Check due ' + new Date(item.due).toLocaleDateString() : item.stage === 'review-again' ? 'Continue in regular reviews' : 'Recall confirmed'}</small></div>
+      {needsTuition(item) && <button className="button secondary compact" onClick={() => onStudy(item.key)}>Check recall</button>}
+    </div>)}</>}
   </section>;
 }

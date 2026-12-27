@@ -54,7 +54,7 @@ export type Prompt = {
 };
 export type Session = {
   id: string; sessionId: string; packKey: string; type: 'learn' | 'review'; prompts: Prompt[]; cursor: number;
-  draft: string; feedback?: Review; createdAt: string;
+  draft: string; hintLevel?: number; feedback?: Review; createdAt: string;
 };
 
 const DAY = 24 * 60 * 60 * 1000;

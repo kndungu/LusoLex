@@ -62,11 +62,13 @@ The audit returns both required enrichment and optional advanced-content improve
 
 Original cleared illustrations are stored once by stable sense ID in `media/shared-visuals.json`. The app uses a verified bundle illustration when present and otherwise resolves the shared image. Pages builds check the WebP SHA-256 digest and publish it under a content-addressed URL. The service worker precaches these assets. All installed packs can use the same picture without republishing their source text or audio releases. Picture recognition can use semantically distinct approved images from the shared catalog. The daily workflow sorts source collections by their current unique-sense counts and completes the smallest collection before proceeding.
 
-## Deep Dive
+## Hints and Deep Dive
 
-Repeated objective failures trigger tuition per stable sense and skill after three misses in five eligible attempts or five in ten. Near misses count. The lesson diagnoses the skill or confusion, explains the word, runs two guided exercises, tests independent recall, connects the word to another clue and confirms recall a second time. Guided practice uses a compatible recognition, audio, spelling or context exercise. Wrong independent answers display the attempted and expected answers, then return to teaching with a different hint and context.
+Use Hint during recall to reveal up to three clues. A correct answer with help counts towards activity and receives at most Hard. Only independent recall qualifies for delayed mastery. Saved sessions remember hint use until the prompt changes.
 
-The five-stage progress indicator tracks diagnosis, understanding, guided practice, independent recall and confirmation. A selected lesson remains active until its completion screen, and unfinished lessons resume before unstarted ones. Delayed checks are due after one day, a further seven days and a further thirty days. Previously successful seven-day cases retain that result and receive the thirty-day check. Progress reports due tuition, waiting retention checks and confirmed recall separately. Tuition follows immutable parent-linked events, including the guided stages. Older events remain readable. Guided transitions and flags do not affect FSRS, accuracy or answer goals. Actual independent tests count as reviews. All lesson material is locally available when the relevant pack is downloaded.
+Add to Deep Dive saves one shared meaning across collections. Undo it on the card or remove it in Progress → Deep Dive. Only explicit saves from the manual queue version open a lesson. Earlier lessons and missed answers remain in history. Normal reviews stay available.
+
+Today recommends a set of five once five meanings are waiting. A dismissible prompt appears once per local study day on this device. A round rotates up to five words through explanation, guided practice, independent recall, a connecting exercise and confirmation. Practise a single word from Progress to focus on one lesson. Guided steps never change the review schedule. Two independent successes graduate a word. Progress lists follow-up checks after a day, a further week and a further month. A missed retention check affects regular scheduling and does not automatically add the word again.
 
 ## Fully enriched materials
 

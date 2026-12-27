@@ -27,7 +27,7 @@ import { publishProductionPriority, reconcileDownloadedSessions } from './db';
 import { TodayActivity } from './study-activity';
 import { activatePendingGoal, goalOn, nextDate } from './activity';
 import { DeepDive, TuitionProgress } from './deep-dive';
-import { tuitionCases, needsTuition, teachingProfile, tuitionGuidance } from './tuition';
+import { tuitionCases, inQueue, needsTuition, teachingProfile, tuitionGuidance } from './tuition';
 import { recordTuition, startTuition } from './db';
 import { DailyBars, Lifetime, PackBar } from './progress-bars';
 import { vocabularyProgress } from './progress-summary';
@@ -227,17 +227,73 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
   const vocabulary = useMemo(() => snapshot && showVocabulary ? vocabularyProgress(snapshot, now, practiceAudio) : undefined,
     [snapshot, now, practiceAudio, showVocabulary]);
   const tuition = useMemo(() => snapshot ? tuitionCases(snapshot, now, practiceAudio) : [], [snapshot, now, practiceAudio]);
-  const activeTuition = tuition.find(needsTuition);
-  const [completedTuition, setCompletedTuition] = useState<string>();
-  const visibleTuition = page === 'tuition' ? tuition.find(item => item.key === completedTuition) ?? activeTuition : undefined;
+  const saved = tuition.filter(inQueue).sort((a,b) => a.startedAt.localeCompare(b.startedAt));
+  const roundKey = 'lusolex.manual-round:' + database.name;
+  const [batch, setBatch] = useState<string[]>(() => {
+    try {
+      const keys = JSON.parse(sessionStorage.getItem(roundKey) ?? '[]');
+      if (page === 'tuition' && Array.isArray(keys)) return keys.filter(key => typeof key === 'string').slice(0,5);
+    } catch { /* Rebuild from the saved queue. */ }
+    return [];
+  });
+  const [roundIndex, setRoundIndex] = useState(() => {
+    try { return batch.length ? Number(sessionStorage.getItem(roundKey + ':index')) || 0 : 0; }
+    catch { return 0; }
+  });
+  useEffect(() => {
+    if (page !== 'tuition' || !batch.length) return;
+    try {
+      sessionStorage.setItem(roundKey, JSON.stringify(batch));
+      sessionStorage.setItem(roundKey + ':index', String(roundIndex));
+    } catch { /* Lesson steps are still persisted in IndexedDB. */ }
+  }, [batch, roundIndex, roundKey, page]);
+  const round = batch.length ? batch : saved.slice(0,5).map(item => item.key);
+  const currentRound = round.flatMap(key => tuition.filter(item => item.key === key));
+  const visibleTuition = page === 'tuition' ? currentRound.find(item => item.key === round[roundIndex]) ?? currentRound.find(needsTuition) : undefined;
+  const roundComplete = currentRound.length > 1 && currentRound.every(item => !needsTuition(item));
+  const [pendingAction,setPendingAction] = useState<(() => void)>();
+  const promptRef = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (pendingAction) promptRef.current?.showModal();
+    else promptRef.current?.close();
+  }, [pendingAction]);
+  const prompted = useRef('');
+  function recommend(action: () => void) {
+    if (saved.length < 5 || !snapshot || page === 'study' || page === 'tuition') return false;
+    const day = dayKey(new Date(),snapshot.config.timezone);
+    const key = 'lusolex.dive-reminder:' + database.name;
+    if (prompted.current === day) return false;
+    try {
+      if (localStorage.getItem(key) === day) return false;
+      localStorage.setItem(key,day);
+    } catch { /* Per-session fallback */ }
+    prompted.current = day;
+    setPendingAction(() => action);
+    return true;
+  }
   const feedback = session?.feedback;
   const feedbackEntry = feedback && sessionPack?.entries.find(entry => entry.id === feedback.entryId);
   const priorFailure = feedback && snapshot?.reviews.filter(review => review.entryId === feedback.entryId && review.skill === feedback.skill && !review.selfAssessed).sort((a,b) => a.at.localeCompare(b.at)).at(-1);
   const hint = feedbackEntry && feedback?.result !== 'correct' && priorFailure && priorFailure.result !== 'correct'
     ? tuitionGuidance(feedbackEntry, feedback.skill, snapshot!.reviews.filter(review => review.entryId === feedback.entryId && review.skill === feedback.skill && review.result !== 'correct').length).text : undefined;
-  function openTuition(key?: string) { setCompletedTuition(key ?? activeTuition?.key); go('tuition'); }
+  function openTuition(key?: string) {
+    setBatch(key ? [key] : saved.slice(0,5).map(item => item.key));
+    setRoundIndex(0);
+    go('tuition');
+  }
+  function nextInRound() {
+    for (let offset = 1; offset <= round.length; offset++) {
+      const index = (roundIndex + offset) % round.length;
+      if (currentRound.some(item => item.key === round[index] && needsTuition(item))) {
+        setRoundIndex(index);
+        return;
+      }
+    }
+    go('today');
+  }
   function learn(intent: 'learn' | 'review', target = pack) {
     if (!target) return;
+    if (recommend(() => learn(intent,target))) return;
     perform(async () => {
       if (intent === 'learn' && (target.id !== focus?.id || selectionUnavailable)) {
         if (account) await selectCloudCollection(database, target.id);
@@ -250,6 +306,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
   }
 
   function startDaily(intent: 'review' | 'learn' | 'daily', selectedSkills?: readonly Skill[]) {
+    if (recommend(() => startDaily(intent,selectedSkills))) return;
     perform(async () => {
       const current = await readStudy(database);
       const target = current.packs.find(({ id }) => id === focus?.id);
@@ -264,6 +321,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
   }
 
   function continueElsewhere(candidate: Pack) {
+    if (recommend(() => continueElsewhere(candidate))) return;
     perform(async () => {
       const current = await readStudy(database);
       const active = current.packs.find(item => item.id === focus?.id);
@@ -326,6 +384,12 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
 
   const title = page === 'library' ? 'Library' : page === 'progress' ? 'Progress' : page === 'settings' ? 'Settings' : page === 'practice' ? 'Practice' : 'Today';
   return <div className="app-shell" data-page={page}>
+    <dialog ref={promptRef} className="dive-dialog" aria-labelledby="dive-title" onCancel={() => setPendingAction(undefined)}>
+      <Focus size={32}/><h2 id="dive-title">Start with Deep Dive?</h2>
+      <p>You’ve saved {saved.length} words. Practise five together while they’re fresh.</p>
+      <button className="button primary" onClick={() => {setPendingAction(undefined);openTuition();}}>Start Deep Dive</button>
+      <button className="button subtle" onClick={() => {setPendingAction(undefined);pendingAction?.();}}>Continue anyway</button>
+    </dialog>
     <GoalCelebration achievement={achievement} onDismiss={dismiss} />
     <UpdateNotice safe={page === 'today' && !busy && !achievement} />
     <a className="skip-link" href="#main-content" onClick={(event) => {
@@ -338,7 +402,9 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
         <span>LusoLex</span>
       </a>
       <nav className="main-nav" aria-label="Main navigation">
-        {pages.map(({ id, icon: Icon, label }) => <a href={`#${id}`} key={id}
+        {pages.map(({ id, icon: Icon, label }) => <a href={`#${id}`} key={id} onClick={event => {
+            if (id === 'practice' && page !== 'practice' && recommend(() => go('practice'))) event.preventDefault();
+          }}
           className={page === id || (id === 'today' && page === 'study') ? 'active-link' : undefined}
           aria-current={page === id ? 'page' : undefined}><Icon size={17} aria-hidden="true" /> <span>{label}</span></a>)}
       </nav>
@@ -363,7 +429,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
         {studyOffer && page === 'library' && <SourceStudyOffer pack={studyOffer} snapshot={snapshot}
           busy={busy} onStudy={() => { learn('learn', studyOffer); setStudyOffer(undefined); }} />}
         {snapshot && page === 'today' && <Today vocabulary={vocabulary!} pack={focus} snapshot={snapshot} now={now}
-          busy={busy} audio={practiceAudio} tuition={activeTuition} onTuition={() => openTuition()} onStart={startDaily} onAlternative={continueElsewhere} onLibrary={() => go('library')} />}
+          busy={busy} audio={practiceAudio} saved={saved} onPractice={() => {if (!recommend(() => go('practice'))) go('practice');}} onTuition={() => openTuition()} onStart={startDaily} onAlternative={continueElsewhere} onLibrary={() => go('library')} />}
         {snapshot && page === 'practice' && <SentencePractice snapshot={snapshot} focus={focus} now={now} onSentenceComplete={id => celebrateReview(() => recordSentenceCompletion(id, database))} />}
         {snapshot && page === 'tuition' && !visibleTuition && <Blank icon={<Check size={24} />} title="Deep Dives are caught up"><a href="#today">Back to Today</a></Blank>}
         {snapshot && pack && page === 'library' && <>
@@ -391,7 +457,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
         </>}
         {snapshot && pack && page === 'progress' && <ProgressPage account={account} active={selectionUnavailable ? undefined : pack} snapshot={snapshot} now={now}
           practiceAudio={practiceAudio} busy={busy} onPractice={(target, intent) => learn(intent, target)}
-          tuitionPanel={<TuitionProgress cases={tuition} snapshot={snapshot} onStudy={openTuition} onManual={(entryId, skill) => perform(async () => { await startTuition(entryId, skill, database); openTuition(entryId + ':' + skill); })} />}
+          tuitionPanel={<TuitionProgress cases={tuition} snapshot={snapshot} onStudy={openTuition} onRemove={item => perform(() => startTuition(item.entry.id,item.skill,database,new Date(),true))} />}
           onBrowse={browsePack} onReview={(selectedSkills) => startDaily('review', selectedSkills)} />}
         {snapshot && pack && page === 'settings' && <Preferences key={JSON.stringify(snapshot.config)}
           snapshot={snapshot} busy={busy} perform={perform} notify={setNotice}
@@ -403,11 +469,31 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
               setNotice('This device’s progress was added to your account.');
             }} />} />}
         {snapshot && ((page === 'tuition' && visibleTuition) || (page === 'study' && sessionReady)) && <DailyBars compact snapshot={snapshot} now={now}/>}
-        {snapshot && page === 'tuition' && visibleTuition && <DeepDive key={`${visibleTuition.key}:${visibleTuition.previous}:${visibleTuition.stage}`} item={visibleTuition} snapshot={snapshot} voices={voices} busy={busy} pending={tuition.filter(needsTuition).length}
+        {page === 'tuition' && roundComplete && <section className="panel section-panel tuition-progress">
+          <h1>Deep Dive complete</h1>
+          <h2>{currentRound.filter(item => item.stage !== 'flagged').length} of {currentRound.length} words strengthened</h2>
+          {currentRound.map(item => <div key={item.key} className="tuition-row"><b>{item.entry.lemma}</b>
+            <span>{item.stage === 'flagged' ? 'Flagged' : 'Graduated'}</span></div>)}
+          {saved.length > 0 && <button className="button primary" onClick={() => openTuition()}>Practise remaining words</button>}
+          <button className="button subtle" onClick={() => go('today')}>Back to Today</button>
+        </section>}
+        {snapshot && page === 'tuition' && visibleTuition && !roundComplete && <DeepDive key={`${visibleTuition.key}:${visibleTuition.previous}:${visibleTuition.stage}`} item={visibleTuition} snapshot={snapshot} voices={voices} busy={busy} pending={currentRound.filter(needsTuition).length}
           onSentenceComplete={id => celebrateReview(() => recordSentenceCompletion(id, database))}
-          onPause={() => {setCompletedTuition(undefined); go('today');}} onResume={() => {setCompletedTuition(activeTuition?.key); if (!activeTuition) go('today');}}
-          onStep={(stage, answer = '') => performReview(async () => { if (await recordTuition(visibleTuition.key, visibleTuition.previous, stage, answer, practiceAudio, database)) setCompletedTuition(visibleTuition.key); else throw new Error('This lesson changed on another device. Please check the current step and try again.'); })} />}
-        {snapshot && page === 'study' && !visibleTuition && session && sessionPack && sessionReady && <SessionView key={`${session.sessionId}:${session.cursor}:${session.prompts[session.cursor]?.reference ?? ''}`}
+          onPause={() => go('today')} onResume={nextInRound}
+          onStep={(stage, answer = '') => performReview(async () => { if (!await recordTuition(visibleTuition.key, visibleTuition.previous, stage, answer, practiceAudio, database)) throw new Error('This lesson changed on another device. Please check the current step and try again.');
+            if (round.length > 1 && ['guided','first','interlude','second','flag'].includes(stage)) {
+              for (let offset = 1; offset < round.length; offset++) {
+                const index = (roundIndex + offset) % round.length;
+                if (currentRound.some(item => item.key === round[index] && inQueue(item))) { setRoundIndex(index); break; }
+              }
+            } })} />}
+        {snapshot && page === 'study' && !visibleTuition && session && sessionPack && sessionEntry && sessionReady && <SessionView key={`${session.sessionId}:${session.cursor}:${session.prompts[session.cursor]?.reference ?? ''}`}
+          saved={saved.some(item => item.entry.id === sessionEntry.id)}
+          onToggle={() => perform(async () => {
+            const previous = saved.find(item => item.entry.id === sessionEntry.id);
+            const skill = session.prompts[session.cursor].skill;
+            await startTuition(sessionEntry.id,previous?.skill ?? (skill === 'introduce' ? 'meaning' : skill),database,new Date(),Boolean(previous));
+          })}
           session={session} pack={sessionPack} voices={voices} busy={busy} perform={perform} performReview={performReview} hint={hint}
           onBack={() => go('today')} onFinish={finishStudy} />}
         {snapshot && page === 'study' && !visibleTuition && (!session || !sessionPack || !sessionReady) && !busy && <Blank icon={<BookOpenText size={24} />} title={session ? sessionPack ? 'Saved cards are being checked for completeness' : 'Session download needed' : 'No session in progress for this pack'}>
@@ -431,14 +517,13 @@ function SourceStudyOffer({ pack, snapshot, busy, onStudy }: {
   </section>;
 }
 
-function Today({ vocabulary, pack, snapshot, now, busy, audio, tuition, onTuition, onStart, onAlternative, onLibrary }: {
+function Today({ vocabulary, pack, snapshot, now, busy, audio, saved, onPractice, onTuition, onStart, onAlternative, onLibrary }: {
   vocabulary: Vocabulary; pack?: Pack; snapshot: StudySnapshot; now: Date; busy: boolean; audio: boolean;
-  tuition?: import('./tuition').TuitionCase; onTuition: () => void;
+  saved: import('./tuition').TuitionCase[]; onPractice: () => void; onTuition: () => void;
   onAlternative: (pack: Pack) => void; onStart: (intent: 'review' | 'learn' | 'daily') => void; onLibrary: () => void;
 }) {
   const plan = globalDailyPlan(snapshot.packs, pack, snapshot.introductions, snapshot.progress, snapshot.config, now, audio);
-  const blocked = new Set(tuitionCases(snapshot, now, audio).filter(needsTuition).map(item => item.key));
-  const availableReviews = plan.due.filter(item => !blocked.has(item.entry.id + ":" + item.skill)).length;
+  const availableReviews = plan.due.length;
   const reviewSession = snapshot.sessions.find(({ type }) => type === 'review');
   const learningSession = snapshot.sessions.find(({ id, type }) => id === pack?.id && type === 'learn');
   const offer = !learningSession && !plan.next.length ? plan.alternative : undefined;
@@ -484,6 +569,12 @@ function Today({ vocabulary, pack, snapshot, now, busy, audio, tuition, onTuitio
     </aside>
     <section className="agenda" aria-label="Today’s plan">
       <h2>Study plan</h2>
+      {saved.length > 0 && <div className={'agenda-extra dive-row' + (saved.length >= 5 ? ' recommended' : '')}>
+        <span className="agenda-icon"><Focus size={20}/></span>
+        <div><strong>{saved.length >= 5 ? 'Start here · ' : ''}Deep Dive · {saved.length}</strong>
+          <small>{saved.length === 4 ? 'One more word for a full set' : saved.slice(0,5).map(item => item.entry.lemma).join(' · ')}</small></div>
+        <button className={'button compact ' + (saved.length >= 5 ? 'primary' : 'secondary')} aria-label="Continue Deep Dive" disabled={busy} onClick={onTuition}>Start <ArrowRight size={16}/></button>
+      </div>}
       <TodayPlanCards pack={source} plan={{...plan, next:previewWords}} global reviewPacks={reviewPacks}
         actions={{
           new: {detail:newDetail,button:canLearn && <button className="button primary compact" aria-label={learnLabel} disabled={busy}
@@ -491,11 +582,7 @@ function Today({ vocabulary, pack, snapshot, now, busy, audio, tuition, onTuitio
           review: {detail:reviewSession ? 'Round in progress' : availableReviews ? `${availableReviews} available · ${reviewPacks} ${reviewPacks===1?'pack':'packs'}` : due ? 'In Deep Dive' : 'All caught up',
             button:canReview && <button className={`button compact ${canLearn ? 'secondary' : 'primary'}`} disabled={busy} aria-label={reviewLabel} onClick={() => onStart('review')}>{reviewSession ? 'Resume' : 'Review'} <ArrowRight size={16}/></button>}
         }}/>
-      {tuition && <div className="agenda-extra"><span className="agenda-icon"><Focus size={20}/></span>
-        <div><strong>Deep Dive</strong><small>{tuition.entry.lemma} · {tuition.stage.replaceAll('-', ' ')}</small></div>
-        <button className="button secondary compact" aria-label="Continue Deep Dive" disabled={busy} onClick={onTuition}>Continue <ArrowRight size={16}/></button>
-      </div>}
-      <a className="agenda-extra" href="#practice"><span className="agenda-icon"><Headphones size={20}/></span>
+      <a className="agenda-extra" href="#practice" onClick={event => {event.preventDefault();onPractice();}}><span className="agenda-icon"><Headphones size={20}/></span>
         <div><strong>Sentence practice</strong><small>Listen and build</small></div><ArrowRight size={18}/></a>
     </section>
     <div className="week-summary"><TodayActivity snapshot={snapshot} now={now}/><Lifetime count={started.size}/></div>

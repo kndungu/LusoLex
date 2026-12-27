@@ -6,6 +6,7 @@ const browser = process.env.LUSOLEX_BROWSER === 'webkit' ? await webkit.launch()
 try {
   const context = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   const page = await context.newPage();
+  page.setDefaultTimeout(7500);
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   await page.goto(process.env.LUSOLEX_PREVIEW_URL || 'http://127.0.0.1:4174/');
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
@@ -19,8 +20,12 @@ try {
   await page.getByRole('button',{name:'Review a round'}).click();
   await page.getByRole('heading',{name:'Recall the meaning'}).waitFor();
   await page.getByText('janela',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Hint',exact:true}).click();
+  await page.locator('.hint-copy').waitFor();
   await page.getByLabel('Your answer').fill('door');
   await page.getByRole('button',{name:'Check answer'}).click();
+  await page.getByRole('button',{name:'Add to Deep Dive'}).click();
+  await page.getByRole('button',{name:/In Deep Dive/}).waitFor();
   await page.getByRole('button',{name:'Continue',exact:true}).click();
   await page.getByRole('button',{name:'Today',exact:true}).click();
   await page.getByRole('button',{name:'Learn new words'}).click();
@@ -75,7 +80,7 @@ try {
   await page.getByLabel('Your answer').fill('janela');
   await page.getByRole('button',{name:'Continue',exact:true}).click();
   await step(5);
-  await page.getByLabel('Your answer').fill('window');
+  await page.getByLabel('Your answer').fill('janela');
   await page.getByRole('button',{name:'Check answer'}).click();
   await page.getByRole('heading',{name:'Lesson complete'}).waitFor();
   await page.getByText(/Your next independent check is on/).waitFor();

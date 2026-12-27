@@ -2,6 +2,8 @@
   "schemaVersion": 1,
   "entries": {
     "cdd-br-coracao-heart": {
+      "semanticClue": "Think of what beats faster when you run.",
+      "pronunciationClue": "Listen for the nasal vowel at the end.",
       "explanation": "The heart pumps blood; it also represents emotion.",
       "syllables": "co-ra-ção",
       "stress": "ção",
@@ -40,6 +42,8 @@
       "situation": "Name the organ beating in your chest."
     },
     "cdd-br-levar-carry": {
+      "semanticClue": "Picture taking something away from where you are.",
+      "pronunciationClue": "Listen for the stressed final syllable.",
       "explanation": "Take something along to another place.",
       "syllables": "le-var",
       "stress": "var",
@@ -112,6 +116,8 @@
       "situation": "You are leaving and taking your bag with you. Name the action."
     },
     "cdd-br-trazer-bring": {
+      "semanticClue": "Picture someone moving an object towards you.",
+      "pronunciationClue": "Listen for the opening consonant cluster.",
       "explanation": "Bring something or someone towards the relevant place.",
       "syllables": "tra-zer",
       "stress": "zer",
@@ -239,6 +245,8 @@
       "situation": "You have a fever and feel unwell. Describe yourself."
     },
     "cdd-br-mundo-world": {
+      "semanticClue": "Think of everything you can see on a globe.",
+      "pronunciationClue": "The first vowel is nasal. The stress comes early.",
       "explanation": "The world or the Earth as a whole.",
       "syllables": "mun-do",
       "stress": "mun",
@@ -276,6 +284,8 @@
       "situation": "Name the place shared by all humanity."
     },
     "cdd-br-amor-feeling": {
+      "semanticClue": "Think of a deep affection for someone.",
+      "pronunciationClue": "The final syllable carries the stress.",
       "explanation": "Affection or love felt for someone or something.",
       "syllables": "a-mor",
       "stress": "mor",
@@ -802,6 +812,8 @@
       ]
     },
     "cdd-br-dia-calendar": {
+      "semanticClue": "Think of one square on a calendar.",
+      "pronunciationClue": "The first syllable carries the stress.",
       "explanation": "A day in the calendar.",
       "syllables": "di-a",
       "stress": "di",
@@ -883,6 +895,8 @@
       ]
     },
     "cdd-br-ouvir-hear": {
+      "semanticClue": "Think of what your ears do.",
+      "pronunciationClue": "Listen for the stressed vowel in the last syllable.",
       "explanation": "Hear or listen to a sound.",
       "syllables": "ou-vir",
       "stress": "vir",
@@ -1000,6 +1014,8 @@
       "situation": "Complete a wish that someone familiar stays here, in the tu conjunctive form."
     },
     "cdd-br-frente-front": {
+      "semanticClue": "Imagine the side of a building with its main entrance.",
+      "pronunciationClue": "Listen for the nasal sound after the opening consonants.",
       "explanation": "The front of something.",
       "grammar": "Feminine noun.",
       "memoryAid": "Imagine the front entrance of a building.",

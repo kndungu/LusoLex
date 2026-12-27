@@ -45,7 +45,7 @@ export function sentenceCandidates(packs: Pack[], ids: Set<string>) {
   return result;
 }
 
-type Attempt = { id?: string; picked: number[]; misses: number; hint: boolean; done: boolean; guided: boolean; seed: number };
+type Attempt = { id?: string; picked: number[]; misses: number; hint: boolean; blockHint?: boolean; done: boolean; guided: boolean; seed: number };
 function initialAttempt(): Attempt {
   return { id: crypto.randomUUID(), picked: [], misses: 0, hint: false, done: false, guided: false, seed: Math.floor(Math.random() * 2 ** 32) };
 }
@@ -130,13 +130,14 @@ export function SentenceBuilder({ candidate, onNext, onSkip, onSentenceComplete 
       {saveError && <p role="alert">{saveError}</p>}
       {attempt.done ? <div className="example-box"><strong><Check size={18}/> {attempt.misses || attempt.hint || attempt.guided || failed ? 'Practice complete' : 'Correct order!'}</strong><p lang={locale}>{example.sentence}</p><p>{example.translation}</p><p><strong>{entry.lemma}</strong> · {entry.gloss}</p></div>
         : checked && mismatch >= 0 ? <p className="message">Listen again from block {mismatch + 1}. Tap a placed block to return it.</p> : null}
-      {!attempt.done && attempt.hint && <div className="example-box">{attempt.misses >= 2 ? example.sentence : example.translation}</div>}
+      {!attempt.done && attempt.blockHint && <p className="hint-copy">Next block · {tiles[mismatch >= 0 ? mismatch : attempt.picked.length]}</p>}
+      {!attempt.done && attempt.hint && <div className="example-box">{example.translation}</div>}
     </div>
     {attempt.done ? <button className="button primary" onClick={onNext}>Next sentence <ArrowRight size={18}/></button> : <div className="sentence-actions">
       {attempt.picked.length > 1 && <><button className="button subtle compact" aria-label="Move last selected left" disabled={selected === undefined || attempt.picked.indexOf(selected) <= 0} onClick={() => move(-1)}><ArrowLeft size={17}/></button>
       <button className="button subtle compact" aria-label="Move right" disabled={selected === undefined || !attempt.picked.includes(selected) || attempt.picked.indexOf(selected) === attempt.picked.length - 1} onClick={() => move(1)}><ArrowRight size={17}/></button></>}
       <button className="button subtle" disabled={!attempt.picked.length} onClick={() => {setChecked(false); update({ picked: attempt.picked.slice(0, -1) });}}><Undo2 size={16}/> Undo</button>
-      <button className="button subtle" onClick={() => update({ hint: !attempt.hint })}>{attempt.hint ? 'Hide hint' : 'Show hint'}</button>
+      <button className="button subtle" onClick={() => update({ hint: true, blockHint: attempt.hint })} disabled={attempt.blockHint}>{attempt.hint ? 'Next block' : 'Show hint'}</button>
       {!attempt.guided && attempt.misses > 0 && <button className="button secondary" onClick={() => { setChecked(false); update({ guided: true, picked: [], hint: false }); }}>Try word groups</button>}
       <button className="button subtle" onClick={onSkip}>Skip</button>
       <button className="button primary" disabled={busy || !enabled || attempt.picked.length !== tiles.length} onClick={check}>Check</button>

@@ -4,7 +4,7 @@ import type { Asset, Pack } from './pack';
 import type { ProductionPriority } from './study-buffer';
 import { enrichSharedPack } from './shared-cards';
 import type { SourceMap } from './source-pack';
-import { isTuitionMarker, needsTuition, tuitionCases, tuitionPrompt, tuitionTransition, tuitionGuidedPrompt, type TuitionStage } from './tuition';
+import { isTuitionMarker, manualStart, manualRemove, tuitionCases, tuitionPrompt, tuitionTransition, tuitionGuidedPrompt, type TuitionStage } from './tuition';
 import { activityGoalKey, activatePendingGoal, sentenceCompletionKey } from './activity';
 import { practice } from './practice';
 import {
@@ -164,6 +164,7 @@ export async function reconcileStudySession(database: StudyDatabase, session: Se
     prompts: [...session.prompts.slice(0, cursor), ...refreshed],
     feedback: keepCurrent ? session.feedback : undefined,
     draft: currentUnchanged ? session.draft : '',
+    hintLevel: currentUnchanged ? session.hintLevel : undefined,
   };
   await database.sessions.put(updated);
   await queueCloud(database, 'pack-session', session.id, updated);
@@ -331,9 +332,7 @@ export async function startMixedReview(focusId: string | undefined, practiceAudi
     const settings = (await database.settings.get('settings'))?.value ?? defaultSettings;
     const plan = globalDailyPlan(packs, packs.find(({ id }) => id === focusId), await database.introductions.toArray(),
       await database.progress.toArray(), settings, now, practiceAudio);
-    const snapshot = await readStudy(database);
-    const blocked = new Set(tuitionCases(snapshot, now, practiceAudio).filter(needsTuition).map(item => item.key));
-    const eligible = plan.due.filter(item => !blocked.has(item.entry.id + ':' + item.skill) && (!selectedSkills || selectedSkills.includes(item.skill)));
+    const eligible = plan.due.filter(item => !selectedSkills || selectedSkills.includes(item.skill));
     const prompts = queueReviews(eligible, 5).map((item) => ({ ...makeReviewPrompt(item, item.pack), packKey: item.pack.key }));
     if (!prompts.length) return undefined;
     const session: Session = { id: mixedReviewId, sessionId: crypto.randomUUID(), packKey: mixedReviewKey, type: 'review',
@@ -353,6 +352,16 @@ export async function saveDraft(sessionId: string, index: number, draft: string,
   });
 }
 
+export async function useCardHint(sessionId: string, index: number, database: StudyDatabase) {
+  await database.transaction('rw', database.sessions, database.outbox, database.cloudState, async () => {
+    const session = await database.sessions.where('sessionId').equals(sessionId).first();
+    if (!session || session.cursor !== index || session.feedback) return;
+    const updated = { ...session, hintLevel: (session.hintLevel ?? 0) + 1 };
+    await database.sessions.put(updated);
+    await queueCloud(database, 'pack-session', session.id, updated);
+  });
+}
+
 export async function submitAnswer(sessionId: string, index: number, answer: string, now = new Date(), database = db, reveal = false, selfRating?: Grade) {
   return database.transaction('rw', [database.sessions, database.settings, database.outbox, database.cloudState], async () => {
     const session = await database.sessions.where('sessionId').equals(sessionId).first();
@@ -363,11 +372,12 @@ export async function submitAnswer(sessionId: string, index: number, answer: str
       || self !== (selfRating !== undefined) || (selfRating !== undefined && ![1, 2, 3, 4].includes(selfRating))) return false;
     const result = self ? selfRating === Rating.Again ? 'incorrect' : 'correct' : reveal ? 'incorrect' : gradeAnswer(answer, prompt.answers);
     const config = (await database.settings.get('settings'))?.value ?? defaultSettings;
+    const assisted = Boolean(prompt.choices || session.hintLevel);
     const feedback: Review = {
       id: `${session.sessionId}:${index}${database.account ? `:${crypto.randomUUID()}` : ''}`,
       entryId: prompt.entryId, skill: prompt.skill,
-      at: now.toISOString(), sessionId: session.sessionId, answer, result, rating: selfRating ?? (prompt.choices && result === 'correct' ? Rating.Hard : previewRating(result)),
-      retention: config.retention, ...(prompt.contextKind ? { contextKind: prompt.contextKind } : {}), ...(!self ? { assisted: Boolean(prompt.choices) } : { selfAssessed: true }),
+      at: now.toISOString(), sessionId: session.sessionId, answer, result, rating: assisted && result === 'correct' ? Rating.Hard : selfRating ?? previewRating(result),
+      retention: config.retention, ...(prompt.contextKind ? { contextKind: prompt.contextKind } : {}), assisted, ...(self ? { selfAssessed: true } : {}),
     };
     const updated = { ...session, feedback, draft: answer };
     await database.sessions.put(updated);
@@ -411,7 +421,7 @@ export async function advanceSession(
       await queueCloud(database, 'pack-session', session.id, null);
       return 'finished';
     }
-    const updated = { ...session, cursor: next, draft: '', feedback: undefined };
+    const updated = { ...session, cursor: next, draft: '', feedback: undefined, hintLevel: undefined };
     await database.sessions.put(updated);
     await queueCloud(database, 'pack-session', session.id, updated);
     return 'advanced';
@@ -456,19 +466,19 @@ export async function recordTuition(key: string, previous: string, stage: Tuitio
     const prompt = tuitionPrompt(item);
     const result = marker ? 'correct' : gradeAnswer(answer, prompt.answers);
     const sessionId = crypto.randomUUID();
-    await recordReview(database, { id: sessionId + ':0', sessionId, entryId: item.entry.id, skill: item.skill,
+    await recordReview(database, { id: sessionId + ':0', sessionId, entryId: item.entry.id, skill: marker ? item.skill : prompt.skill as Skill,
       at: now.toISOString(), answer: marker ? '' : answer.slice(0, 500), result, rating: marker ? Rating.Hard : previewRating(result),
       retention: snapshot.config.retention, assisted: marker, contextKind: prompt.contextKind, tuition: stage, tuitionPrevious: previous });
     return true;
   });
 }
 
-export async function startTuition(entryId: string, skill: Skill, database = db, now = new Date()) {
-  if (isSelfAssessment(skill)) return;
+export async function startTuition(entryId: string, skill: Skill, database = db, now = new Date(), remove = false) {
+  if (isSelfAssessment(skill)) skill = 'meaning';
   await database.transaction('rw', [database.reviews, database.progress, database.settings, database.outbox, database.cloudState], async () => {
     const config = (await database.settings.get('settings'))?.value ?? defaultSettings;
     const sessionId = crypto.randomUUID();
-    await recordReview(database, { id: sessionId + ':0', sessionId, entryId, skill, at: now.toISOString(), answer: '',
+    await recordReview(database, { id: sessionId + ':0', sessionId, entryId, skill, at: now.toISOString(), answer: remove ? manualRemove : manualStart,
       result: 'correct', rating: Rating.Hard, retention: config.retention, assisted: true, tuition: 'start' });
   });
 }

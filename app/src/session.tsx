@@ -1,8 +1,9 @@
 import { AnswerField, ExerciseCue, exerciseMode, useLanguageRetry } from './exercise-cue';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import { Check, ChevronLeft, Mic, X } from 'lucide-react';
+import { Check, ChevronLeft, Mic, X, Lightbulb, Bookmark } from 'lucide-react';
 import { Rating, type Grade } from 'ts-fsrs';
-import { advanceSession, saveDraft, submitAnswer } from './db';
+import { cardHints } from './card-hints';
+import { advanceSession, saveDraft, submitAnswer, useCardHint } from './db';
 import { AssetImage, AudioButton, localeVoice } from './media';
 import type { Pack } from './pack';
 import { useStudyDatabase } from './study-database-context';
@@ -15,7 +16,8 @@ const ratingOptions = [
   [Rating.Easy, 'Easy'],
 ] as const;
 
-export function SessionView({ session, pack, voices, busy, perform, performReview, onBack, onFinish, hint }: {
+export function SessionView({ session, pack, voices, busy, perform, performReview, onBack, onFinish, hint, saved, onToggle }: {
+  saved: boolean; onToggle: () => void;
   hint?: string; session: Session; pack: Pack; voices: SpeechSynthesisVoice[]; busy: boolean;
   perform: (action: () => Promise<void>) => void; performReview: (action: () => Promise<void>) => void; onBack: () => void; onFinish: () => void | Promise<void>;
 }) {
@@ -24,6 +26,9 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
   const prompt = session.prompts[cursor];
   const entry = pack.entries.find(({ id }) => id === prompt.entryId);
   const guard = useLanguageRetry(prompt, entry);
+  const level = session.hintLevel ?? 0;
+  const { hints, distractor } = entry ? cardHints(entry, prompt) : { hints: [] };
+  const eliminated = level >= 2 ? distractor : undefined;
   const mode = exerciseMode(prompt);
   const illustration = entry ? imageForEntry(entry) : undefined;
   const [answer, setAnswer] = useState(session.draft);
@@ -94,6 +99,15 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
     perform(async () => { await submitAnswer(sessionId, cursor, answer, new Date(), database, false, value); });
   }
 
+  const hintPanel = <div className="card-hints">
+    {level > 0 && <div className="hint-copy" role="status">{hints.slice(0, level).map(text => <p key={text}>{text}</p>)}
+      <small>Assisted recall · This card will come back sooner.</small></div>}
+    {level < hints.length && <button className="button subtle compact" type="button" disabled={busy || !audioReady}
+      onClick={() => perform(async () => {
+        if (level === 1 && distractor && answer === distractor) updateDraft('');
+        await useCardHint(sessionId, cursor, database);
+      })}><Lightbulb size={17}/>{level ? 'Another hint' : 'Hint'}</button>}
+  </div>;
   return <div className="session-container">
     <header className="session-header">
       <button className="button subtle back-link" type="button" onClick={onBack}>
@@ -127,7 +141,7 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
         {(entry.media.example_audio || voice) && entry.example && <AudioButton
           id={entry.media.example_audio} text={entry.example.sentence} label="Play example" voice={voice} />}
         </div></div>}
-      {listening && <AudioButton id={prompt.audio} text={prompt.cue} label="Play audio" voice={voice}
+      {listening && <AudioButton id={prompt.audio} text={prompt.cue} label="Play audio" slowHint={level > 0} voice={voice}
         onFailure={onAudioFailure} onPlayback={onPlayback} />}
       {listening && <small className="exercise-locale">Audio · {prompt.locale === 'pt-BR' ? 'Brazilian Portuguese' : 'European Portuguese'}</small>}
       {picture && prompt.image && <AssetImage id={prompt.image} label="Vocabulary illustration" />}
@@ -140,13 +154,14 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
       {!intro && !feedback && !self && <form onSubmit={submit} className="answer-form">
         {prompt.choices ? <fieldset className={prompt.imageChoices ? 'choices image-choices' : 'choices'} disabled={busy || !audioReady}>
           <legend className="sr-only">Choose an answer</legend>
-          {prompt.choices.map((choice) => <label className={answer === choice ? 'selected-choice' : ''} key={choice}>
+          {prompt.choices.filter(choice => choice !== eliminated).map((choice) => <label className={answer === choice ? 'selected-choice' : ''} key={choice}>
             <input type="radio" name="answer" value={choice} checked={answer === choice} onChange={(event) => {
               updateDraft(event.target.value);
             }} />
             {prompt.imageChoices ? <AssetImage id={prompt.imageChoices.find(({ label }) => label === choice)!.image} label={choice} /> : choice}
           </label>)}
         </fieldset> : <AnswerField prompt={prompt} value={answer} guard={guard} disabled={busy || !audioReady} onChange={updateDraft}/>}
+        {hintPanel}
         <button type="submit" className="button primary study-check" disabled={!answer.trim() || busy || !audioReady}>Check answer</button>
         <button type="button" className="button subtle" disabled={busy || !audioReady}
           onClick={() => perform(async () => { await submitAnswer(sessionId, cursor, '', new Date(), database, true); })}>Reveal answer</button>
@@ -164,6 +179,7 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
             updateDraft(event.target.value);
           }} />
         </label>}
+        {!revealed && hintPanel}
         {!revealed ? <button className="button primary study-check" type="button" disabled={busy || (listening && !heard)}
           onClick={() => setRevealed(true)}>Show reference</button> : <>
           <div className="study-reference"><span className="muted small">Reference</span>
@@ -172,7 +188,7 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
             {prompt.reference && !sentenceListening && <p className="muted">{prompt.reference}</p>}
           </div>
           <fieldset className="rating-options"><legend>How did you do? Self-assessment</legend>
-            {ratingOptions.map(([value, label]) => <button key={value} type="button" disabled={busy}
+            {ratingOptions.filter(([value]) => !level || value <= Rating.Hard).map(([value, label]) => <button key={value} type="button" disabled={busy}
               className="button secondary" onClick={() => assess(value)}>{label}</button>)}
           </fieldset>
         </>}
@@ -182,7 +198,7 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
       {feedback && <>
         <div role="status" className={`feedback ${feedback.result}`}>
           {feedback.selfAssessed || feedback.result === 'correct' ? <Check size={19} /> : <X size={19} />}
-          <div><strong>{feedback.selfAssessed ? 'Self-assessment recorded' : feedback.result === 'correct' ? feedback.assisted ? 'Correct with choices' : 'Correct' : feedback.result === 'near_miss' ? 'Check the accents' : 'Try this answer'}</strong>
+          <div><strong>{feedback.selfAssessed ? 'Self-assessment recorded' : feedback.result === 'correct' ? level ? 'Correct with a hint' : feedback.assisted ? 'Correct with choices' : 'Correct' : feedback.result === 'near_miss' ? 'Check the accents' : 'Try this answer'}</strong>
             <span lang={isEnglishAnswer(prompt.skill) ? 'en' : prompt.locale}>{prompt.answers[0]}</span></div>
         </div>
         {hint && feedback.result !== 'correct' && <p className="tuition-note">{hint}</p>}
@@ -198,6 +214,10 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
       {(intro || feedback) && <button type="button" className="button primary study-check" disabled={busy} onClick={() => next()}>
         {cursor + 1 === session.prompts.length ? 'Finish session' : 'Continue'}
       </button>}
+      <button className="button subtle dive-save" type="button" aria-pressed={saved} disabled={busy} onClick={onToggle}>
+        {saved ? <Check size={17}/> : <Bookmark size={17}/>}
+        {saved ? 'In Deep Dive · Undo' : hint ? 'Add to Deep Dive · Recommended' : 'Add to Deep Dive'}
+      </button>
     </article>
   </div>;
 }

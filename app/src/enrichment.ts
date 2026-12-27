@@ -13,6 +13,8 @@ export function missingEnrichment(entry: Entry, pack: Pack): string[] {
     if (makePrompt(entry, 'production-native', pack, { repetition: 2 }).format !== 'definition') missing.push('portuguese-definition');
     if (makePrompt(entry, 'production-native', pack, { repetition: 3 }).format !== 'situation') missing.push('situational-recall');
   }
+  if (!profile.semanticClue) missing.push('semantic-clue');
+  if (!profile.pronunciationClue) missing.push('pronunciation-clue');
   if (!profile.grammar) missing.push('grammar');
   if (!profile.combinations?.length) missing.push('combinations');
   if (!profile.confusions?.length && !profile.hints?.length) missing.push('mistake-guidance');

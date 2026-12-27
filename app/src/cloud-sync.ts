@@ -15,7 +15,7 @@ const promptSchema = z.object({
 const sessionSchema = z.object({
   id: keySchema, sessionId: z.uuid(), packKey: z.string().max(145),
   type: z.enum(['learn', 'review']), prompts: z.array(promptSchema).min(1).max(100),
-  cursor: z.int().nonnegative(), draft: z.string().max(500), feedback: reviewSchema.optional(), createdAt: z.iso.datetime(),
+  cursor: z.int().nonnegative(), draft: z.string().max(500), hintLevel: z.int().nonnegative().optional(), feedback: reviewSchema.optional(), createdAt: z.iso.datetime(),
 }).refine(({ id, type, packKey, prompts }) => (id === mixedReviewId || id.startsWith('review-'))
   ? type === 'review' && packKey === id + '@1.0.0' && prompts.every((prompt) => prompt.skill !== 'introduce' && prompt.packKey && prompt.packKey !== mixedReviewKey)
   : prompts.every((prompt) => !prompt.packKey || prompt.packKey === packKey))
