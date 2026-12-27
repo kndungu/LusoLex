@@ -1,3 +1,4 @@
+import { ListeningStats } from './listening';
 import type { Session } from '@supabase/supabase-js';
 import { PackBar, VocabularyPanel } from './progress-bars';
 import { useMemo, useState, type ReactNode } from 'react';
@@ -246,6 +247,7 @@ export function ProgressPage({ account, active, snapshot, now, practiceAudio, bu
       </section>
     </section>
 
+    <ListeningStats snapshot={snapshot}/>
     <section className="panel section-panel retention-panel" aria-label="Delayed retention">
       <h3>Long-term recall</h3>
       <p className="muted small">Independent answers after a gap of at least 7 or 30 days since the previous practice of that skill.</p>

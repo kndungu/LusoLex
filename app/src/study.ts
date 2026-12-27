@@ -37,8 +37,8 @@ export type ContextKind = typeof contextKinds[number];
 export const isEnglishAnswer = (skill: Prompt['skill']) => skill === 'meaning' || isListeningMeaning(skill) || isSentenceListening(skill);
 export const isProduction = (skill: Prompt['skill']) => skill === 'production' || skill === 'production-native';
 export type Result = 'correct' | 'near_miss' | 'incorrect';
-export type SentenceReview = { sentenceId: string; at: string; rating: 1 | 2 | 3; retention: number };
-export type Settings = { sentenceReviews?: Record<string, SentenceReview>; dailyNew: number; dailySentences?: number; sentenceCompletions?: Record<string, string>; retention: number; timezone: string; spoilers: boolean; activityGoals?: Record<string, number> };
+export type SentenceReview = { slowed?: boolean; sentenceId: string; at: string; rating: 1 | 2 | 3; retention: number };
+export type Settings = { accent?: 'source' | 'pt-BR' | 'pt-PT' | 'both'; sentenceReviews?: Record<string, SentenceReview>; dailyNew: number; dailySentences?: number; sentenceCompletions?: Record<string, string>; retention: number; timezone: string; spoilers: boolean; activityGoals?: Record<string, number> };
 export type Progress = {
   id: string; entryId: string; skill: Skill; algorithm: 'ts-fsrs/5.4.2'; card: Card;
   delayedRecall: boolean;

@@ -120,11 +120,14 @@ def run(jobs, models, output):
         if not re.fullmatch(r"pt_(?:BR|PT)-[A-Za-z0-9ã-]+", name):
             raise ValueError("Unknown voice name format")
         model_path, config_path = voice_files(models, name, locale)
+        pace = job.get("length_scale", 1.0)
+        if pace not in (1.0, 1.12):
+            raise ValueError("Unsupported speech rate")
         recipe = {
             "id": sample_id, "locale": locale, "voice": name, "role": job["role"], "text": text,
             "model_sha256": hash_file(model_path), "config_sha256": hash_file(config_path),
             "piper_version": version("piper-tts"), "ffmpeg_version": ffmpeg_version,
-            "length_scale": 1.0, "synthesis_volume": 0.8, "codec": "MP3", "bitrate_kbps": 80, "channels": 1,
+            "length_scale": pace, "synthesis_volume": 0.8, "codec": "MP3", "bitrate_kbps": 80, "channels": 1,
             "signal_profile": "trim-48dbfs-pad90ms_rms-22dbfs_peak-1.5dbfs",
         }
         override = job.get("phonemes")
@@ -170,7 +173,7 @@ def run(jobs, models, output):
             folder = Path(work)
             generated, normalized, encoded, decoded = (folder / f for f in ("raw.wav", "normalized.wav", "final.mp3", "decoded.wav"))
             with wave.open(str(generated), "wb") as wav:
-                voices[name].synthesize_wav(synthesis_text, wav, syn_config=SynthesisConfig(length_scale=1.0, volume=0.8))
+                voices[name].synthesize_wav(synthesis_text, wav, syn_config=SynthesisConfig(length_scale=pace, volume=0.8))
             normalize_wav(generated, normalized)
             subprocess.run([ffmpeg, "-hide_banner", "-loglevel", "error", "-i", str(normalized),
                             "-ac", "1", "-b:a", "80k", "-codec:a", "libmp3lame", str(encoded)], check=True)

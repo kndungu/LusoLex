@@ -1,3 +1,4 @@
+import { LocalRecording } from './session';
 import { ExerciseCue } from './exercise-cue';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Undo2 } from 'lucide-react';
@@ -47,13 +48,14 @@ export function sentenceCandidates(packs: Pack[], ids: Set<string>) {
   return result;
 }
 
+type ShadowActions = {savedIds?:string[]; onSave?:(id:string,locale:string)=>void};
 type Outcome = Pick<SentenceReview, 'sentenceId' | 'rating'>;
 type Scheduled = Candidate & { sentenceId: string };
-type Attempt = { id?: string; written?: boolean; picked: number[]; misses: number; hint: boolean; blockHint?: boolean; done: boolean; guided: boolean; seed: number };
+type Attempt = { slowed?: boolean; id?: string; written?: boolean; picked: number[]; misses: number; hint: boolean; blockHint?: boolean; done: boolean; guided: boolean; seed: number };
 function initialAttempt(): Attempt {
   return { id: crypto.randomUUID(), picked: [], misses: 0, hint: false, done: false, guided: false, seed: Math.floor(Math.random() * 2 ** 32) };
 }
-export function SentenceBuilder({ candidate, onNext, onSkip, onSentenceComplete, sentenceId }: { sentenceId?: string; candidate: Candidate; onNext: () => void; onSkip: () => void; onSentenceComplete?: (id: string, result?: Outcome) => Promise<void> }) {
+export function SentenceBuilder({ savedIds,onSave,candidate, onNext, onSkip, onSentenceComplete, sentenceId }: ShadowActions & { sentenceId?: string; candidate: Candidate; onNext: () => void; onSkip: () => void; onSentenceComplete?: (id: string, result?: Outcome) => Promise<void> }) {
   const database = useStudyDatabase();
   const storageKey = 'lusolex-build:' + database.name + ':' + candidate.key;
   const [attempt, setAttempt] = useState<Attempt>(() => {
@@ -115,7 +117,7 @@ export function SentenceBuilder({ candidate, onNext, onSkip, onSentenceComplete,
       try {
         const id = attempt.id!;
         const assisted = Boolean(attempt.hint || attempt.guided || attempt.written || failed);
-        const result = sentenceId ? { sentenceId, rating: sentenceRating(attempt.misses, assisted) } : undefined;
+        const result = sentenceId ? { sentenceId, slowed:Boolean(attempt.slowed), rating: sentenceRating(attempt.misses, assisted) } : undefined;
         if (onSentenceComplete) await onSentenceComplete(id, result);
         else await recordSentenceCompletion(id, database, new Date(), result);
         update({ done: true });
@@ -132,7 +134,7 @@ export function SentenceBuilder({ candidate, onNext, onSkip, onSentenceComplete,
     <div className="practice-cue"><ExerciseCue mode="blocks"/><small className="exercise-locale">{locale}{attempt.guided && ' · Word groups'}</small></div>
     <h2>Build what you hear</h2>
 
-    <AudioButton sense={entry.id} locale={locale} kind="example" repeatable={attempt.done} id={entry.media.example_audio} text={example.sentence} label="Play sentence" autoPlay={Boolean(sentenceId) && !attempt.done} onFailure={audioFailed} onPlayback={audioPlayed}/>
+    <AudioButton sense={entry.id} locale={locale} kind="example" repeatable={attempt.done} onSlow={()=>{ if (!attempt.done && !attempt.slowed) update({slowed:true}); }} id={entry.media.example_audio} text={example.sentence} label="Play sentence" autoPlay={Boolean(sentenceId) && !attempt.done} onFailure={audioFailed} onPlayback={audioPlayed}/>
     {failed && <div className="example-box" role="status">Recording unavailable. You can practise from the written sentence instead.<p lang={locale}>{example.sentence}</p></div>}
     <div className="sentence-tray sentence-answer" lang={locale} role="group" aria-label="Your sentence">
       {attempt.picked.length ? attempt.picked.map((index, position) => <button key={index} type="button" className={'sentence-tile placed' + (checked && mismatch === position ? ' misplaced' : '')} onClick={() => toggle(index)} disabled={attempt.done} aria-label={tiles[index] + ', return to bank'}>{tiles[index]}</button>) : <span className="muted">Tap the words in the order you hear them</span>}
@@ -147,6 +149,13 @@ export function SentenceBuilder({ candidate, onNext, onSkip, onSentenceComplete,
       {!attempt.done && attempt.blockHint && <p className="hint-copy">Next block · {tiles[mismatch >= 0 ? mismatch : attempt.picked.length]}</p>}
       {!attempt.done && attempt.hint && <div className="example-box">{example.translation}</div>}
     </div>
+    {attempt.done && <details className="shadow-practice"><summary>Speak along</summary>
+      <p className="muted small">Listen, record yourself and compare your rhythm with the sentence above.</p>
+      <LocalRecording reference={example.sentence}/>
+      {onSave && <button className="button secondary compact" disabled={savedIds?.includes(entry.id)} onClick={()=>onSave(entry.id,locale)}>
+        {savedIds?.includes(entry.id) ? 'In Deep Dive' : 'Add “'+entry.lemma+'” to Deep Dive'}
+      </button>}
+    </details>}
     {attempt.done ? <button className="button primary" onClick={onNext}>Next sentence <ArrowRight size={18}/></button> : <div className="sentence-actions">
       {attempt.picked.length > 1 && <><button className="button subtle compact" aria-label="Move last selected left" disabled={selected === undefined || attempt.picked.indexOf(selected) <= 0} onClick={() => move(-1)}><ArrowLeft size={17}/></button>
       <button className="button subtle compact" aria-label="Move right" disabled={selected === undefined || !attempt.picked.includes(selected) || attempt.picked.indexOf(selected) === attempt.picked.length - 1} onClick={() => move(1)}><ArrowRight size={17}/></button></>}
@@ -158,7 +167,7 @@ export function SentenceBuilder({ candidate, onNext, onSkip, onSentenceComplete,
     </div>}
   </article>;
 }
-export function SentencePractice({ snapshot, now, onSentenceComplete }: {
+export function SentencePractice({ savedIds,onSave,snapshot, now, onSentenceComplete }: ShadowActions & {
   snapshot: StudySnapshot; now: Date; onSentenceComplete: (id: string, result?: Outcome) => Promise<void>;
 }) {
   const database = useStudyDatabase();
@@ -218,7 +227,7 @@ export function SentencePractice({ snapshot, now, onSentenceComplete }: {
       <div className="session-progress"><span>{active.pack.title}</span>
         <span>{due && due > currentTime ? 'Next review · ' + dateLabel(due) : due ? 'Due for review' : 'New sentence'}</span>
       </div>
-      <SentenceBuilder key={active.key} candidate={active} sentenceId={active.sentenceId}
+      <SentenceBuilder savedIds={savedIds} onSave={onSave} key={active.key} candidate={active} sentenceId={active.sentenceId}
         onSentenceComplete={onSentenceComplete} onNext={() => advance(false)} onSkip={() => advance(true)}/>
     </> : error ? <button className="button secondary" onClick={() => setRefresh(n => n+1)}>Retry loading sentences</button>
       : !pool || ready.length ? <p role="status">Finding your next sentence…</p>

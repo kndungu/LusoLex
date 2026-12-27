@@ -5,6 +5,7 @@ import { bringLocalProgress, CloudAccount, useCloudSession, useCloudSync } from 
 import { cloudAuth, cloudSourceAuthoring, installCloudPack, loadSharedLexicon, saveSourcePack, type CatalogPack } from './cloud';
 import { SourceCreator, SourceExplorer } from './source-authoring';
 import { isCuratedSource, refreshSourceSelection } from './source-pack';
+import { ListeningProvider } from './listening';
 import { StudyDatabaseContext, useStudyDatabase } from './study-database-context';
 import brandSymbol from '../../reference/lusolex-icon-library-v1.0.0/masters/symbol-gradient.svg?no-inline';
 import beachCover from '../../pilot-media/illustrations/cdd-br-praia-v1.webp?no-inline';
@@ -410,7 +411,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
       </nav>
       {!online && <span className="offline-indicator" role="status"><WifiOff size={17} aria-hidden="true" /> Offline</span>}
     </div></header>
-    <main className="workspace" id="main-content" ref={workspace} tabIndex={-1}>
+    <ListeningProvider snapshot={snapshot ?? undefined} voices={voices}><main className="workspace" id="main-content" ref={workspace} tabIndex={-1}>
       <div className="page">
         {page !== 'study' && page !== 'tuition' && <header className={page === 'today' ? 'page-heading today-heading' : 'page-heading'}>
           <h1>{title}</h1>
@@ -430,7 +431,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
           busy={busy} onStudy={() => { learn('learn', studyOffer); setStudyOffer(undefined); }} />}
         {snapshot && page === 'today' && <Today vocabulary={vocabulary!} pack={focus} snapshot={snapshot} now={now}
           busy={busy} audio={practiceAudio} saved={saved} onPractice={() => {if (!recommend(() => go('practice'))) go('practice');}} onTuition={() => openTuition()} onStart={startDaily} onAlternative={continueElsewhere} onLibrary={() => go('library')} />}
-        {snapshot && page === 'practice' && <SentencePractice snapshot={snapshot} now={now} onSentenceComplete={(id,result) => celebrateReview(() => recordSentenceCompletion(id, database, new Date(), result))} />}
+        {snapshot && page === 'practice' && <SentencePractice savedIds={saved.map(item=>item.entry.id)} onSave={(entryId,locale)=>perform(()=>startTuition(entryId,locale==='pt-PT'?'listening-meaning-pt-PT':'listening-meaning',database,new Date()))} snapshot={snapshot} now={now} onSentenceComplete={(id,result) => celebrateReview(() => recordSentenceCompletion(id, database, new Date(), result))} />}
         {snapshot && page === 'tuition' && !visibleTuition && <Blank icon={<Check size={24} />} title="Deep Dives are caught up"><a href="#today">Back to Today</a></Blank>}
         {snapshot && pack && page === 'library' && <>
           {account && cloudSourceAuthoring && creatingSource && <SourceCreator account={account} busy={busy} perform={perform} onClose={() => setCreatingSource(false)}
@@ -500,7 +501,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
           <a href="#today">Go to today’s practice</a>
         </Blank>}
       </div>
-    </main>
+    </main></ListeningProvider>
   </div>;
 }
 
@@ -835,6 +836,15 @@ function Preferences({ snapshot, busy, perform, notify, select, accountPanel }: 
         <label className="input-label">Daily sentence goal
           <input required type="number" min={0} max={100} value={form.dailySentences ?? 3}
             onChange={(event) => setForm({ ...form, dailySentences: event.currentTarget.valueAsNumber })} />
+        </label>
+        <label className="input-label">Extra listening practice
+          <select value={form.accent ?? 'source'} onChange={event=>setForm({...form,accent:event.target.value as typeof form.accent})}>
+            <option value="source">Collection accent</option>
+            <option value="pt-BR">Brazilian Portuguese</option>
+            <option value="pt-PT">European Portuguese</option>
+            <option value="both">Both accents</option>
+          </select>
+          <small className="muted">Uses installed voices after you answer. Graded audio follows the collection.</small>
         </label>
         <label className="input-label">Target retention
           <input required type="number" min={70} max={99} step={1} value={Math.round(form.retention * 100)}

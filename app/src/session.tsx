@@ -222,7 +222,29 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
   </div>;
 }
 
-function LocalRecording() {
+export function LocalRecording({reference}:{reference?:string} = {}) {
+  const blob = useRef<Blob | undefined>(undefined);
+  const [analysing,setAnalysing] = useState(false);
+  async function compare() {
+    if (!blob.current || !reference) return;
+    setAnalysing(true);
+    try {
+      const { importRecording } = await import('./source-audio');
+      const file = new File([blob.current],'voice',{type:blob.current.type});
+      const result = await importRecording(file,setMessage);
+      const heard = result.segments.map(segment=>segment.text).join(' ');
+      const tokens = (text:string) => text.toLocaleLowerCase('pt').normalize('NFC').match(/\p{L}+/gu) ?? [];
+      const remaining = Array.from(tokens(heard));
+      const missed = tokens(reference).filter(word=>{
+        const i = remaining.indexOf(word);
+        if (i<0) return true;
+        remaining.splice(i,1);
+        return false;
+      });
+      setMessage('Heard “'+heard+'”'+(missed.length ? ' · Listen again for '+missed.join(', ') : ''));
+    } catch { setMessage('Speech recognition unavailable. Play back your recording to compare.'); }
+    finally { setAnalysing(false); }
+  }
   const recorder = useRef<MediaRecorder | undefined>(undefined);
   const stream = useRef<MediaStream | undefined>(undefined);
   const urlRef = useRef<string | undefined>(undefined);
@@ -248,6 +270,8 @@ function LocalRecording() {
     if (requesting) return;
     setRequesting(true);
     try {
+      document.querySelectorAll('audio').forEach(player=>player.pause());
+      window.speechSynthesis?.cancel();
       const audio = await navigator.mediaDevices.getUserMedia({ audio: true });
       if (!active.current) { audio.getTracks().forEach((track) => track.stop()); return; }
       stream.current = audio;
@@ -260,7 +284,8 @@ function LocalRecording() {
         audio.getTracks().forEach((track) => track.stop());
         if (!active.current) return;
         if (urlRef.current) URL.revokeObjectURL(urlRef.current);
-        urlRef.current = URL.createObjectURL(new Blob(chunks, { type: capture.mimeType }));
+        blob.current = new Blob(chunks, { type: capture.mimeType });
+        urlRef.current = URL.createObjectURL(blob.current);
         setUrl(urlRef.current);
         setRecording(false);
       };
@@ -275,8 +300,13 @@ function LocalRecording() {
     finally { if (active.current) setRequesting(false); }
   }
   return <div className="recording-controls">
-    <button className="button secondary compact" type="button" disabled={requesting} onClick={() => void toggle()}><Mic size={16} />{recording ? 'Stop recording' : 'Record yourself'}</button>
-    {url && <audio src={url} controls />}
+    <button className="button secondary compact" type="button" disabled={requesting || analysing} onClick={() => void toggle()}><Mic size={16} />{recording ? 'Stop recording' : 'Record yourself'}</button>
+    {url && !recording && <audio src={url} controls onPlay={event=>{
+      const current = event.currentTarget;
+      document.querySelectorAll('audio').forEach(audio=>{ if (audio!==current) audio.pause(); });
+    }}/>}
+    {url && reference && !recording && <button className="button subtle compact" type="button" disabled={analysing}
+      onClick={()=>void compare()}>Check words on device</button>}
     {message && <small className="muted" role="status">{message}</small>}
     <small className="muted">Recording stays on this device for this card.</small>
   </div>;

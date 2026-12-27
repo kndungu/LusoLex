@@ -228,6 +228,29 @@ class MediaDay:
         if not python.is_file() or not (models / "pt_BR-cadu-medium.onnx").is_file():
             raise ValueError("Configure tts_python and models in private/media-production/config.json")
         retries = batch.get("audio_retries", {})
+        # A previous audio-only pass may have already produced this exact clip.
+        manifest = self.project / "media/pronunciations.json"
+        records_by_digest = {}
+        folder = self.root / "audio-only"
+        if manifest.is_file() and folder.exists():
+            for path in folder.glob("audio-*.json"):
+                if path.name.endswith(".jobs.json"):
+                    continue
+                receipt = json.loads(path.read_text())
+                records_by_digest[receipt["output_sha256"]] = receipt
+            for row in json.loads(manifest.read_text())["recordings"]:
+                receipt = records_by_digest.get(row["sha256"])
+                if not receipt:
+                    continue
+                for key, job in list(jobs.items()):
+                    if key in retries or job["entry_id"] != row["sense"]:
+                        continue
+                    if any(job[field] != receipt[field] for field in ("voice","locale","role","text")):
+                        continue
+                    clip = folder / receipt["asset"]
+                    if clip.parent == folder and clip.is_file() and hash_file(clip)==row["sha256"]:
+                        self.record(book,key,clip,{**receipt,"retry":None})
+                        del jobs[key]
         rendered = [
             dict(job, **retries.get(key, {}), id=f"{key}-v{len(book['attempts'].get(key, [])) + 1}")
             for key, job in jobs.items()

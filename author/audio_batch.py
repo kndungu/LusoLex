@@ -31,7 +31,12 @@ def align(model_path, path, ffmpeg):
     save_receipt(path, jobs)
 
 
-def run(args):
+def signature_for(sense, locale, kind, text, voice):
+    return json.dumps([sense,locale,kind,text,voice],ensure_ascii=False)
+
+
+def run(args, retry_candidates=None):
+    retry_pass = retry_candidates is not None
     project = Path.cwd()
     root = project / "private/media-production"
     work = MediaDay(root, project)
@@ -51,8 +56,9 @@ def run(args):
         sense, locale = job["entry_id"], job["locale"]
         kind = "word" if job["role"]=="word_audio" else "example"
         if (sense,locale,kind,job["text"]) in existing: continue
-        signature = json.dumps([sense,locale,kind,job["text"],job["voice"]],ensure_ascii=False)
-        if signature in failures and not args.retry: continue
+        signature = signature_for(sense,locale,kind,job["text"],job["voice"])
+        if retry_pass and signature not in retry_candidates: continue
+        if signature in failures and not (args.retry or retry_pass): continue
         card = shared.get(sense+":"+locale)
         if card and (kind=="word" or not args.align_existing): continue
         if args.align_only and not card: continue
@@ -60,34 +66,40 @@ def run(args):
     candidates.sort(key=lambda t:t[:5])
     pending = []
     evidence = json.loads((project / "reports/cidade-de-deus-voice-evaluation.json").read_text())["samples"]
-    for _,_,_,sense,kind,job,card in candidates[:args.limit]:
+    for _,_,_,sense,kind,job,card in candidates[:args.limit or None]:
         locale = job["locale"]
         if card:
             asset = card[kind]
             if card["entry"]["example"]["sentence"] != job["text"]: continue
-            pending.append(dict(sense=sense,kind=kind,locale=locale,text=job["text"],speaker="Original",file=str(project/asset["path"]),asset=asset))
+            pending.append(dict(sense=sense,kind=kind,locale=locale,text=job["text"],speaker="Original",job=job["id"],file=str(project/asset["path"]),asset=asset))
             continue
-        key = hashlib.sha256((sense+locale+kind+job["text"]).encode()).hexdigest()[:20]
+        retry = signature_for(sense, locale, kind, job["text"], job["voice"]) in failures
+        key = hashlib.sha256((sense+locale+kind+job["text"]+job["voice"]+str(retry)).encode()).hexdigest()[:20]
         voice = job["voice"]
         folder = root / "audio-only"
         folder.mkdir(exist_ok=True)
         request = folder / (key+".jobs.json")
-        save_receipt(request,[dict(job,id="audio-"+key)])
+        save_receipt(request,[dict(job,id="audio-"+key,length_scale=1.12 if retry else 1.0)])
         result = subprocess.run([work.config["tts_python"],"-m","author.voice_preflight","--jobs",str(request),"--models",work.config["models"],"--output",str(folder),"--apply"],check=True,capture_output=True,text=True)
         receipt=json.loads(result.stdout)["samples"][0]
         cleared = voice=="pt_BR-cadu-medium" and any(r["voice"]==voice and r["model_sha256"]==receipt["model_sha256"] and r["config_sha256"]==receipt["config_sha256"] for r in evidence)
         pending.append(dict(sense=sense,kind=kind,locale=locale,text=job["text"],speaker=voice,file=str(folder/receipt["asset"]),receipt=receipt,cleared=cleared))
-    report=root/"audio-only"/(day+"-alignment.json")
+    report=root/"audio-only"/(day+"-"+datetime.now().strftime("%H%M%S%f")+"-alignment.json")
     report.parent.mkdir(exist_ok=True)
     save_receipt(report,pending)
     ffmpeg=subprocess.check_output([work.config["tts_python"],"-c","import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())"],text=True).strip()
     if pending:
         subprocess.run([args.asr_python,"-m","author.audio_batch","--align",str(report),"--model",args.model,"--ffmpeg",ffmpeg],check=True)
     accepted=0
+    retries=set()
     for item in json.loads(report.read_text()):
         if not item["exact"] or (item["kind"]=="example" and not item["timings"]):
+            if item.get("asset"):
+                failures.add(signature_for(item["sense"],item["locale"],item["kind"],item["text"],work.jobs[item["job"]]["voice"]))
             if item.get("receipt"):
-                failures.add(json.dumps([item["sense"],item["locale"],item["kind"],item["text"],item["speaker"]],ensure_ascii=False))
+                signature = signature_for(item["sense"],item["locale"],item["kind"],item["text"],item["speaker"])
+                if signature not in failures: retries.add(signature)
+                failures.add(signature)
             continue
         if not (item.get("cleared") or item.get("asset")): continue
         sha=hash_file(Path(item["file"]))
@@ -105,12 +117,33 @@ def run(args):
         accepted+=1
     save_receipt(failures_path, sorted(failures))
     save_receipt(catalog_path,catalog)
-    print(f"Checked {len(pending)} recordings, published {accepted}; remaining candidates retained privately.")
+    if retries and not retry_pass:
+        run(args, retries)
+    print(f"Checked {len(pending)} recordings, staged {accepted} releases.")
+    if not retry_pass:
+        published = json.loads(catalog_path.read_text())["recordings"]
+        available = {(row["sense"],row["locale"],row["kind"],row["text"]) for row in published}
+        for card in shared.values():
+            entry = card["entry"]
+            available.add((entry["id"],entry["locale"],"word",entry["lemma"]))
+            available.add((entry["id"],entry["locale"],"example",entry["example"]["sentence"]))
+        waiting = []
+        for job in work.jobs.values():
+            if job["kind"] != "audio":
+                continue
+            kind = "word" if job["role"]=="word_audio" else "example"
+            if (job["entry_id"],job["locale"],kind,job["text"]) not in available:
+                waiting.append(job["id"])
+        status = {"date":day,"pendingRecipeIds":waiting,
+                  "timedExamples":sum(bool(row.get("timings")) for row in published),
+                  "priorityReportAvailable":(root/"production-priority.json").exists()}
+        save_receipt(root/"audio-only/coverage.json",status)
+        print(f"{len(waiting)} planned clips still need release. {status['timedExamples']} examples have timings.")
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--limit",type=int,default=30)
+    parser.add_argument("--limit",type=int,default=0)
     parser.add_argument("--align-existing",action="store_true")
     parser.add_argument("--align-only",action="store_true")
     parser.add_argument("--retry",action="store_true",help="Recheck previously failed candidates")
@@ -121,8 +154,8 @@ if __name__=="__main__":
     args=parser.parse_args()
     if args.align: align(Path(args.model),args.align,args.ffmpeg)
     else:
-        if not 1<=args.limit<=200 or not args.asr_python:
-            parser.error("Provide an ASR Python and a limit of 1–200.")
+        if args.limit < 0 or not args.asr_python:
+            parser.error("Provide an ASR Python and a nonnegative limit.")
         with Path("private/media-production/.audio-only.lock").open("a") as lock:
             fcntl.flock(lock,fcntl.LOCK_EX)
             run(args)

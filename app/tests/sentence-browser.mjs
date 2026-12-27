@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
-const browser = await chromium.launch({executablePath:process.env.LUSOLEX_CHROME,headless:true,args:['--disable-background-networking']});
+const browser = await chromium.launch({executablePath:process.env.LUSOLEX_CHROME,headless:true,args:['--disable-background-networking','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
 try {
   const context = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   const page = await context.newPage();
@@ -11,6 +11,7 @@ try {
   await page.getByLabel('Select a collection pack').setInputFiles('../private/packs/Cidade-de-Deus-Full-Film-Preview-0.3.5.json');
   await page.getByText('Cidade de Deus (full-film preview) is available offline.',{exact:true}).waitFor();
   await page.getByLabel('Daily sentence goal').fill('1');
+  await page.getByLabel('Extra listening practice').selectOption('both');
   await page.getByRole('button',{name:'Save preferences'}).click();
   await page.getByText('Practice preferences saved.').waitFor();
   const now=new Date().toISOString();
@@ -35,9 +36,15 @@ try {
   await page.waitForFunction(()=>document.querySelector('.sentence-builder audio')?.currentTime>0);
   await spoken.nth(1).click();
   await page.getByRole('button',{name:'Loop',exact:true}).click();
-  await page.waitForFunction(()=>document.querySelector('.sentence-builder audio')?.loop && !document.querySelector('.sentence-builder audio').paused);
+  await page.waitForFunction(()=>document.querySelector('.sentence-builder audio')?.dataset.repeat==='true' && !document.querySelector('.sentence-builder audio').paused);
   await page.getByRole('button',{name:'Stop loop'}).click();
   await page.waitForFunction(()=>document.querySelector('.sentence-builder audio')?.paused);
+  await page.getByText('Speak along',{exact:true}).click();
+  await page.getByRole('button',{name:'Record yourself'}).click();
+  await page.getByRole('button',{name:'Stop recording'}).click();
+  await page.getByRole('button',{name:'Check words on device'}).waitFor();
+  await page.getByRole('button',{name:/Add .* to Deep Dive/}).click();
+  await page.getByRole('button',{name:'In Deep Dive'}).waitFor();
   await page.getByRole('button',{name:'Next sentence'}).click();
   await page.getByRole('button',{name:'Skip',exact:true}).waitFor();
   assert.equal(await tiles.filter({hasText:/^café$/i}).count(),0);

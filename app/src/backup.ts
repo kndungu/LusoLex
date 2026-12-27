@@ -17,12 +17,14 @@ export const activityDateSchema = z.iso.date();
 export const activityGoalSchema = z.number().int().min(1).max(1000);
 
 export const sentenceReviewSchema = z.object({
+  slowed: z.boolean().optional(),
   sentenceId: z.string().regex(/^[a-f0-9]{64}$/), at: z.iso.datetime(),
   rating: z.union([z.literal(1), z.literal(2), z.literal(3)]), retention: z.number().min(.7).max(.99),
 }).strict();
 
 export const settingsSchema = z.object({
   sentenceReviews: z.record(z.uuid(), sentenceReviewSchema).optional(),
+  accent: z.enum(['source','pt-BR','pt-PT','both']).optional(),
   dailyNew: z.number().int().min(0).max(60),
   dailySentences: z.number().int().min(0).max(100).optional(),
   sentenceCompletions: z.record(z.uuid(), z.iso.datetime()).optional(),

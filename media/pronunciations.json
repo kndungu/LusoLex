@@ -1177,6 +1177,1539 @@
           "end": 2.04
         }
       ]
+    },
+    {
+      "sense": "cdd-br-agora-now",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Quero começar agora.",
+      "speaker": "pt_BR-cadu-medium",
+      "sha256": "4df278ca81d3948cfc54a0d1a7519468a146639f8ba2cbd0f69167851f3e5ef3",
+      "path": "media/daily/2026-12-27/audio-only-4df278ca81d3948cfc54a0d1/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Quero",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "começar",
+          "start": 0.26,
+          "end": 0.66
+        },
+        {
+          "word": "agora.",
+          "start": 0.66,
+          "end": 1.0
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-aquele-det",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Aquele prédio é muito alto.",
+      "speaker": "pt_BR-cadu-medium",
+      "sha256": "552d98d3c31fe3d02a1d2dd061aa2428edf54ea86189d0d6be00b365086addc8",
+      "path": "media/daily/2026-12-27/audio-only-552d98d3c31fe3d02a1d2dd0/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Aquele",
+          "start": 0.0,
+          "end": 0.36
+        },
+        {
+          "word": "prédio",
+          "start": 0.36,
+          "end": 0.88
+        },
+        {
+          "word": "é",
+          "start": 0.88,
+          "end": 0.92
+        },
+        {
+          "word": "muito",
+          "start": 0.92,
+          "end": 1.28
+        },
+        {
+          "word": "alto.",
+          "start": 1.28,
+          "end": 1.74
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-la-place",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "O ônibus para lá, do outro lado da praça.",
+      "speaker": "Original",
+      "sha256": "6d40f2523c3402ada74a39bf617f932caef1f339b8ed79cc8b5302d52f5ff253",
+      "path": "media/daily/2026-12-24/cdd-br-la-place-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.22
+        },
+        {
+          "word": "ônibus",
+          "start": 0.22,
+          "end": 0.6
+        },
+        {
+          "word": "para",
+          "start": 0.6,
+          "end": 0.78
+        },
+        {
+          "word": "lá,",
+          "start": 0.78,
+          "end": 1.0
+        },
+        {
+          "word": "do",
+          "start": 1.18,
+          "end": 1.28
+        },
+        {
+          "word": "outro",
+          "start": 1.28,
+          "end": 1.56
+        },
+        {
+          "word": "lado",
+          "start": 1.56,
+          "end": 1.84
+        },
+        {
+          "word": "da",
+          "start": 1.84,
+          "end": 2.02
+        },
+        {
+          "word": "praça.",
+          "start": 2.02,
+          "end": 2.5
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-matar-kill",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "A doença pode matar o animal.",
+      "speaker": "Original",
+      "sha256": "ba8c864508c85f9d0d7e71193249cd63ebd02056d2c7b3a1ba2a70b714610e91",
+      "path": "media/daily/2026-12-26/cdd-br-matar-kill-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.2
+        },
+        {
+          "word": "doença",
+          "start": 0.2,
+          "end": 0.52
+        },
+        {
+          "word": "pode",
+          "start": 0.52,
+          "end": 0.76
+        },
+        {
+          "word": "matar",
+          "start": 0.76,
+          "end": 1.06
+        },
+        {
+          "word": "o",
+          "start": 1.06,
+          "end": 1.2
+        },
+        {
+          "word": "animal.",
+          "start": 1.2,
+          "end": 1.46
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-que-relative",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "O livro que você me deu é ótimo.",
+      "speaker": "Original",
+      "sha256": "1b7c46a68379b5b2f58457e3589bbdc9be73c15bd890f2199a075bab14c05a3e",
+      "path": "media/daily/2026-12-26/cdd-br-que-relative-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.14
+        },
+        {
+          "word": "livro",
+          "start": 0.14,
+          "end": 0.36
+        },
+        {
+          "word": "que",
+          "start": 0.36,
+          "end": 0.54
+        },
+        {
+          "word": "você",
+          "start": 0.54,
+          "end": 0.8
+        },
+        {
+          "word": "me",
+          "start": 0.8,
+          "end": 0.94
+        },
+        {
+          "word": "deu",
+          "start": 0.94,
+          "end": 1.08
+        },
+        {
+          "word": "é",
+          "start": 1.08,
+          "end": 1.24
+        },
+        {
+          "word": "ótimo.",
+          "start": 1.24,
+          "end": 1.74
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-ser-focus",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "É aqui que eu trabalho.",
+      "speaker": "Original",
+      "sha256": "14c45784552e9b001e0c4e56c13fa219dbf508b116897dd6becd8cbf16bf22e1",
+      "path": "media/daily/2026-12-26/cdd-br-ser-focus-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "É",
+          "start": 0.0,
+          "end": 0.2
+        },
+        {
+          "word": "aqui",
+          "start": 0.2,
+          "end": 0.4
+        },
+        {
+          "word": "que",
+          "start": 0.4,
+          "end": 0.58
+        },
+        {
+          "word": "eu",
+          "start": 0.58,
+          "end": 0.68
+        },
+        {
+          "word": "trabalho.",
+          "start": 0.68,
+          "end": 1.18
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-de-verb-complement",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Eu gosto de cozinhar.",
+      "speaker": "Original",
+      "sha256": "2a436aeb66335284d353066730c68a0bb1e072a47f73268e87dd2f799e726796",
+      "path": "media/daily/2026-12-26/cdd-br-de-verb-complement-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Eu",
+          "start": 0.0,
+          "end": 0.2
+        },
+        {
+          "word": "gosto",
+          "start": 0.2,
+          "end": 0.46
+        },
+        {
+          "word": "de",
+          "start": 0.46,
+          "end": 0.62
+        },
+        {
+          "word": "cozinhar.",
+          "start": 0.62,
+          "end": 1.06
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-fazer-do",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Vou fazer um exercício depois do almoço.",
+      "speaker": "Original",
+      "sha256": "d871f4a29a92e148fc5ce1c562f6ba60fd5a60529e16c940723850488cde3101",
+      "path": "media/daily/2026-12-11/cdd-br-fazer-do-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Vou",
+          "start": 0.0,
+          "end": 0.2
+        },
+        {
+          "word": "fazer",
+          "start": 0.2,
+          "end": 0.54
+        },
+        {
+          "word": "um",
+          "start": 0.54,
+          "end": 0.7
+        },
+        {
+          "word": "exercício",
+          "start": 0.7,
+          "end": 1.2
+        },
+        {
+          "word": "depois",
+          "start": 1.2,
+          "end": 1.44
+        },
+        {
+          "word": "do",
+          "start": 1.44,
+          "end": 1.68
+        },
+        {
+          "word": "almoço.",
+          "start": 1.68,
+          "end": 2.22
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-de-source",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Ela veio de Recife ontem.",
+      "speaker": "Original",
+      "sha256": "f7ef090a78ffc8bbfc6d0ac6c29c8e78a78a9efb00f561164c617213f129483b",
+      "path": "media/daily/2026-12-26/cdd-br-de-source-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Ela",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "veio",
+          "start": 0.26,
+          "end": 0.46
+        },
+        {
+          "word": "de",
+          "start": 0.46,
+          "end": 0.64
+        },
+        {
+          "word": "Recife",
+          "start": 0.64,
+          "end": 1.06
+        },
+        {
+          "word": "ontem.",
+          "start": 1.06,
+          "end": 1.46
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-esse-pronoun",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Esse é o que eu quero.",
+      "speaker": "Original",
+      "sha256": "c7f956e3165d2430bdb127570bc79e72a7fd99abf0741cd5fedd0be718f8f39e",
+      "path": "media/daily/2026-12-26/cdd-br-esse-pronoun-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Esse",
+          "start": 0.0,
+          "end": 0.34
+        },
+        {
+          "word": "é",
+          "start": 0.34,
+          "end": 0.44
+        },
+        {
+          "word": "o",
+          "start": 0.44,
+          "end": 0.5
+        },
+        {
+          "word": "que",
+          "start": 0.5,
+          "end": 0.64
+        },
+        {
+          "word": "eu",
+          "start": 0.64,
+          "end": 0.76
+        },
+        {
+          "word": "quero.",
+          "start": 0.76,
+          "end": 1.06
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-o-question",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "O que você quer comer?",
+      "speaker": "Original",
+      "sha256": "30374d88c295b25e84384011eb6320188b7065ba517d627d64da571f77825c9a",
+      "path": "media/daily/2026-12-26/cdd-br-o-question-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "que",
+          "start": 0.16,
+          "end": 0.28
+        },
+        {
+          "word": "você",
+          "start": 0.28,
+          "end": 0.54
+        },
+        {
+          "word": "quer",
+          "start": 0.54,
+          "end": 0.72
+        },
+        {
+          "word": "comer?",
+          "start": 0.72,
+          "end": 1.0
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-teu",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Onde está teu casaco?",
+      "speaker": "Original",
+      "sha256": "8273dfe704cdc282fa0fb80bd56c60aeb3bb8830aefdc724aa1d29b0d4563030",
+      "path": "media/daily/2026-12-26/cdd-br-teu-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Onde",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "está",
+          "start": 0.26,
+          "end": 0.48
+        },
+        {
+          "word": "teu",
+          "start": 0.48,
+          "end": 0.62
+        },
+        {
+          "word": "casaco?",
+          "start": 0.62,
+          "end": 1.3
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-que-ter",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Tenho que sair cedo.",
+      "speaker": "Original",
+      "sha256": "fe9b9ecb1bde12cc425a4d718e3457e770602ad14b6603936d0c5441bedd3549",
+      "path": "media/daily/2026-12-26/cdd-br-que-ter-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Tenho",
+          "start": 0.0,
+          "end": 0.28
+        },
+        {
+          "word": "que",
+          "start": 0.28,
+          "end": 0.4
+        },
+        {
+          "word": "sair",
+          "start": 0.4,
+          "end": 0.72
+        },
+        {
+          "word": "cedo.",
+          "start": 0.72,
+          "end": 1.22
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-ter-possess",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Ela tem três livros.",
+      "speaker": "Original",
+      "sha256": "9dea9d77273843252559bce40be395fcacf82635d81be71e5c389fb5fb107b01",
+      "path": "media/daily/2026-12-26/cdd-br-ter-possess-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Ela",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "tem",
+          "start": 0.24,
+          "end": 0.42
+        },
+        {
+          "word": "três",
+          "start": 0.42,
+          "end": 0.74
+        },
+        {
+          "word": "livros.",
+          "start": 0.74,
+          "end": 1.36
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-com-complement",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Ele sonha com uma viagem.",
+      "speaker": "Original",
+      "sha256": "926ee06f0bb66a6061127cd208b1ca67fbae6c64cd92615952d787ebef96b137",
+      "path": "media/daily/2026-12-26/cdd-br-com-complement-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Ele",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "sonha",
+          "start": 0.24,
+          "end": 0.6
+        },
+        {
+          "word": "com",
+          "start": 0.6,
+          "end": 0.72
+        },
+        {
+          "word": "uma",
+          "start": 0.72,
+          "end": 0.88
+        },
+        {
+          "word": "viagem.",
+          "start": 0.88,
+          "end": 1.32
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-so-only",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Hoje eu trouxe só uma mochila.",
+      "speaker": "Original",
+      "sha256": "80398291b2faa7e8c7fb192726c38e6e070735a2d330bab676432edb923dbbf6",
+      "path": "media/daily/2026-12-11/cdd-br-so-only-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Hoje",
+          "start": 0.0,
+          "end": 0.28
+        },
+        {
+          "word": "eu",
+          "start": 0.28,
+          "end": 0.38
+        },
+        {
+          "word": "trouxe",
+          "start": 0.38,
+          "end": 0.76
+        },
+        {
+          "word": "só",
+          "start": 0.76,
+          "end": 0.98
+        },
+        {
+          "word": "uma",
+          "start": 0.98,
+          "end": 1.1
+        },
+        {
+          "word": "mochila.",
+          "start": 1.1,
+          "end": 1.6
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-foto",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "A foto do jardim ficou na gaveta.",
+      "speaker": "Original",
+      "sha256": "beb242d567dc6827ecfcae6663fad97503aafb22ab20c58809a2df12be56c703",
+      "path": "media/daily/2026-12-09/cdd-br-foto-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "foto",
+          "start": 0.16,
+          "end": 0.48
+        },
+        {
+          "word": "do",
+          "start": 0.48,
+          "end": 0.68
+        },
+        {
+          "word": "jardim",
+          "start": 0.68,
+          "end": 1.0
+        },
+        {
+          "word": "ficou",
+          "start": 1.0,
+          "end": 1.22
+        },
+        {
+          "word": "na",
+          "start": 1.22,
+          "end": 1.42
+        },
+        {
+          "word": "gaveta.",
+          "start": 1.42,
+          "end": 1.88
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-maquina-camera",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Ela guardou a máquina fotográfica no armário.",
+      "speaker": "Original",
+      "sha256": "b3a67175de1e98a23a0eebefe7e48231d673fd50a7014693aac464884a75870e",
+      "path": "media/daily/2026-12-11/cdd-br-maquina-camera-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Ela",
+          "start": 0.0,
+          "end": 0.22
+        },
+        {
+          "word": "guardou",
+          "start": 0.22,
+          "end": 0.6
+        },
+        {
+          "word": "a",
+          "start": 0.6,
+          "end": 0.68
+        },
+        {
+          "word": "máquina",
+          "start": 0.68,
+          "end": 0.94
+        },
+        {
+          "word": "fotográfica",
+          "start": 0.94,
+          "end": 1.74
+        },
+        {
+          "word": "no",
+          "start": 1.74,
+          "end": 1.82
+        },
+        {
+          "word": "armário.",
+          "start": 1.82,
+          "end": 2.3
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-mao-hand",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Lavei a mão antes de tocar na massa.",
+      "speaker": "Original",
+      "sha256": "da0ebd30ae9f4fc0d9e776759302aee9cdd3b119cd549e8f53db0b7e4f5a02c4",
+      "path": "media/daily/2026-12-11/cdd-br-mao-hand-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Lavei",
+          "start": 0.0,
+          "end": 0.44
+        },
+        {
+          "word": "a",
+          "start": 0.44,
+          "end": 0.5
+        },
+        {
+          "word": "mão",
+          "start": 0.5,
+          "end": 0.64
+        },
+        {
+          "word": "antes",
+          "start": 0.64,
+          "end": 1.02
+        },
+        {
+          "word": "de",
+          "start": 1.02,
+          "end": 1.18
+        },
+        {
+          "word": "tocar",
+          "start": 1.18,
+          "end": 1.44
+        },
+        {
+          "word": "na",
+          "start": 1.44,
+          "end": 1.6
+        },
+        {
+          "word": "massa.",
+          "start": 1.6,
+          "end": 1.92
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-roupa-clothes",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "A roupa limpa já está no varal.",
+      "speaker": "Original",
+      "sha256": "1cdc300df8e1f505c6556304a4b69c941e4dc48b2a6578fd27be09fe7b680325",
+      "path": "media/daily/2026-12-11/cdd-br-roupa-clothes-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "roupa",
+          "start": 0.18,
+          "end": 0.56
+        },
+        {
+          "word": "limpa",
+          "start": 0.56,
+          "end": 0.84
+        },
+        {
+          "word": "já",
+          "start": 0.84,
+          "end": 1.0
+        },
+        {
+          "word": "está",
+          "start": 1.0,
+          "end": 1.32
+        },
+        {
+          "word": "no",
+          "start": 1.32,
+          "end": 1.46
+        },
+        {
+          "word": "varal.",
+          "start": 1.46,
+          "end": 1.82
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-carro-car",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "O carro azul está na garagem.",
+      "speaker": "Original",
+      "sha256": "7485e665b3ccff6144b24c9869c6d750b07c68902365dd155bcf8ca87945335b",
+      "path": "media/daily/2026-12-09/cdd-br-carro-car-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "carro",
+          "start": 0.18,
+          "end": 0.44
+        },
+        {
+          "word": "azul",
+          "start": 0.44,
+          "end": 0.8
+        },
+        {
+          "word": "está",
+          "start": 0.8,
+          "end": 1.06
+        },
+        {
+          "word": "na",
+          "start": 1.06,
+          "end": 1.18
+        },
+        {
+          "word": "garagem.",
+          "start": 1.18,
+          "end": 1.76
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-casa-home",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Minha casa tem uma varanda pequena.",
+      "speaker": "Original",
+      "sha256": "b86d04c8325fae3dd76eb12123bdd1806f173c5c458dc6f38fdb93376a80011d",
+      "path": "media/daily/2026-12-09/cdd-br-casa-home-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Minha",
+          "start": 0.0,
+          "end": 0.3
+        },
+        {
+          "word": "casa",
+          "start": 0.3,
+          "end": 0.6
+        },
+        {
+          "word": "tem",
+          "start": 0.6,
+          "end": 0.82
+        },
+        {
+          "word": "uma",
+          "start": 0.82,
+          "end": 0.94
+        },
+        {
+          "word": "varanda",
+          "start": 0.94,
+          "end": 1.22
+        },
+        {
+          "word": "pequena.",
+          "start": 1.22,
+          "end": 1.8
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-pe-foot",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Meu pé ficou molhado na grama.",
+      "speaker": "Original",
+      "sha256": "51a5559ccca6436f179d583835188eddf0aaaa1aea9e59b53f1e2a1dee6a257b",
+      "path": "media/daily/2026-12-11/cdd-br-pe-foot-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Meu",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "pé",
+          "start": 0.18,
+          "end": 0.38
+        },
+        {
+          "word": "ficou",
+          "start": 0.38,
+          "end": 0.62
+        },
+        {
+          "word": "molhado",
+          "start": 0.62,
+          "end": 1.04
+        },
+        {
+          "word": "na",
+          "start": 1.04,
+          "end": 1.14
+        },
+        {
+          "word": "grama.",
+          "start": 1.14,
+          "end": 1.56
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-camisa-shirt",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Pendurei a camisa branca atrás da porta.",
+      "speaker": "Original",
+      "sha256": "235a53302ca4aa6e3bb7fccdd4565d10d1c5f9a2d48b780090b471d1523d7011",
+      "path": "media/daily/2026-12-11/cdd-br-camisa-shirt-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "pendurei",
+          "start": 0.0,
+          "end": 0.52
+        },
+        {
+          "word": "a",
+          "start": 0.52,
+          "end": 0.62
+        },
+        {
+          "word": "camisa",
+          "start": 0.62,
+          "end": 1.0
+        },
+        {
+          "word": "branca",
+          "start": 1.0,
+          "end": 1.42
+        },
+        {
+          "word": "atrás",
+          "start": 1.42,
+          "end": 1.68
+        },
+        {
+          "word": "da",
+          "start": 1.68,
+          "end": 1.9
+        },
+        {
+          "word": "porta.",
+          "start": 1.9,
+          "end": 2.22
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-peixe-fish",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Um peixe pequeno nadou perto das pedras.",
+      "speaker": "Original",
+      "sha256": "2df28c3a4854b93ac097ad3dbbb96913dc410ed027f0b139bce104810261c70a",
+      "path": "media/daily/2026-12-12/cdd-br-peixe-fish-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Um",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "peixe",
+          "start": 0.18,
+          "end": 0.46
+        },
+        {
+          "word": "pequeno",
+          "start": 0.46,
+          "end": 0.9
+        },
+        {
+          "word": "nadou",
+          "start": 0.9,
+          "end": 1.22
+        },
+        {
+          "word": "perto",
+          "start": 1.22,
+          "end": 1.4
+        },
+        {
+          "word": "das",
+          "start": 1.4,
+          "end": 1.7
+        },
+        {
+          "word": "pedras.",
+          "start": 1.7,
+          "end": 2.26
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-bola-ball",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "A bola rolou até o portão.",
+      "speaker": "Original",
+      "sha256": "b9e65c4ac71be693a6af5f9784aa470c6ba09ab3f2c3ff1071275c0a97fa05de",
+      "path": "media/daily/2026-12-09/cdd-br-bola-ball-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "bola",
+          "start": 0.18,
+          "end": 0.46
+        },
+        {
+          "word": "rolou",
+          "start": 0.46,
+          "end": 0.84
+        },
+        {
+          "word": "até",
+          "start": 0.84,
+          "end": 1.1
+        },
+        {
+          "word": "o",
+          "start": 1.1,
+          "end": 1.2
+        },
+        {
+          "word": "portão.",
+          "start": 1.2,
+          "end": 1.58
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-dedo-finger",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "A tinta manchou a ponta do meu dedo.",
+      "speaker": "Original",
+      "sha256": "2ec02bb9991ecbbca581a6f7058ead628770fcdaa13465a2208cfa70bf1813fe",
+      "path": "media/daily/2026-12-12/cdd-br-dedo-finger-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "tinta",
+          "start": 0.18,
+          "end": 0.46
+        },
+        {
+          "word": "manchou",
+          "start": 0.46,
+          "end": 0.84
+        },
+        {
+          "word": "a",
+          "start": 0.84,
+          "end": 0.92
+        },
+        {
+          "word": "ponta",
+          "start": 0.92,
+          "end": 1.24
+        },
+        {
+          "word": "do",
+          "start": 1.24,
+          "end": 1.32
+        },
+        {
+          "word": "meu",
+          "start": 1.32,
+          "end": 1.46
+        },
+        {
+          "word": "dedo.",
+          "start": 1.46,
+          "end": 1.88
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-padaria-bakery",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Passei na padaria para comprar pão.",
+      "speaker": "Original",
+      "sha256": "7fb18fe9fe14c32cbd1c4287c83e6f7415bf606236cb23b24ec3f6477cbe3e91",
+      "path": "media/daily/2026-12-12/cdd-br-padaria-bakery-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "passei",
+          "start": 0.0,
+          "end": 0.42
+        },
+        {
+          "word": "na",
+          "start": 0.42,
+          "end": 0.5
+        },
+        {
+          "word": "padaria",
+          "start": 0.5,
+          "end": 0.9
+        },
+        {
+          "word": "para",
+          "start": 0.9,
+          "end": 1.1
+        },
+        {
+          "word": "comprar",
+          "start": 1.1,
+          "end": 1.44
+        },
+        {
+          "word": "pão.",
+          "start": 1.44,
+          "end": 1.8
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-banana-fruit",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Levei uma banana madura para o lanche.",
+      "speaker": "Original",
+      "sha256": "9cffecde4f2613d069c26d3a4a22f501ad9217510047ebe26ee1c9cad5f1b6d6",
+      "path": "media/daily/2026-12-12/cdd-br-banana-fruit-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Levei",
+          "start": 0.0,
+          "end": 0.4
+        },
+        {
+          "word": "uma",
+          "start": 0.4,
+          "end": 0.52
+        },
+        {
+          "word": "banana",
+          "start": 0.52,
+          "end": 0.82
+        },
+        {
+          "word": "madura",
+          "start": 0.82,
+          "end": 1.32
+        },
+        {
+          "word": "para",
+          "start": 1.32,
+          "end": 1.56
+        },
+        {
+          "word": "o",
+          "start": 1.56,
+          "end": 1.66
+        },
+        {
+          "word": "lanche.",
+          "start": 1.66,
+          "end": 2.08
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-caminhao-truck",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "O caminhão de entregas parou no pátio.",
+      "speaker": "Original",
+      "sha256": "706beb6fc6b1e8219aaa279cbfe45e4150f8d01677c496a25962503c8b1d1caf",
+      "path": "media/daily/2026-12-12/cdd-br-caminhao-truck-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "caminhão",
+          "start": 0.16,
+          "end": 0.6
+        },
+        {
+          "word": "de",
+          "start": 0.6,
+          "end": 0.7
+        },
+        {
+          "word": "entregas",
+          "start": 0.7,
+          "end": 1.2
+        },
+        {
+          "word": "parou",
+          "start": 1.2,
+          "end": 1.5
+        },
+        {
+          "word": "no",
+          "start": 1.5,
+          "end": 1.58
+        },
+        {
+          "word": "pátio.",
+          "start": 1.58,
+          "end": 2.16
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-onibus-bus",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "O ônibus parou em frente ao parque.",
+      "speaker": "Original",
+      "sha256": "70f153671be59caf5bd8616ce2ec5b5fa1037bf4eb13671ba5aa19b7c35e3752",
+      "path": "media/daily/2026-12-12/cdd-br-onibus-bus-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "ônibus",
+          "start": 0.18,
+          "end": 0.56
+        },
+        {
+          "word": "parou",
+          "start": 0.56,
+          "end": 0.88
+        },
+        {
+          "word": "em",
+          "start": 0.88,
+          "end": 0.98
+        },
+        {
+          "word": "frente",
+          "start": 0.98,
+          "end": 1.18
+        },
+        {
+          "word": "ao",
+          "start": 1.18,
+          "end": 1.38
+        },
+        {
+          "word": "parque.",
+          "start": 1.38,
+          "end": 1.82
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-presente-gift",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "O presente ficou escondido no armário.",
+      "speaker": "Original",
+      "sha256": "a82f925f508d761276e827b87adb4bb144563b488816f55a9cfa1db1f042a5b8",
+      "path": "media/daily/2026-12-12/cdd-br-presente-gift-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.14
+        },
+        {
+          "word": "presente",
+          "start": 0.14,
+          "end": 0.46
+        },
+        {
+          "word": "ficou",
+          "start": 0.46,
+          "end": 0.84
+        },
+        {
+          "word": "escondido",
+          "start": 0.84,
+          "end": 1.36
+        },
+        {
+          "word": "no",
+          "start": 1.36,
+          "end": 1.48
+        },
+        {
+          "word": "armário.",
+          "start": 1.48,
+          "end": 1.98
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-aviao-aircraft",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "O avião passou acima das nuvens.",
+      "speaker": "Original",
+      "sha256": "8523e333e5a479b8e579d650bb5eab5b4c14bc2242d1f092f10575e4f3e580d7",
+      "path": "media/daily/2026-12-15/cdd-br-aviao-aircraft-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "avião",
+          "start": 0.18,
+          "end": 0.48
+        },
+        {
+          "word": "passou",
+          "start": 0.48,
+          "end": 0.8
+        },
+        {
+          "word": "acima",
+          "start": 0.8,
+          "end": 1.18
+        },
+        {
+          "word": "das",
+          "start": 1.18,
+          "end": 1.38
+        },
+        {
+          "word": "nuvens.",
+          "start": 1.38,
+          "end": 1.9
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-braco-arm",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Estiquei o braço para alcançar a caixa.",
+      "speaker": "Original",
+      "sha256": "435cb679bf343cd8ae98391722c909c2968429a9c43f24cf56d80eec36530381",
+      "path": "media/daily/2026-12-15/cdd-br-braco-arm-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Estiquei",
+          "start": 0.0,
+          "end": 0.48
+        },
+        {
+          "word": "o",
+          "start": 0.48,
+          "end": 0.6
+        },
+        {
+          "word": "braço",
+          "start": 0.6,
+          "end": 0.9
+        },
+        {
+          "word": "para",
+          "start": 0.9,
+          "end": 1.04
+        },
+        {
+          "word": "alcançar",
+          "start": 1.04,
+          "end": 1.46
+        },
+        {
+          "word": "a",
+          "start": 1.46,
+          "end": 1.6
+        },
+        {
+          "word": "caixa.",
+          "start": 1.6,
+          "end": 2.06
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-escola-school",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "A escola fica perto da praça.",
+      "speaker": "Original",
+      "sha256": "52df4ecf701a1c481e14feb2e93cf04a08c7c8fca060fcba51455f06edd457ef",
+      "path": "media/daily/2026-12-09/cdd-br-escola-school-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "escola",
+          "start": 0.18,
+          "end": 0.5
+        },
+        {
+          "word": "fica",
+          "start": 0.5,
+          "end": 0.86
+        },
+        {
+          "word": "perto",
+          "start": 0.86,
+          "end": 1.2
+        },
+        {
+          "word": "da",
+          "start": 1.2,
+          "end": 1.42
+        },
+        {
+          "word": "praça.",
+          "start": 1.42,
+          "end": 1.9
+        }
+      ]
+    },
+    {
+      "sense": "cdd-expr-meu-irmao-address",
+      "kind": "example",
+      "locale": "pt-BR",
+      "text": "Meu irmão, que surpresa boa!",
+      "speaker": "Original",
+      "sha256": "7ab3eef9e4b58444368f36671bd9927b6d8d9cdfdfc5f6fab4994d55168d0397",
+      "path": "media/daily/2026-12-26/cdd-expr-meu-irmao-address-br-example/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Meu",
+          "start": 0.0,
+          "end": 0.2
+        },
+        {
+          "word": "irmão,",
+          "start": 0.2,
+          "end": 0.74
+        },
+        {
+          "word": "que",
+          "start": 0.84,
+          "end": 0.92
+        },
+        {
+          "word": "surpresa",
+          "start": 0.92,
+          "end": 1.4
+        },
+        {
+          "word": "boa!",
+          "start": 1.4,
+          "end": 1.74
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-mim",
+      "kind": "word",
+      "locale": "pt-BR",
+      "text": "mim",
+      "speaker": "pt_BR-cadu-medium",
+      "sha256": "2413b30dbd11d9607a1c6e65496d70cf5c3faf06b180ec89a6d51dc8d9be68db",
+      "path": "media/daily/2026-12-27/audio-only-2413b30dbd11d9607a1c6e65/audio.mp3",
+      "revision": 1,
+      "timings": []
     }
   ]
 }
