@@ -759,9 +759,9 @@ function WordDetail({ entry, demo, voices, hideTiming, studyReady, audioLocale, 
     {selected?.note && <p className="muted">{selected.note}</p>}
     {example && <div className="example-box"><p lang={locale}>{example.sentence}</p><span>{example.translation}</span></div>}
     <div className="word-audio" key={locale}>
-      <AudioButton id={selected ? selected.word_audio : entry.media.word_audio}
+      <AudioButton sense={entry.id} locale={locale} kind="word" id={selected ? selected.word_audio : entry.media.word_audio}
         text={selected?.lemma ?? entry.lemma} label="Word" voice={voice} />
-      {example && <AudioButton id={selected ? selected.example_audio : entry.media.example_audio}
+      {example && <AudioButton sense={entry.id} locale={locale} kind="example" id={selected ? selected.example_audio : entry.media.example_audio}
         text={example.sentence} label="Example" voice={voice} />}
     </div>
     {entry.forms.length > 1 && <p className="forms"><b>Observed forms</b><span lang={entry.locale}>{entry.forms.join(', ')}</span></p>}

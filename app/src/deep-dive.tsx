@@ -93,7 +93,7 @@ export function DeepDive({ item, snapshot, voices, busy, pending, onPause, onSte
           <button className="button primary tuition-primary" disabled={busy} onClick={() => onStep('diagnose')}>Understand this word <ArrowRight size={18}/></button>
         </> : stage === 'explain' ? <>
           <div className="tuition-word"><div className="tuition-term"><strong lang={entry.locale}>{entry.lemma}</strong><p>{entry.gloss} · {entry.pos.toLowerCase()}</p>{entry.pronunciation && <small>{entry.pronunciation.ipa}</small>}
-            <AudioButton id={entry.media.word_audio} text={entry.lemma} label="Hear the word" voice={voice}/></div>
+            <AudioButton sense={entry.id} locale={pack.sourceAudioLocales?.[entry.id] ?? entry.locale} kind="word" id={entry.media.word_audio} text={entry.lemma} label="Hear the word" voice={voice}/></div>
             {illustration && <AssetImage id={illustration} label={entry.gloss}/>}</div>
           <div className="tuition-note tuition-hint"><Lightbulb size={20}/><div><strong>{guidance.label}</strong><p>{guidance.text}</p><button className="button subtle compact" onClick={() => setHintIndex(index => index + 1)}>Try a different hint</button></div></div>
           {other && <div className="tuition-contrast"><div><small>Target</small><b>{entry.lemma}</b><p>{entry.gloss}</p></div><div><small>Compare with</small><b>{other.lemma}</b><p>{other.gloss}</p></div></div>}
@@ -104,7 +104,7 @@ export function DeepDive({ item, snapshot, voices, busy, pending, onPause, onSte
             {profile.conjugations?.map(c => <p key={c.tense}><b>{c.tense}</b> · {c.forms.join(', ')}</p>)}</details>
           <button className="button primary tuition-primary" disabled={busy} onClick={() => onStep('explain')}>Start guided practice <ArrowRight size={18}/></button>
         </> : <form onSubmit={submit}>
-          {listening ? <><AudioButton id={prompt.audio} text={prompt.cue} voice={voice} label="Listen" onPlayback={onPlayback} onFailure={onAudioFailure}/><small className="exercise-locale">Audio · {prompt.locale === 'pt-BR' ? 'Brazilian Portuguese' : 'European Portuguese'}</small><p>{isEnglishAnswer(prompt.skill) ? 'Give the meaning in English.' : 'Type what you hear in Portuguese.'}</p></> : <>
+          {listening ? <><AudioButton sense={entry.id} locale={prompt.locale} kind={prompt.audio === entry.media.example_audio ? 'example' : 'word'} id={prompt.audio} text={prompt.cue} voice={voice} label="Listen" onPlayback={onPlayback} onFailure={onAudioFailure}/><small className="exercise-locale">Audio · {prompt.locale === 'pt-BR' ? 'Brazilian Portuguese' : 'European Portuguese'}</small><p>{isEnglishAnswer(prompt.skill) ? 'Give the meaning in English.' : 'Type what you hear in Portuguese.'}</p></> : <>
             <p className="tuition-cue" lang={isEnglishAnswer(prompt.skill) || prompt.skill === 'context' || (prompt.format === 'definition' || prompt.format === 'grammar') ? 'pt' : 'en'}>{prompt.cue}</p>{prompt.supporting && !guard.direction && <p className="muted">{prompt.supporting}</p>}
             <p className="muted small">{isEnglishAnswer(prompt.skill) ? 'Answer in English.' : 'Answer in Portuguese.'}</p></>}
           {guided && <div className="tuition-note tuition-hint"><Lightbulb size={18}/><div><strong>{guidance.label}</strong><p>{guidance.text}</p><button type="button" className="button subtle compact" onClick={() => setHintIndex(index => index + 1)}>Another hint</button></div></div>}

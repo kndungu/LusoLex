@@ -1,0 +1,35 @@
+import { z } from 'zod';
+import manifest from '../../media/pronunciations.json' with { type: 'json' };
+import complete from '../../media/shared-complete-cards.json' with { type: 'json' };
+
+const recording = z.object({
+  sense: z.string().min(1), locale: z.enum(['pt-BR', 'pt-PT']),
+  kind: z.enum(['word', 'example']), text: z.string().min(1),
+  speaker: z.string().min(1), revision: z.number().int().positive(),
+  sha256: z.string().regex(/^[a-f0-9]{64}$/),
+  path: z.string().regex(/^media\/daily\/\d{4}-\d{2}-\d{2}\/[a-z0-9-]+\/audio\.mp3$/),
+}).strict();
+type Recording = z.infer<typeof recording>;
+export const releases = z.object({ schemaVersion: z.literal(1), recordings: z.array(recording) }).strict().parse(manifest).recordings;
+function key(r: Pick<Recording, 'sense' | 'locale' | 'text' | 'kind'>) {
+  return JSON.stringify([r.sense,r.locale,r.kind,r.text.normalize('NFC').trim()]);
+}
+export function indexRecordings(rows: Recording[]) {
+  const index = new Map<string,Recording>();
+  const revisions = new Set<string>();
+  for (const row of rows) {
+    const id = key(row);
+    const version = id + ':' + row.revision;
+    if (revisions.has(version)) throw new Error('Duplicate pronunciation revision');
+    revisions.add(version);
+    if ((index.get(id)?.revision ?? -1) < row.revision) index.set(id,row);
+  }
+  return (query: Parameters<typeof key>[0]) => index.get(key(query));
+}
+const base = Object.values(complete.entries).flatMap(card =>
+  (['word','example'] as const).map(kind => ({
+    ...card[kind], kind, sense: card.entry.id, locale: z.enum(['pt-BR','pt-PT']).parse(card.entry.locale),
+    text: kind === 'word' ? card.entry.lemma : card.entry.example.sentence,
+    speaker: 'Original', revision: 0,
+  })));
+export const pronunciationFor = indexRecordings([...base,...releases]);

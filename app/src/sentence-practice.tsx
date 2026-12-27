@@ -132,7 +132,7 @@ export function SentenceBuilder({ candidate, onNext, onSkip, onSentenceComplete,
     <div className="practice-cue"><ExerciseCue mode="blocks"/><small className="exercise-locale">{locale}{attempt.guided && ' · Word groups'}</small></div>
     <h2>Build what you hear</h2>
 
-    <AudioButton id={entry.media.example_audio} text={example.sentence} label="Play sentence" autoPlay={Boolean(sentenceId) && !attempt.done} onFailure={audioFailed} onPlayback={audioPlayed}/>
+    <AudioButton sense={entry.id} locale={locale} kind="example" repeatable={attempt.done} id={entry.media.example_audio} text={example.sentence} label="Play sentence" autoPlay={Boolean(sentenceId) && !attempt.done} onFailure={audioFailed} onPlayback={audioPlayed}/>
     {failed && <div className="example-box" role="status">Recording unavailable. You can practise from the written sentence instead.<p lang={locale}>{example.sentence}</p></div>}
     <div className="sentence-tray sentence-answer" lang={locale} role="group" aria-label="Your sentence">
       {attempt.picked.length ? attempt.picked.map((index, position) => <button key={index} type="button" className={'sentence-tile placed' + (checked && mismatch === position ? ' misplaced' : '')} onClick={() => toggle(index)} disabled={attempt.done} aria-label={tiles[index] + ', return to bank'}>{tiles[index]}</button>) : <span className="muted">Tap the words in the order you hear them</span>}

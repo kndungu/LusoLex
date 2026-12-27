@@ -29,6 +29,10 @@ try {
   await page.getByRole('dialog',{name:'Sentence goal reached!'}).waitFor();
   await page.getByRole('button',{name:'Keep going'}).click();
   await page.getByText('We’re going to make coffee later.',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Loop',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelector('.sentence-builder audio')?.loop && !document.querySelector('.sentence-builder audio').paused);
+  await page.getByRole('button',{name:'Stop loop'}).click();
+  await page.waitForFunction(()=>document.querySelector('.sentence-builder audio')?.paused);
   await page.getByRole('button',{name:'Next sentence'}).click();
   await page.getByRole('button',{name:'Skip',exact:true}).waitFor();
   assert.equal(await tiles.filter({hasText:/^café$/i}).count(),0);

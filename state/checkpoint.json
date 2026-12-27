@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Automatic cross-pack sentence practice with independent FSRS scheduling, offline resume, daily goals, backup and cloud history.",
+  "last_completed_unit": "Versioned shared pronunciation overrides and sentence shadowing loop. Private five-voice audition ready. Voice selection pending.",
   "next_action": "Continue daily media production with next 15 prepared Cidade candidates and A Marcha do Sporting teaching enrichments.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
@@ -44,6 +44,8 @@
     "app/src/progress-page.tsx",
     "app/src/progress-summary.test.ts",
     "app/src/progress-summary.ts",
+    "app/src/pronunciations.test.ts",
+    "app/src/pronunciations.ts",
     "app/src/redesign.css",
     "app/src/sentence-practice.test.ts",
     "app/src/sentence-practice.tsx",
@@ -120,6 +122,7 @@
     "media/daily/2026-12-21/manifest.json",
     "media/daily/2026-12-22/manifest.json",
     "media/daily/2026-12-23/manifest.json",
+    "media/pronunciations.json",
     "media/shared-complete-cards.json",
     "media/shared-visuals.json",
     "media/source-pack-visual-plan.json",
@@ -221,6 +224,6 @@
     "tests/test_media_day.py",
     "tests/test_source_media.py"
   ],
-  "updated_at": "2026-12-27T11:18:40.007278+00:00",
+  "updated_at": "2026-12-27T11:35:54.020490+00:00",
   "status": "running"
 }

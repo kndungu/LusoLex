@@ -55,3 +55,9 @@ For each full enrichment, author at least two distinct memory strategies using a
 ### Study hints
 
 The enrichment audit includes `semantic-clue` and `pronunciation-clue`. Add a short association in `semanticClue` and a listening cue in `pronunciationClue` to the shared sense profile. Avoid the answer and accepted translations in the clues. Check pronunciation against the dialect and recording. Hints are optional and never block daily study.
+
+### Updating a pronunciation independently
+
+The original shared cards are revision zero. A pack keeps its installed recording until a newer cleared recording is published. Add a row to the recordings array in media/pronunciations.json for each replacement. Include the central sense ID in sense, locale (pt-BR or pt-PT), kind (word or example), exact Portuguese text, speaker, positive integer revision, sha256 and path to the cleared daily audio.mp3. Retain the distribution evidence in the daily workflow. Never publish private listening tests here.
+
+The highest revision for the exact sense, locale, kind and text wins. Changing an example needs its own recording. Matching preserves punctuation and accents. The build checks file hashes, and the offline worker stores the daily bundles. The player falls back to the original recording on download or verification failure. A new performance of the same sentence leaves its review history intact. After completing a sentence, use Loop to repeat the recording for shadowing. Stop loop pauses playback.

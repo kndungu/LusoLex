@@ -26,8 +26,12 @@ function sharedVisualFiles() {
     entries: Record<string, { word: { sha256: string; path: string }; example: { sha256: string; path: string }; image?: { sha256: string; path: string } }>;
   };
   const audioBatches = new Map<string, Record<string, string>>();
-  for (const card of Object.values(complete.entries)) {
-    for (const resource of [card.word, card.example, card.image]) {
+  const { recordings } = JSON.parse(readFileSync(new URL('../media/pronunciations.json', import.meta.url), 'utf8')) as {
+    recordings: { sha256: string; path: string }[];
+  };
+  const resources = Object.values(complete.entries).flatMap(card => [card.word, card.example, card.image]);
+  for (const group of [resources, recordings]) {
+    for (const resource of group) {
       if (!resource) continue;
       if (!/^[a-f0-9]{64}$/.test(resource.sha256) || !/^media\/daily\/\d{4}-\d{2}-\d{2}\/[a-z0-9-]+\/(audio\.mp3|runtime\.webp)$/.test(resource.path)) throw new Error('Invalid shared card asset');
       const bytes = readFileSync(new URL('../' + resource.path, import.meta.url));

@@ -137,18 +137,18 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
           <p lang={pack.sourceAudioLocales?.[entry.id] ?? entry.locale}>{entry.example.sentence}</p>
           <span>{entry.example.translation}</span>
         </div>}
-        <AudioButton id={entry.media.word_audio} text={entry.lemma} label="Play word" voice={voice} />
-        {(entry.media.example_audio || voice) && entry.example && <AudioButton
+        <AudioButton sense={entry.id} locale={pack.sourceAudioLocales?.[entry.id] ?? entry.locale} kind="word" id={entry.media.word_audio} text={entry.lemma} label="Play word" voice={voice} />
+        {(entry.media.example_audio || voice) && entry.example && <AudioButton sense={entry.id} locale={pack.sourceAudioLocales?.[entry.id] ?? entry.locale} kind="example"
           id={entry.media.example_audio} text={entry.example.sentence} label="Play example" voice={voice} />}
         </div></div>}
-      {listening && <AudioButton id={prompt.audio} text={prompt.cue} label="Play audio" slowHint={level > 0} voice={voice}
+      {listening && <AudioButton sense={prompt.entryId} locale={prompt.locale} kind={prompt.audio === entry?.media.example_audio ? 'example' : 'word'} id={prompt.audio} text={prompt.cue} label="Play audio" slowHint={level > 0} voice={voice}
         onFailure={onAudioFailure} onPlayback={onPlayback} />}
       {listening && <small className="exercise-locale">Audio · {prompt.locale === 'pt-BR' ? 'Brazilian Portuguese' : 'European Portuguese'}</small>}
       {picture && prompt.image && <AssetImage id={prompt.image} label="Vocabulary illustration" />}
       {visibleCue && <p className={prompt.skill === 'context' || prompt.format === 'grammar' || prompt.skill === 'meaning' && prompt.reference ? 'prompt-word context-cue' : 'prompt-word'}
         lang={prompt.format === 'definition' || prompt.format === 'grammar' || pronunciation || prompt.skill === 'sentence-production' ? prompt.locale : isProduction(prompt.skill) ? 'en' : prompt.locale}>{prompt.cue}</p>}
       {prompt.supporting && !guard.direction && !intro && <p className="muted">{prompt.supporting}</p>}
-      {pronunciation && <AudioButton id={prompt.audio} text={prompt.cue} label="Listen to reference" voice={voice}
+      {pronunciation && <AudioButton sense={prompt.entryId} locale={prompt.locale} kind={prompt.audio === entry?.media.example_audio ? 'example' : 'word'} id={prompt.audio} text={prompt.cue} label="Listen to reference" voice={voice}
         onFailure={onAudioFailure} onPlayback={onPlayback} />}
       </div>
       {!intro && !feedback && !self && <form onSubmit={submit} className="answer-form">

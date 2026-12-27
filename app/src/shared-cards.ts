@@ -1,3 +1,4 @@
+import { releases } from './pronunciations.ts';
 import { z } from 'zod';
 import { entrySchema, type Entry, type Pack, type Locale } from './pack.ts';
 import catalog from '../../media/shared-complete-cards.json' with { type: 'json' };
@@ -12,6 +13,7 @@ export const sharedCompleteCardSchema = z.object({
 export const sharedCompleteCatalogSchema = z.object({ schemaVersion: z.literal(1), entries: z.record(z.string(), sharedCompleteCardSchema) }).strict().refine(catalog => Object.entries(catalog.entries).every(([key, card]) => key === `${card.entry.id}:${card.entry.locale}`), 'Mismatched shared sense key');
 const cards = sharedCompleteCatalogSchema.parse(catalog).entries;
 const audioDays = new Map(Object.values(cards).flatMap(card => [card.word, card.example].map(asset => [asset.sha256, asset.path.split('/')[2]] as const)));
+for (const asset of releases) audioDays.set(asset.sha256, asset.path.split('/')[2]);
 export function sharedAudioBundle(digest: string) {
   const date = audioDays.get(digest);
   return date ? `shared-media/audio-${date}.json` : undefined;

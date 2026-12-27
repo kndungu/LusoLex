@@ -1,3 +1,4 @@
+import { pronunciationFor } from './pronunciations';
 import { useEffect, useRef, useState } from 'react';
 import { Volume2 } from 'lucide-react';
 import { useStudyDatabase } from './study-database-context';
@@ -91,20 +92,32 @@ export function AssetImage({ id, label }: { id: string; label: string }) {
     : loading ? null : <p className="muted small">Image unavailable.</p>;
 }
 
-export function AudioButton({ id, text, label, voice, onFailure, onPlayback, slowHint, autoPlay }: {
+export function AudioButton({ sense, locale, kind, repeatable, id, text, label, voice, onFailure, onPlayback, slowHint, autoPlay }: {
+  sense: string; locale: Locale; kind: 'word' | 'example'; repeatable?: boolean;
   autoPlay?: boolean; slowHint?: boolean; id?: string; text: string; label: string; voice?: SpeechSynthesisVoice; onFailure?: () => void; onPlayback?: () => void;
 }) {
-  const sharedAudio = sharedAudioDigest(id);
-  const local = useAsset(sharedAudio ? undefined : id);
+  const original = sharedAudioDigest(id);
+  const match = id ? pronunciationFor({ sense, locale, kind, text }) : undefined;
+  // Only an explicit release supersedes an installed recording.
+  const preferred = match && match.revision > 0 ? match.sha256 : undefined;
+  const [rejected, reject] = useState<string>();
+  const upgrade = preferred && preferred !== original && preferred !== rejected ? preferred : undefined;
+  const sharedAudio = upgrade ?? original;
+  const local = useAsset(original ? undefined : id);
   const shared = useSharedAudio(sharedAudio);
-  const { url, loading } = sharedAudio ? shared : local;
+  const { url, loading } = sharedAudio && (shared.url || shared.loading || original) ? shared : local;
+  const [loop, setLoop] = useState(false);
+  useEffect(() => { setLoop(false); setError(false); }, [id, text]);
+  useEffect(() => {
+    if (upgrade && !shared.loading && !shared.url) reject(upgrade);
+  }, [upgrade, shared.loading, shared.url]);
   const [error, setError] = useState(false);
   const [slow, setSlow] = useState(Boolean(slowHint));
   useEffect(() => { if (slowHint) setSlow(true); }, [slowHint]);
   const player = useRef<HTMLAudioElement>(null);
   const startTimer = useRef<number | undefined>(undefined);
   const canPlay = Boolean(url || voice);
-  useEffect(() => { if (!loading && !canPlay) onFailure?.(); }, [loading, canPlay, onFailure]);
+  useEffect(() => { if (!loading && !canPlay && !upgrade) onFailure?.(); }, [loading, canPlay, onFailure, upgrade]);
   useEffect(() => () => { if (voice) window.speechSynthesis?.cancel(); }, [voice]);
   useEffect(() => () => {
     window.clearTimeout(startTimer.current);
@@ -118,6 +131,7 @@ export function AudioButton({ id, text, label, voice, onFailure, onPlayback, slo
 
   function failed() {
     clearStartTimer();
+    if (upgrade && shared.url) { reject(upgrade); return; }
     setError(true);
     onFailure?.();
   }
@@ -166,7 +180,7 @@ export function AudioButton({ id, text, label, voice, onFailure, onPlayback, slo
   }, [autoPlay, url]);
 
   return <div className="audio-wrap">
-    {url && <audio key={url} ref={player} preload="none" onError={failed}
+    {url && <audio key={url} ref={player} loop={Boolean(repeatable && loop)} preload="none" onError={failed}
       onTimeUpdate={({ currentTarget }) => {
         if (startTimer.current === undefined || currentTarget.currentTime <= 0) return;
         clearStartTimer();
@@ -178,6 +192,12 @@ export function AudioButton({ id, text, label, voice, onFailure, onPlayback, slo
       </button>
       {canPlay && <button className="button subtle compact speed" type="button" aria-pressed={slow}
         aria-label="Slow playback" onClick={() => setSlow(!slow)}>{slow ? '0.8×' : '1×'}</button>}
+      {url && repeatable && <button className="button subtle compact" type="button" aria-pressed={loop}
+        onClick={() => {
+          if (loop) { clearStartTimer(); player.current?.pause(); }
+          else if (player.current?.paused) play();
+          setLoop(!loop);
+        }}>{loop ? 'Stop loop' : 'Loop'}</button>}
     </div>
     {!id && voice && <span className="muted small">Device voice preview</span>}
     {error && <span role="alert" className="muted small">Audio couldn’t play. Tap to try again.</span>}
