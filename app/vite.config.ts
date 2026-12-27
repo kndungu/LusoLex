@@ -39,7 +39,8 @@ function sharedVisualFiles() {
       const isAudio = resource.path.endsWith('.mp3');
       assets.set(`shared-media/${resource.sha256}.${isAudio ? 'mp3' : 'webp'}`, bytes);
       if (isAudio) {
-        const day = resource.path.split('/')[2];
+        const date = resource.path.split('/')[2];
+        const day = resource.path.split('/')[3].startsWith('google-') ? 'google-'+date+'-'+resource.sha256[0] : date;
         const batch = audioBatches.get(day) ?? {};
         batch[resource.sha256] = bytes.toString('base64');
         audioBatches.set(day, batch);

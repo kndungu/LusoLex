@@ -79,3 +79,18 @@ A first transcription mismatch on new audio triggers one slower rendering. Unres
 Run python3 -m author.voice_audition azure pt-PT-DuarteNeural prompts.json or python3 -m author.voice_audition google pt-BR-Chirp3-HD-Aoede prompts.json with a JSON array of up to 32 original strings. Dry runs count characters locally. Only use --apply with explicit paid-service authorization and AZURE_SPEECH_REGION plus AZURE_SPEECH_KEY or GOOGLE_TTS_ACCESS_TOKEN in the authoring environment. The command keeps results in private/media-production/auditions and stops on ambiguous provider outcomes. Compare the samples before promoting voices.
 
 For Google REST authentication with user ADC, set GOOGLE_TTS_QUOTA_PROJECT to the billing-enabled project ID and obtain GOOGLE_TTS_ACCESS_TOKEN with gcloud auth application-default print-access-token. Keep the ADC file and token outside Git. Only send the token to the Google Text-to-Speech API.
+
+### Google production and speaker coverage
+
+The preferred recordings are Cadu for Brazilian words and provisionally for Brazilian examples, Dii for European words, and WaveNet E for European sentences. Google alternate recordings use Aoede and Charon in Brazil and WaveNet E/F in Portugal. Each recording is tied to exact text, sense and spoken locale. Primary and alternate releases have independent speaker identities. The learner automatically encounters alternates according to the listening streak, with reference and original recordings available for comparison.
+
+Set up the private Google production configuration under private/media-production/google-production/config.json with project, monthly_characters, gcloud, gcloud_config, python, asr_python, asr_model and packs (verified original-example bundles). Run the queue after the existing local audio pass:
+
+```sh
+python3 -m author.google_audio
+python3 -m author.google_audio --apply
+```
+
+The first command reports pending work. The second uses local credentials, caches identical text/voice requests, saves a receipt before each billed call and enforces the monthly limit, which starts at 100,000 UTF-8 bytes conservatively charged against the free character allowance. Pending or ambiguous requests require reconciliation. Failed WaveNet recipes receive one slower pass on a subsequent invocation. Failed validation is retained privately. The local Cadu/Dii recordings remain available if Google is unreachable. The Google production meter counts this specific queue, excluding audition or unrelated account usage.
+
+The queue includes verified original primary examples and additional short examples from the central teaching profiles. Review, upcoming focus and Deep Dive candidates are read from the private priority export when available. Ready alternate examples become independently scheduled Practice cards. The production dashboard reports counts and live study reserve in Progress. The public evidence report records checksums, signal measurements and the provider terms for each accepted teaching clip.

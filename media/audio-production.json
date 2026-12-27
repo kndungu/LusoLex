@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-27",
+  "planned": 1232,
+  "released": 183,
+  "remaining": 1049,
+  "monthlyCharacters": 10839,
+  "monthlyLimit": 100000,
+  "accepted": 20,
+  "failed": 254
+}

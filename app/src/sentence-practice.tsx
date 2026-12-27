@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Undo2 } from 'lucide-react';
 import { AudioButton } from './media';
 import { type Entry, type Pack } from './pack';
-import { isStudyReady, type SentenceReview } from './study';
+import { pronunciationFor, alternatePronunciations } from "./pronunciations";
+import { additionalExamples, isStudyReady, type SentenceReview } from './study';
 import { dailyTotals, studiedIds } from './progress-model';
 import { sentenceIdentity, sentenceQueue, sentenceRating } from './sentence-schedule';
 import { recordSentenceCompletion, type StudySnapshot } from './db';
@@ -39,11 +40,20 @@ export function sentenceCandidates(packs: Pack[], ids: Set<string>) {
   const result: Candidate[] = [];
   for (const pack of packs) for (const entry of pack.entries) {
     if (!ids.has(entry.id) || !isStudyReady(entry, pack) || !entry.example || !entry.media.example_audio) continue;
-    if (new Set(sentenceWords(entry.example.sentence)).size < 2) continue;
-    const key = [entry.id, pack.sourceAudioLocales?.[entry.id] ?? entry.locale, entry.example.sentence, entry.media.example_audio].join('|');
-    if (seen.has(key)) continue;
-    seen.add(key);
-    result.push({ entry, pack, key });
+    const locale=pack.sourceAudioLocales?.[entry.id] ?? entry.locale;
+    const variants=[entry];
+    for (const example of additionalExamples(entry)) {
+      const query={sense:entry.id,locale,kind:'example' as const,text:example.sentence};
+      const recording=pronunciationFor(query) ?? alternatePronunciations(query)[0];
+      if (recording) variants.push({...entry,example,media:{...entry.media,example_audio:'shared-audio:'+recording.sha256}});
+    }
+    for (const variant of variants) {
+      if (!variant.example || new Set(sentenceWords(variant.example.sentence)).size<2) continue;
+      const key=[entry.id,locale,variant.example.sentence,variant.media.example_audio].join('|');
+      if (seen.has(key)) continue;
+      seen.add(key);
+      result.push({entry:variant,pack,key});
+    }
   }
   return result;
 }

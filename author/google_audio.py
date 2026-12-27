@@ -1,0 +1,186 @@
+"""Generate and validate Google Portuguese recordings for original teaching content."""
+import argparse
+from collections import Counter
+import csv
+from datetime import datetime
+import fcntl
+import json
+from hashlib import sha256
+import os
+import re
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+from zoneinfo import ZoneInfo
+from .audio_batch import align
+from .production_priority import priorities
+from .teaching_queue import entries
+from .voice_audition import request_audio
+from .voice_preflight import hash_file, normalize_wav, measures, wav_samples, save_receipt
+
+POLICY = {
+    ("pt-PT","example"): [("pt-PT-Wavenet-E","primary"),("pt-PT-Wavenet-F","alternate")],
+    ("pt-PT","word"): [("pt-PT-Wavenet-E","alternate")],
+    ("pt-BR","example"): [("pt-BR-Chirp3-HD-Aoede","alternate"),("pt-BR-Chirp3-HD-Charon","alternate")],
+    ("pt-BR","word"): [("pt-BR-Chirp3-HD-Aoede","alternate"),("pt-BR-Chirp3-HD-Charon","alternate")],
+}
+RIGHTS = "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms."
+
+
+def identity(row):
+    return tuple(row[k] for k in ("sense","locale","kind","text","speaker"))
+
+
+def run(args):
+    root=Path("private/media-production")
+    folder=root/"google-production"
+    folder.mkdir(exist_ok=True)
+    config=json.loads((folder/"config.json").read_text())
+    day=datetime.now(ZoneInfo("Europe/Lisbon")).date().isoformat()
+    month=day[:7]
+    public=Path("media/pronunciations.json")
+    catalog=json.loads(public.read_text())
+    existing={identity(row) for row in catalog["recordings"]}
+    priority=priorities(root/"production-priority.json",day)
+    report_path=root/"production-priority.json"
+    if report_path.exists():
+        report=json.loads(report_path.read_text())
+        for position,row in enumerate(report.get("audioUpgradeCandidates",[])):
+            rank={"review":0,"buffer":1,"deep-dive":2}.get(row.get("priority"))
+            if rank is not None:
+                key=(row["id"],row["locale"])
+                priority[key]=min(priority.get(key,(3,0)),(rank,position))
+
+    collections=[]
+    for p in args.packs or [Path(p) for p in config["packs"]]:
+        collections.append(entries(p))
+    with Path("reports/cidade-de-deus-reviewed-senses.csv").open() as f:
+        freq={r["entry_id"]:int(r["reviewed_occurrences_only"]) for r in csv.DictReader(f)}
+    jobs={}
+    profiles=json.loads(Path("media/teaching-profiles.json").read_text())["entries"]
+    for collection in sorted(collections,key=len):
+        for entry in collection:
+            if not entry.get("example") or not entry.get("pronunciation") or entry["pronunciation"].get("status")!="verified": continue
+            content=[("example",entry["example"]["sentence"]),("word",entry["lemma"])]
+            for example in profiles.get(entry["id"],{}).get("examples",[]):
+                sentence=example["sentence"]
+                if 4<=len(sentence.split())<=9 and re.fullmatch(r"[^\W\d_]+(?: +[^\W\d_]+)*[.!?]",sentence):
+                    content.append(("example",sentence))
+            for kind,text in content:
+                if not entry.get("media",{}).get("example_audio" if kind=="example" else "word_audio"): continue
+                for voice,role in POLICY.get((entry["locale"],kind),[]):
+                    row=dict(sense=entry["id"],locale=entry["locale"],kind=kind,text=text,speaker=voice,role=role)
+                    key=identity(row)
+                    if key not in jobs:
+                        jobs[key]=(priority.get((entry["id"],entry["locale"]),(3,0)),role!="primary",text not in (entry["example"]["sentence"],entry["lemma"]),len(collection),-freq.get(entry["id"],0),key,row)
+    queue=sorted(value for key,value in jobs.items() if key not in existing)
+    ledger=folder/"usage.json"
+    usage=json.loads(ledger.read_text()) if ledger.exists() else {}
+    status={"date":day,"planned":len(jobs),"released":len(jobs)-len(queue),"remaining":len(queue),"monthlyCharacters":usage.get(month,0),"monthlyLimit":config["monthly_characters"]}
+    if not args.apply:
+        print(json.dumps(status)); return
+    env={**os.environ,"CLOUDSDK_CONFIG":config["gcloud_config"],"CLOUDSDK_PYTHON":config["python"]}
+    token=subprocess.check_output([config["gcloud"],"auth","application-default","print-access-token"],env=env,text=True).strip()
+    os.environ["GOOGLE_TTS_ACCESS_TOKEN"]=token
+    os.environ["GOOGLE_TTS_QUOTA_PROJECT"]=config["project"]
+    ffmpeg=subprocess.check_output([config["python"],"-c","import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())"],text=True).strip()
+    pending=[]
+    for _,_,_,_,_,key,row in queue:
+        if args.locale and row["locale"]!=args.locale: continue
+        if args.limit and len(pending)>=args.limit: break
+        digest=sha256(json.dumps(key[-2:],ensure_ascii=False).encode()).hexdigest()
+        receipt_path=folder/(digest+".json")
+        target=folder/(digest+".mp3")
+        speaking_rate=None
+        if receipt_path.exists() and json.loads(receipt_path.read_text()).get("status")=="failed-validation":
+            if "Wavenet" not in row["speaker"]: continue
+            speaking_rate=0.9
+            receipt_path=folder/(digest+"-slow.json")
+            target=folder/(digest+"-slow.mp3")
+        elif args.retry:
+            continue
+        if receipt_path.exists():
+            receipt=json.loads(receipt_path.read_text())
+            if receipt.get("status") in ("pending","failed-validation"): continue
+            if receipt.get("sha256")!=hash_file(target): raise ValueError("Recording checksum changed")
+        else:
+            audition=root/"auditions/google"/row["speaker"]/(sha256(row["text"].encode()).hexdigest()+".mp3")
+            if audition.exists() and speaking_rate is None:
+                recorded=json.loads(audition.with_suffix(".json").read_text())
+                if recorded.get("sha256")!=hash_file(audition): raise ValueError("Audition checksum changed")
+                raw=audition.read_bytes()
+            else:
+                cost=len(row["text"].encode("utf-8"))
+                if usage.get(month,0)+cost>config["monthly_characters"]: break
+                usage[month]=usage.get(month,0)+cost
+                save_receipt(ledger,usage)
+                save_receipt(receipt_path,{"status":"pending","characters":cost,"month":month})
+                try: raw=request_audio("google",row["locale"],row["speaker"],row["text"],speaking_rate)
+                except Exception as error:
+                    print("Google request stopped:",type(error).__name__,getattr(error,"code",""),"; existing local recordings remain available.",flush=True)
+                    break
+            with TemporaryDirectory(dir=folder) as temp:
+                temp=Path(temp)
+                source=temp/"raw.mp3";source.write_bytes(raw)
+                wav=temp/"raw.wav";normal=temp/"normal.wav";encoded=temp/"out.mp3";decoded=temp/"decoded.wav"
+                def convert(*params):
+                    subprocess.run([ffmpeg,"-loglevel","error",*map(str,params)],check=True)
+                try:
+                    convert("-i",source,"-ac",1,"-ar",24000,wav)
+                    normalize_wav(wav,normal)
+                    convert("-i",normal,"-ac",1,"-b:a","80k",encoded)
+                    convert("-i",encoded,"-ac",1,decoded)
+                    stats=measures(*wav_samples(decoded))
+                except (ValueError,subprocess.CalledProcessError):
+                    save_receipt(receipt_path,{"status":"failed-validation"})
+                    continue
+                encoded.replace(target)
+                receipt={"status":"candidate","sha256":hash_file(target),"technical":stats,"speakingRate":speaking_rate or 1.0}
+                save_receipt(receipt_path,receipt)
+        pending.append({**row,"file":str(target.resolve()),"receipt":str(receipt_path.resolve()),"sha256":hash_file(target)})
+    report=folder/(day+"-"+datetime.now().strftime("%H%M%S%f")+"-alignment.json")
+    save_receipt(report,pending)
+    if pending:
+        subprocess.run([config["asr_python"],"-m","author.audio_batch","--align",str(report),"--model",config["asr_model"],"--ffmpeg",ffmpeg],check=True)
+    evidence_path=Path("reports/google-pronunciations.json")
+    evidence=json.loads(evidence_path.read_text()) if evidence_path.exists() else []
+    accepted=0
+    for item in json.loads(report.read_text()):
+        if not item["exact"] or (item["kind"]=="example" and not item["timings"]):
+            receipt=Path(item["receipt"])
+            previous=json.loads(receipt.read_text())
+            save_receipt(receipt,{**previous,"status":"failed-validation"})
+            continue
+        key=identity(item)
+        if key in existing: continue
+        digest=item["sha256"]
+        if hash_file(Path(item["file"]))!=digest: raise ValueError("Recording checksum changed")
+        dest=Path("media/daily")/day/("google-"+digest[:24])/"audio.mp3"
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        if not dest.exists(): dest.write_bytes(Path(item["file"]).read_bytes())
+        version=max((row["revision"] for row in catalog["recordings"] if identity(row)[:4]==key[:4]),default=0)+1
+        row={k:item[k] for k in ("sense","locale","kind","text","speaker","role")}
+        row.update(sha256=digest,path=str(dest),revision=version,timings=item["timings"] if item["kind"]=="example" else [])
+        catalog["recordings"].append(row)
+        evidence.append({**row,"technical":json.loads(Path(item["receipt"]).read_text())["technical"],"rights":RIGHTS,"validation":"Exact ASR text and measured signal"})
+        existing.add(key);accepted+=1
+    save_receipt(evidence_path,evidence)
+    save_receipt(public,catalog)
+    status.update(released=sum(key in existing for key in jobs),remaining=sum(key not in existing for key in jobs),monthlyCharacters=usage.get(month,0),accepted=accepted)
+    save_receipt(folder/"coverage.json",status)
+    save_receipt(Path("media/audio-production.json"),{**status,"failed":len([p for p in folder.glob("*.json") if len(p.stem) in (64,69) and json.loads(p.read_text()).get("status")=="failed-validation"])})
+    print(json.dumps(status))
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("packs",nargs="*",type=Path)
+    parser.add_argument("--limit",type=int,default=0)
+    parser.add_argument("--locale",choices=["pt-BR","pt-PT"])
+    parser.add_argument("--apply",action="store_true")
+    parser.add_argument("--retry",action="store_true",help="Retry failed WaveNet recipes at 0.9 speed once.")
+    args=parser.parse_args()
+    if args.limit<0: parser.error("Use a nonnegative limit")
+    with Path("private/media-production/.audio-only.lock").open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        run(args)

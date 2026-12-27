@@ -1,3 +1,4 @@
+import { AudioCoverage } from './audio-coverage';
 import { ListeningStats } from './listening';
 import type { Session } from '@supabase/supabase-js';
 import { PackBar, VocabularyPanel } from './progress-bars';
@@ -93,6 +94,7 @@ export function ProgressPage({ account, active, snapshot, now, practiceAudio, bu
     {view === 'Overview' && <>
     <ActivityCalendar snapshot={snapshot} now={now} />
     <VocabularyPanel snapshot={snapshot} vocabulary={summary} account={account}/>
+    <AudioCoverage snapshot={snapshot} active={active} now={now}/>
     </>}
     {view === 'Deep Dive' && tuitionPanel}
     {view === 'Packs' && <>

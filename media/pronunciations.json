@@ -2710,6 +2710,6373 @@
       "path": "media/daily/2026-12-27/audio-only-2413b30dbd11d9607a1c6e65/audio.mp3",
       "revision": 1,
       "timings": []
+    },
+    {
+      "sense": "cdd-br-ser-description",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A reunião será breve.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "cd99e9ac3d00990e26fdb3216d4348a571c76db4401edfc56e2cc8863ae1e8bb",
+      "path": "media/daily/2026-12-27/google-cd99e9ac3d00990e26fdb321/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "reunião",
+          "start": 0.16,
+          "end": 0.56
+        },
+        {
+          "word": "será",
+          "start": 0.56,
+          "end": 0.8
+        },
+        {
+          "word": "breve.",
+          "start": 0.8,
+          "end": 1.06
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-nao",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Eu não encontrei a chave.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "f0665b6c66af00f1d5ba1372e93968d3855f5e1af517c0c496ef6255b1f8bbe7",
+      "path": "media/daily/2026-12-27/google-f0665b6c66af00f1d5ba1372/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Eu",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "não",
+          "start": 0.18,
+          "end": 0.32
+        },
+        {
+          "word": "encontrei",
+          "start": 0.32,
+          "end": 0.82
+        },
+        {
+          "word": "a",
+          "start": 0.82,
+          "end": 0.94
+        },
+        {
+          "word": "chave.",
+          "start": 0.94,
+          "end": 1.26
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-meu",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O meu caderno está na mochila.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "5e3ce935442edca42b09a08cc8e829322417d28ce2724685a9298168d2b47e67",
+      "path": "media/daily/2026-12-27/google-5e3ce935442edca42b09a08c/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "meu",
+          "start": 0.18,
+          "end": 0.26
+        },
+        {
+          "word": "caderno",
+          "start": 0.26,
+          "end": 0.78
+        },
+        {
+          "word": "está",
+          "start": 0.78,
+          "end": 0.9
+        },
+        {
+          "word": "na",
+          "start": 0.9,
+          "end": 1.0
+        },
+        {
+          "word": "mochila.",
+          "start": 1.0,
+          "end": 1.48
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-amor-feeling",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O cão foi tratado com amor.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "9aafff4c84b0c67a6145838187808ef10a47d3386e7cf4b8a3451f3fa3743ba0",
+      "path": "media/daily/2026-12-27/google-9aafff4c84b0c67a61458381/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "cão",
+          "start": 0.16,
+          "end": 0.38
+        },
+        {
+          "word": "foi",
+          "start": 0.38,
+          "end": 0.56
+        },
+        {
+          "word": "tratado",
+          "start": 0.56,
+          "end": 1.0
+        },
+        {
+          "word": "com",
+          "start": 1.0,
+          "end": 1.14
+        },
+        {
+          "word": "amor.",
+          "start": 1.14,
+          "end": 1.4
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-frente-front",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Espera na frente do edifício.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "42a7c8171db8f7af85e5fe65b9f159a7f32850bfa5402075be18f422aa1ee693",
+      "path": "media/daily/2026-12-27/google-42a7c8171db8f7af85e5fe65/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Espera",
+          "start": 0.0,
+          "end": 0.48
+        },
+        {
+          "word": "na",
+          "start": 0.48,
+          "end": 0.54
+        },
+        {
+          "word": "frente",
+          "start": 0.54,
+          "end": 0.76
+        },
+        {
+          "word": "do",
+          "start": 0.76,
+          "end": 0.98
+        },
+        {
+          "word": "edifício.",
+          "start": 0.98,
+          "end": 1.62
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-atras-position",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O jardim fica atrás da escola.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "c2593db659adf17fc8f677fbbab580e84ba67ab4b13602aff44d2ead7cceb2b2",
+      "path": "media/daily/2026-12-27/google-c2593db659adf17fc8f677fb/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "jardim",
+          "start": 0.16,
+          "end": 0.56
+        },
+        {
+          "word": "fica",
+          "start": 0.56,
+          "end": 0.78
+        },
+        {
+          "word": "atrás",
+          "start": 0.78,
+          "end": 1.02
+        },
+        {
+          "word": "da",
+          "start": 1.02,
+          "end": 1.22
+        },
+        {
+          "word": "escola.",
+          "start": 1.22,
+          "end": 1.58
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-tail-alto-ade60c40e3",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O vizinho fala muito alto.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "03d9b28ea5ffde63e5455786ae7afdbf9bc233fd960c9efff0c16598195492a1",
+      "path": "media/daily/2026-12-27/google-03d9b28ea5ffde63e5455786/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "vizinho",
+          "start": 0.16,
+          "end": 0.54
+        },
+        {
+          "word": "fala",
+          "start": 0.54,
+          "end": 0.8
+        },
+        {
+          "word": "muito",
+          "start": 0.8,
+          "end": 1.06
+        },
+        {
+          "word": "alto.",
+          "start": 1.06,
+          "end": 1.4
+        }
+      ]
+    },
+    {
+      "sense": "pt-contraction-da",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O livro da professora ficou aqui.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "324d696fd9de5476c7395679fcc123532d5f6362f2992cf6657ce78395ff7c41",
+      "path": "media/daily/2026-12-27/google-324d696fd9de5476c7395679/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "livro",
+          "start": 0.16,
+          "end": 0.4
+        },
+        {
+          "word": "da",
+          "start": 0.4,
+          "end": 0.56
+        },
+        {
+          "word": "professora",
+          "start": 0.56,
+          "end": 1.0
+        },
+        {
+          "word": "ficou",
+          "start": 1.0,
+          "end": 1.3
+        },
+        {
+          "word": "aqui.",
+          "start": 1.3,
+          "end": 1.6
+        }
+      ]
+    },
+    {
+      "sense": "pt-contraction-do",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O portão do jardim ficou aberto.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "53ece15ef0f16e1bfc6e869a95180cc9e2b9a11734f26c87c72441acb3f35e84",
+      "path": "media/daily/2026-12-27/google-53ece15ef0f16e1bfc6e869a/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "portão",
+          "start": 0.16,
+          "end": 0.5
+        },
+        {
+          "word": "do",
+          "start": 0.5,
+          "end": 0.62
+        },
+        {
+          "word": "jardim",
+          "start": 0.62,
+          "end": 1.0
+        },
+        {
+          "word": "ficou",
+          "start": 1.0,
+          "end": 1.24
+        },
+        {
+          "word": "aberto.",
+          "start": 1.24,
+          "end": 1.72
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-cor",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Gostei da cor da parede.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "95e6f17818b767f399031b53a56ffcc96c1caff44fb4f3bd4688d6212b12129e",
+      "path": "media/daily/2026-12-27/google-95e6f17818b767f399031b53/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Gostei",
+          "start": 0.0,
+          "end": 0.42
+        },
+        {
+          "word": "da",
+          "start": 0.42,
+          "end": 0.52
+        },
+        {
+          "word": "cor",
+          "start": 0.52,
+          "end": 0.7
+        },
+        {
+          "word": "da",
+          "start": 0.7,
+          "end": 0.84
+        },
+        {
+          "word": "parede.",
+          "start": 0.84,
+          "end": 1.36
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-espada",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A espada está exposta no museu.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "458423a0f87b6bd301cec2efa0cfe3dcf7cf8ca838737b2289d2a0f35ce8bbca",
+      "path": "media/daily/2026-12-27/google-458423a0f87b6bd301cec2ef/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "espada",
+          "start": 0.16,
+          "end": 0.5
+        },
+        {
+          "word": "está",
+          "start": 0.5,
+          "end": 0.7
+        },
+        {
+          "word": "exposta",
+          "start": 0.7,
+          "end": 1.16
+        },
+        {
+          "word": "no",
+          "start": 1.16,
+          "end": 1.3
+        },
+        {
+          "word": "museu.",
+          "start": 1.3,
+          "end": 1.72
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-preto",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Ela vestiu uma camisola preta.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "420e49566c3c386f891d1d1a3e901fc69e608f04bd6be19a5e87bee8e1efd26d",
+      "path": "media/daily/2026-12-27/google-420e49566c3c386f891d1d1a/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Ela",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "vestiu",
+          "start": 0.26,
+          "end": 0.6
+        },
+        {
+          "word": "uma",
+          "start": 0.6,
+          "end": 0.74
+        },
+        {
+          "word": "camisola",
+          "start": 0.74,
+          "end": 1.22
+        },
+        {
+          "word": "preta.",
+          "start": 1.22,
+          "end": 1.7
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-unidade",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A unidade do grupo ajudou a resolver o problema.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "b9334117d66bc2d33ce7c5581d1224c63d16f51aaf8edc909cd844fc46cf8237",
+      "path": "media/daily/2026-12-27/google-b9334117d66bc2d33ce7c558/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "unidade",
+          "start": 0.16,
+          "end": 0.48
+        },
+        {
+          "word": "do",
+          "start": 0.48,
+          "end": 0.72
+        },
+        {
+          "word": "grupo",
+          "start": 0.72,
+          "end": 0.98
+        },
+        {
+          "word": "ajudou",
+          "start": 0.98,
+          "end": 1.34
+        },
+        {
+          "word": "a",
+          "start": 1.34,
+          "end": 1.48
+        },
+        {
+          "word": "resolver",
+          "start": 1.48,
+          "end": 1.78
+        },
+        {
+          "word": "o",
+          "start": 1.78,
+          "end": 1.92
+        },
+        {
+          "word": "problema.",
+          "start": 1.92,
+          "end": 2.26
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-verdade",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Ela contou a verdade.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "92ba9b19618a6c387c34480fe04b92703bcb2ff761836cc31623223e57ea1b52",
+      "path": "media/daily/2026-12-27/google-92ba9b19618a6c387c34480f/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Ela",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "contou",
+          "start": 0.26,
+          "end": 0.62
+        },
+        {
+          "word": "a",
+          "start": 0.62,
+          "end": 0.72
+        },
+        {
+          "word": "verdade.",
+          "start": 0.72,
+          "end": 0.98
+        }
+      ]
+    },
+    {
+      "sense": "pt-definite-a",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A janela ficou aberta.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "e2eb35b1835c82962de2c1810017abbfe17d3379283171972a7f0d269bfeb2fa",
+      "path": "media/daily/2026-12-27/google-e2eb35b1835c82962de2c181/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "janela",
+          "start": 0.16,
+          "end": 0.58
+        },
+        {
+          "word": "ficou",
+          "start": 0.58,
+          "end": 0.82
+        },
+        {
+          "word": "aberta.",
+          "start": 0.82,
+          "end": 1.26
+        }
+      ]
+    },
+    {
+      "sense": "pt-preposition-em",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Moro em Lisboa.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "db016d340233cba81e1c6902f12fa4a92a471c64e431dbfe5f023393220dde8d",
+      "path": "media/daily/2026-12-27/google-db016d340233cba81e1c6902/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Moro",
+          "start": 0.0,
+          "end": 0.42
+        },
+        {
+          "word": "em",
+          "start": 0.42,
+          "end": 0.52
+        },
+        {
+          "word": "Lisboa.",
+          "start": 0.52,
+          "end": 1.04
+        }
+      ]
+    },
+    {
+      "sense": "pt-vamos-exhortative",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Vamos abrir a janela.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "7eace6795bc6404509e2dae7cac3843a8197daec04474da496e2cd4da95957ae",
+      "path": "media/daily/2026-12-27/google-7eace6795bc6404509e2dae7/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Vamos",
+          "start": 0.0,
+          "end": 0.28
+        },
+        {
+          "word": "abrir",
+          "start": 0.28,
+          "end": 0.56
+        },
+        {
+          "word": "a",
+          "start": 0.56,
+          "end": 0.72
+        },
+        {
+          "word": "janela.",
+          "start": 0.72,
+          "end": 1.12
+        }
+      ]
+    },
+    {
+      "sense": "pt-vsc-branquinhos",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Os branquinhos entraram em campo.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "a7342132f312d90c10e00345193c206c2d3dd0ba887b9a65d5c0c7220cda835c",
+      "path": "media/daily/2026-12-27/google-a7342132f312d90c10e00345/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Os",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "branquinhos",
+          "start": 0.18,
+          "end": 0.7
+        },
+        {
+          "word": "entraram",
+          "start": 0.7,
+          "end": 1.14
+        },
+        {
+          "word": "em",
+          "start": 1.14,
+          "end": 1.26
+        },
+        {
+          "word": "campo.",
+          "start": 1.26,
+          "end": 1.62
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-ser-description",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A visita será breve.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "99998b9db03c6a39501b94eb9bc192fca5ddd308fda2a005ddccffc51e2ecb81",
+      "path": "media/daily/2026-12-27/google-99998b9db03c6a39501b94eb/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "visita",
+          "start": 0.16,
+          "end": 0.56
+        },
+        {
+          "word": "será",
+          "start": 0.56,
+          "end": 0.78
+        },
+        {
+          "word": "breve.",
+          "start": 0.78,
+          "end": 1.02
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-indefinite",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Comprei um caderno.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "c97531909b7497e1956f98b16f1be20e10485d7c403b19690893e688a8614a3a",
+      "path": "media/daily/2026-12-27/google-c97531909b7497e1956f98b1/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Comprei",
+          "start": 0.0,
+          "end": 0.44
+        },
+        {
+          "word": "um",
+          "start": 0.44,
+          "end": 0.52
+        },
+        {
+          "word": "caderno.",
+          "start": 0.52,
+          "end": 1.14
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-pra",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Abri a porta para sair.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "de475efbcc5c6ab76aeb232c2abb80ce61140fabe88197f4f3fce8e7f7410aa8",
+      "path": "media/daily/2026-12-27/google-de475efbcc5c6ab76aeb232c/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Abri",
+          "start": 0.0,
+          "end": 0.3
+        },
+        {
+          "word": "a",
+          "start": 0.3,
+          "end": 0.38
+        },
+        {
+          "word": "porta",
+          "start": 0.38,
+          "end": 0.64
+        },
+        {
+          "word": "para",
+          "start": 0.64,
+          "end": 0.9
+        },
+        {
+          "word": "sair.",
+          "start": 0.9,
+          "end": 1.22
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-fazer-do",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Farei os trabalhos depois do almoço.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "0ca5f9342dd4a6f7381f3ca56f589f8e284e7be5a20bb97a5402c9414f61b9e0",
+      "path": "media/daily/2026-12-27/google-0ca5f9342dd4a6f7381f3ca5/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Farei",
+          "start": 0.0,
+          "end": 0.4
+        },
+        {
+          "word": "os",
+          "start": 0.4,
+          "end": 0.48
+        },
+        {
+          "word": "trabalhos",
+          "start": 0.48,
+          "end": 0.94
+        },
+        {
+          "word": "depois",
+          "start": 0.94,
+          "end": 1.1
+        },
+        {
+          "word": "do",
+          "start": 1.1,
+          "end": 1.32
+        },
+        {
+          "word": "almoço.",
+          "start": 1.32,
+          "end": 1.84
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-teu",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O teu bilhete está aqui.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "ec9fd5535c6d3ea04a52861a34575c30990e3e9a6aeb67a9e81c004edf2ebff3",
+      "path": "media/daily/2026-12-27/google-ec9fd5535c6d3ea04a52861a/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "teu",
+          "start": 0.18,
+          "end": 0.3
+        },
+        {
+          "word": "bilhete",
+          "start": 0.3,
+          "end": 0.66
+        },
+        {
+          "word": "está",
+          "start": 0.66,
+          "end": 0.88
+        },
+        {
+          "word": "aqui.",
+          "start": 0.88,
+          "end": 1.12
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-me-direct",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Ela viu-me no corredor.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "15b9b559026617db9c1bb024d6d523744683234aa2c0460e485731ccd3498642",
+      "path": "media/daily/2026-12-27/google-15b9b559026617db9c1bb024/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Ela",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "viu",
+          "start": 0.26,
+          "end": 0.44
+        },
+        {
+          "word": "-me",
+          "start": 0.44,
+          "end": 0.56
+        },
+        {
+          "word": "no",
+          "start": 0.56,
+          "end": 0.66
+        },
+        {
+          "word": "corredor.",
+          "start": 0.66,
+          "end": 1.18
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-dizer-say",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Digo a verdade ao meu irmão.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "a657c4fbcaaab113284eee3037bfc80fd1d251c40e2596ce1d808b4d84142cfd",
+      "path": "media/daily/2026-12-27/google-a657c4fbcaaab113284eee30/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Digo",
+          "start": 0.0,
+          "end": 0.36
+        },
+        {
+          "word": "a",
+          "start": 0.36,
+          "end": 0.4
+        },
+        {
+          "word": "verdade",
+          "start": 0.4,
+          "end": 0.68
+        },
+        {
+          "word": "ao",
+          "start": 0.68,
+          "end": 0.88
+        },
+        {
+          "word": "meu",
+          "start": 0.88,
+          "end": 1.0
+        },
+        {
+          "word": "irmão.",
+          "start": 1.0,
+          "end": 1.44
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-assim-manner",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Faz assim, é mais fácil.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "b2643c8cdb29ad3aba4394fc9311196e46404d02c5c3159aeb836a69b2c59411",
+      "path": "media/daily/2026-12-27/google-b2643c8cdb29ad3aba4394fc/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Faz",
+          "start": 0.0,
+          "end": 0.28
+        },
+        {
+          "word": "assim,",
+          "start": 0.28,
+          "end": 0.56
+        },
+        {
+          "word": "é",
+          "start": 0.74,
+          "end": 0.84
+        },
+        {
+          "word": "mais",
+          "start": 0.84,
+          "end": 0.98
+        },
+        {
+          "word": "fácil.",
+          "start": 0.98,
+          "end": 1.42
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-sempre",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O Pedro chega sempre cedo.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "caff2fc304a5cbf0ddbdb615eb79aa98f59bc605576d95802b2195cce9544246",
+      "path": "media/daily/2026-12-27/google-caff2fc304a5cbf0ddbdb615/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "Pedro",
+          "start": 0.16,
+          "end": 0.4
+        },
+        {
+          "word": "chega",
+          "start": 0.4,
+          "end": 0.7
+        },
+        {
+          "word": "sempre",
+          "start": 0.7,
+          "end": 1.02
+        },
+        {
+          "word": "cedo.",
+          "start": 1.02,
+          "end": 1.46
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-ver-sight",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Gosto de ver o mar.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "56e712aa444528aa77cfbd2306241a643f62b76e49d542ef8d226900eff1beee",
+      "path": "media/daily/2026-12-27/google-56e712aa444528aa77cfbd23/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Gosto",
+          "start": 0.0,
+          "end": 0.4
+        },
+        {
+          "word": "de",
+          "start": 0.4,
+          "end": 0.56
+        },
+        {
+          "word": "ver",
+          "start": 0.56,
+          "end": 0.7
+        },
+        {
+          "word": "o",
+          "start": 0.7,
+          "end": 0.78
+        },
+        {
+          "word": "mar.",
+          "start": 0.78,
+          "end": 0.98
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-dia-calendar",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O dia foi longo.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "05c4c1eb817ac94de5122036d5ec314558457115a920eef5198d245af44fb4a2",
+      "path": "media/daily/2026-12-27/google-05c4c1eb817ac94de5122036/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "dia",
+          "start": 0.16,
+          "end": 0.32
+        },
+        {
+          "word": "foi",
+          "start": 0.32,
+          "end": 0.52
+        },
+        {
+          "word": "longo.",
+          "start": 0.52,
+          "end": 0.84
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-muito-quantity",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Havia muita gente na estação.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "34c03d5b54ba60440a33137fbd57429d13d661f1b842b681435b5950f2c0d52a",
+      "path": "media/daily/2026-12-27/google-34c03d5b54ba60440a33137f/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "havia",
+          "start": 0.0,
+          "end": 0.28
+        },
+        {
+          "word": "muita",
+          "start": 0.28,
+          "end": 0.58
+        },
+        {
+          "word": "gente",
+          "start": 0.58,
+          "end": 0.78
+        },
+        {
+          "word": "na",
+          "start": 0.78,
+          "end": 1.02
+        },
+        {
+          "word": "estação.",
+          "start": 1.02,
+          "end": 1.52
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-todo-all",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Todos os alunos chegaram cedo.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "20959fa7088a985c8757b37c803dc3ff2eb0514a5271791b70874b20376314eb",
+      "path": "media/daily/2026-12-27/google-20959fa7088a985c8757b37c/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Todos",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "os",
+          "start": 0.26,
+          "end": 0.48
+        },
+        {
+          "word": "alunos",
+          "start": 0.48,
+          "end": 0.88
+        },
+        {
+          "word": "chegaram",
+          "start": 0.88,
+          "end": 1.22
+        },
+        {
+          "word": "cedo.",
+          "start": 1.22,
+          "end": 1.62
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-nosso-independent",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Esta casa é nossa.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "feff329c08c5285121baa7ae2a5cf5551fbd25c3a19a1a590c8f0e4767012ace",
+      "path": "media/daily/2026-12-27/google-feff329c08c5285121baa7ae/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Esta",
+          "start": 0.0,
+          "end": 0.3
+        },
+        {
+          "word": "casa",
+          "start": 0.3,
+          "end": 0.56
+        },
+        {
+          "word": "é",
+          "start": 0.56,
+          "end": 0.74
+        },
+        {
+          "word": "nossa.",
+          "start": 0.74,
+          "end": 0.98
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-bem-well",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Fala português muito bem.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "0fddea74ca98d41d1bcdbe73661de3b8d8d4250203c9891ac039145b9fa353a0",
+      "path": "media/daily/2026-12-27/google-0fddea74ca98d41d1bcdbe73/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Fala",
+          "start": 0.0,
+          "end": 0.32
+        },
+        {
+          "word": "português",
+          "start": 0.32,
+          "end": 0.82
+        },
+        {
+          "word": "muito",
+          "start": 0.82,
+          "end": 1.02
+        },
+        {
+          "word": "bem.",
+          "start": 1.02,
+          "end": 1.3
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-fim-end",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O fim da história surpreendeu-me.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "dc58a6216d65220c8c5bd6c384e63025fb3b36c48af0ce298c01e6ce8474a833",
+      "path": "media/daily/2026-12-27/google-dc58a6216d65220c8c5bd6c3/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "fim",
+          "start": 0.16,
+          "end": 0.34
+        },
+        {
+          "word": "da",
+          "start": 0.34,
+          "end": 0.48
+        },
+        {
+          "word": "história",
+          "start": 0.48,
+          "end": 0.72
+        },
+        {
+          "word": "surpreendeu",
+          "start": 0.72,
+          "end": 1.38
+        },
+        {
+          "word": "-me.",
+          "start": 1.38,
+          "end": 1.56
+        }
+      ]
+    },
+    {
+      "sense": "pt-avos-grandparents",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Os avós vieram visitar-nos.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "3f08cfea4869fe88c2522f8a2003af9f421f4af24be8fea15304cdb59d6c1a0d",
+      "path": "media/daily/2026-12-27/google-3f08cfea4869fe88c2522f8a/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Os",
+          "start": 0.0,
+          "end": 0.2
+        },
+        {
+          "word": "avós",
+          "start": 0.2,
+          "end": 0.54
+        },
+        {
+          "word": "vieram",
+          "start": 0.54,
+          "end": 0.9
+        },
+        {
+          "word": "visitar",
+          "start": 0.9,
+          "end": 1.36
+        },
+        {
+          "word": "nos.",
+          "start": 1.36,
+          "end": 1.52
+        }
+      ]
+    },
+    {
+      "sense": "pt-contraction-na",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Está na cozinha.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "c0ce72f6e0a2009efce66f914d3191d3582d6e2c930a837211a4cf08bc27fa5a",
+      "path": "media/daily/2026-12-27/google-c0ce72f6e0a2009efce66f91/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Está",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "na",
+          "start": 0.26,
+          "end": 0.4
+        },
+        {
+          "word": "cozinha.",
+          "start": 0.4,
+          "end": 0.86
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-aprender",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Aprendemos uma palavra nova.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "1018c3026664f4573266ada3b604d49ee579e027e2bf24e8d195a7fd8eec9076",
+      "path": "media/daily/2026-12-27/google-1018c3026664f4573266ada3/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Aprendemos",
+          "start": 0.0,
+          "end": 0.56
+        },
+        {
+          "word": "uma",
+          "start": 0.56,
+          "end": 0.78
+        },
+        {
+          "word": "palavra",
+          "start": 0.78,
+          "end": 1.04
+        },
+        {
+          "word": "nova.",
+          "start": 1.04,
+          "end": 1.42
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-cantar",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Eles gostam de cantar.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "0908079c5bd95a7528c48064f7073af4f0b45bba9202c1bed61127cf9ecccb69",
+      "path": "media/daily/2026-12-27/google-0908079c5bd95a7528c48064/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Eles",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "gostam",
+          "start": 0.24,
+          "end": 0.68
+        },
+        {
+          "word": "de",
+          "start": 0.68,
+          "end": 0.76
+        },
+        {
+          "word": "cantar.",
+          "start": 0.76,
+          "end": 1.2
+        }
+      ]
+    },
+    {
+      "sense": "pt-doente-adjective",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O médico examinou o rapaz doente.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "64948525b0ae07e94922d6649a2960717aae0e4e79f08d25cbb9ebf64dcf03fb",
+      "path": "media/daily/2026-12-27/google-64948525b0ae07e94922d664/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "médico",
+          "start": 0.16,
+          "end": 0.4
+        },
+        {
+          "word": "examinou",
+          "start": 0.4,
+          "end": 1.04
+        },
+        {
+          "word": "o",
+          "start": 1.04,
+          "end": 1.16
+        },
+        {
+          "word": "rapaz",
+          "start": 1.16,
+          "end": 1.48
+        },
+        {
+          "word": "doente.",
+          "start": 1.48,
+          "end": 1.92
+        }
+      ]
+    },
+    {
+      "sense": "pt-leao-lion",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Vi um leão no jardim zoológico.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "c1be5b18a79aa02eb059c0c4ecb95d3ba0deb8b35a6c0f157cb16838170a4126",
+      "path": "media/daily/2026-12-27/google-c1be5b18a79aa02eb059c0c4/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Vi",
+          "start": 0.0,
+          "end": 0.22
+        },
+        {
+          "word": "um",
+          "start": 0.22,
+          "end": 0.36
+        },
+        {
+          "word": "leão",
+          "start": 0.36,
+          "end": 0.64
+        },
+        {
+          "word": "no",
+          "start": 0.64,
+          "end": 0.78
+        },
+        {
+          "word": "jardim",
+          "start": 0.78,
+          "end": 1.12
+        },
+        {
+          "word": "zoológico.",
+          "start": 1.12,
+          "end": 1.82
+        }
+      ]
+    },
+    {
+      "sense": "pt-melhor-best",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Esta é a melhor solução.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "b6e9492791b34bf94d3c8e0022a9342d3611632cfbbf4e4e73a6682ba67bfeb6",
+      "path": "media/daily/2026-12-27/google-b6e9492791b34bf94d3c8e00/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Esta",
+          "start": 0.0,
+          "end": 0.34
+        },
+        {
+          "word": "é",
+          "start": 0.34,
+          "end": 0.46
+        },
+        {
+          "word": "a",
+          "start": 0.46,
+          "end": 0.54
+        },
+        {
+          "word": "melhor",
+          "start": 0.54,
+          "end": 0.74
+        },
+        {
+          "word": "solução.",
+          "start": 0.74,
+          "end": 1.4
+        }
+      ]
+    },
+    {
+      "sense": "pt-preposition-a-infinitive",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A Maria começou a ler.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "21b0d0cf0a5c4dc20cbdaeb1a8fac6a141684f9f371afa940332a19205af3a0f",
+      "path": "media/daily/2026-12-27/google-21b0d0cf0a5c4dc20cbdaeb1/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "Maria",
+          "start": 0.18,
+          "end": 0.44
+        },
+        {
+          "word": "começou",
+          "start": 0.44,
+          "end": 0.8
+        },
+        {
+          "word": "a",
+          "start": 0.8,
+          "end": 0.98
+        },
+        {
+          "word": "ler.",
+          "start": 0.98,
+          "end": 1.12
+        }
+      ]
+    },
+    {
+      "sense": "pt-signo-symbol",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Este signo representa o inverno.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "996932e469ca9b2bcfcf4d26942af8b28f742fdb81888e9e96eeaabbe4e72a99",
+      "path": "media/daily/2026-12-27/google-996932e469ca9b2bcfcf4d26/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Este",
+          "start": 0.0,
+          "end": 0.28
+        },
+        {
+          "word": "signo",
+          "start": 0.28,
+          "end": 0.68
+        },
+        {
+          "word": "representa",
+          "start": 0.68,
+          "end": 1.04
+        },
+        {
+          "word": "o",
+          "start": 1.04,
+          "end": 1.26
+        },
+        {
+          "word": "Inverno.",
+          "start": 1.26,
+          "end": 1.78
+        }
+      ]
+    },
+    {
+      "sense": "pt-vamos-exhortative",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Vamos fazer o jantar.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "8d2f9c78019a741080ebb35183a6f65ef637b56c97dd1f03a1de5a079fb76d40",
+      "path": "media/daily/2026-12-27/google-8d2f9c78019a741080ebb351/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Vamos",
+          "start": 0.0,
+          "end": 0.32
+        },
+        {
+          "word": "fazer",
+          "start": 0.32,
+          "end": 0.62
+        },
+        {
+          "word": "o",
+          "start": 0.62,
+          "end": 0.78
+        },
+        {
+          "word": "jantar.",
+          "start": 0.78,
+          "end": 1.2
+        }
+      ]
+    },
+    {
+      "sense": "pt-verde-colour",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Comprei uma camisola verde.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "adce823a4ea8688f2ce991f4ff8c426383f7a289ab8364e7001b27a672096030",
+      "path": "media/daily/2026-12-27/google-adce823a4ea8688f2ce991f4/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Comprei",
+          "start": 0.0,
+          "end": 0.42
+        },
+        {
+          "word": "uma",
+          "start": 0.42,
+          "end": 0.56
+        },
+        {
+          "word": "camisola",
+          "start": 0.56,
+          "end": 1.06
+        },
+        {
+          "word": "verde.",
+          "start": 1.06,
+          "end": 1.4
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-ser-description",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A reunião será breve.",
+      "speaker": "pt-PT-Wavenet-F",
+      "role": "alternate",
+      "sha256": "121f404541452a3805ce34f44d0ef023cf219cfd08a08a3f3ffd2cebaaa1786e",
+      "path": "media/daily/2026-12-27/google-121f404541452a3805ce34f4/audio.mp3",
+      "revision": 2,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "reunião",
+          "start": 0.16,
+          "end": 0.58
+        },
+        {
+          "word": "será",
+          "start": 0.58,
+          "end": 0.82
+        },
+        {
+          "word": "breve.",
+          "start": 0.82,
+          "end": 1.1
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-nao",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Eu não encontrei a chave.",
+      "speaker": "pt-PT-Wavenet-F",
+      "role": "alternate",
+      "sha256": "b1074736e2d806fe635e9d9fa872f9c1e597e5eb3a089783e50888329c4cd704",
+      "path": "media/daily/2026-12-27/google-b1074736e2d806fe635e9d9f/audio.mp3",
+      "revision": 2,
+      "timings": [
+        {
+          "word": "Eu",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "não",
+          "start": 0.18,
+          "end": 0.32
+        },
+        {
+          "word": "encontrei",
+          "start": 0.32,
+          "end": 0.76
+        },
+        {
+          "word": "a",
+          "start": 0.76,
+          "end": 0.88
+        },
+        {
+          "word": "chave.",
+          "start": 0.88,
+          "end": 1.2
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-nao",
+      "locale": "pt-PT",
+      "kind": "word",
+      "text": "não",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "alternate",
+      "sha256": "a8aaa179ba74f89bb704bbdcfa6997b383cea6e960931c2b17a61f746239a780",
+      "path": "media/daily/2026-12-27/google-a8aaa179ba74f89bb704bbdc/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "cdd-br-meu",
+      "locale": "pt-PT",
+      "kind": "word",
+      "text": "meu",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "alternate",
+      "sha256": "9feeb8931bb5b5e79a170a754ae1e1346a1571765d545b41f1437e125d30d0d3",
+      "path": "media/daily/2026-12-27/google-9feeb8931bb5b5e79a170a75/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "cdd-br-ir-directive",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Vai com cuidado pelo caminho.",
+      "speaker": "pt-PT-Wavenet-F",
+      "role": "alternate",
+      "sha256": "d791c8a1be3e572bff26e84a20d3876070edff8d83264da6c91d824c58456488",
+      "path": "media/daily/2026-12-27/google-d791c8a1be3e572bff26e84a/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Vai",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "com",
+          "start": 0.24,
+          "end": 0.38
+        },
+        {
+          "word": "cuidado",
+          "start": 0.38,
+          "end": 0.7
+        },
+        {
+          "word": "pelo",
+          "start": 0.7,
+          "end": 1.02
+        },
+        {
+          "word": "caminho.",
+          "start": 1.02,
+          "end": 1.3
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-ir-directive",
+      "locale": "pt-PT",
+      "kind": "word",
+      "text": "vai",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "alternate",
+      "sha256": "c2cface0ec93898da348e5e0197f78fd1edb7ae846de6cbf1b063b2e41bdbf33",
+      "path": "media/daily/2026-12-27/google-c2cface0ec93898da348e5e0/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "cdd-br-teu",
+      "locale": "pt-PT",
+      "kind": "word",
+      "text": "tua",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "alternate",
+      "sha256": "843bfbcb69a35edd4f20413628253787ab50c01b7ee975d6de752ebd4e6271ec",
+      "path": "media/daily/2026-12-27/google-843bfbcb69a35edd4f204136/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "cdd-br-mais-degree",
+      "locale": "pt-PT",
+      "kind": "word",
+      "text": "mais",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "alternate",
+      "sha256": "e59cd5579c791a0e2f7897c036e6c82363344d8d5940848e2d7ddac3b93fb365",
+      "path": "media/daily/2026-12-27/google-e59cd5579c791a0e2f7897c0/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "cdd-br-sempre",
+      "locale": "pt-PT",
+      "kind": "word",
+      "text": "sempre",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "alternate",
+      "sha256": "5c0e4c61563535dab18bbc127888dafe5e88eb5cdf16660049bacbf7efbc0765",
+      "path": "media/daily/2026-12-27/google-5c0e4c61563535dab18bbc12/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "cdd-br-amor-feeling",
+      "locale": "pt-PT",
+      "kind": "word",
+      "text": "amor",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "alternate",
+      "sha256": "841a79aaa211384236814a64e5b55ed2a30fa2ac71554cecb4a3b5e331f12c19",
+      "path": "media/daily/2026-12-27/google-841a79aaa211384236814a64/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "cdd-br-frente-front",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Espera na frente do edifício.",
+      "speaker": "pt-PT-Wavenet-F",
+      "role": "alternate",
+      "sha256": "c098efc2d70b007256ecdda6e714d6fc01d047334a21f9356e4e3c2d41796939",
+      "path": "media/daily/2026-12-27/google-c098efc2d70b007256ecdda6/audio.mp3",
+      "revision": 2,
+      "timings": [
+        {
+          "word": "Espera",
+          "start": 0.0,
+          "end": 0.48
+        },
+        {
+          "word": "na",
+          "start": 0.48,
+          "end": 0.54
+        },
+        {
+          "word": "frente",
+          "start": 0.54,
+          "end": 0.76
+        },
+        {
+          "word": "do",
+          "start": 0.76,
+          "end": 0.98
+        },
+        {
+          "word": "edifício.",
+          "start": 0.98,
+          "end": 1.56
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-frente-front",
+      "locale": "pt-PT",
+      "kind": "word",
+      "text": "frente",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "alternate",
+      "sha256": "801e0102d38d23a2e5688578723bc9f13de53a31cf23cb777122c177ac85e642",
+      "path": "media/daily/2026-12-27/google-801e0102d38d23a2e5688578/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "cdd-br-atras-position",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O jardim fica atrás da escola.",
+      "speaker": "pt-PT-Wavenet-F",
+      "role": "alternate",
+      "sha256": "ab08e5d1c54da29e8d2f41cf0eda6599052fa27f1f5b9b6573a7200db4d27b91",
+      "path": "media/daily/2026-12-27/google-ab08e5d1c54da29e8d2f41cf/audio.mp3",
+      "revision": 2,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "jardim",
+          "start": 0.18,
+          "end": 0.54
+        },
+        {
+          "word": "fica",
+          "start": 0.54,
+          "end": 0.76
+        },
+        {
+          "word": "atrás",
+          "start": 0.76,
+          "end": 0.96
+        },
+        {
+          "word": "da",
+          "start": 0.96,
+          "end": 1.16
+        },
+        {
+          "word": "escola.",
+          "start": 1.16,
+          "end": 1.5
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-tail-alto-ade60c40e3",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O vizinho fala muito alto.",
+      "speaker": "pt-PT-Wavenet-F",
+      "role": "alternate",
+      "sha256": "754c135b1fb5ecefaddd4c676891499377f37894ba8b5257d30b0c511f174b36",
+      "path": "media/daily/2026-12-27/google-754c135b1fb5ecefaddd4c67/audio.mp3",
+      "revision": 2,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "vizinho",
+          "start": 0.16,
+          "end": 0.54
+        },
+        {
+          "word": "fala",
+          "start": 0.54,
+          "end": 0.78
+        },
+        {
+          "word": "muito",
+          "start": 0.78,
+          "end": 1.02
+        },
+        {
+          "word": "alto.",
+          "start": 1.02,
+          "end": 1.36
+        }
+      ]
+    },
+    {
+      "sense": "pt-conjunction-e",
+      "locale": "pt-PT",
+      "kind": "word",
+      "text": "e",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "alternate",
+      "sha256": "179362fc4c24e27da4bae0f275a20097145dc784e0aee93bd95bc2839d8347c4",
+      "path": "media/daily/2026-12-27/google-179362fc4c24e27da4bae0f2/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "pt-contraction-da",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O livro da professora ficou aqui.",
+      "speaker": "pt-PT-Wavenet-F",
+      "role": "alternate",
+      "sha256": "f9c2f0d0e3ae5128b698e311d8080d02dadc672a2e183a8286e0359b78f88849",
+      "path": "media/daily/2026-12-27/google-f9c2f0d0e3ae5128b698e311/audio.mp3",
+      "revision": 2,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "livro",
+          "start": 0.16,
+          "end": 0.38
+        },
+        {
+          "word": "da",
+          "start": 0.38,
+          "end": 0.56
+        },
+        {
+          "word": "professora",
+          "start": 0.56,
+          "end": 1.0
+        },
+        {
+          "word": "ficou",
+          "start": 1.0,
+          "end": 1.26
+        },
+        {
+          "word": "aqui.",
+          "start": 1.26,
+          "end": 1.58
+        }
+      ]
+    },
+    {
+      "sense": "pt-contraction-do",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O portão do jardim ficou aberto.",
+      "speaker": "pt-PT-Wavenet-F",
+      "role": "alternate",
+      "sha256": "d94cadf5d516eb7160e726d57c0f1663a2ae7c0515660a63a4177da8402004db",
+      "path": "media/daily/2026-12-27/google-d94cadf5d516eb7160e726d5/audio.mp3",
+      "revision": 2,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "portão",
+          "start": 0.16,
+          "end": 0.48
+        },
+        {
+          "word": "do",
+          "start": 0.48,
+          "end": 0.6
+        },
+        {
+          "word": "jardim",
+          "start": 0.6,
+          "end": 0.94
+        },
+        {
+          "word": "ficou",
+          "start": 0.94,
+          "end": 1.16
+        },
+        {
+          "word": "aberto.",
+          "start": 1.16,
+          "end": 1.62
+        }
+      ]
+    },
+    {
+      "sense": "pt-contraction-do",
+      "locale": "pt-PT",
+      "kind": "word",
+      "text": "do",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "alternate",
+      "sha256": "cfa0965d0d9cbe31f24095371c038e8c9573306d1a789b6dcb2473b2792065f7",
+      "path": "media/daily/2026-12-27/google-cfa0965d0d9cbe31f2409537/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "pt-contraction-na",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Deixei as chaves na cozinha.",
+      "speaker": "pt-PT-Wavenet-F",
+      "role": "alternate",
+      "sha256": "6a85c1076badabe9cd46356e220ede6acdd2374ed4c54a6526fb7c9fadb175ee",
+      "path": "media/daily/2026-12-27/google-6a85c1076badabe9cd46356e/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Deixei",
+          "start": 0.0,
+          "end": 0.44
+        },
+        {
+          "word": "as",
+          "start": 0.44,
+          "end": 0.54
+        },
+        {
+          "word": "chaves",
+          "start": 0.54,
+          "end": 0.8
+        },
+        {
+          "word": "na",
+          "start": 0.8,
+          "end": 0.92
+        },
+        {
+          "word": "cozinha.",
+          "start": 0.92,
+          "end": 1.32
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-bandeira",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A bandeira balançava ao vento.",
+      "speaker": "pt-PT-Wavenet-F",
+      "role": "alternate",
+      "sha256": "477990a77fd19222c55288bed032e2ed0c6dccdd181d348eab1f26a9feedad61",
+      "path": "media/daily/2026-12-27/google-477990a77fd19222c55288be/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "bandeira",
+          "start": 0.16,
+          "end": 0.52
+        },
+        {
+          "word": "balançava",
+          "start": 0.52,
+          "end": 1.06
+        },
+        {
+          "word": "ao",
+          "start": 1.06,
+          "end": 1.2
+        },
+        {
+          "word": "vento.",
+          "start": 1.2,
+          "end": 1.6
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-branco",
+      "locale": "pt-PT",
+      "kind": "word",
+      "text": "branca",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "alternate",
+      "sha256": "f8e90ae41b1eac7a46593ccde71222477083b1de825c6d8be60501a464712cf1",
+      "path": "media/daily/2026-12-27/google-f8e90ae41b1eac7a46593ccd/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "pt-core-cor",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Gostei da cor da parede.",
+      "speaker": "pt-PT-Wavenet-F",
+      "role": "alternate",
+      "sha256": "4d7eb0cb149e47e300fbcbe2a6af9f4ed75c7b248c8c1929ae0493dc717985fb",
+      "path": "media/daily/2026-12-27/google-4d7eb0cb149e47e300fbcbe2/audio.mp3",
+      "revision": 2,
+      "timings": [
+        {
+          "word": "Gostei",
+          "start": 0.0,
+          "end": 0.4
+        },
+        {
+          "word": "da",
+          "start": 0.4,
+          "end": 0.5
+        },
+        {
+          "word": "cor",
+          "start": 0.5,
+          "end": 0.68
+        },
+        {
+          "word": "da",
+          "start": 0.68,
+          "end": 0.82
+        },
+        {
+          "word": "parede.",
+          "start": 0.82,
+          "end": 1.2
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-cor",
+      "locale": "pt-PT",
+      "kind": "word",
+      "text": "cor",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "alternate",
+      "sha256": "2d8620933e879c0d02087744f6bb83b5b26bd8a612c67a3c111d90f2d60011e9",
+      "path": "media/daily/2026-12-27/google-2d8620933e879c0d02087744/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "pt-core-espada",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A espada está exposta no museu.",
+      "speaker": "pt-PT-Wavenet-F",
+      "role": "alternate",
+      "sha256": "0442f9b76d04cd430882205f7abeb715d3e4df5932cf5323320e7498de65cb04",
+      "path": "media/daily/2026-12-27/google-0442f9b76d04cd430882205f/audio.mp3",
+      "revision": 2,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "espada",
+          "start": 0.16,
+          "end": 0.48
+        },
+        {
+          "word": "está",
+          "start": 0.48,
+          "end": 0.66
+        },
+        {
+          "word": "exposta",
+          "start": 0.66,
+          "end": 1.08
+        },
+        {
+          "word": "no",
+          "start": 1.08,
+          "end": 1.24
+        },
+        {
+          "word": "Museu.",
+          "start": 1.24,
+          "end": 1.68
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-espada",
+      "locale": "pt-PT",
+      "kind": "word",
+      "text": "espada",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "alternate",
+      "sha256": "5beac0cf80540f754b31f48ab6df907371281c5b4276ef9da34c9a9f35fd7a13",
+      "path": "media/daily/2026-12-27/google-5beac0cf80540f754b31f48a/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "pt-core-gloria",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A equipa procurava a glória.",
+      "speaker": "pt-PT-Wavenet-F",
+      "role": "alternate",
+      "sha256": "d157486f37c20474e75b2cade91ec5a788027fbd4cdff0c7e9180d1c4f747f9d",
+      "path": "media/daily/2026-12-27/google-d157486f37c20474e75b2cad/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "equipa",
+          "start": 0.16,
+          "end": 0.54
+        },
+        {
+          "word": "procurava",
+          "start": 0.54,
+          "end": 0.98
+        },
+        {
+          "word": "a",
+          "start": 0.98,
+          "end": 1.12
+        },
+        {
+          "word": "glória.",
+          "start": 1.12,
+          "end": 1.46
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-gritar",
+      "locale": "pt-PT",
+      "kind": "word",
+      "text": "gritar",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "alternate",
+      "sha256": "dd110b3388a49b6a5e2b98343f05aced4decfb80910a9edf7705cee5946bdcf0",
+      "path": "media/daily/2026-12-27/google-dd110b3388a49b6a5e2b9834/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "pt-core-inconfundivel",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A sua voz é inconfundível.",
+      "speaker": "pt-PT-Wavenet-F",
+      "role": "alternate",
+      "sha256": "52447c2bf172a38b803df04ca0e05c04e4249a19e17bb711a0c9b4528e068ea7",
+      "path": "media/daily/2026-12-27/google-52447c2bf172a38b803df04c/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "a",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "sua",
+          "start": 0.18,
+          "end": 0.34
+        },
+        {
+          "word": "voz",
+          "start": 0.34,
+          "end": 0.62
+        },
+        {
+          "word": "é",
+          "start": 0.62,
+          "end": 0.76
+        },
+        {
+          "word": "inconfundível.",
+          "start": 0.76,
+          "end": 1.4
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-preto",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Ela vestiu uma camisola preta.",
+      "speaker": "pt-PT-Wavenet-F",
+      "role": "alternate",
+      "sha256": "8449cc52c8de491572704d34e971ae192d111685a13064efeb21bef673afc648",
+      "path": "media/daily/2026-12-27/google-8449cc52c8de491572704d34/audio.mp3",
+      "revision": 2,
+      "timings": [
+        {
+          "word": "Ela",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "vestiu",
+          "start": 0.26,
+          "end": 0.58
+        },
+        {
+          "word": "uma",
+          "start": 0.58,
+          "end": 0.72
+        },
+        {
+          "word": "camisola",
+          "start": 0.72,
+          "end": 1.18
+        },
+        {
+          "word": "preta.",
+          "start": 1.18,
+          "end": 1.66
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-preto",
+      "locale": "pt-PT",
+      "kind": "word",
+      "text": "preta",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "alternate",
+      "sha256": "69990b2536c0d2d616663c39b029837760f6457fac8ead9ab0eb03cd87b92c07",
+      "path": "media/daily/2026-12-27/google-69990b2536c0d2d616663c39/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "pt-core-unidade",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A unidade do grupo ajudou a resolver o problema.",
+      "speaker": "pt-PT-Wavenet-F",
+      "role": "alternate",
+      "sha256": "8bb6fe1287539a8f4acc4974f4ac51a5ac7a318fe37f3ce1cd263578859b8238",
+      "path": "media/daily/2026-12-27/google-8bb6fe1287539a8f4acc4974/audio.mp3",
+      "revision": 2,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "unidade",
+          "start": 0.16,
+          "end": 0.46
+        },
+        {
+          "word": "do",
+          "start": 0.46,
+          "end": 0.68
+        },
+        {
+          "word": "grupo",
+          "start": 0.68,
+          "end": 0.88
+        },
+        {
+          "word": "ajudou",
+          "start": 0.88,
+          "end": 1.32
+        },
+        {
+          "word": "a",
+          "start": 1.32,
+          "end": 1.42
+        },
+        {
+          "word": "resolver",
+          "start": 1.42,
+          "end": 1.72
+        },
+        {
+          "word": "o",
+          "start": 1.72,
+          "end": 1.84
+        },
+        {
+          "word": "problema.",
+          "start": 1.84,
+          "end": 2.18
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-unidade",
+      "locale": "pt-PT",
+      "kind": "word",
+      "text": "unidade",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "alternate",
+      "sha256": "eae0dbac7a1e54d42540f9e7ab731427aeafab680e4f3f83727ec0e3448a909b",
+      "path": "media/daily/2026-12-27/google-eae0dbac7a1e54d42540f9e7/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "pt-core-verdade",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Ela contou a verdade.",
+      "speaker": "pt-PT-Wavenet-F",
+      "role": "alternate",
+      "sha256": "e4f918f95c0ddfa6fe1b7a321efc79386d85235f62345f465be675d1debaf9eb",
+      "path": "media/daily/2026-12-27/google-e4f918f95c0ddfa6fe1b7a32/audio.mp3",
+      "revision": 2,
+      "timings": [
+        {
+          "word": "Ela",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "contou",
+          "start": 0.26,
+          "end": 0.6
+        },
+        {
+          "word": "a",
+          "start": 0.6,
+          "end": 0.7
+        },
+        {
+          "word": "verdade.",
+          "start": 0.7,
+          "end": 0.92
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-verdade",
+      "locale": "pt-PT",
+      "kind": "word",
+      "text": "verdade",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "alternate",
+      "sha256": "dfffa0853b5e57e1958f4ef1e79e032777dcb17075c1cf825baef7eda8edc8c1",
+      "path": "media/daily/2026-12-27/google-dfffa0853b5e57e1958f4ef1/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "pt-definite-a",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A janela ficou aberta.",
+      "speaker": "pt-PT-Wavenet-F",
+      "role": "alternate",
+      "sha256": "0a2b7d5aca4b00d20c7ee882e412dc0f4b1236347ad12483a51a4295020e3500",
+      "path": "media/daily/2026-12-27/google-0a2b7d5aca4b00d20c7ee882/audio.mp3",
+      "revision": 2,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "janela",
+          "start": 0.16,
+          "end": 0.54
+        },
+        {
+          "word": "ficou",
+          "start": 0.54,
+          "end": 0.78
+        },
+        {
+          "word": "aberta.",
+          "start": 0.78,
+          "end": 1.22
+        }
+      ]
+    },
+    {
+      "sense": "pt-definite-a",
+      "locale": "pt-PT",
+      "kind": "word",
+      "text": "a",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "alternate",
+      "sha256": "2e1d37f848fd9fd9684ca65cc20c9ff613786b84bffc6846afd80090adeae30e",
+      "path": "media/daily/2026-12-27/google-2e1d37f848fd9fd9684ca65c/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "cdd-br-definite",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O comboio chegou cedo.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "cfbaae86fe30ec196801aeada29f47ad8c52cecbeddaf5a2ffbdecdb5f7be0cd",
+      "path": "media/daily/2026-12-27/google-cfbaae86fe30ec196801aead/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "comboio",
+          "start": 0.18,
+          "end": 0.66
+        },
+        {
+          "word": "chegou",
+          "start": 0.66,
+          "end": 0.88
+        },
+        {
+          "word": "cedo.",
+          "start": 0.88,
+          "end": 1.36
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-sempre",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A loja fecha sempre às oito.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "6973072f19e46fef9594863926fe8cf457413a16fb9ada4c695a3b1d280f3265",
+      "path": "media/daily/2026-12-27/google-6973072f19e46fef95948639/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "loja",
+          "start": 0.18,
+          "end": 0.48
+        },
+        {
+          "word": "fecha",
+          "start": 0.48,
+          "end": 0.84
+        },
+        {
+          "word": "sempre",
+          "start": 0.84,
+          "end": 1.16
+        },
+        {
+          "word": "às",
+          "start": 1.16,
+          "end": 1.4
+        },
+        {
+          "word": "oito.",
+          "start": 1.4,
+          "end": 1.72
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-inconfundivel",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A sua voz é inconfundível.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "e4cc3184f5fd6cdb922f71bb0ee69f3b4463be72e3a0e5a9b8e2ad5adbab9df9",
+      "path": "media/daily/2026-12-27/google-e4cc3184f5fd6cdb922f71bb/audio.mp3",
+      "revision": 2,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "sua",
+          "start": 0.18,
+          "end": 0.36
+        },
+        {
+          "word": "voz",
+          "start": 0.36,
+          "end": 0.66
+        },
+        {
+          "word": "é",
+          "start": 0.66,
+          "end": 0.82
+        },
+        {
+          "word": "inconfundível.",
+          "start": 0.82,
+          "end": 1.58
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-meu",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O meu casaco ficou no carro.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "b63505ba2a1f14e5bcb95eb554192e65c47ff2dd02ba937b0cba181b63a57fc3",
+      "path": "media/daily/2026-12-27/google-b63505ba2a1f14e5bcb95eb5/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "meu",
+          "start": 0.18,
+          "end": 0.28
+        },
+        {
+          "word": "casaco",
+          "start": 0.28,
+          "end": 0.78
+        },
+        {
+          "word": "ficou",
+          "start": 0.78,
+          "end": 1.0
+        },
+        {
+          "word": "no",
+          "start": 1.0,
+          "end": 1.22
+        },
+        {
+          "word": "carro.",
+          "start": 1.22,
+          "end": 1.62
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-nos-subject",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Nós estudamos de manhã.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "05b58fcc832149a15e80ba0cae9a5af3a71380d6491e1015319a65f1a5e80385",
+      "path": "media/daily/2026-12-27/google-05b58fcc832149a15e80ba0c/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Nós",
+          "start": 0.0,
+          "end": 0.3
+        },
+        {
+          "word": "estudamos",
+          "start": 0.3,
+          "end": 0.82
+        },
+        {
+          "word": "de",
+          "start": 0.82,
+          "end": 1.0
+        },
+        {
+          "word": "manhã.",
+          "start": 1.0,
+          "end": 1.36
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-amor-feeling",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Começou a desenhar por amor à arte.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "3a7cb2341bbdfea7f366f3cbda9ac30ef222611bc655f703329a525ef984fd4a",
+      "path": "media/daily/2026-12-27/google-3a7cb2341bbdfea7f366f3cb/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Começou",
+          "start": 0.0,
+          "end": 0.48
+        },
+        {
+          "word": "a",
+          "start": 0.48,
+          "end": 0.56
+        },
+        {
+          "word": "desenhar",
+          "start": 0.56,
+          "end": 0.92
+        },
+        {
+          "word": "por",
+          "start": 0.92,
+          "end": 1.14
+        },
+        {
+          "word": "amor",
+          "start": 1.14,
+          "end": 1.34
+        },
+        {
+          "word": "à",
+          "start": 1.34,
+          "end": 1.56
+        },
+        {
+          "word": "arte.",
+          "start": 1.56,
+          "end": 1.9
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-amar-love",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "É fácil amar a natureza.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "e97190ba4a7049b8183a6903f13a2769367e6403bdc1b7a9661fc6c62951c8fd",
+      "path": "media/daily/2026-12-27/google-e97190ba4a7049b8183a6903/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "É",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "fácil",
+          "start": 0.18,
+          "end": 0.5
+        },
+        {
+          "word": "amar",
+          "start": 0.5,
+          "end": 0.92
+        },
+        {
+          "word": "a",
+          "start": 0.92,
+          "end": 1.0
+        },
+        {
+          "word": "natureza.",
+          "start": 1.0,
+          "end": 1.62
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-tail-fe-2d04120a8a",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Ela tem fé no futuro.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "7237a3086f5cedac44bf37f3a8d9585986da76a38dbd5a062db39d105b550ca6",
+      "path": "media/daily/2026-12-27/google-7237a3086f5cedac44bf37f3/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Ela",
+          "start": 0.0,
+          "end": 0.28
+        },
+        {
+          "word": "tem",
+          "start": 0.28,
+          "end": 0.5
+        },
+        {
+          "word": "fé",
+          "start": 0.5,
+          "end": 0.7
+        },
+        {
+          "word": "no",
+          "start": 0.7,
+          "end": 0.84
+        },
+        {
+          "word": "futuro.",
+          "start": 0.84,
+          "end": 1.24
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-definite",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O livro está fechado.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "a4d193cf0b1a3a15b05faf6b184e482de1ab5d9dc3901470e8f6df930cd38b44",
+      "path": "media/daily/2026-12-27/google-a4d193cf0b1a3a15b05faf6b/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "livro",
+          "start": 0.18,
+          "end": 0.4
+        },
+        {
+          "word": "está",
+          "start": 0.4,
+          "end": 0.66
+        },
+        {
+          "word": "fechado.",
+          "start": 0.66,
+          "end": 1.14
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-definite",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O rapaz comprou fruta.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "e76518cd4e968a1d59b5a6a239cb53d87883efadd251a9cee83b9251be3a7954",
+      "path": "media/daily/2026-12-27/google-e76518cd4e968a1d59b5a6a2/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "rapaz",
+          "start": 0.18,
+          "end": 0.6
+        },
+        {
+          "word": "comprou",
+          "start": 0.6,
+          "end": 0.94
+        },
+        {
+          "word": "fruta.",
+          "start": 0.94,
+          "end": 1.32
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-definite",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O relógio está atrasado.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "b5377bb85deea2755bbddda8e8b437519b69b2afe41847e4f35f9c314c8ecc8a",
+      "path": "media/daily/2026-12-27/google-b5377bb85deea2755bbddda8/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "relógio",
+          "start": 0.18,
+          "end": 0.58
+        },
+        {
+          "word": "está",
+          "start": 0.58,
+          "end": 0.8
+        },
+        {
+          "word": "atrasado.",
+          "start": 0.8,
+          "end": 1.38
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-nao",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Ela não trabalha hoje.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "35e89a9db95fdc11f379e57eda3f36836d9a0915045cc70962c7266cd8e7f838",
+      "path": "media/daily/2026-12-27/google-35e89a9db95fdc11f379e57e/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Ela",
+          "start": 0.0,
+          "end": 0.28
+        },
+        {
+          "word": "não",
+          "start": 0.28,
+          "end": 0.44
+        },
+        {
+          "word": "trabalha",
+          "start": 0.44,
+          "end": 0.88
+        },
+        {
+          "word": "hoje.",
+          "start": 0.88,
+          "end": 1.12
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-nao",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Ela não vende flores.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "f8f34ffdf3e5caad554837ce751dd0917c34baf651c9f7aa1d3711157f8dc089",
+      "path": "media/daily/2026-12-27/google-f8f34ffdf3e5caad554837ce/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Ela",
+          "start": 0.0,
+          "end": 0.28
+        },
+        {
+          "word": "não",
+          "start": 0.28,
+          "end": 0.44
+        },
+        {
+          "word": "vende",
+          "start": 0.44,
+          "end": 0.72
+        },
+        {
+          "word": "flores.",
+          "start": 0.72,
+          "end": 1.16
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-nao",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Não sei a resposta.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "1037a6f6f9e327bbd30493f9b0276bfe61200b3658e3411340228e9df494f814",
+      "path": "media/daily/2026-12-27/google-1037a6f6f9e327bbd30493f9/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Não",
+          "start": 0.0,
+          "end": 0.22
+        },
+        {
+          "word": "sei",
+          "start": 0.22,
+          "end": 0.46
+        },
+        {
+          "word": "a",
+          "start": 0.46,
+          "end": 0.6
+        },
+        {
+          "word": "resposta.",
+          "start": 0.6,
+          "end": 1.02
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-meu",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Este é o meu quarto.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "2877a14469016084ec024e7ff42b37559294872c98e4cc70ccea88534b192442",
+      "path": "media/daily/2026-12-27/google-2877a14469016084ec024e7f/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Este",
+          "start": 0.0,
+          "end": 0.28
+        },
+        {
+          "word": "é",
+          "start": 0.28,
+          "end": 0.42
+        },
+        {
+          "word": "o",
+          "start": 0.42,
+          "end": 0.46
+        },
+        {
+          "word": "meu",
+          "start": 0.46,
+          "end": 0.56
+        },
+        {
+          "word": "quarto.",
+          "start": 0.56,
+          "end": 0.9
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-meu",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O meu livro está aqui.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "e9002bc38b13770596d327838e9e36dd23a4b4d0c34c869c834cdb7d42667c78",
+      "path": "media/daily/2026-12-27/google-e9002bc38b13770596d32783/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "meu",
+          "start": 0.18,
+          "end": 0.28
+        },
+        {
+          "word": "livro",
+          "start": 0.28,
+          "end": 0.54
+        },
+        {
+          "word": "está",
+          "start": 0.54,
+          "end": 0.78
+        },
+        {
+          "word": "aqui.",
+          "start": 0.78,
+          "end": 1.06
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-meu",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O meu telemóvel está na mesa.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "c428ba760b555875ba2c2c2d1eb0cb62eff0047dca6b312b44c01bfec8f3c985",
+      "path": "media/daily/2026-12-27/google-c428ba760b555875ba2c2c2d/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "meu",
+          "start": 0.18,
+          "end": 0.28
+        },
+        {
+          "word": "telemóvel",
+          "start": 0.28,
+          "end": 0.88
+        },
+        {
+          "word": "está",
+          "start": 0.88,
+          "end": 1.12
+        },
+        {
+          "word": "na",
+          "start": 1.12,
+          "end": 1.24
+        },
+        {
+          "word": "mesa.",
+          "start": 1.24,
+          "end": 1.5
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-ir-directive",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Vai pela rua principal.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "39e6b394d82795f523e17690d80e24bc65f62c44281109d9ff98ada4675939e8",
+      "path": "media/daily/2026-12-27/google-39e6b394d82795f523e17690/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Vai",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "pela",
+          "start": 0.26,
+          "end": 0.48
+        },
+        {
+          "word": "rua",
+          "start": 0.48,
+          "end": 0.68
+        },
+        {
+          "word": "principal.",
+          "start": 0.68,
+          "end": 1.12
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-teu",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A tua bicicleta está aqui.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "120c4e986e0e2a186c0163bdef8781f1d9e4e2308703ac5100ae41aa9ab4aaae",
+      "path": "media/daily/2026-12-27/google-120c4e986e0e2a186c0163bd/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "tua",
+          "start": 0.18,
+          "end": 0.32
+        },
+        {
+          "word": "bicicleta",
+          "start": 0.32,
+          "end": 0.94
+        },
+        {
+          "word": "está",
+          "start": 0.94,
+          "end": 1.08
+        },
+        {
+          "word": "aqui.",
+          "start": 1.08,
+          "end": 1.36
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-teu",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Gosto da tua mochila.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "14d02595697bf22d05a58be30533b4b8450608bc24eeead553ac858a5221ec5c",
+      "path": "media/daily/2026-12-27/google-14d02595697bf22d05a58be3/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Gosto",
+          "start": 0.0,
+          "end": 0.4
+        },
+        {
+          "word": "da",
+          "start": 0.4,
+          "end": 0.56
+        },
+        {
+          "word": "tua",
+          "start": 0.56,
+          "end": 0.76
+        },
+        {
+          "word": "mochila.",
+          "start": 0.76,
+          "end": 1.22
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-teu",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O teu casaco está aqui.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "733622014a63980366d4745ce1b7736c48a6cb43838745f696a0f2363a0abe40",
+      "path": "media/daily/2026-12-27/google-733622014a63980366d4745c/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "o",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "teu",
+          "start": 0.18,
+          "end": 0.28
+        },
+        {
+          "word": "casaco",
+          "start": 0.28,
+          "end": 0.72
+        },
+        {
+          "word": "está",
+          "start": 0.72,
+          "end": 0.9
+        },
+        {
+          "word": "aqui.",
+          "start": 0.9,
+          "end": 1.16
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-teu",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Onde está a tua chave?",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "1e1a458ebb2ab9843837ec4f747e861cc631ca6bc6689053dc5c7ff407f3aa9a",
+      "path": "media/daily/2026-12-27/google-1e1a458ebb2ab9843837ec4f/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Onde",
+          "start": 0.0,
+          "end": 0.3
+        },
+        {
+          "word": "está",
+          "start": 0.3,
+          "end": 0.48
+        },
+        {
+          "word": "a",
+          "start": 0.48,
+          "end": 0.62
+        },
+        {
+          "word": "tua",
+          "start": 0.62,
+          "end": 0.7
+        },
+        {
+          "word": "chave?",
+          "start": 0.7,
+          "end": 1.06
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-ter-possess",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Quero ter um jardim.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "73ca9f4dae52dba03d176ae803a49220aa524dc54ed5ba957ee29ef233aa07a4",
+      "path": "media/daily/2026-12-27/google-73ca9f4dae52dba03d176ae8/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Quero",
+          "start": 0.0,
+          "end": 0.3
+        },
+        {
+          "word": "ter",
+          "start": 0.3,
+          "end": 0.42
+        },
+        {
+          "word": "um",
+          "start": 0.42,
+          "end": 0.56
+        },
+        {
+          "word": "jardim.",
+          "start": 0.56,
+          "end": 1.0
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-mais-degree",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Esta sala é mais ampla.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "472279b89573eefe71b37230a939f432d62fd2a45eb9ee48737461a98ce931f4",
+      "path": "media/daily/2026-12-27/google-472279b89573eefe71b37230/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Esta",
+          "start": 0.0,
+          "end": 0.3
+        },
+        {
+          "word": "sala",
+          "start": 0.3,
+          "end": 0.62
+        },
+        {
+          "word": "é",
+          "start": 0.62,
+          "end": 0.72
+        },
+        {
+          "word": "mais",
+          "start": 0.72,
+          "end": 0.9
+        },
+        {
+          "word": "ampla.",
+          "start": 0.9,
+          "end": 1.36
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-mais-degree",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Preciso de mais água.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "9b2bf25cc1501227273efe91b1a45763ba5b8fb097a58d631ce3c8bbd5cf5a76",
+      "path": "media/daily/2026-12-27/google-9b2bf25cc1501227273efe91/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Preciso",
+          "start": 0.0,
+          "end": 0.44
+        },
+        {
+          "word": "de",
+          "start": 0.44,
+          "end": 0.54
+        },
+        {
+          "word": "mais",
+          "start": 0.54,
+          "end": 0.68
+        },
+        {
+          "word": "água.",
+          "start": 0.68,
+          "end": 1.06
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-sempre",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A minha avó fez sempre pão em casa.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "8c90f93e131ba15d1dada8f7ec310eb59bcfcc6c0dc92e025f5e33172cf80379",
+      "path": "media/daily/2026-12-27/google-8c90f93e131ba15d1dada8f7/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "minha",
+          "start": 0.16,
+          "end": 0.32
+        },
+        {
+          "word": "avó",
+          "start": 0.32,
+          "end": 0.6
+        },
+        {
+          "word": "fez",
+          "start": 0.6,
+          "end": 0.8
+        },
+        {
+          "word": "sempre",
+          "start": 0.8,
+          "end": 1.12
+        },
+        {
+          "word": "pão",
+          "start": 1.12,
+          "end": 1.38
+        },
+        {
+          "word": "em",
+          "start": 1.38,
+          "end": 1.48
+        },
+        {
+          "word": "casa.",
+          "start": 1.48,
+          "end": 1.82
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-sempre",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Ela traz sempre água.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "e07e59d4d98570cecad30cb81ce833957ff2ad02889688d88bf6ec1bb3ef03e9",
+      "path": "media/daily/2026-12-27/google-e07e59d4d98570cecad30cb8/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Ela",
+          "start": 0.0,
+          "end": 0.28
+        },
+        {
+          "word": "traz",
+          "start": 0.28,
+          "end": 0.52
+        },
+        {
+          "word": "sempre",
+          "start": 0.52,
+          "end": 0.8
+        },
+        {
+          "word": "água.",
+          "start": 0.8,
+          "end": 1.12
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-amor-feeling",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Ela cuida do jardim com amor.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "f8a6545ad47210f9febab380c544eb5a1102fbb30e43fb8fece5d7d05238cd12",
+      "path": "media/daily/2026-12-27/google-f8a6545ad47210f9febab380/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Ela",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "cuida",
+          "start": 0.26,
+          "end": 0.56
+        },
+        {
+          "word": "do",
+          "start": 0.56,
+          "end": 0.7
+        },
+        {
+          "word": "jardim",
+          "start": 0.7,
+          "end": 1.04
+        },
+        {
+          "word": "com",
+          "start": 1.04,
+          "end": 1.2
+        },
+        {
+          "word": "amor.",
+          "start": 1.2,
+          "end": 1.48
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-amor-feeling",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O amor pela família é forte.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "3b2c5e2ffdb2c8b08319c443673fa394834927b5fc36b8520942a913f0fd4698",
+      "path": "media/daily/2026-12-27/google-3b2c5e2ffdb2c8b08319c443/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "amor",
+          "start": 0.18,
+          "end": 0.42
+        },
+        {
+          "word": "pela",
+          "start": 0.42,
+          "end": 0.7
+        },
+        {
+          "word": "família",
+          "start": 0.7,
+          "end": 1.06
+        },
+        {
+          "word": "é",
+          "start": 1.06,
+          "end": 1.26
+        },
+        {
+          "word": "forte.",
+          "start": 1.26,
+          "end": 1.64
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-frente-front",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A frente da loja tem duas janelas.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "1fbd2a1308434f6d38b7853d916108780c59cf22179a4421a5a21060ceba718c",
+      "path": "media/daily/2026-12-27/google-1fbd2a1308434f6d38b7853d/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "frente",
+          "start": 0.16,
+          "end": 0.4
+        },
+        {
+          "word": "da",
+          "start": 0.4,
+          "end": 0.6
+        },
+        {
+          "word": "loja",
+          "start": 0.6,
+          "end": 0.92
+        },
+        {
+          "word": "tem",
+          "start": 0.92,
+          "end": 1.1
+        },
+        {
+          "word": "duas",
+          "start": 1.1,
+          "end": 1.32
+        },
+        {
+          "word": "janelas.",
+          "start": 1.32,
+          "end": 1.9
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-frente-front",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A frente do edifício tem duas portas.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "dd088c9a15d21472b6f2a04cfe994c71e299933125f788e9ee7ef3b6fbdc2d55",
+      "path": "media/daily/2026-12-27/google-dd088c9a15d21472b6f2a04c/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "frente",
+          "start": 0.16,
+          "end": 0.38
+        },
+        {
+          "word": "do",
+          "start": 0.38,
+          "end": 0.6
+        },
+        {
+          "word": "edifício",
+          "start": 0.6,
+          "end": 1.1
+        },
+        {
+          "word": "tem",
+          "start": 1.1,
+          "end": 1.26
+        },
+        {
+          "word": "duas",
+          "start": 1.26,
+          "end": 1.48
+        },
+        {
+          "word": "portas.",
+          "start": 1.48,
+          "end": 2.12
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-atras-position",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O gato está atrás da porta.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "f826a753e51ec008c15a3c0211048f1b1b54f280afa50d03cd4322f68cc2cea8",
+      "path": "media/daily/2026-12-27/google-f826a753e51ec008c15a3c02/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "gato",
+          "start": 0.18,
+          "end": 0.44
+        },
+        {
+          "word": "está",
+          "start": 0.44,
+          "end": 0.62
+        },
+        {
+          "word": "atrás",
+          "start": 0.62,
+          "end": 0.88
+        },
+        {
+          "word": "da",
+          "start": 0.88,
+          "end": 1.08
+        },
+        {
+          "word": "porta.",
+          "start": 1.08,
+          "end": 1.36
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-atras-position",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O jardim fica atrás da casa.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "5f83508216ae68606adafc263fe9bd77971c18f75efd9d8702825ba3a0a2228b",
+      "path": "media/daily/2026-12-27/google-5f83508216ae68606adafc26/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "jardim",
+          "start": 0.16,
+          "end": 0.56
+        },
+        {
+          "word": "fica",
+          "start": 0.56,
+          "end": 0.8
+        },
+        {
+          "word": "atrás",
+          "start": 0.8,
+          "end": 1.02
+        },
+        {
+          "word": "da",
+          "start": 1.02,
+          "end": 1.22
+        },
+        {
+          "word": "casa.",
+          "start": 1.22,
+          "end": 1.56
+        }
+      ]
+    },
+    {
+      "sense": "pt-contraction-da",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A chave da porta desapareceu.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "d4b53eb25bfb8aa4b362a7f9ce4db83ae131ac08f28d8bd8b259e3f78d646130",
+      "path": "media/daily/2026-12-27/google-d4b53eb25bfb8aa4b362a7f9/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "a",
+          "start": 0.0,
+          "end": 0.2
+        },
+        {
+          "word": "chave",
+          "start": 0.2,
+          "end": 0.44
+        },
+        {
+          "word": "da",
+          "start": 0.44,
+          "end": 0.56
+        },
+        {
+          "word": "porta",
+          "start": 0.56,
+          "end": 0.84
+        },
+        {
+          "word": "desapareceu.",
+          "start": 0.84,
+          "end": 1.6
+        }
+      ]
+    },
+    {
+      "sense": "pt-contraction-da",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A porta da cozinha está aberta.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "080fce1dcee314f1fed6f8259242d707806450d8742ae1b240f97e95fe579a5a",
+      "path": "media/daily/2026-12-27/google-080fce1dcee314f1fed6f825/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "porta",
+          "start": 0.16,
+          "end": 0.42
+        },
+        {
+          "word": "da",
+          "start": 0.42,
+          "end": 0.58
+        },
+        {
+          "word": "cozinha",
+          "start": 0.58,
+          "end": 0.92
+        },
+        {
+          "word": "está",
+          "start": 0.92,
+          "end": 1.12
+        },
+        {
+          "word": "aberta.",
+          "start": 1.12,
+          "end": 1.54
+        }
+      ]
+    },
+    {
+      "sense": "pt-contraction-da",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O casaco da Ana ficou aqui.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "c646149dfd4a3ca7811b01aec390af5662d497388fef299de239d71a99735c40",
+      "path": "media/daily/2026-12-27/google-c646149dfd4a3ca7811b01ae/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "casaco",
+          "start": 0.16,
+          "end": 0.58
+        },
+        {
+          "word": "da",
+          "start": 0.58,
+          "end": 0.72
+        },
+        {
+          "word": "Ana",
+          "start": 0.72,
+          "end": 0.9
+        },
+        {
+          "word": "ficou",
+          "start": 0.9,
+          "end": 1.16
+        },
+        {
+          "word": "aqui.",
+          "start": 1.16,
+          "end": 1.5
+        }
+      ]
+    },
+    {
+      "sense": "pt-contraction-da",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O cheiro da sopa é agradável.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "5c6636609236c32d0c377d28ae0f8af710942f299a54f9d0a4e750ccee7dc118",
+      "path": "media/daily/2026-12-27/google-5c6636609236c32d0c377d28/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "cheiro",
+          "start": 0.18,
+          "end": 0.46
+        },
+        {
+          "word": "da",
+          "start": 0.46,
+          "end": 0.58
+        },
+        {
+          "word": "sopa",
+          "start": 0.58,
+          "end": 0.92
+        },
+        {
+          "word": "é",
+          "start": 0.92,
+          "end": 0.98
+        },
+        {
+          "word": "agradável.",
+          "start": 0.98,
+          "end": 1.52
+        }
+      ]
+    },
+    {
+      "sense": "pt-contraction-do",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A chave do carro desapareceu.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "6aff7259952f22463fc95eeae3fb89526e61ea138390a015de84b14e731def09",
+      "path": "media/daily/2026-12-27/google-6aff7259952f22463fc95eea/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "a",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "chave",
+          "start": 0.16,
+          "end": 0.46
+        },
+        {
+          "word": "do",
+          "start": 0.46,
+          "end": 0.56
+        },
+        {
+          "word": "carro",
+          "start": 0.56,
+          "end": 0.8
+        },
+        {
+          "word": "desapareceu.",
+          "start": 0.8,
+          "end": 1.56
+        }
+      ]
+    },
+    {
+      "sense": "pt-contraction-do",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A porta do carro está aberta.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "780b7dac9e74799c3feb498233ead362af955162df289898d4239216432013ae",
+      "path": "media/daily/2026-12-27/google-780b7dac9e74799c3feb4982/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "porta",
+          "start": 0.16,
+          "end": 0.4
+        },
+        {
+          "word": "do",
+          "start": 0.4,
+          "end": 0.58
+        },
+        {
+          "word": "carro",
+          "start": 0.58,
+          "end": 0.8
+        },
+        {
+          "word": "está",
+          "start": 0.8,
+          "end": 1.02
+        },
+        {
+          "word": "aberta.",
+          "start": 1.02,
+          "end": 1.44
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-bandeira",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A bandeira está ao vento.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "f89d346d7f97087f1572ad334a00ca8bc5c98d45777c3e1a5b0abe65b509a963",
+      "path": "media/daily/2026-12-27/google-f89d346d7f97087f1572ad33/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "bandeira",
+          "start": 0.16,
+          "end": 0.56
+        },
+        {
+          "word": "está",
+          "start": 0.56,
+          "end": 0.78
+        },
+        {
+          "word": "ao",
+          "start": 0.78,
+          "end": 0.92
+        },
+        {
+          "word": "vento.",
+          "start": 0.92,
+          "end": 1.34
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-branco",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A camisa branca está limpa.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "6deb018a7cceebb5b00eb2717970167dc1adffb02595c0deefbeb299660ed753",
+      "path": "media/daily/2026-12-27/google-6deb018a7cceebb5b00eb271/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "camisa",
+          "start": 0.16,
+          "end": 0.52
+        },
+        {
+          "word": "branca",
+          "start": 0.52,
+          "end": 0.86
+        },
+        {
+          "word": "está",
+          "start": 0.86,
+          "end": 1.02
+        },
+        {
+          "word": "limpa.",
+          "start": 1.02,
+          "end": 1.44
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-cor",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Escolhi uma cor mais clara.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "06937fd6bc65b5128886af3db8b334b0cff62b3a8d48f406e43ebf2add08ec3e",
+      "path": "media/daily/2026-12-27/google-06937fd6bc65b5128886af3d/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Escolhi",
+          "start": 0.0,
+          "end": 0.48
+        },
+        {
+          "word": "uma",
+          "start": 0.48,
+          "end": 0.64
+        },
+        {
+          "word": "cor",
+          "start": 0.64,
+          "end": 0.82
+        },
+        {
+          "word": "mais",
+          "start": 0.82,
+          "end": 1.04
+        },
+        {
+          "word": "clara.",
+          "start": 1.04,
+          "end": 1.48
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-emblema",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O emblema do clube está na camisola.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "3d66d31376c6db134bdb098fe619b03b137e5cae72913f6ad7e63f91d913fb26",
+      "path": "media/daily/2026-12-27/google-3d66d31376c6db134bdb098f/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "emblema",
+          "start": 0.18,
+          "end": 0.6
+        },
+        {
+          "word": "do",
+          "start": 0.6,
+          "end": 0.68
+        },
+        {
+          "word": "clube",
+          "start": 0.68,
+          "end": 0.98
+        },
+        {
+          "word": "está",
+          "start": 0.98,
+          "end": 1.16
+        },
+        {
+          "word": "na",
+          "start": 1.16,
+          "end": 1.28
+        },
+        {
+          "word": "camisola.",
+          "start": 1.28,
+          "end": 1.88
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-emblema",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O emblema está na camisola.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "311fbd7f875414f53b2f094c9b7c5b746f51364950c3337d1b76297001e48ccb",
+      "path": "media/daily/2026-12-27/google-311fbd7f875414f53b2f094c/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "emblema",
+          "start": 0.18,
+          "end": 0.62
+        },
+        {
+          "word": "está",
+          "start": 0.62,
+          "end": 0.76
+        },
+        {
+          "word": "na",
+          "start": 0.76,
+          "end": 0.88
+        },
+        {
+          "word": "camisola.",
+          "start": 0.88,
+          "end": 1.46
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-emblema",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O emblema é fácil de reconhecer.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "478caca7cd6160950616dfd5bfe95ddc0f1de8b453ce7f8b312f9ddd206e4828",
+      "path": "media/daily/2026-12-27/google-478caca7cd6160950616dfd5/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "emblema",
+          "start": 0.18,
+          "end": 0.66
+        },
+        {
+          "word": "é",
+          "start": 0.66,
+          "end": 0.68
+        },
+        {
+          "word": "fácil",
+          "start": 0.68,
+          "end": 1.0
+        },
+        {
+          "word": "de",
+          "start": 1.0,
+          "end": 1.18
+        },
+        {
+          "word": "reconhecer.",
+          "start": 1.18,
+          "end": 1.84
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-espada",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A espada está no museu.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "0c657701a90ceb9b63fe2f06342271083d9f9afa48bffef48d2c6979d1b82969",
+      "path": "media/daily/2026-12-27/google-0c657701a90ceb9b63fe2f06/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "espada",
+          "start": 0.16,
+          "end": 0.48
+        },
+        {
+          "word": "está",
+          "start": 0.48,
+          "end": 0.68
+        },
+        {
+          "word": "no",
+          "start": 0.68,
+          "end": 0.84
+        },
+        {
+          "word": "museu.",
+          "start": 0.84,
+          "end": 1.28
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-gloria",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A glória não dura para sempre.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "e5f0d2c0c8582947d4645074f452ba149a417109780929bd88ed789d91a4f588",
+      "path": "media/daily/2026-12-27/google-e5f0d2c0c8582947d4645074/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "glória",
+          "start": 0.16,
+          "end": 0.48
+        },
+        {
+          "word": "não",
+          "start": 0.48,
+          "end": 0.64
+        },
+        {
+          "word": "dura",
+          "start": 0.64,
+          "end": 0.88
+        },
+        {
+          "word": "para",
+          "start": 0.88,
+          "end": 1.08
+        },
+        {
+          "word": "sempre.",
+          "start": 1.08,
+          "end": 1.5
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-gloria",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O artista conheceu a glória.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "6ee03d374b15ca09597396c7d2bbdca1608b1d1d5fb84c494b34110d2af30c14",
+      "path": "media/daily/2026-12-27/google-6ee03d374b15ca09597396c7/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "artista",
+          "start": 0.18,
+          "end": 0.6
+        },
+        {
+          "word": "conheceu",
+          "start": 0.6,
+          "end": 1.04
+        },
+        {
+          "word": "a",
+          "start": 1.04,
+          "end": 1.16
+        },
+        {
+          "word": "glória.",
+          "start": 1.16,
+          "end": 1.52
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-gloria",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O atleta alcançou a glória.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "e06b41e00263fad6ed49d226908b73bf97ebf7bcf07b1e058748314d3104d916",
+      "path": "media/daily/2026-12-27/google-e06b41e00263fad6ed49d226/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "atleta",
+          "start": 0.18,
+          "end": 0.64
+        },
+        {
+          "word": "alcançou",
+          "start": 0.64,
+          "end": 1.08
+        },
+        {
+          "word": "a",
+          "start": 1.08,
+          "end": 1.16
+        },
+        {
+          "word": "glória.",
+          "start": 1.16,
+          "end": 1.56
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-gritar",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Não precisas de gritar.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "55f77bc10ffc344d57d5a297b9a804acbc4d4073d53af0dfd4b62ba9c52112dd",
+      "path": "media/daily/2026-12-27/google-55f77bc10ffc344d57d5a297/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Não",
+          "start": 0.0,
+          "end": 0.22
+        },
+        {
+          "word": "precisas",
+          "start": 0.22,
+          "end": 0.74
+        },
+        {
+          "word": "de",
+          "start": 0.74,
+          "end": 0.82
+        },
+        {
+          "word": "gritar.",
+          "start": 0.82,
+          "end": 1.16
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-inconfundivel",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A torre tem uma forma inconfundível.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "8c4f88f138b738243278c20686453ca437aa81072e27efcce384c489eb80420a",
+      "path": "media/daily/2026-12-27/google-8c4f88f138b738243278c206/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "torre",
+          "start": 0.16,
+          "end": 0.52
+        },
+        {
+          "word": "tem",
+          "start": 0.52,
+          "end": 0.62
+        },
+        {
+          "word": "uma",
+          "start": 0.62,
+          "end": 0.78
+        },
+        {
+          "word": "forma",
+          "start": 0.78,
+          "end": 1.02
+        },
+        {
+          "word": "inconfundível.",
+          "start": 1.02,
+          "end": 1.8
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-inconfundivel",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A voz dela é inconfundível.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "1cc0353d4d3838a7120bf5644ea805b837cfef2c480b406f397eaab61366447c",
+      "path": "media/daily/2026-12-27/google-1cc0353d4d3838a7120bf564/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "voz",
+          "start": 0.18,
+          "end": 0.36
+        },
+        {
+          "word": "dela",
+          "start": 0.36,
+          "end": 0.64
+        },
+        {
+          "word": "é",
+          "start": 0.64,
+          "end": 0.78
+        },
+        {
+          "word": "inconfundível.",
+          "start": 0.78,
+          "end": 1.44
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-inconfundivel",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O cheiro a pão fresco é inconfundível.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "f63be5ea60cd723b59723d3538385491f642620bab4060d10c3f488267100e16",
+      "path": "media/daily/2026-12-27/google-f63be5ea60cd723b59723d35/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "cheiro",
+          "start": 0.16,
+          "end": 0.48
+        },
+        {
+          "word": "a",
+          "start": 0.48,
+          "end": 0.56
+        },
+        {
+          "word": "pão",
+          "start": 0.56,
+          "end": 0.74
+        },
+        {
+          "word": "fresco",
+          "start": 0.74,
+          "end": 1.2
+        },
+        {
+          "word": "é",
+          "start": 1.2,
+          "end": 1.28
+        },
+        {
+          "word": "inconfundível.",
+          "start": 1.28,
+          "end": 1.96
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-inconfundivel",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Tem um estilo inconfundível.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "6b8c2698e61456ac58a36ff084f6e69a06a5f2247f68084d6118c777f9d9d05a",
+      "path": "media/daily/2026-12-27/google-6b8c2698e61456ac58a36ff0/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Tem",
+          "start": 0.0,
+          "end": 0.2
+        },
+        {
+          "word": "um",
+          "start": 0.2,
+          "end": 0.32
+        },
+        {
+          "word": "estilo",
+          "start": 0.32,
+          "end": 0.54
+        },
+        {
+          "word": "inconfundível.",
+          "start": 0.54,
+          "end": 1.32
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-preto",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A mala preta ficou em casa.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "06565d937f2a6f550bdbc6ae3842fe9befdbcf491c4f169efa85ec7a99524884",
+      "path": "media/daily/2026-12-27/google-06565d937f2a6f550bdbc6ae/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "mala",
+          "start": 0.16,
+          "end": 0.4
+        },
+        {
+          "word": "preta",
+          "start": 0.4,
+          "end": 0.82
+        },
+        {
+          "word": "ficou",
+          "start": 0.82,
+          "end": 1.0
+        },
+        {
+          "word": "em",
+          "start": 1.0,
+          "end": 1.18
+        },
+        {
+          "word": "casa.",
+          "start": 1.18,
+          "end": 1.5
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-preto",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A tinta preta acabou.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "0a4f5f11cd62555a774ed738df2a326843a7a353090d500a2cd615ad52ac359d",
+      "path": "media/daily/2026-12-27/google-0a4f5f11cd62555a774ed738/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "tinta",
+          "start": 0.18,
+          "end": 0.46
+        },
+        {
+          "word": "preta",
+          "start": 0.46,
+          "end": 0.84
+        },
+        {
+          "word": "acabou.",
+          "start": 0.84,
+          "end": 1.1
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-preto",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Comprou uma saia preta.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "f0fbe8aa9a902afdc5e2cbc72155be32145207219f7d756d774c328a20bac644",
+      "path": "media/daily/2026-12-27/google-f0fbe8aa9a902afdc5e2cbc7/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Comprou",
+          "start": 0.0,
+          "end": 0.42
+        },
+        {
+          "word": "uma",
+          "start": 0.42,
+          "end": 0.56
+        },
+        {
+          "word": "saia",
+          "start": 0.56,
+          "end": 0.86
+        },
+        {
+          "word": "preta.",
+          "start": 0.86,
+          "end": 1.32
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-unidade",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A unidade exige diálogo.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "ec23e8869d320042384d74ebaf26f164bf916caa538720c994837edc873e2391",
+      "path": "media/daily/2026-12-27/google-ec23e8869d320042384d74eb/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "a",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "unidade",
+          "start": 0.16,
+          "end": 0.5
+        },
+        {
+          "word": "exige",
+          "start": 0.5,
+          "end": 0.98
+        },
+        {
+          "word": "diálogo.",
+          "start": 0.98,
+          "end": 1.44
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-verdade",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A verdade acabou por aparecer.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "c23fbf312ffdcbd79859ca687f128f18ae3ebafea8153746621baaf93f7e133f",
+      "path": "media/daily/2026-12-27/google-c23fbf312ffdcbd79859ca68/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "verdade",
+          "start": 0.16,
+          "end": 0.4
+        },
+        {
+          "word": "acabou",
+          "start": 0.4,
+          "end": 0.76
+        },
+        {
+          "word": "por",
+          "start": 0.76,
+          "end": 1.0
+        },
+        {
+          "word": "aparecer.",
+          "start": 1.0,
+          "end": 1.5
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-verdade",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Queremos saber a verdade.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "fa24d2dafd2e733336a002b7db1aafcbb0ccbbcddf1c8a814343de0ac0e471ec",
+      "path": "media/daily/2026-12-27/google-fa24d2dafd2e733336a002b7/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Queremos",
+          "start": 0.0,
+          "end": 0.34
+        },
+        {
+          "word": "saber",
+          "start": 0.34,
+          "end": 0.62
+        },
+        {
+          "word": "a",
+          "start": 0.62,
+          "end": 0.76
+        },
+        {
+          "word": "verdade.",
+          "start": 0.76,
+          "end": 1.02
+        }
+      ]
+    },
+    {
+      "sense": "pt-core-verdade",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Quero saber toda a verdade.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "d8c8169c7376cf4e1e7c859ea33d11d57c7c8f21bdfa60c65c8431b0ee3f9c96",
+      "path": "media/daily/2026-12-27/google-d8c8169c7376cf4e1e7c859e/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Quero",
+          "start": 0.0,
+          "end": 0.28
+        },
+        {
+          "word": "saber",
+          "start": 0.28,
+          "end": 0.5
+        },
+        {
+          "word": "toda",
+          "start": 0.5,
+          "end": 0.78
+        },
+        {
+          "word": "a",
+          "start": 0.78,
+          "end": 0.94
+        },
+        {
+          "word": "verdade.",
+          "start": 0.94,
+          "end": 1.14
+        }
+      ]
+    },
+    {
+      "sense": "pt-definite-a",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "A porta está fechada.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "de9f56767770a5091cf13dd9b5bc16e7af87515080bed2bb800861743ab7ce8e",
+      "path": "media/daily/2026-12-27/google-de9f56767770a5091cf13dd9/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "porta",
+          "start": 0.16,
+          "end": 0.4
+        },
+        {
+          "word": "está",
+          "start": 0.4,
+          "end": 0.64
+        },
+        {
+          "word": "fechada.",
+          "start": 0.64,
+          "end": 1.12
+        }
+      ]
+    },
+    {
+      "sense": "pt-em-frente",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Vamos continuar em frente.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "6e0da7335c90e9945826d3f83076f43731f1d92fe0024d56485ca6d6845ff770",
+      "path": "media/daily/2026-12-27/google-6e0da7335c90e9945826d3f8/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Vamos",
+          "start": 0.0,
+          "end": 0.28
+        },
+        {
+          "word": "continuar",
+          "start": 0.28,
+          "end": 0.8
+        },
+        {
+          "word": "em",
+          "start": 0.8,
+          "end": 0.96
+        },
+        {
+          "word": "frente.",
+          "start": 0.96,
+          "end": 1.24
+        }
+      ]
+    },
+    {
+      "sense": "pt-preposition-de",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O livro de história está aqui.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "0a5afd3dba723b8d29e3b50a594c3a7682d1814ee47b54362ea2d58685af8b25",
+      "path": "media/daily/2026-12-27/google-0a5afd3dba723b8d29e3b50a/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "o",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "Livro",
+          "start": 0.16,
+          "end": 0.48
+        },
+        {
+          "word": "de",
+          "start": 0.48,
+          "end": 0.58
+        },
+        {
+          "word": "História",
+          "start": 0.58,
+          "end": 0.9
+        },
+        {
+          "word": "está",
+          "start": 0.9,
+          "end": 1.1
+        },
+        {
+          "word": "aqui.",
+          "start": 1.1,
+          "end": 1.36
+        }
+      ]
+    },
+    {
+      "sense": "pt-preposition-de",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "É uma amiga de Lisboa.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "8751e3ee8d96410317cd0407574390f77687fa696feea1df280bd8bcfd46d993",
+      "path": "media/daily/2026-12-27/google-8751e3ee8d96410317cd0407/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "É",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": "uma",
+          "start": 0.18,
+          "end": 0.32
+        },
+        {
+          "word": "amiga",
+          "start": 0.32,
+          "end": 0.58
+        },
+        {
+          "word": "de",
+          "start": 0.58,
+          "end": 0.74
+        },
+        {
+          "word": "Lisboa.",
+          "start": 0.74,
+          "end": 1.26
+        }
+      ]
+    },
+    {
+      "sense": "pt-vamos-exhortative",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Vamos jogar no parque.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "408efc02bca7d8411fceaf5e2f0b2ca032d75e33f0fd7231702a478394297f13",
+      "path": "media/daily/2026-12-27/google-408efc02bca7d8411fceaf5e/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Vamos",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "jogar",
+          "start": 0.26,
+          "end": 0.58
+        },
+        {
+          "word": "no",
+          "start": 0.58,
+          "end": 0.76
+        },
+        {
+          "word": "parque.",
+          "start": 0.76,
+          "end": 1.18
+        }
+      ]
+    },
+    {
+      "sense": "pt-vamos-exhortative",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Vamos preparar o jantar.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "b9d0d432b45976aa3cc804f8b2d12a85dd039680346c91da6d22f5a579d13227",
+      "path": "media/daily/2026-12-27/google-b9d0d432b45976aa3cc804f8/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Vamos",
+          "start": 0.0,
+          "end": 0.32
+        },
+        {
+          "word": "preparar",
+          "start": 0.32,
+          "end": 0.82
+        },
+        {
+          "word": "o",
+          "start": 0.82,
+          "end": 0.92
+        },
+        {
+          "word": "jantar.",
+          "start": 0.92,
+          "end": 1.36
+        }
+      ]
+    },
+    {
+      "sense": "pt-vamos-exhortative",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Vamos sair mais cedo.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "d31bfd93773c74cec11ea7e0698e69685c150d6d80d1280d93a719c55407b486",
+      "path": "media/daily/2026-12-27/google-d31bfd93773c74cec11ea7e0/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Vamos",
+          "start": 0.0,
+          "end": 0.3
+        },
+        {
+          "word": "sair",
+          "start": 0.3,
+          "end": 0.58
+        },
+        {
+          "word": "mais",
+          "start": 0.58,
+          "end": 0.78
+        },
+        {
+          "word": "cedo.",
+          "start": 0.78,
+          "end": 1.18
+        }
+      ]
+    },
+    {
+      "sense": "pt-vsc-branquinhos",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Os branquinhos treinaram cedo.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "ac129d0ab9371e681e7254c475cd05f8c0dee1201b75f1bb0111a51b025d2017",
+      "path": "media/daily/2026-12-27/google-ac129d0ab9371e681e7254c4/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Os",
+          "start": 0.0,
+          "end": 0.2
+        },
+        {
+          "word": "branquinhos",
+          "start": 0.2,
+          "end": 0.64
+        },
+        {
+          "word": "treinaram",
+          "start": 0.64,
+          "end": 1.12
+        },
+        {
+          "word": "cedo.",
+          "start": 1.12,
+          "end": 1.54
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-eu",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Eu sei a resposta.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "af7647e03dc7e56de91c6ee313948a6cf2502a4ac5f75f1d5bbeeddbf3187b5c",
+      "path": "media/daily/2026-12-27/google-af7647e03dc7e56de91c6ee3/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Eu",
+          "start": 0.0,
+          "end": 0.2
+        },
+        {
+          "word": "sei",
+          "start": 0.2,
+          "end": 0.4
+        },
+        {
+          "word": "a",
+          "start": 0.4,
+          "end": 0.5
+        },
+        {
+          "word": "resposta.",
+          "start": 0.5,
+          "end": 0.94
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-eu",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Hoje eu trabalho em casa.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "08fe4ca5ef5002a6dc5aa51b51d7e6f4415fdbc309cfbb2c120cd3a81afbfe4b",
+      "path": "media/daily/2026-12-27/google-08fe4ca5ef5002a6dc5aa51b/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Hoje",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "eu",
+          "start": 0.26,
+          "end": 0.38
+        },
+        {
+          "word": "trabalho",
+          "start": 0.38,
+          "end": 0.64
+        },
+        {
+          "word": "em",
+          "start": 0.64,
+          "end": 0.9
+        },
+        {
+          "word": "casa.",
+          "start": 0.9,
+          "end": 1.22
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-pra",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Este presente é para ti.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "4f0f79348a3ed83dffc764b57df6d13e575ab7f1cbe1988a02a35b28f1e098c5",
+      "path": "media/daily/2026-12-27/google-4f0f79348a3ed83dffc764b5/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Este",
+          "start": 0.0,
+          "end": 0.28
+        },
+        {
+          "word": "presente",
+          "start": 0.28,
+          "end": 0.6
+        },
+        {
+          "word": "é",
+          "start": 0.6,
+          "end": 0.8
+        },
+        {
+          "word": "para",
+          "start": 0.8,
+          "end": 1.0
+        },
+        {
+          "word": "ti.",
+          "start": 1.0,
+          "end": 1.22
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-ir-movement",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Tenho de ir ao mercado.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "db3e7709711e85d17b5cada6267cdd8427b11feb80d24a30424dfbd0cd58aece",
+      "path": "media/daily/2026-12-27/google-db3e7709711e85d17b5cada6/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Tenho",
+          "start": 0.0,
+          "end": 0.34
+        },
+        {
+          "word": "de",
+          "start": 0.34,
+          "end": 0.4
+        },
+        {
+          "word": "ir",
+          "start": 0.4,
+          "end": 0.52
+        },
+        {
+          "word": "ao",
+          "start": 0.52,
+          "end": 0.62
+        },
+        {
+          "word": "mercado.",
+          "start": 0.62,
+          "end": 0.88
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-fazer-do",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Ontem fiz as compras.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "3a5def03f35a5423eb97a27d664f56e71483fc4bbb29a90af9ac188ef8767532",
+      "path": "media/daily/2026-12-27/google-3a5def03f35a5423eb97a27d/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Ontem",
+          "start": 0.0,
+          "end": 0.38
+        },
+        {
+          "word": "fiz",
+          "start": 0.38,
+          "end": 0.54
+        },
+        {
+          "word": "as",
+          "start": 0.54,
+          "end": 0.74
+        },
+        {
+          "word": "compras.",
+          "start": 0.74,
+          "end": 1.14
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-fazer-do",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Vou fazer o trabalho agora.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "e79876dce4581c7b7981d78a60cd8eb6dc6eb2e5909d8462436575ec3c812c10",
+      "path": "media/daily/2026-12-27/google-e79876dce4581c7b7981d78a/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Vou",
+          "start": 0.0,
+          "end": 0.22
+        },
+        {
+          "word": "fazer",
+          "start": 0.22,
+          "end": 0.5
+        },
+        {
+          "word": "o",
+          "start": 0.5,
+          "end": 0.62
+        },
+        {
+          "word": "trabalho",
+          "start": 0.62,
+          "end": 0.9
+        },
+        {
+          "word": "agora.",
+          "start": 0.9,
+          "end": 1.24
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-comigo",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Ela falou comigo ontem.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "651de48069389fd324a333388e9ebb43d36a6b6146452455c60613de138e5ee3",
+      "path": "media/daily/2026-12-27/google-651de48069389fd324a33338/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Ela",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "falou",
+          "start": 0.26,
+          "end": 0.52
+        },
+        {
+          "word": "comigo",
+          "start": 0.52,
+          "end": 0.84
+        },
+        {
+          "word": "ontem.",
+          "start": 0.84,
+          "end": 1.3
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-comigo",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Vem comigo ao mercado.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "45438b680197cfe2879e1622cd7d8ea650eb732ab008e1a54dcc17665b0c2d2d",
+      "path": "media/daily/2026-12-27/google-45438b680197cfe2879e1622/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Vem",
+          "start": 0.0,
+          "end": 0.3
+        },
+        {
+          "word": "comigo",
+          "start": 0.3,
+          "end": 0.5
+        },
+        {
+          "word": "ao",
+          "start": 0.5,
+          "end": 0.74
+        },
+        {
+          "word": "mercado.",
+          "start": 0.74,
+          "end": 1.0
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-sem",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Saiu sem dizer adeus.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "04fa09e93584480b8d314b712bff73adece34b05332c60b81bf1ddcf8306f205",
+      "path": "media/daily/2026-12-27/google-04fa09e93584480b8d314b71/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Saiu",
+          "start": 0.0,
+          "end": 0.38
+        },
+        {
+          "word": "sem",
+          "start": 0.38,
+          "end": 0.56
+        },
+        {
+          "word": "dizer",
+          "start": 0.56,
+          "end": 0.82
+        },
+        {
+          "word": "adeus.",
+          "start": 0.82,
+          "end": 1.32
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-ver-sight",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Ontem vi um pássaro.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "e0c723720411a1f8ae08f733330485b03c5fa47a657b7246b3ac5439615ce711",
+      "path": "media/daily/2026-12-27/google-e0c723720411a1f8ae08f733/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Ontem",
+          "start": 0.0,
+          "end": 0.42
+        },
+        {
+          "word": "vi",
+          "start": 0.42,
+          "end": 0.56
+        },
+        {
+          "word": "um",
+          "start": 0.56,
+          "end": 0.7
+        },
+        {
+          "word": "pássaro.",
+          "start": 0.7,
+          "end": 1.16
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-o-relative",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "O que queres comer?",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "e746b52a7e1e7a1d573ba06f87ab208a90af8c9c65bbb57057a59970d26bf9a2",
+      "path": "media/daily/2026-12-27/google-e746b52a7e1e7a1d573ba06f/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "que",
+          "start": 0.16,
+          "end": 0.28
+        },
+        {
+          "word": "queres",
+          "start": 0.28,
+          "end": 0.6
+        },
+        {
+          "word": "comer?",
+          "start": 0.6,
+          "end": 0.78
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-dia-calendar",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Hoje foi um bom dia.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "8759a9f17b2b447eae2402cf68ced19c282f94f9a758b3171653d2beaff00d5c",
+      "path": "media/daily/2026-12-27/google-8759a9f17b2b447eae2402cf/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Hoje",
+          "start": 0.0,
+          "end": 0.28
+        },
+        {
+          "word": "foi",
+          "start": 0.28,
+          "end": 0.46
+        },
+        {
+          "word": "um",
+          "start": 0.46,
+          "end": 0.56
+        },
+        {
+          "word": "bom",
+          "start": 0.56,
+          "end": 0.7
+        },
+        {
+          "word": "dia.",
+          "start": 0.7,
+          "end": 0.98
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-dia-calendar",
+      "locale": "pt-PT",
+      "kind": "example",
+      "text": "Hoje é um dia especial.",
+      "speaker": "pt-PT-Wavenet-E",
+      "role": "primary",
+      "sha256": "8ea12e0de9e0f80da25a799127813ca615fa8a511129a065359a45a4110c0ea9",
+      "path": "media/daily/2026-12-27/google-8ea12e0de9e0f80da25a7991/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Hoje",
+          "start": 0.0,
+          "end": 0.3
+        },
+        {
+          "word": "é",
+          "start": 0.3,
+          "end": 0.38
+        },
+        {
+          "word": "um",
+          "start": 0.38,
+          "end": 0.48
+        },
+        {
+          "word": "dia",
+          "start": 0.48,
+          "end": 0.62
+        },
+        {
+          "word": "especial.",
+          "start": 0.62,
+          "end": 1.08
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-definite",
+      "locale": "pt-BR",
+      "kind": "example",
+      "text": "O bilhete verde ficou na gaveta do escritório.",
+      "speaker": "pt-BR-Chirp3-HD-Aoede",
+      "role": "alternate",
+      "sha256": "063600ddd62a90e262944713d7e9a7f2771e0d532058f8f7a1217a72e980b6f3",
+      "path": "media/daily/2026-12-27/google-063600ddd62a90e262944713/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.5
+        },
+        {
+          "word": "bilhete",
+          "start": 0.5,
+          "end": 0.8
+        },
+        {
+          "word": "verde",
+          "start": 0.8,
+          "end": 1.02
+        },
+        {
+          "word": "ficou",
+          "start": 1.02,
+          "end": 1.38
+        },
+        {
+          "word": "na",
+          "start": 1.38,
+          "end": 1.6
+        },
+        {
+          "word": "gaveta",
+          "start": 1.6,
+          "end": 1.96
+        },
+        {
+          "word": "do",
+          "start": 1.96,
+          "end": 2.14
+        },
+        {
+          "word": "escritório.",
+          "start": 2.14,
+          "end": 2.78
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-definite",
+      "locale": "pt-BR",
+      "kind": "example",
+      "text": "O bilhete verde ficou na gaveta do escritório.",
+      "speaker": "pt-BR-Chirp3-HD-Charon",
+      "role": "alternate",
+      "sha256": "eb17279ccc23bef7f81a4b4c143ecad8e5a53f803f34272998240f1b0d8df53c",
+      "path": "media/daily/2026-12-27/google-eb17279ccc23bef7f81a4b4c/audio.mp3",
+      "revision": 2,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.38
+        },
+        {
+          "word": "bilhete",
+          "start": 0.38,
+          "end": 0.7
+        },
+        {
+          "word": "verde",
+          "start": 0.7,
+          "end": 1.0
+        },
+        {
+          "word": "ficou",
+          "start": 1.0,
+          "end": 1.38
+        },
+        {
+          "word": "na",
+          "start": 1.38,
+          "end": 1.6
+        },
+        {
+          "word": "gaveta",
+          "start": 1.6,
+          "end": 2.06
+        },
+        {
+          "word": "do",
+          "start": 2.06,
+          "end": 2.22
+        },
+        {
+          "word": "escritório.",
+          "start": 2.22,
+          "end": 2.82
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-ser-description",
+      "locale": "pt-BR",
+      "kind": "example",
+      "text": "Aquela moça é a nova bibliotecária do bairro.",
+      "speaker": "pt-BR-Chirp3-HD-Aoede",
+      "role": "alternate",
+      "sha256": "efcb4982a0e2ea940ea78d80d7c69a801444a50a37e1b3b07fee3296e34e39d7",
+      "path": "media/daily/2026-12-27/google-efcb4982a0e2ea940ea78d80/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Aquela",
+          "start": 0.0,
+          "end": 0.58
+        },
+        {
+          "word": "moça",
+          "start": 0.58,
+          "end": 1.0
+        },
+        {
+          "word": "é",
+          "start": 1.0,
+          "end": 1.08
+        },
+        {
+          "word": "a",
+          "start": 1.08,
+          "end": 1.16
+        },
+        {
+          "word": "nova",
+          "start": 1.16,
+          "end": 1.38
+        },
+        {
+          "word": "bibliotecária",
+          "start": 1.38,
+          "end": 2.16
+        },
+        {
+          "word": "do",
+          "start": 2.16,
+          "end": 2.34
+        },
+        {
+          "word": "bairro.",
+          "start": 2.34,
+          "end": 2.74
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-ser-description",
+      "locale": "pt-BR",
+      "kind": "example",
+      "text": "Aquela moça é a nova bibliotecária do bairro.",
+      "speaker": "pt-BR-Chirp3-HD-Charon",
+      "role": "alternate",
+      "sha256": "66792b3193b3eb892ec61bc66df23958cfda016dbddc1fa87f4607a4f826b93a",
+      "path": "media/daily/2026-12-27/google-66792b3193b3eb892ec61bc6/audio.mp3",
+      "revision": 2,
+      "timings": [
+        {
+          "word": "aquela",
+          "start": 0.0,
+          "end": 0.28
+        },
+        {
+          "word": "moça",
+          "start": 0.28,
+          "end": 0.8
+        },
+        {
+          "word": "é",
+          "start": 0.8,
+          "end": 0.88
+        },
+        {
+          "word": "a",
+          "start": 0.88,
+          "end": 0.94
+        },
+        {
+          "word": "nova",
+          "start": 0.94,
+          "end": 1.18
+        },
+        {
+          "word": "bibliotecária",
+          "start": 1.18,
+          "end": 2.12
+        },
+        {
+          "word": "do",
+          "start": 2.12,
+          "end": 2.26
+        },
+        {
+          "word": "bairro.",
+          "start": 2.26,
+          "end": 2.7
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-nao",
+      "locale": "pt-BR",
+      "kind": "example",
+      "text": "Eu não salvei a planilha de ontem.",
+      "speaker": "pt-BR-Chirp3-HD-Aoede",
+      "role": "alternate",
+      "sha256": "6cd99c6141aa6de3c02e7546e6b50e7c0fe656ebb4ab6ba70c801d2613a7f28b",
+      "path": "media/daily/2026-12-27/google-6cd99c6141aa6de3c02e7546/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Eu",
+          "start": 0.0,
+          "end": 0.48
+        },
+        {
+          "word": "não",
+          "start": 0.48,
+          "end": 0.68
+        },
+        {
+          "word": "salvei",
+          "start": 0.68,
+          "end": 1.18
+        },
+        {
+          "word": "a",
+          "start": 1.18,
+          "end": 1.28
+        },
+        {
+          "word": "planilha",
+          "start": 1.28,
+          "end": 1.66
+        },
+        {
+          "word": "de",
+          "start": 1.66,
+          "end": 1.78
+        },
+        {
+          "word": "ontem.",
+          "start": 1.78,
+          "end": 2.2
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-nao",
+      "locale": "pt-BR",
+      "kind": "example",
+      "text": "Eu não salvei a planilha de ontem.",
+      "speaker": "pt-BR-Chirp3-HD-Charon",
+      "role": "alternate",
+      "sha256": "958a590c1727f4532be6d7183686d8e44a7ecaf5a814f64a86f3133698840748",
+      "path": "media/daily/2026-12-27/google-958a590c1727f4532be6d718/audio.mp3",
+      "revision": 2,
+      "timings": [
+        {
+          "word": "Eu",
+          "start": 0.0,
+          "end": 0.22
+        },
+        {
+          "word": "não",
+          "start": 0.22,
+          "end": 0.44
+        },
+        {
+          "word": "salvei",
+          "start": 0.44,
+          "end": 1.02
+        },
+        {
+          "word": "a",
+          "start": 1.02,
+          "end": 1.12
+        },
+        {
+          "word": "planilha",
+          "start": 1.12,
+          "end": 1.58
+        },
+        {
+          "word": "de",
+          "start": 1.58,
+          "end": 1.72
+        },
+        {
+          "word": "ontem.",
+          "start": 1.72,
+          "end": 2.14
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-nao",
+      "locale": "pt-BR",
+      "kind": "word",
+      "text": "não",
+      "speaker": "pt-BR-Chirp3-HD-Aoede",
+      "role": "alternate",
+      "sha256": "27f8a3816c99c636407389eb624b152c0f16b7df58124e4441c13590f913be8e",
+      "path": "media/daily/2026-12-27/google-27f8a3816c99c636407389eb/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "cdd-br-nao",
+      "locale": "pt-BR",
+      "kind": "word",
+      "text": "não",
+      "speaker": "pt-BR-Chirp3-HD-Charon",
+      "role": "alternate",
+      "sha256": "5dbb61701cd80026b6380fd4307658f20e09e45aded72374d26891d445cbaba2",
+      "path": "media/daily/2026-12-27/google-5dbb61701cd80026b6380fd4/audio.mp3",
+      "revision": 2,
+      "timings": []
+    },
+    {
+      "sense": "cdd-br-de-affiliation",
+      "locale": "pt-BR",
+      "kind": "example",
+      "text": "O irmão de Marina toca violão.",
+      "speaker": "pt-BR-Chirp3-HD-Aoede",
+      "role": "alternate",
+      "sha256": "1a65f92ee21748a3dfb5c8581ad594233d24547285c01405266d33b8ae1c4798",
+      "path": "media/daily/2026-12-27/google-1a65f92ee21748a3dfb5c858/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.38
+        },
+        {
+          "word": "irmão",
+          "start": 0.38,
+          "end": 0.72
+        },
+        {
+          "word": "de",
+          "start": 0.72,
+          "end": 0.88
+        },
+        {
+          "word": "Marina",
+          "start": 0.88,
+          "end": 1.24
+        },
+        {
+          "word": "toca",
+          "start": 1.24,
+          "end": 1.62
+        },
+        {
+          "word": "violão.",
+          "start": 1.62,
+          "end": 2.22
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-de-affiliation",
+      "locale": "pt-BR",
+      "kind": "example",
+      "text": "O irmão de Marina toca violão.",
+      "speaker": "pt-BR-Chirp3-HD-Charon",
+      "role": "alternate",
+      "sha256": "067673c614d2a428e4c587688bdbf1e683e71edab2c2844b61c9ac3062519ec7",
+      "path": "media/daily/2026-12-27/google-067673c614d2a428e4c58768/audio.mp3",
+      "revision": 2,
+      "timings": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.32
+        },
+        {
+          "word": "irmão",
+          "start": 0.32,
+          "end": 0.56
+        },
+        {
+          "word": "de",
+          "start": 0.56,
+          "end": 0.68
+        },
+        {
+          "word": "Marina",
+          "start": 0.68,
+          "end": 1.06
+        },
+        {
+          "word": "toca",
+          "start": 1.06,
+          "end": 1.42
+        },
+        {
+          "word": "violão.",
+          "start": 1.42,
+          "end": 2.0
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-indefinite",
+      "locale": "pt-BR",
+      "kind": "word",
+      "text": "um",
+      "speaker": "pt-BR-Chirp3-HD-Aoede",
+      "role": "alternate",
+      "sha256": "3e5a25e98be342d3e23a62e57912284f1634b61cab9433e22b4671d9c77a0790",
+      "path": "media/daily/2026-12-27/google-3e5a25e98be342d3e23a62e5/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "cdd-br-eu",
+      "locale": "pt-BR",
+      "kind": "word",
+      "text": "eu",
+      "speaker": "pt-BR-Chirp3-HD-Aoede",
+      "role": "alternate",
+      "sha256": "1386e089e6c8a6c8e93b6816b460de501a07aef72b8a00aa4d898c3777967d22",
+      "path": "media/daily/2026-12-27/google-1386e089e6c8a6c8e93b6816/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "cdd-br-eu",
+      "locale": "pt-BR",
+      "kind": "word",
+      "text": "eu",
+      "speaker": "pt-BR-Chirp3-HD-Charon",
+      "role": "alternate",
+      "sha256": "3d0c2db559fbbebd97d7bdcfec7a3cf0bf242ee8c199e21b14ea627f4d9f3547",
+      "path": "media/daily/2026-12-27/google-3d0c2db559fbbebd97d7bdcf/audio.mp3",
+      "revision": 2,
+      "timings": []
+    },
+    {
+      "sense": "cdd-br-ir-future",
+      "locale": "pt-BR",
+      "kind": "example",
+      "text": "Nós vamos preparar o café mais tarde.",
+      "speaker": "pt-BR-Chirp3-HD-Aoede",
+      "role": "alternate",
+      "sha256": "707d9c1e14ee6dfd94d4f6eb6e64d752ba29a706f257c81421a0d215ac3dac6b",
+      "path": "media/daily/2026-12-27/google-707d9c1e14ee6dfd94d4f6eb/audio.mp3",
+      "revision": 2,
+      "timings": [
+        {
+          "word": "Nós",
+          "start": 0.0,
+          "end": 0.46
+        },
+        {
+          "word": "vamos",
+          "start": 0.46,
+          "end": 0.7
+        },
+        {
+          "word": "preparar",
+          "start": 0.7,
+          "end": 1.32
+        },
+        {
+          "word": "o",
+          "start": 1.32,
+          "end": 1.44
+        },
+        {
+          "word": "café",
+          "start": 1.44,
+          "end": 1.62
+        },
+        {
+          "word": "mais",
+          "start": 1.62,
+          "end": 1.88
+        },
+        {
+          "word": "tarde.",
+          "start": 1.88,
+          "end": 2.36
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-ir-future",
+      "locale": "pt-BR",
+      "kind": "example",
+      "text": "Nós vamos preparar o café mais tarde.",
+      "speaker": "pt-BR-Chirp3-HD-Charon",
+      "role": "alternate",
+      "sha256": "66306d7ccebe94c310521b738303f72caa298be92bec37efa16a3de0fac8e119",
+      "path": "media/daily/2026-12-27/google-66306d7ccebe94c310521b73/audio.mp3",
+      "revision": 3,
+      "timings": [
+        {
+          "word": "Nós",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "vamos",
+          "start": 0.26,
+          "end": 0.54
+        },
+        {
+          "word": "preparar",
+          "start": 0.54,
+          "end": 1.16
+        },
+        {
+          "word": "o",
+          "start": 1.16,
+          "end": 1.26
+        },
+        {
+          "word": "café",
+          "start": 1.26,
+          "end": 1.5
+        },
+        {
+          "word": "mais",
+          "start": 1.5,
+          "end": 1.72
+        },
+        {
+          "word": "tarde.",
+          "start": 1.72,
+          "end": 2.14
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-ir-future",
+      "locale": "pt-BR",
+      "kind": "word",
+      "text": "ir",
+      "speaker": "pt-BR-Chirp3-HD-Charon",
+      "role": "alternate",
+      "sha256": "bd668c605d40be53b54e7bdb4b76628ab2d8bb19ab64f1a09601a2434190de3e",
+      "path": "media/daily/2026-12-27/google-bd668c605d40be53b54e7bdb/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "cdd-br-tu",
+      "locale": "pt-BR",
+      "kind": "word",
+      "text": "tu",
+      "speaker": "pt-BR-Chirp3-HD-Aoede",
+      "role": "alternate",
+      "sha256": "52d2f70f16f7642bc32431a9d8c4ac59128f6529a91928c0f619ef0517ff548e",
+      "path": "media/daily/2026-12-27/google-52d2f70f16f7642bc32431a9/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "cdd-br-tu",
+      "locale": "pt-BR",
+      "kind": "word",
+      "text": "tu",
+      "speaker": "pt-BR-Chirp3-HD-Charon",
+      "role": "alternate",
+      "sha256": "7502ca429164746399964f8fc690d223084bcdd8475d5d05c609b53a3ba55396",
+      "path": "media/daily/2026-12-27/google-7502ca429164746399964f8f/audio.mp3",
+      "revision": 2,
+      "timings": []
+    },
+    {
+      "sense": "cdd-expr-filho-da-puta",
+      "locale": "pt-BR",
+      "kind": "word",
+      "text": "filho da puta",
+      "speaker": "pt-BR-Chirp3-HD-Charon",
+      "role": "alternate",
+      "sha256": "b4c371f154227ec028a852050480248ddad2478f35a38f3135c4080a7a63a71c",
+      "path": "media/daily/2026-12-27/google-b4c371f154227ec028a85205/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "cdd-br-voce",
+      "locale": "pt-BR",
+      "kind": "example",
+      "text": "Você prefere receber a encomenda pela manhã?",
+      "speaker": "pt-BR-Chirp3-HD-Aoede",
+      "role": "alternate",
+      "sha256": "8b4683dc27b05230dd2b212bd668bdee7d54bf6541cf74a07e0ae7de22d1eeb9",
+      "path": "media/daily/2026-12-27/google-8b4683dc27b05230dd2b212b/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Você",
+          "start": 0.0,
+          "end": 0.54
+        },
+        {
+          "word": "prefere",
+          "start": 0.54,
+          "end": 1.02
+        },
+        {
+          "word": "receber",
+          "start": 1.02,
+          "end": 1.44
+        },
+        {
+          "word": "a",
+          "start": 1.44,
+          "end": 1.62
+        },
+        {
+          "word": "encomenda",
+          "start": 1.62,
+          "end": 2.1
+        },
+        {
+          "word": "pela",
+          "start": 2.1,
+          "end": 2.3
+        },
+        {
+          "word": "manhã?",
+          "start": 2.3,
+          "end": 2.72
+        }
+      ]
     }
   ]
 }

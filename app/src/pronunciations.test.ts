@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { indexRecordings, pronunciationFor } from './pronunciations';
+import { indexRecordings, pronunciationFor, speakerVariation } from './pronunciations';
 const sample = { sense: 'water', locale: 'pt-PT', text: 'água', kind: 'word', revision: 1,
   sha256: 'a'.repeat(64), speaker: 'A', path: 'media/daily/2026-12-27/water/audio.mp3' } as const;
 it('keeps the newest release for exactly the requested sense, dialect, text and role', () => {
@@ -12,4 +12,9 @@ it('keeps the newest release for exactly the requested sense, dialect, text and 
 });
 it('indexes the existing shared pronunciation library',()=>{
   expect(pronunciationFor({...sample,sense:'cdd-br-agua-water',locale:'pt-BR'})?.revision).toBe(0);
+});
+
+it('keeps alternate releases from replacing the primary reference',()=>{
+  expect(indexRecordings([sample,{...sample,role:'alternate',revision:2,speaker:'B'}])(sample)).toEqual(sample);
+  expect([0,1,3,6].map(speakerVariation)).toEqual([0,1,2,3]);
 });

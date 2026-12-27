@@ -12,7 +12,7 @@ from xml.sax.saxutils import escape
 from .voice_preflight import save_receipt
 
 
-def request_audio(provider, locale, speaker, text):
+def request_audio(provider, locale, speaker, text, speaking_rate=None):
     if provider == "azure":
         region = os.environ["AZURE_SPEECH_REGION"]
         if not re.fullmatch("[a-z0-9]+", region):
@@ -25,7 +25,7 @@ def request_audio(provider, locale, speaker, text):
                               "X-Microsoft-OutputFormat": "audio-24khz-96kbitrate-mono-mp3"})
     else:
         body = json.dumps({"input": {"text": text}, "voice": {"languageCode": locale, "name": speaker},
-                           "audioConfig": {"audioEncoding": "MP3"}})
+                           "audioConfig": {"audioEncoding": "MP3", **({"speakingRate": speaking_rate} if speaking_rate is not None else {})}})
         request = Request("https://texttospeech.googleapis.com/v1/text:synthesize", data=body.encode(),
                           headers={"Authorization": "Bearer " + os.environ["GOOGLE_TTS_ACCESS_TOKEN"],
                                    "Content-Type": "application/json",

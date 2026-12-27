@@ -5,6 +5,7 @@ import complete from '../../media/shared-complete-cards.json' with { type: 'json
 const recording = z.object({
   sense: z.string().min(1), locale: z.enum(['pt-BR', 'pt-PT']),
   kind: z.enum(['word', 'example']), text: z.string().min(1),
+  role: z.enum(["primary","alternate"]).optional(),
   speaker: z.string().min(1), revision: z.number().int().positive(),
   sha256: z.string().regex(/^[a-f0-9]{64}$/),
   timings: z.array(z.object({word:z.string(),start:z.number().nonnegative(),end:z.number().positive()})).optional(),
@@ -23,7 +24,7 @@ export function indexRecordings(rows: Recording[]) {
     const version = id + ':' + row.revision;
     if (revisions.has(version)) throw new Error('Duplicate pronunciation revision');
     revisions.add(version);
-    if ((index.get(id)?.revision ?? -1) < row.revision) index.set(id,row);
+    if (row.role !== "alternate" && (index.get(id)?.revision ?? -1) < row.revision) index.set(id,row);
   }
   return (query: Parameters<typeof key>[0]) => index.get(key(query));
 }
@@ -34,3 +35,19 @@ const base = Object.values(complete.entries).flatMap(card =>
     speaker: 'Original', revision: 0,
   })));
 export const pronunciationFor = indexRecordings([...base,...releases]);
+
+
+const alternateIndex = new Map<string,Map<string,Recording>>();
+for (const row of releases) {
+  if (row.role!=='alternate') continue;
+  const identity=key(row);
+  const speakers=alternateIndex.get(identity) ?? new Map<string,Recording>();
+  if ((speakers.get(row.speaker)?.revision ?? -1)<row.revision) speakers.set(row.speaker,row);
+  alternateIndex.set(identity,speakers);
+}
+export function alternatePronunciations(query: Parameters<typeof key>[0]) {
+  return [...(alternateIndex.get(key(query))?.values() ?? [])];
+}
+export function speakerVariation(streak:number) {
+  return streak>=6 ? 3 : streak>=3 ? 2 : streak>=1 ? 1 : 0;
+}

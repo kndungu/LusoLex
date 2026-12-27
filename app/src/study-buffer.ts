@@ -4,7 +4,7 @@ import type { StudySnapshot } from './db';
 import type { Locale, Pack } from './pack';
 
 export type ProductionNeed = { id: string; locale: Locale; priority: 'review' | 'buffer'; needs: MissingRequirement[] };
-export type ProductionPriority = { schemaVersion: 1; date: string; dailyNew: number; ready: number; focusReady: number; focusShortfall: number; target: number; shortfall: number; repairCount: number; candidates: ProductionNeed[] };
+export type ProductionPriority = { schemaVersion: 1; date: string; dailyNew: number; ready: number; focusReady: number; focusShortfall: number; target: number; shortfall: number; repairCount: number; candidates: ProductionNeed[]; audioUpgradeCandidates?: {id:string;locale:Locale;priority:"review"|"buffer"|"deep-dive"}[] };
 
 export function studyBuffer(snapshot: StudySnapshot, focus: Pack | undefined, now: Date): ProductionPriority {
   const { config, introductions, progress, packs } = snapshot;
@@ -51,6 +51,22 @@ export function studyBuffer(snapshot: StudySnapshot, focus: Pack | undefined, no
       if (++selected >= remaining || queued.size >= 45) break;
     }
   }
+  const audio = new Map<string,{id:string;locale:Locale;priority:"review"|"buffer"|"deep-dive"}>();
+  const marked = new Map<string,string>();
+  for (const event of [...(snapshot.tuitionEvents ?? [])].sort((a,b)=>a.at.localeCompare(b.at))) {
+    if (event.tuition==='start') marked.set(event.entryId,event.answer);
+  }
+  for (const pack of ranked) for (const entry of pack.entries) {
+    if (!entry.example || !entry.media.example_audio) continue;
+    const locale=pack.sourceAudioLocales?.[entry.id] ?? entry.locale;
+    const key=entry.id+':'+locale;
+    const priority = due.has(entry.id) && started.has(entry.id) ? 'review'
+      : marked.get(entry.id)==='manual-v2' ? 'deep-dive'
+      : !started.has(entry.id) && pack.id===focus?.id ? 'buffer' : undefined;
+    if (priority && !audio.has(key)) audio.set(key,{id:entry.id,locale,priority});
+  }
+  const weights={'review':0,'buffer':1,'deep-dive':2};
+  const audioUpgradeCandidates=[...audio.values()].sort((a,b)=>weights[a.priority]-weights[b.priority]).slice(0,100);
   return { schemaVersion: 1, date, dailyNew: config.dailyNew, ready: ready.size, focusReady: focusReady.size, focusShortfall: focus && focus.kind !== 'practice' ? Math.max(0, target-focusReady.size) : 0, target,
-    shortfall: Math.max(0,target-ready.size), repairCount: repairs.length, candidates: [...candidates.values()].slice(0, 100) };
+    shortfall: Math.max(0,target-ready.size), repairCount: repairs.length, audioUpgradeCandidates, candidates: [...candidates.values()].slice(0, 100) };
 }
