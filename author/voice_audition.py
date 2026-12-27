@@ -28,7 +28,8 @@ def request_audio(provider, locale, speaker, text):
                            "audioConfig": {"audioEncoding": "MP3"}})
         request = Request("https://texttospeech.googleapis.com/v1/text:synthesize", data=body.encode(),
                           headers={"Authorization": "Bearer " + os.environ["GOOGLE_TTS_ACCESS_TOKEN"],
-                                   "Content-Type": "application/json"})
+                                   "Content-Type": "application/json",
+                                   **({"x-goog-user-project": os.environ["GOOGLE_TTS_QUOTA_PROJECT"]} if os.environ.get("GOOGLE_TTS_QUOTA_PROJECT") else {})})
     with urlopen(request, timeout=40) as response:
         payload = response.read()
     return payload if provider == "azure" else b64decode(json.loads(payload)["audioContent"], validate=True)

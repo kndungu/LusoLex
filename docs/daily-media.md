@@ -77,3 +77,5 @@ A first transcription mismatch on new audio triggers one slower rendering. Unres
 ### Private cloud voice auditions
 
 Run python3 -m author.voice_audition azure pt-PT-DuarteNeural prompts.json or python3 -m author.voice_audition google pt-BR-Chirp3-HD-Aoede prompts.json with a JSON array of up to 32 original strings. Dry runs count characters locally. Only use --apply with explicit paid-service authorization and AZURE_SPEECH_REGION plus AZURE_SPEECH_KEY or GOOGLE_TTS_ACCESS_TOKEN in the authoring environment. The command keeps results in private/media-production/auditions and stops on ambiguous provider outcomes. Compare the samples before promoting voices.
+
+For Google REST authentication with user ADC, set GOOGLE_TTS_QUOTA_PROJECT to the billing-enabled project ID and obtain GOOGLE_TTS_ACCESS_TOKEN with gcloud auth application-default print-access-token. Keep the ADC file and token outside Git. Only send the token to the Google Text-to-Speech API.
