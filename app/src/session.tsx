@@ -147,7 +147,7 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
       {picture && prompt.image && <AssetImage id={prompt.image} label="Vocabulary illustration" />}
       {visibleCue && <p className={prompt.skill === 'context' || prompt.format === 'grammar' || prompt.skill === 'meaning' && prompt.reference ? 'prompt-word context-cue' : 'prompt-word'}
         lang={prompt.format === 'definition' || prompt.format === 'grammar' || pronunciation || prompt.skill === 'sentence-production' ? prompt.locale : isProduction(prompt.skill) ? 'en' : prompt.locale}>{prompt.cue}</p>}
-      {prompt.supporting && !intro && <p className="muted">{prompt.supporting}</p>}
+      {prompt.supporting && !guard.direction && !intro && <p className="muted">{prompt.supporting}</p>}
       {pronunciation && <AudioButton id={prompt.audio} text={prompt.cue} label="Listen to reference" voice={voice}
         onFailure={onAudioFailure} onPlayback={onPlayback} />}
       </div>

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Manual Deep Dive queue, mixed recall and graduation, progressive hints with assisted scheduling, and daily enrichment audit.",
+  "last_completed_unit": "Disambiguated a gente and nós with targeted hints and no-penalty retries. Improved general production hints.",
   "next_action": "Continue daily media production with next 15 prepared Cidade candidates and A Marcha do Sporting teaching enrichments.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
@@ -16,6 +16,7 @@
     "app/src/app.tsx",
     "app/src/backup.ts",
     "app/src/buffer-panel.tsx",
+    "app/src/card-hints.test.ts",
     "app/src/card-hints.ts",
     "app/src/card-readiness.ts",
     "app/src/celebration.css",
@@ -27,6 +28,7 @@
     "app/src/db.ts",
     "app/src/deep-dive.tsx",
     "app/src/enrichment.ts",
+    "app/src/exercise-cue.tsx",
     "app/src/goal-celebration.test.ts",
     "app/src/goal-celebration.tsx",
     "app/src/launch.css",
@@ -217,6 +219,6 @@
     "tests/test_media_day.py",
     "tests/test_source_media.py"
   ],
-  "updated_at": "2026-12-27T11:03:48.671555+00:00",
+  "updated_at": "2026-12-27T11:10:28.510185+00:00",
   "status": "running"
 }

@@ -1,6 +1,50 @@
 {
   "schemaVersion": 1,
   "entries": {
+    "cdd-expr-a-gente": {
+      "productionClues": [
+        {
+          "target": "a gente",
+          "direction": "Use the informal two-word expression common in Brazil.",
+          "association": "Literally “the people”. The speaker is part of the group.",
+          "example": "___ vai sair às oito. Notice vai, the same form used with ela.",
+          "alternative": "nós",
+          "retry": "Nós also means “we”. Try the two-word expression that goes with vai. Your score is unchanged."
+        },
+        {
+          "target": "nós",
+          "direction": "Use the one-word subject pronoun.",
+          "association": "Look for the pronoun that goes with verbs ending in -mos.",
+          "example": "___ vamos sair às oito. The verb includes the speaker and others.",
+          "alternative": "a gente",
+          "retry": "A gente also means “we”. Try the one-word pronoun that goes with vamos. Your score is unchanged."
+        }
+      ],
+      "semanticClue": "The speaker is including themselves in a group.",
+      "grammar": "A gente takes a third-person singular verb. Compare a gente vai with nós vamos.",
+      "memoryAid": "Think of a group as one unit. That explains the singular verb.",
+      "confusions": [
+        {
+          "lemma": "nós",
+          "meaning": "we",
+          "distinction": "Use nós vamos or a gente vai."
+        }
+      ]
+    },
+    "cdd-br-nos-subject": {
+      "productionClues": [
+        {
+          "target": "nós",
+          "direction": "Use the one-word subject pronoun.",
+          "association": "Look for the pronoun that goes with verbs ending in -mos.",
+          "example": "___ vamos sair às oito. The verb includes the speaker and others.",
+          "alternative": "a gente",
+          "retry": "A gente also means “we”. Try the one-word pronoun that goes with vamos. Your score is unchanged."
+        }
+      ],
+      "semanticClue": "The speaker includes at least one other person.",
+      "grammar": "Nós takes a first-person plural verb, as in nós vamos."
+    },
     "cdd-br-coracao-heart": {
       "semanticClue": "Think of what beats faster when you run.",
       "pronunciationClue": "Listen for the nasal vowel at the end.",

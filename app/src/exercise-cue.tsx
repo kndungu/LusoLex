@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { BookOpen, ImageIcon, Keyboard, Languages, Mic, PencilLine, SquareDashed, Blocks } from 'lucide-react';
+import { alternativeFeedback, productionClue } from './card-hints';
 import type { Entry } from './pack';
 import { gradeAnswer, isEnglishAnswer, isListeningMeaning, isListeningSkill, isPronunciation, isSelfAssessment, meaningAnswers, type Prompt } from './study';
 
@@ -42,15 +43,19 @@ export function needsLanguageRetry(prompt: Prompt, entry: Entry, answer: string)
 
 export function useLanguageRetry(prompt: Prompt, entry?: Entry) {
   const input = useRef<HTMLInputElement>(null);
-  const [retry, setRetry] = useState(false);
+  const [retry, setRetry] = useState<string>();
+  const direction = entry && productionClue(entry, prompt)?.direction;
   function intercept(answer: string) {
-    if (!entry || !needsLanguageRetry(prompt, entry, answer)) return false;
-    setRetry(true);
+    if (!entry) return false;
+    const message = alternativeFeedback(entry, prompt, answer);
+    if (!message && !needsLanguageRetry(prompt, entry, answer)) return false;
+    const language = isEnglishAnswer(prompt.skill) ? 'English' : 'Portuguese';
+    setRetry(message ?? `Try again in ${language}. This attempt didn’t affect your score.`);
     input.current?.focus();
     input.current?.select();
     return true;
   }
-  return { input, retry, intercept, clear: () => setRetry(false) };
+  return { input, retry, direction, intercept, clear: () => setRetry(undefined) };
 }
 
 export function AnswerField({ prompt, value, disabled, onChange, guard }: {
@@ -61,6 +66,7 @@ export function AnswerField({ prompt, value, disabled, onChange, guard }: {
   const language = english ? 'English' : 'Portuguese';
   const label = english ? 'English meaning' : isListeningSkill(prompt.skill) ? 'Portuguese spelling' : 'Portuguese answer';
   return <div className="response-field">
+    {guard.direction && <p className="muted">{guard.direction}</p>}
     <label className="input-label"><span><span className="sr-only">Your answer · </span>{label}</span>
       <span className="response-box">
         <b aria-hidden="true">{english ? 'EN' : 'PT'}</b>
@@ -70,6 +76,6 @@ export function AnswerField({ prompt, value, disabled, onChange, guard }: {
           onChange={event => { guard.clear(); onChange(event.target.value); }}/>
       </span>
     </label>
-    {guard.retry && <p role="status">Try again in {language}. This attempt didn’t affect your score.</p>}
+    {guard.retry && <p role="status">{guard.retry}</p>}
   </div>;
 }
