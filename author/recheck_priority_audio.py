@@ -9,18 +9,23 @@ import subprocess
 from zoneinfo import ZoneInfo
 from .voice_preflight import save_receipt,hash_file
 from .first_third_words import publish as publish_local
-from .google_audio import identity,RIGHTS
+from .google_audio import identity,RIGHTS,replacement_targets
+from .teaching_queue import entries
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model",required=True)
     parser.add_argument("--lane",choices=["local","google"],required=True)
+    parser.add_argument("--report",type=Path,help="Recheck one Google alignment batch across all senses.")
+    parser.add_argument("--legacy-only",action="store_true",help="Recheck previously untested Google clips for existing legacy recordings.")
     args=parser.parse_args()
+    if (args.report or args.legacy_only) and args.lane!="google":parser.error("--report and --legacy-only require --lane google")
+    if args.report and args.legacy_only:parser.error("Choose one recovery scope")
     root=Path("private/media-production")
     folder=root/"google-production"
     cfg=json.loads((folder/"config.json").read_text())
-    scope=set(json.loads((folder/"first-third-scope.json").read_text())["selectedIds"])
+    scope=set(json.loads((folder/"first-third-scope.json").read_text())["selectedIds"]) if not args.report and not args.legacy_only else None
     catalog=json.loads(Path("media/pronunciations.json").read_text())
     existing={identity(r) for r in catalog["recordings"]}
     if args.lane=="local":
@@ -28,9 +33,20 @@ def main():
         candidates=[r for r in json.loads(source.read_text()) if not r.get("exact")]
     else:
         grouped=defaultdict(list)
-        for path in folder.glob("*alignment.json"):
+        sources=[args.report] if args.report else sorted(p for p in folder.glob("*alignment.json") if not p.name.startswith("recheck-"))
+        legacy_targets = None
+        tested = set()
+        if args.legacy_only:
+            legacy_targets, _ = replacement_targets([entries(Path(p)) for p in cfg["packs"]], catalog, {}, {})
+            prior = [folder/"small-recheck.json", folder/"legacy-recheck.json", *folder.glob("recheck-*.json")]
+            for previous in prior:
+                if previous.exists():
+                    tested.update(row.get("sha256") for row in json.loads(previous.read_text()) if "recognised" in row)
+        for path in sources:
             for item in json.loads(path.read_text()):
-                if item["sense"] not in scope or identity(item) in existing:continue
+                if identity(item) in existing:continue
+                if scope is not None and item["sense"] not in scope:continue
+                if legacy_targets is not None and (identity(item)[:4] not in legacy_targets or item.get("sha256") in tested):continue
                 if item.get("exact") and (item["kind"]!="example" or item.get("timings")):continue
                 clip=Path(item["file"])
                 receipt_path=Path(item["receipt"])
@@ -43,7 +59,7 @@ def main():
             unique={identity(item):item for item in items}
             sample=next(iter(unique.values()))
             candidates.append({**sample,"exact":False,"matches":list(unique.values())})
-    report=(root/"first-third-words/small-recheck.json") if args.lane=="local" else folder/"small-recheck.json"
+    report=(root/"first-third-words/small-recheck.json") if args.lane=="local" else folder/("recheck-"+args.report.stem+".json" if args.report else "legacy-recheck.json" if args.legacy_only else "small-recheck.json")
     save_receipt(report,candidates)
     print(f"Rechecking {len(candidates)} distinct {args.lane} recordings",flush=True)
     ffmpeg=subprocess.check_output([cfg["python"],"-c","import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())"],text=True).strip()

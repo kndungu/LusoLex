@@ -14,6 +14,7 @@ import re
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
+import time
 from zoneinfo import ZoneInfo
 from .audio_batch import align
 from .production_priority import priorities
@@ -32,6 +33,72 @@ RIGHTS = "Original instructional text synthesized by Google Cloud Text-to-Speech
 
 def identity(row):
     return tuple(row[k] for k in ("sense","locale","kind","text","speaker"))
+
+
+def rate_limit_retry_ready(path):
+    if not path.exists(): return False
+    receipt=json.loads(path.read_text())
+    return receipt.get('status')=='pending' and receipt.get('httpStatus')==429 and time.time()-path.stat().st_mtime>=60
+
+
+def replacement_targets(collections, catalog, priority, freq):
+    """Inventory recorded teaching items without a validated Google reference."""
+    covered = {identity(r)[:4] for r in catalog["recordings"] if r["speaker"].startswith(("pt-BR-", "pt-PT-"))}
+    targets = {}
+    collection_sizes = {}
+    for collection in collections:
+        for entry in collection:
+            key = (entry['id'], entry['locale'])
+            collection_sizes[key] = min(collection_sizes.get(key, len(collection)), len(collection))
+
+    def add(sense, locale, kind, text, size):
+        if not text or locale not in ("pt-BR", "pt-PT"): return
+        key = (sense, locale, kind, text)
+        if key in covered: return
+        rank = (priority.get((sense, locale), (3, 0)), min(size, collection_sizes.get((sense, locale), size)), -freq.get(sense, 0))
+        if key not in targets or rank < targets[key]: targets[key] = rank
+
+    for collection in collections:
+        for entry in collection:
+            for kind, text in (("word", entry["lemma"]), ("example", entry.get("example", {}).get("sentence"))):
+                if entry.get("media", {}).get(kind + "_audio"):
+                    add(entry["id"], entry["locale"], kind, text, len(collection))
+            comparison = entry.get("comparison")
+            if comparison:
+                locale = "pt-PT" if entry["locale"] == "pt-BR" else "pt-BR"
+                for kind, text in (("word", comparison["lemma"]), ("example", comparison["example"]["sentence"])):
+                    if comparison.get(kind + "_audio"):
+                        add(entry["id"], locale, kind, text, len(collection))
+    for card in json.loads(Path("media/shared-complete-cards.json").read_text())["entries"].values():
+        entry = card["entry"]
+        add(entry["id"], entry["locale"], "word", entry["lemma"], 100000)
+        add(entry["id"], entry["locale"], "example", entry["example"]["sentence"], 100000)
+    for row in catalog["recordings"]:
+        add(row["sense"], row["locale"], row["kind"], row["text"], 100000)
+    return targets, covered
+
+
+def replacement_jobs(collections, catalog, folder, priority, freq):
+    targets, covered = replacement_targets(collections, catalog, priority, freq)
+    jobs = {}
+    for key, (rank, size, frequency) in targets.items():
+        sense, locale, kind, text = key
+        voices = ("pt-BR-Chirp3-HD-Charon", "pt-BR-Chirp3-HD-Aoede") if locale == "pt-BR" else ("pt-PT-Wavenet-E", "pt-PT-Wavenet-F")
+        def eligible(voice):
+            digest = sha256(json.dumps((text, voice), ensure_ascii=False).encode()).hexdigest()
+            path = folder / (digest + ".json")
+            if not path.exists(): return True
+            receipt = json.loads(path.read_text())
+            if receipt.get("status") == "failed-validation" and "Wavenet" in voice:
+                slower = folder / (digest + "-slow.json")
+                return not slower.exists() or json.loads(slower.read_text()).get("status") == "candidate" or rate_limit_retry_ready(slower)
+            return receipt.get("status") == "candidate" or rate_limit_retry_ready(path)
+        voice = next((v for v in voices if eligible(v)), None)
+        if voice is None: continue
+        row = dict(sense=sense, locale=locale, kind=kind, text=text, speaker=voice, role="primary")
+        job = identity(row)
+        jobs[job] = (rank, False, False, size, frequency, job, row)
+    return jobs, len(targets), len(covered)
 
 
 def run(args):
@@ -109,14 +176,22 @@ def run(args):
                     key=identity(row)
                     if key not in jobs:
                         jobs[key]=(priority.get((entry["id"],entry["locale"]),(3,0)),role!="primary",text not in (entry["example"]["sentence"],entry["lemma"]),len(collection),-freq.get(entry["id"],0),key,row)
+    if args.replace_legacy:
+        jobs, legacy_missing, google_covered = replacement_jobs(collections, catalog, folder, priority, freq)
     queue=sorted(value for key,value in jobs.items() if key not in existing)
     ledger=folder/"usage.json"
     usage=json.loads(ledger.read_text()) if ledger.exists() else {}
     status={"date":day,"planned":len(jobs),"released":len(jobs)-len(queue),"remaining":len(queue),"monthlyCharacters":usage.get(month,0),"monthlyLimit":config["monthly_characters"]}
+    if args.replace_legacy:
+        distinct={(value[-1]["text"],value[-1]["speaker"]) for value in queue}
+        status.update(legacyMissing=legacy_missing, uniqueRequests=len(distinct), estimatedCharacters=sum(len(text.encode("utf-8")) for text, _ in distinct))
     if not args.apply:
-        if args.refresh_report and not (args.first_third or args.core_only or args.locale):
+        if args.refresh_report and not (args.first_third or args.core_only or args.locale or args.replace_legacy):
             failed=len([p for p in folder.glob("*.json") if len(p.stem) in (64,69) and json.loads(p.read_text()).get("status")=="failed-validation"])
-            save_receipt(Path("media/audio-production.json"),{**status,"accepted":0,"failed":failed})
+            _, legacy_missing, google_covered = replacement_jobs(collections, catalog, folder, priority, freq)
+            save_receipt(Path("media/audio-production.json"),{**status,"accepted":0,"failed":failed,"googleCovered":google_covered,"recordedItems":google_covered+legacy_missing,"legacyRemaining":legacy_missing})
+        print(json.dumps(status)); return
+    if args.replace_legacy and not queue:
         print(json.dumps(status)); return
     env={**os.environ,"CLOUDSDK_CONFIG":config["gcloud_config"],"CLOUDSDK_PYTHON":config["python"]}
     token=subprocess.check_output([config["gcloud"],"auth","application-default","print-access-token"],env=env,text=True).strip()
@@ -146,14 +221,15 @@ def run(args):
             target=folder/(digest+"-slow.mp3")
         elif args.retry:
             return []
+        cached=receipt_path.exists() and not rate_limit_retry_ready(receipt_path)
         with budget_lock:
             if args.limit and slots>=args.limit: return []
-            if receipt_path.exists():
+            if cached:
                 receipt=json.loads(receipt_path.read_text())
                 if receipt.get("status") in ("pending","failed-validation"): return []
                 if receipt.get("sha256")!=hash_file(target): raise ValueError("Recording checksum changed")
             slots+=1
-        if not receipt_path.exists():
+        if not cached:
             audition=root/"auditions/google"/row["speaker"]/(sha256(row["text"].encode()).hexdigest()+".mp3")
             if audition.exists() and speaking_rate is None:
                 recorded=json.loads(audition.with_suffix(".json").read_text())
@@ -230,10 +306,11 @@ def run(args):
     status.update(released=sum(key in existing for key in jobs),remaining=sum(key not in existing for key in jobs),monthlyCharacters=usage.get(month,0),accepted=accepted)
     save_receipt(folder/"coverage.json",status)
     failed=len([p for p in folder.glob("*.json") if len(p.stem) in (64,69) and json.loads(p.read_text()).get("status")=="failed-validation"])
-    if args.first_third or args.core_only or args.locale:
+    if args.first_third or args.core_only or args.locale or args.replace_legacy:
         save_receipt(folder/"focused-coverage.json",{**status,"failed":failed})
     else:
-        save_receipt(Path("media/audio-production.json"),{**status,"failed":failed})
+        _, legacy_missing, google_covered = replacement_jobs(collections, catalog, folder, priority, freq)
+        save_receipt(Path("media/audio-production.json"),{**status,"failed":failed,"googleCovered":google_covered,"recordedItems":google_covered+legacy_missing,"legacyRemaining":legacy_missing})
     print(json.dumps(status))
 
 
@@ -247,6 +324,7 @@ if __name__=="__main__":
     parser.add_argument("--locale",choices=["pt-BR","pt-PT"])
     parser.add_argument("--apply",action="store_true")
     parser.add_argument("--refresh-report",action="store_true")
+    parser.add_argument("--replace-legacy",action="store_true",help="Replace already-recorded original teaching content with one Google reference per missing sense, locale and text.")
     parser.add_argument("--retry",action="store_true",help="Retry failed WaveNet recipes at 0.9 speed once.")
     args=parser.parse_args()
     if args.limit<0 or not 1<=args.workers<=8: parser.error("Use a nonnegative limit and one to eight workers")

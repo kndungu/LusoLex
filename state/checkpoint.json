@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Priority audio catch-up: 29 recovered primary words, 93 new timed original examples, and 157 recovered Google recordings.",
-  "next_action": "Continue priority window audio repair and complete the remaining teaching material; run python3 -m author.first_third_report before the next batch.",
+  "last_completed_unit": "Google-first audio selection and legacy replacement: 311 additional validated Google releases, 764 of 853 recorded teaching items covered.",
+  "next_action": "Continue Google-first daily audio production. Targeted review of the remaining 89 legacy-only items before promotion. Start with python3 -m author.google_audio --replace-legacy.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
   "blockers": [],
@@ -226,8 +226,11 @@
     "media/original-examples.json",
     "reports/priority-example-audio.json",
     "reports/first-third-word-audio.json",
-    "reports/google-pronunciations.json"
+    "reports/google-pronunciations.json",
+    "app/tests/google-audio-browser.mjs",
+    "media/audio-production.json",
+    "author/recheck_priority_audio.py"
   ],
-  "updated_at": "2026-12-28T03:08:26.078160+00:00",
+  "updated_at": "2026-12-28T09:39:16.835444+00:00",
   "status": "running"
 }

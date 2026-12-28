@@ -53,6 +53,28 @@ try {
   await page.getByRole('link',{name:'Progress',exact:true}).click();
   await page.getByText('Audio coverage',{exact:true}).click();
   await page.getByText('Shared Google audio production',{exact:true}).waitFor();
+  await page.getByText('Google reference coverage', {exact:false}).waitFor();
+  const brazil=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+  brazil.setDefaultTimeout(20000);
+  brazil.on('pageerror',error=>errors.push(error.message));
+  await brazil.goto(process.env.LUSOLEX_PREVIEW_URL || 'http://127.0.0.1:4188/LusoLex/');
+  await brazil.getByRole('link',{name:'Settings',exact:true}).click();
+  await brazil.getByLabel('Select a collection pack').setInputFiles('../private/packs/Cidade-de-Deus-Full-Film-Preview-0.3.5.json');
+  await brazil.getByText('Cidade de Deus (full-film preview) is available offline.',{exact:true}).waitFor();
+  await brazil.getByRole('link',{name:'Library',exact:true}).click();
+  await brazil.getByRole('textbox',{name:'Search words'}).fill('água');
+  await brazil.getByRole('button',{name:/^água /}).click();
+  const word = brazil.getByRole('dialog').getByRole('button',{name:'Word',exact:true});
+  await word.click();
+  const wordAudio = brazil.getByRole('dialog').locator('.audio-wrap').first().locator('audio');
+  await wordAudio.waitFor({state:'attached'});
+  await brazil.waitForFunction(()=>document.querySelector('.word-detail .audio-wrap audio')?.currentTime>0);
+  const preferred = catalog.filter(row=>row.sense==='cdd-br-agua-water' && row.locale==='pt-BR' && row.kind==='word' && row.text==='água' && row.speaker.startsWith('pt-BR-')).sort((a,b)=>Number(b.role==='primary')-Number(a.role==='primary') || b.revision-a.revision)[0];
+  const played = await wordAudio.evaluate(async e=>{
+    const bytes=await (await fetch(e.src)).arrayBuffer();
+    return [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  });
+  assert.equal(played,preferred.sha256,'an earlier Google alternate is now the primary word pronunciation');
   assert.deepEqual(errors,[]);
-  console.log('PASS premium primary, alternate audio checksum, and coverage dashboard');
+  console.log('PASS Google-first Brazilian word, European primary/alternate, and audio coverage dashboard');
 } finally { await browser.close(); }

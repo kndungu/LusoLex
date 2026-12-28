@@ -1,4 +1,4 @@
-import { pronunciationFor, alternatePronunciations, speakerVariation } from './pronunciations';
+import { pronunciationFor, alternatePronunciations, speakerVariation, isGoogleRecording } from './pronunciations';
 import { ListeningContext } from "./listening";
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Volume2 } from 'lucide-react';
@@ -101,9 +101,10 @@ export function AudioButton({ onSlow, sense, locale, kind, repeatable, id, text,
   const experience = history.byWord.get(sense);
   const original = sharedAudioDigest(id);
   const query = {sense,locale,kind,text};
-  const primary = id ? pronunciationFor(query) : undefined;
-  const recordings = id ? alternatePronunciations(query) : [];
-  const originalAlternative = Boolean(id && primary?.role==='primary' && primary.sha256!==original);
+  const primary = pronunciationFor(query);
+  const recordings = alternatePronunciations(query);
+  const google = isGoogleRecording(primary);
+  const originalAlternative = Boolean(!google && id && primary?.role==='primary' && primary.sha256!==original);
   const alternativeIds = [...recordings.map(record=>record.sha256),...(originalAlternative ? ['original'] : [])];
   const [selected,setSelected] = useState<string|undefined>(() => {
     const attempts=experience?.attempts ?? 0;
@@ -115,10 +116,10 @@ export function AudioButton({ onSlow, sense, locale, kind, repeatable, id, text,
   const variant = recordings.find(row=>row.sha256===selected && !rejected.includes(row.sha256));
   const match = selected==='original' && originalAlternative
     ? recordings.find(row=>row.sha256===original)
-    : variant ?? primary ?? recordings.find(row=>row.sha256===original);
+    : variant ?? (primary && !rejected.includes(primary.sha256) ? primary : undefined) ?? recordings.find(row=>!rejected.includes(row.sha256));
   const preferred = match && match.revision>0 && !rejected.includes(match.sha256) ? match.sha256 : undefined;
   const upgrade = preferred && preferred!==original ? preferred : undefined;
-  const sharedAudio = upgrade ?? original;
+  const sharedAudio = upgrade ?? (original && !rejected.includes(original) ? original : undefined);
   const local = useAsset(original ? undefined : id);
   const shared = useSharedAudio(sharedAudio);
   const { url, loading } = sharedAudio && (shared.url || shared.loading || original) ? shared : local;
@@ -130,8 +131,8 @@ export function AudioButton({ onSlow, sense, locale, kind, repeatable, id, text,
   useEffect(() => { setPosition(-1); setPhraseStart(undefined); phraseEnd.current=undefined; }, [url]);
   useEffect(() => { setLoop(false); setError(false); }, [id, text]);
   useEffect(() => {
-    if (upgrade && !shared.loading && !shared.url) reject(old=>old.includes(upgrade)?old:[...old,upgrade]);
-  }, [upgrade, shared.loading, shared.url]);
+    if (preferred && sharedAudio===preferred && !shared.loading && !shared.url) reject(old=>old.includes(preferred)?old:[...old,preferred]);
+  }, [preferred, sharedAudio, shared.loading, shared.url]);
   const [error, setError] = useState(false);
   const [rate,setRate] = useState(slowHint || experience?.streak===0 ? 0.8 : 1);
   const [duration,setDuration] = useState(0);
@@ -165,8 +166,8 @@ export function AudioButton({ onSlow, sense, locale, kind, repeatable, id, text,
   }, [url,repeatable]);
   const player = useRef<HTMLAudioElement>(null);
   const startTimer = useRef<number | undefined>(undefined);
-  const canPlay = Boolean(url || voice);
-  useEffect(() => { if (!loading && !canPlay && !upgrade) onFailure?.(); }, [loading, canPlay, onFailure, upgrade]);
+  const canPlay = Boolean(url || (voice && !loading));
+  useEffect(() => { if (!loading && !canPlay && !preferred) onFailure?.(); }, [loading, canPlay, onFailure, preferred]);
   useEffect(() => () => { if (voice) window.speechSynthesis?.cancel(); }, [voice]);
   useEffect(() => () => {
     window.clearTimeout(startTimer.current);
@@ -180,7 +181,7 @@ export function AudioButton({ onSlow, sense, locale, kind, repeatable, id, text,
 
   function failed() {
     clearStartTimer();
-    if (upgrade && shared.url) { reject(old=>old.includes(upgrade)?old:[...old,upgrade]); return; }
+    if (preferred && sharedAudio===preferred && shared.url) { reject(old=>old.includes(preferred)?old:[...old,preferred]); return; }
     setError(true);
     onFailure?.();
   }
@@ -265,7 +266,7 @@ export function AudioButton({ onSlow, sense, locale, kind, repeatable, id, text,
       <button className="button secondary compact" type="button" onClick={() => {
           setPhraseStart(undefined);
           // Keep the first full replay as a reference, then vary familiar sentences.
-          if (repeatable && !alternativeIds.length && alternate && !loop && (replays.current++ * 3 + 4) % 5 < variation) hearAlternate(alternate);
+          if (!google && repeatable && !alternativeIds.length && alternate && !loop && (replays.current++ * 3 + 4) % 5 < variation) hearAlternate(alternate);
           else play();
         }} disabled={!canPlay}>
         <Volume2 size={17} /> {loading ? 'Loading audio' : canPlay ? label : 'Audio unavailable'}
@@ -303,7 +304,7 @@ export function AudioButton({ onSlow, sense, locale, kind, repeatable, id, text,
       const choices = [undefined,...alternativeIds.filter(id=>!rejected.includes(id))];
       setSelected(choices[(choices.indexOf(selected)+1)%choices.length]);
     }}>Change speaker · {selected==='original' ? 'Original voice' : variant?.speaker.replace(/^pt-(BR|PT)-/,'') ?? 'Reference'}</button>}
-    {repeatable && alternate && <button className="button subtle compact" type="button" onClick={()=>hearAlternate(alternate)}>Hear another speaker · {alternate.lang}</button>}
+    {repeatable && !google && alternate && <button className="button subtle compact" type="button" onClick={()=>hearAlternate(alternate)}>Hear another speaker · {alternate.lang}</button>}
     {timings && timings.length > 0 && url && <div className="timed-words" aria-label="Tap a word to hear it in the sentence">
       {timings.map((word,index) => <button key={index} type="button" className={position >= word.start && position < word.end ? 'spoken' : ''}
         aria-pressed={phraseStart===index || Boolean(range && word.start>=range.start && word.end<=range.end)} onClick={() => {
@@ -312,7 +313,7 @@ export function AudioButton({ onSlow, sense, locale, kind, repeatable, id, text,
         }}>{word.word}</button>)}
       <small>Tap a word, then another to replay a phrase.</small>
     </div>}
-    {!id && voice && <span className="muted small">Device voice preview</span>}
+    {!id && !google && voice && <span className="muted small">Device voice preview</span>}
     {error && <span role="alert" className="muted small">Audio couldn’t play. Tap to try again.</span>}
   </div>;
 }

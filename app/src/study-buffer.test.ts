@@ -52,14 +52,14 @@ it('offers only complete, distinct words to fill today’s gap and keeps the sel
 });
 
 it('makes a standalone cleared pronunciation accessible before the remaining card material is complete',async()=>{
-  const {releases}=await import('./pronunciations');
+  const {releases,pronunciationFor}=await import('./pronunciations');
   const recording=releases.find(row=>row.kind==='word' && row.path.includes('/window-'));
   expect(recording).toBeDefined();
   if (!recording) return;
   const entry:Entry={...practice.entries[0],id:recording.sense,lemma:recording.text,locale:recording.locale,example:undefined,pronunciation:undefined,media:{}};
   const pack:Pack={...source,kind:'preview',locale:recording.locale,entries:[entry]};
   const hydrated=enrichSharedPack(pack);
-  expect(hydrated.entries[0].media.word_audio).toBe('shared-audio:'+recording.sha256);
+  expect(hydrated.entries[0].media.word_audio).toBe('shared-audio:'+pronunciationFor(recording)?.sha256);
   expect(isStudyReady(hydrated.entries[0],hydrated)).toBe(false);
 });
 
