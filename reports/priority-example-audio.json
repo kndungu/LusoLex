@@ -1,0 +1,5116 @@
+[
+  {
+    "sense": "cdd-br-rapaz-address",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Escuta, rapaz, o ônibus já está chegando.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "0a06e0bfbc7fdd8f55fef9d52aa770270dc4083d0c06845ce1eaef5dd90d5440",
+    "path": "media/daily/2026-12-28/window-example-0a06e0bfbc7fdd8f55fef9d5/audio.mp3",
+    "timings": [
+      {
+        "word": "Escuta,",
+        "start": 0.0,
+        "end": 0.72
+      },
+      {
+        "word": "rapaz,",
+        "start": 0.88,
+        "end": 1.44
+      },
+      {
+        "word": "o",
+        "start": 1.68,
+        "end": 1.74
+      },
+      {
+        "word": "ônibus",
+        "start": 1.74,
+        "end": 2.1
+      },
+      {
+        "word": "já",
+        "start": 2.1,
+        "end": 2.24
+      },
+      {
+        "word": "está",
+        "start": 2.24,
+        "end": 2.48
+      },
+      {
+        "word": "chegando.",
+        "start": 2.48,
+        "end": 3.02
+      }
+    ],
+    "technical": {
+      "duration_ms": 3204,
+      "peak_dbfs": -3.57,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "4d348441196d16ed5fc5a2ea69580f56c64abe434e6230b9405564bd6d579be3"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-se-conditional",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Se chover amanhã eu fico em casa.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "dbd030bb6c2dfdcdd013ae5911da9b032501b4868c80fe9dec7f3210934c46ef",
+    "path": "media/daily/2026-12-28/window-example-dbd030bb6c2dfdcdd013ae59/audio.mp3",
+    "timings": [
+      {
+        "word": "Se",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "word": "chover",
+        "start": 0.22,
+        "end": 0.54
+      },
+      {
+        "word": "amanhã,",
+        "start": 0.54,
+        "end": 0.88
+      },
+      {
+        "word": "eu",
+        "start": 0.9,
+        "end": 0.96
+      },
+      {
+        "word": "fico",
+        "start": 0.96,
+        "end": 1.24
+      },
+      {
+        "word": "em",
+        "start": 1.24,
+        "end": 1.34
+      },
+      {
+        "word": "casa.",
+        "start": 1.34,
+        "end": 1.58
+      }
+    ],
+    "technical": {
+      "duration_ms": 1950,
+      "peak_dbfs": -4.35,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "0ed990dbffe9865483ed9e4da9a504fc31afc4acb79e7718720d28f60463aae1"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-dar-transfer",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Vou dar um presente ao meu primo.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "73b04bc4d709c1acccbfa2e9860b01115ea4183372400bb911f0d97e08f4411f",
+    "path": "media/daily/2026-12-28/window-example-73b04bc4d709c1acccbfa2e9/audio.mp3",
+    "timings": [
+      {
+        "word": "Vou",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "word": "dar",
+        "start": 0.22,
+        "end": 0.4
+      },
+      {
+        "word": "um",
+        "start": 0.4,
+        "end": 0.5
+      },
+      {
+        "word": "presente",
+        "start": 0.5,
+        "end": 0.82
+      },
+      {
+        "word": "ao",
+        "start": 0.82,
+        "end": 0.98
+      },
+      {
+        "word": "meu",
+        "start": 0.98,
+        "end": 1.06
+      },
+      {
+        "word": "primo.",
+        "start": 1.06,
+        "end": 1.3
+      }
+    ],
+    "technical": {
+      "duration_ms": 1622,
+      "peak_dbfs": -4.16,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "7f5ee06fb3752bf2d05b827fde9fe1b5562f3fda60063fc06611f2541c027c70"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-nada",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Não encontrei nada dentro da caixa.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "6d4dca481d5a2c6ad30d7c479a63c06faeba46a9d8a14ed9a097a4c559286abc",
+    "path": "media/daily/2026-12-28/window-example-6d4dca481d5a2c6ad30d7c47/audio.mp3",
+    "timings": [
+      {
+        "word": "Não",
+        "start": 0.0,
+        "end": 0.24
+      },
+      {
+        "word": "encontrei",
+        "start": 0.24,
+        "end": 0.7
+      },
+      {
+        "word": "nada",
+        "start": 0.7,
+        "end": 0.9
+      },
+      {
+        "word": "dentro",
+        "start": 0.9,
+        "end": 1.14
+      },
+      {
+        "word": "da",
+        "start": 1.14,
+        "end": 1.36
+      },
+      {
+        "word": "caixa.",
+        "start": 1.36,
+        "end": 1.76
+      }
+    ],
+    "technical": {
+      "duration_ms": 1952,
+      "peak_dbfs": -4.8,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "9e63cbdf06df26053b062cffd71e7db61dffe3f5e2de3b394b409ce894f2251f"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-sair-leave",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "A gente vai sair depois do almoço.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "45c646e89f629dbe7926670e0ca1ce45f426a424c876ad677370a403eab6229e",
+    "path": "media/daily/2026-12-28/window-example-45c646e89f629dbe7926670e/audio.mp3",
+    "timings": [
+      {
+        "word": "A",
+        "start": 0.0,
+        "end": 0.18
+      },
+      {
+        "word": "gente",
+        "start": 0.18,
+        "end": 0.34
+      },
+      {
+        "word": "vai",
+        "start": 0.34,
+        "end": 0.56
+      },
+      {
+        "word": "sair",
+        "start": 0.56,
+        "end": 0.8
+      },
+      {
+        "word": "depois",
+        "start": 0.8,
+        "end": 1.14
+      },
+      {
+        "word": "do",
+        "start": 1.14,
+        "end": 1.38
+      },
+      {
+        "word": "almoço.",
+        "start": 1.38,
+        "end": 1.88
+      }
+    ],
+    "technical": {
+      "duration_ms": 2066,
+      "peak_dbfs": -4.57,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "b9a86433222213c164f5692c6961f66bc0da0ae334f1225f410aba33f6fb2db0"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-ficar-remain",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Quero ficar aqui mais um pouco.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "0ef6763d329e3129e63962804cad4bb57aded82c91b13cb5a837f67ea16b6424",
+    "path": "media/daily/2026-12-28/window-example-0ef6763d329e3129e6396280/audio.mp3",
+    "timings": [
+      {
+        "word": "Quero",
+        "start": 0.0,
+        "end": 0.28
+      },
+      {
+        "word": "ficar",
+        "start": 0.28,
+        "end": 0.54
+      },
+      {
+        "word": "aqui",
+        "start": 0.54,
+        "end": 0.8
+      },
+      {
+        "word": "mais",
+        "start": 0.8,
+        "end": 1.0
+      },
+      {
+        "word": "um",
+        "start": 1.0,
+        "end": 1.2
+      },
+      {
+        "word": "pouco.",
+        "start": 1.2,
+        "end": 1.44
+      }
+    ],
+    "technical": {
+      "duration_ms": 1746,
+      "peak_dbfs": -3.47,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "09f46653da4ec59bd215e40103b1650bd34f49152329bd04cc297fd7714c7615"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-agora-now",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Eu preciso falar com você agora.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "c353fb280418c0bcf73cb76be6688074f45e99010764ae73ec12808d20c45ec8",
+    "path": "media/daily/2026-12-28/window-example-c353fb280418c0bcf73cb76b/audio.mp3",
+    "timings": [
+      {
+        "word": "Eu",
+        "start": 0.0,
+        "end": 0.16
+      },
+      {
+        "word": "preciso",
+        "start": 0.16,
+        "end": 0.46
+      },
+      {
+        "word": "falar",
+        "start": 0.46,
+        "end": 0.82
+      },
+      {
+        "word": "com",
+        "start": 0.82,
+        "end": 1.04
+      },
+      {
+        "word": "você",
+        "start": 1.04,
+        "end": 1.3
+      },
+      {
+        "word": "agora.",
+        "start": 1.3,
+        "end": 1.54
+      }
+    ],
+    "technical": {
+      "duration_ms": 1907,
+      "peak_dbfs": -3.44,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "2ad568ce6cbc2ec028a23d367d4caaef66fe22b24937cd814d09e1d07d759f15"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-me-indirect",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Ela me deu um livro ontem.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "b12f9f2e9b82292367b9ee5dffa153c7bc3210c1b7e4a1bb99b5df3dc2bbd469",
+    "path": "media/daily/2026-12-28/window-example-b12f9f2e9b82292367b9ee5d/audio.mp3",
+    "timings": [
+      {
+        "word": "Ela",
+        "start": 0.0,
+        "end": 0.2
+      },
+      {
+        "word": "me",
+        "start": 0.2,
+        "end": 0.36
+      },
+      {
+        "word": "deu",
+        "start": 0.36,
+        "end": 0.48
+      },
+      {
+        "word": "um",
+        "start": 0.48,
+        "end": 0.58
+      },
+      {
+        "word": "livro",
+        "start": 0.58,
+        "end": 0.8
+      },
+      {
+        "word": "ontem.",
+        "start": 0.8,
+        "end": 1.32
+      }
+    ],
+    "technical": {
+      "duration_ms": 1521,
+      "peak_dbfs": -8.04,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "9d19412b53f55ce007941e777308fd9ca9267b369649c7586e5a90e34d48cdfe"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-moleque-address",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Ei, moleque, cuidado com a bicicleta!",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "62a69c87f1c09141348495ac2c13628a548ea0790b72633d90aa909d7883363a",
+    "path": "media/daily/2026-12-28/window-example-62a69c87f1c09141348495ac/audio.mp3",
+    "timings": [
+      {
+        "word": "Ei,",
+        "start": 0.0,
+        "end": 0.32
+      },
+      {
+        "word": "moleque,",
+        "start": 0.56,
+        "end": 1.2
+      },
+      {
+        "word": "cuidado",
+        "start": 1.48,
+        "end": 1.82
+      },
+      {
+        "word": "com",
+        "start": 1.82,
+        "end": 2.02
+      },
+      {
+        "word": "a",
+        "start": 2.02,
+        "end": 2.08
+      },
+      {
+        "word": "bicicleta!",
+        "start": 2.08,
+        "end": 2.78
+      }
+    ],
+    "technical": {
+      "duration_ms": 2910,
+      "peak_dbfs": -4.43,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "765439327354c9a0790859b0089d4b2f8abdca5bc7a60fa88dd54cc197dfd55f"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-quem",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Quem deixou a luz da cozinha acesa?",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "dd1754ccc98ebb04d6b200cb04b539d9e87b8956029090ef8d8a83715a207edf",
+    "path": "media/daily/2026-12-28/window-example-dd1754ccc98ebb04d6b200cb/audio.mp3",
+    "timings": [
+      {
+        "word": "Quem",
+        "start": 0.0,
+        "end": 0.2
+      },
+      {
+        "word": "deixou",
+        "start": 0.2,
+        "end": 0.6
+      },
+      {
+        "word": "a",
+        "start": 0.6,
+        "end": 0.68
+      },
+      {
+        "word": "luz",
+        "start": 0.68,
+        "end": 0.9
+      },
+      {
+        "word": "da",
+        "start": 0.9,
+        "end": 1.08
+      },
+      {
+        "word": "cozinha",
+        "start": 1.08,
+        "end": 1.44
+      },
+      {
+        "word": "acesa?",
+        "start": 1.44,
+        "end": 1.84
+      }
+    ],
+    "technical": {
+      "duration_ms": 2028,
+      "peak_dbfs": -5.02,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "7193190edcf9dc7528434d5b9f519434418489cff0c3ac260f7be5e5f8b3e31c"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-saber-know",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Eu sei onde fica a estação.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "e062e0bb5580738ac1625d407d414ca1b2e5a29a41396b8613ea2360238226af",
+    "path": "media/daily/2026-12-28/window-example-e062e0bb5580738ac1625d40/audio.mp3",
+    "timings": [
+      {
+        "word": "Eu",
+        "start": 0.0,
+        "end": 0.16
+      },
+      {
+        "word": "sei",
+        "start": 0.16,
+        "end": 0.4
+      },
+      {
+        "word": "onde",
+        "start": 0.4,
+        "end": 0.56
+      },
+      {
+        "word": "fica",
+        "start": 0.56,
+        "end": 0.9
+      },
+      {
+        "word": "a",
+        "start": 0.9,
+        "end": 1.04
+      },
+      {
+        "word": "estação.",
+        "start": 1.04,
+        "end": 1.56
+      }
+    ],
+    "technical": {
+      "duration_ms": 1730,
+      "peak_dbfs": -3.72,
+      "rms_dbfs": -22.46,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "07fd4d6b406b60f544a11abcf40dda08a32a8f267899905136e7ff194daaa3cf"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-aquele-det",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Você conhece aquele senhor de azul?",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "f3938919b6db91c83be1c3d6f06fa79086764fd98793b0e1573d5c7d5790180b",
+    "path": "media/daily/2026-12-28/window-example-f3938919b6db91c83be1c3d6/audio.mp3",
+    "timings": [
+      {
+        "word": "Você",
+        "start": 0.0,
+        "end": 0.26
+      },
+      {
+        "word": "conhece",
+        "start": 0.26,
+        "end": 0.72
+      },
+      {
+        "word": "aquele",
+        "start": 0.72,
+        "end": 0.96
+      },
+      {
+        "word": "senhor",
+        "start": 0.96,
+        "end": 1.22
+      },
+      {
+        "word": "de",
+        "start": 1.22,
+        "end": 1.4
+      },
+      {
+        "word": "azul?",
+        "start": 1.4,
+        "end": 1.64
+      }
+    ],
+    "technical": {
+      "duration_ms": 1938,
+      "peak_dbfs": -5.81,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "59b3d5d81d6c356e1d4b036c918a291d4ef72b0d5a9d7f61f9abce7dfbba5522"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-e-follow-up",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "E o seu irmão vai junto?",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "13d08bbaee5fbf82850d71f31b251f8cb71069c3ff3bf3548d4d6ef26987e806",
+    "path": "media/daily/2026-12-28/window-example-13d08bbaee5fbf82850d71f3/audio.mp3",
+    "timings": [
+      {
+        "word": "E",
+        "start": 0.0,
+        "end": 0.16
+      },
+      {
+        "word": "o",
+        "start": 0.16,
+        "end": 0.24
+      },
+      {
+        "word": "seu",
+        "start": 0.24,
+        "end": 0.36
+      },
+      {
+        "word": "irmão",
+        "start": 0.36,
+        "end": 0.72
+      },
+      {
+        "word": "vai",
+        "start": 0.72,
+        "end": 0.9
+      },
+      {
+        "word": "junto.",
+        "start": 0.9,
+        "end": 1.12
+      }
+    ],
+    "technical": {
+      "duration_ms": 1458,
+      "peak_dbfs": -7.75,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "742e49109b7255b53d63d5d9b1cb25367e5b3c615918897b07e0416ab28bb748"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-falar-report",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Ela falou que chegaria mais tarde.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "54614aa332098cecf988da70c1ccb3ec6f3cb91fcecaba86a5ba8766b88942c3",
+    "path": "media/daily/2026-12-28/window-example-54614aa332098cecf988da70/audio.mp3",
+    "timings": [
+      {
+        "word": "Ela",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "word": "falou",
+        "start": 0.22,
+        "end": 0.54
+      },
+      {
+        "word": "que",
+        "start": 0.54,
+        "end": 0.7
+      },
+      {
+        "word": "chegaria",
+        "start": 0.7,
+        "end": 1.08
+      },
+      {
+        "word": "mais",
+        "start": 1.08,
+        "end": 1.24
+      },
+      {
+        "word": "tarde.",
+        "start": 1.24,
+        "end": 1.52
+      }
+    ],
+    "technical": {
+      "duration_ms": 1871,
+      "peak_dbfs": -4.39,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "cbdcf5fafbfb9bfb86b60d9c0f7d88eddb88152235e020026e2476535f5cd56c"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-de-reference",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "A entrada fica perto de uma árvore.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "877863c48aa5acad2abbdc889ff8fbf7f5eb1b1ce7a07f28ea3f3c2703b04dd8",
+    "path": "media/daily/2026-12-28/window-example-877863c48aa5acad2abbdc88/audio.mp3",
+    "timings": [
+      {
+        "word": "A",
+        "start": 0.0,
+        "end": 0.18
+      },
+      {
+        "word": "entrada",
+        "start": 0.18,
+        "end": 0.52
+      },
+      {
+        "word": "fica",
+        "start": 0.52,
+        "end": 0.9
+      },
+      {
+        "word": "perto",
+        "start": 0.9,
+        "end": 1.22
+      },
+      {
+        "word": "de",
+        "start": 1.22,
+        "end": 1.4
+      },
+      {
+        "word": "uma",
+        "start": 1.4,
+        "end": 1.54
+      },
+      {
+        "word": "árvore.",
+        "start": 1.54,
+        "end": 1.98
+      }
+    ],
+    "technical": {
+      "duration_ms": 2175,
+      "peak_dbfs": -3.62,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "69587f5590b47a16e10c11c642c8625209fb985a965e0f596e7e2203b7d31c74"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-estar-location",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O livro está em cima da mesa.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "28c671bae27cf180ae9348d3bacd670892a5498cc97a5cb236018f0d9a405e96",
+    "path": "media/daily/2026-12-28/window-example-28c671bae27cf180ae9348d3/audio.mp3",
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.18
+      },
+      {
+        "word": "livro",
+        "start": 0.18,
+        "end": 0.38
+      },
+      {
+        "word": "está",
+        "start": 0.38,
+        "end": 0.66
+      },
+      {
+        "word": "em",
+        "start": 0.66,
+        "end": 0.82
+      },
+      {
+        "word": "cima",
+        "start": 0.82,
+        "end": 1.02
+      },
+      {
+        "word": "da",
+        "start": 1.02,
+        "end": 1.2
+      },
+      {
+        "word": "mesa.",
+        "start": 1.2,
+        "end": 1.46
+      }
+    ],
+    "technical": {
+      "duration_ms": 1764,
+      "peak_dbfs": -5.76,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "f15901f354b6301202c0bedce6419fb91736b9f726badc33664dd534335d0800"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-bandido-criminal",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O bandido fugiu pela porta dos fundos.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "c113c9bc2e7ccebf081d63816c7f1446fea7d46c8e0680b1eaaaff21b9b23ddd",
+    "path": "media/daily/2026-12-28/window-example-c113c9bc2e7ccebf081d6381/audio.mp3",
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.16
+      },
+      {
+        "word": "bandido",
+        "start": 0.16,
+        "end": 0.58
+      },
+      {
+        "word": "fugiu",
+        "start": 0.58,
+        "end": 0.96
+      },
+      {
+        "word": "pela",
+        "start": 0.96,
+        "end": 1.14
+      },
+      {
+        "word": "porta",
+        "start": 1.14,
+        "end": 1.48
+      },
+      {
+        "word": "dos",
+        "start": 1.48,
+        "end": 1.72
+      },
+      {
+        "word": "fundos.",
+        "start": 1.72,
+        "end": 2.26
+      }
+    ],
+    "technical": {
+      "duration_ms": 2434,
+      "peak_dbfs": -4.59,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "c7dbedd4d0ab929daa2ff6f08ffd55b6f2146cb367ea19071222e93cde3b67c5"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-um-count",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Só falta um minuto para começar.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "4d754125176e875e8904a253e32368d7c39376f5f11db02846252e822ff75645",
+    "path": "media/daily/2026-12-28/window-example-4d754125176e875e8904a253/audio.mp3",
+    "timings": [
+      {
+        "word": "Só",
+        "start": 0.0,
+        "end": 0.26
+      },
+      {
+        "word": "falta",
+        "start": 0.26,
+        "end": 0.54
+      },
+      {
+        "word": "um",
+        "start": 0.54,
+        "end": 0.7
+      },
+      {
+        "word": "minuto",
+        "start": 0.7,
+        "end": 1.04
+      },
+      {
+        "word": "para",
+        "start": 1.04,
+        "end": 1.16
+      },
+      {
+        "word": "começar.",
+        "start": 1.16,
+        "end": 1.54
+      }
+    ],
+    "technical": {
+      "duration_ms": 1840,
+      "peak_dbfs": -4.69,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "8bb7af24ed9af32205cf608cae831b2a3f5e7ec064b126f76b987df5b5b88baf"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-vir-come",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Você pode vir aqui depois do trabalho?",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "21f7a6910a47b86c846681998d96acd7b4078097fd822673e885e98d5bc03e8f",
+    "path": "media/daily/2026-12-28/window-example-21f7a6910a47b86c84668199/audio.mp3",
+    "timings": [
+      {
+        "word": "Você",
+        "start": 0.0,
+        "end": 0.24
+      },
+      {
+        "word": "pode",
+        "start": 0.24,
+        "end": 0.46
+      },
+      {
+        "word": "vir",
+        "start": 0.46,
+        "end": 0.68
+      },
+      {
+        "word": "aqui",
+        "start": 0.68,
+        "end": 0.86
+      },
+      {
+        "word": "depois",
+        "start": 0.86,
+        "end": 1.22
+      },
+      {
+        "word": "do",
+        "start": 1.22,
+        "end": 1.4
+      },
+      {
+        "word": "trabalho.",
+        "start": 1.4,
+        "end": 1.72
+      }
+    ],
+    "technical": {
+      "duration_ms": 2102,
+      "peak_dbfs": -4.87,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "0350a87614311c5f4a038dbd57f3985d60451d9eb3f09cf289b4e38bf0a50a0a"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-achar-think",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Eu acho que ele tem razão.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "874371e3a98f48fb5a11a4fde7efbdd6cbd1e157b6f61a9dc7685c1a93bc1da4",
+    "path": "media/daily/2026-12-28/window-example-874371e3a98f48fb5a11a4fd/audio.mp3",
+    "timings": [
+      {
+        "word": "Eu",
+        "start": 0.0,
+        "end": 0.18
+      },
+      {
+        "word": "acho",
+        "start": 0.18,
+        "end": 0.42
+      },
+      {
+        "word": "que",
+        "start": 0.42,
+        "end": 0.6
+      },
+      {
+        "word": "ele",
+        "start": 0.6,
+        "end": 0.7
+      },
+      {
+        "word": "tem",
+        "start": 0.7,
+        "end": 0.9
+      },
+      {
+        "word": "razão.",
+        "start": 0.9,
+        "end": 1.32
+      }
+    ],
+    "technical": {
+      "duration_ms": 1465,
+      "peak_dbfs": -3.31,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "ac2b7f9b398b2fa8729a5b9ff835167d758ac96ab18a4bdbf83389bbd02d25fb"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-em-object",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Pensei em você durante a viagem.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "da050f4c18b91d8ee9d1018d7ce1a75b1c93836af1cbc42b9ee9db5cf634e809",
+    "path": "media/daily/2026-12-28/window-example-da050f4c18b91d8ee9d1018d/audio.mp3",
+    "timings": [
+      {
+        "word": "Pensei",
+        "start": 0.0,
+        "end": 0.52
+      },
+      {
+        "word": "em",
+        "start": 0.52,
+        "end": 0.56
+      },
+      {
+        "word": "você",
+        "start": 0.56,
+        "end": 0.74
+      },
+      {
+        "word": "durante",
+        "start": 0.74,
+        "end": 1.08
+      },
+      {
+        "word": "a",
+        "start": 1.08,
+        "end": 1.26
+      },
+      {
+        "word": "viagem.",
+        "start": 1.26,
+        "end": 1.7
+      }
+    ],
+    "technical": {
+      "duration_ms": 1913,
+      "peak_dbfs": -7.21,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "4eafeac892665b575af3deafae1b3f38555f8c81651d1caafdb97161ea115f0b"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-em-state",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Estamos em dúvida sobre o horário.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "0a8760868f34661313228a20dd6ed707fc83153a4d448a90a1317975f88d0cea",
+    "path": "media/daily/2026-12-28/window-example-0a8760868f34661313228a20/audio.mp3",
+    "timings": [
+      {
+        "word": "Estamos",
+        "start": 0.0,
+        "end": 0.44
+      },
+      {
+        "word": "em",
+        "start": 0.44,
+        "end": 0.68
+      },
+      {
+        "word": "dúvida",
+        "start": 0.68,
+        "end": 1.06
+      },
+      {
+        "word": "sobre",
+        "start": 1.06,
+        "end": 1.4
+      },
+      {
+        "word": "o",
+        "start": 1.4,
+        "end": 1.54
+      },
+      {
+        "word": "horário.",
+        "start": 1.54,
+        "end": 1.9
+      }
+    ],
+    "technical": {
+      "duration_ms": 2080,
+      "peak_dbfs": -6.26,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "b6fc0638ee10991cff6108230af70af2e8ac7a0667981e1f94aa391430f1fcb3"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-moleque-boy",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O moleque soltou uma pipa no parque.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "3da99a00152d285a05eb7e4552fa21a543a1ff2181e4400e8ff7dd10d15414f7",
+    "path": "media/daily/2026-12-28/window-example-3da99a00152d285a05eb7e45/audio.mp3",
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.16
+      },
+      {
+        "word": "moleque",
+        "start": 0.16,
+        "end": 0.54
+      },
+      {
+        "word": "soltou",
+        "start": 0.54,
+        "end": 0.9
+      },
+      {
+        "word": "uma",
+        "start": 0.9,
+        "end": 1.04
+      },
+      {
+        "word": "pipa",
+        "start": 1.04,
+        "end": 1.34
+      },
+      {
+        "word": "no",
+        "start": 1.34,
+        "end": 1.4
+      },
+      {
+        "word": "parque.",
+        "start": 1.4,
+        "end": 1.9
+      }
+    ],
+    "technical": {
+      "duration_ms": 2033,
+      "peak_dbfs": -4.52,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "f0aa305ed4c7c7625b55ed6cbabbbd66ff84a3c0f647a6bbdf2e45c454d7cfc3"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-mais-degree",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Esse caminho é mais curto que aquele.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "2c4a20fc2ce17c456add4faebabb1ac6079aa6d3b9bdf3ac124c836f5755c3d9",
+    "path": "media/daily/2026-12-28/window-example-2c4a20fc2ce17c456add4fae/audio.mp3",
+    "timings": [
+      {
+        "word": "esse",
+        "start": 0.0,
+        "end": 0.26
+      },
+      {
+        "word": "caminho",
+        "start": 0.26,
+        "end": 0.54
+      },
+      {
+        "word": "é",
+        "start": 0.54,
+        "end": 0.74
+      },
+      {
+        "word": "mais",
+        "start": 0.74,
+        "end": 0.88
+      },
+      {
+        "word": "curto",
+        "start": 0.88,
+        "end": 1.3
+      },
+      {
+        "word": "que",
+        "start": 1.3,
+        "end": 1.38
+      },
+      {
+        "word": "aquele.",
+        "start": 1.38,
+        "end": 1.64
+      }
+    ],
+    "technical": {
+      "duration_ms": 1973,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "f6a0a530bb0f957254f573926cb1a42688698153a1135c7674f2a11804595d0c"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-que-causal",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Leva o casaco que vai esfriar.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "b81dbf985526a674b2f1f78b5586e42da2ed4ca5b57178f7653e1722b3043c28",
+    "path": "media/daily/2026-12-28/window-example-b81dbf985526a674b2f1f78b/audio.mp3",
+    "timings": [
+      {
+        "word": "Leva",
+        "start": 0.0,
+        "end": 0.28
+      },
+      {
+        "word": "o",
+        "start": 0.28,
+        "end": 0.36
+      },
+      {
+        "word": "casaco",
+        "start": 0.36,
+        "end": 0.82
+      },
+      {
+        "word": "que",
+        "start": 0.82,
+        "end": 0.98
+      },
+      {
+        "word": "vai",
+        "start": 0.98,
+        "end": 1.12
+      },
+      {
+        "word": "esfriar.",
+        "start": 1.12,
+        "end": 1.6
+      }
+    ],
+    "technical": {
+      "duration_ms": 1759,
+      "peak_dbfs": -2.67,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "181e63bc3a089c59496bd978ce0a1b367e99911f1a201b5c6d0ae46e928841ad"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-ser-possessive",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "A bicicleta vermelha é da minha irmã.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "e445e8b5c3b5188038eb3dd5e4d91dd507f4cb22f141c1c5c10f9fdcfd54f073",
+    "path": "media/daily/2026-12-28/window-example-e445e8b5c3b5188038eb3dd5/audio.mp3",
+    "timings": [
+      {
+        "word": "A",
+        "start": 0.0,
+        "end": 0.18
+      },
+      {
+        "word": "bicicleta",
+        "start": 0.18,
+        "end": 0.86
+      },
+      {
+        "word": "vermelha",
+        "start": 0.86,
+        "end": 1.3
+      },
+      {
+        "word": "é",
+        "start": 1.3,
+        "end": 1.36
+      },
+      {
+        "word": "da",
+        "start": 1.36,
+        "end": 1.44
+      },
+      {
+        "word": "minha",
+        "start": 1.44,
+        "end": 1.6
+      },
+      {
+        "word": "irmã.",
+        "start": 1.6,
+        "end": 1.98
+      }
+    ],
+    "technical": {
+      "duration_ms": 2174,
+      "peak_dbfs": -4.88,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "70cb667f9d9a57984d02f0c8d192b8d15a4c5db64cc99f4b580c3362bf36bb95"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-de-content",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Comprei uma garrafa de suco natural.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "6595772ca6da3462bec567de0ca62c713f6afc4b1abf048c04771f2799e71a75",
+    "path": "media/daily/2026-12-28/window-example-6595772ca6da3462bec567de/audio.mp3",
+    "timings": [
+      {
+        "word": "Comprei",
+        "start": 0.0,
+        "end": 0.52
+      },
+      {
+        "word": "uma",
+        "start": 0.52,
+        "end": 0.6
+      },
+      {
+        "word": "garrafa",
+        "start": 0.6,
+        "end": 1.08
+      },
+      {
+        "word": "de",
+        "start": 1.08,
+        "end": 1.18
+      },
+      {
+        "word": "suco",
+        "start": 1.18,
+        "end": 1.44
+      },
+      {
+        "word": "natural.",
+        "start": 1.44,
+        "end": 1.68
+      }
+    ],
+    "technical": {
+      "duration_ms": 2109,
+      "peak_dbfs": -3.37,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "88341d944f003874a826faee108a47490b3eb10527a140e2ccae3caca32fe3e7"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-ficar-become",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Meu irmão ficou feliz com a notícia.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "4517f072f57bf58e693f9fdb4610151fd7d529474cf5e3bbd4b2dfd4150cbe65",
+    "path": "media/daily/2026-12-28/window-example-4517f072f57bf58e693f9fdb/audio.mp3",
+    "timings": [
+      {
+        "word": "Meu",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "word": "irmão",
+        "start": 0.22,
+        "end": 0.56
+      },
+      {
+        "word": "ficou",
+        "start": 0.56,
+        "end": 0.74
+      },
+      {
+        "word": "feliz",
+        "start": 0.74,
+        "end": 1.1
+      },
+      {
+        "word": "com",
+        "start": 1.1,
+        "end": 1.3
+      },
+      {
+        "word": "a",
+        "start": 1.3,
+        "end": 1.34
+      },
+      {
+        "word": "notícia.",
+        "start": 1.34,
+        "end": 1.82
+      }
+    ],
+    "technical": {
+      "duration_ms": 2042,
+      "peak_dbfs": -6.15,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "0e191641d4dea7a219e7708c240e88c0e7c4d15df492022aaeffad92f13795e8"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-morrer",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Sem água essa planta pode morrer.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "fdd4919000546574ad25560b0031975c6c26161b6ace6b1bdbd63270bd8c95f4",
+    "path": "media/daily/2026-12-28/window-example-fdd4919000546574ad25560b/audio.mp3",
+    "timings": [
+      {
+        "word": "Sem",
+        "start": 0.0,
+        "end": 0.34
+      },
+      {
+        "word": "água,",
+        "start": 0.34,
+        "end": 0.58
+      },
+      {
+        "word": "essa",
+        "start": 0.7,
+        "end": 0.78
+      },
+      {
+        "word": "planta",
+        "start": 0.78,
+        "end": 1.22
+      },
+      {
+        "word": "pode",
+        "start": 1.22,
+        "end": 1.38
+      },
+      {
+        "word": "morrer.",
+        "start": 1.38,
+        "end": 1.8
+      }
+    ],
+    "technical": {
+      "duration_ms": 1983,
+      "peak_dbfs": -4.75,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "3c80ac641165605a9c66464a18a9d39f6539c4d2827d26872755eb5fe2c967da"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-se-pronominal",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Ela se lembrou do meu aniversário.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "9757f46919552cf0ab002d084aada756cc35348fd830d6a98aee059a10d7a88f",
+    "path": "media/daily/2026-12-28/window-example-9757f46919552cf0ab002d08/audio.mp3",
+    "timings": [
+      {
+        "word": "Ela",
+        "start": 0.0,
+        "end": 0.28
+      },
+      {
+        "word": "se",
+        "start": 0.28,
+        "end": 0.44
+      },
+      {
+        "word": "lembrou",
+        "start": 0.44,
+        "end": 0.8
+      },
+      {
+        "word": "do",
+        "start": 0.8,
+        "end": 0.9
+      },
+      {
+        "word": "meu",
+        "start": 0.9,
+        "end": 1.0
+      },
+      {
+        "word": "aniversário.",
+        "start": 1.0,
+        "end": 1.72
+      }
+    ],
+    "technical": {
+      "duration_ms": 1899,
+      "peak_dbfs": -6.99,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "34df1e0481cf12ac690419a31ae6c65adc6293ebefb2c030c226f218b138ce01"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-calma-call",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Calma, ainda temos tempo para resolver isso.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "20611ccef4e6c53ee92cbc3447ae4af2ce615073d322b99c74d94c4c186e98de",
+    "path": "media/daily/2026-12-28/window-example-20611ccef4e6c53ee92cbc34/audio.mp3",
+    "timings": [
+      {
+        "word": "Calma,",
+        "start": 0.0,
+        "end": 0.46
+      },
+      {
+        "word": "ainda",
+        "start": 0.64,
+        "end": 0.76
+      },
+      {
+        "word": "temos",
+        "start": 0.76,
+        "end": 1.08
+      },
+      {
+        "word": "tempo",
+        "start": 1.08,
+        "end": 1.44
+      },
+      {
+        "word": "para",
+        "start": 1.44,
+        "end": 1.66
+      },
+      {
+        "word": "resolver",
+        "start": 1.66,
+        "end": 2.0
+      },
+      {
+        "word": "isso.",
+        "start": 2.0,
+        "end": 2.36
+      }
+    ],
+    "technical": {
+      "duration_ms": 2573,
+      "peak_dbfs": -2.31,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "6d827443d98d7a0f30f087a40720bced20a55cc0d1725f3c764e75ff5d1eea3b"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-me-direct",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Ela me viu na feira ontem.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "6c195e0e57d892df654dc448cd33d01eff415249e2afe317923816f13574279c",
+    "path": "media/daily/2026-12-28/window-example-6c195e0e57d892df654dc448/audio.mp3",
+    "timings": [
+      {
+        "word": "Ela",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "word": "me",
+        "start": 0.22,
+        "end": 0.38
+      },
+      {
+        "word": "viu",
+        "start": 0.38,
+        "end": 0.56
+      },
+      {
+        "word": "na",
+        "start": 0.56,
+        "end": 0.72
+      },
+      {
+        "word": "feira",
+        "start": 0.72,
+        "end": 1.04
+      },
+      {
+        "word": "ontem.",
+        "start": 1.04,
+        "end": 1.46
+      }
+    ],
+    "technical": {
+      "duration_ms": 1658,
+      "peak_dbfs": -7.41,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "c7d38ff6c03eba6e557e2fe94496ab1a32d9e224006cc0780ae97eba89e60627"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-pegar-catch",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O gato pegou a bolinha no ar.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "9b45b58aa25c178fdbed788d79773d86e931c67699d6fa908c998cc033a29560",
+    "path": "media/daily/2026-12-28/window-example-9b45b58aa25c178fdbed788d/audio.mp3",
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.18
+      },
+      {
+        "word": "gato",
+        "start": 0.18,
+        "end": 0.46
+      },
+      {
+        "word": "pegou",
+        "start": 0.46,
+        "end": 0.82
+      },
+      {
+        "word": "a",
+        "start": 0.82,
+        "end": 0.92
+      },
+      {
+        "word": "bolinha",
+        "start": 0.92,
+        "end": 1.22
+      },
+      {
+        "word": "no",
+        "start": 1.22,
+        "end": 1.38
+      },
+      {
+        "word": "ar.",
+        "start": 1.38,
+        "end": 1.52
+      }
+    ],
+    "technical": {
+      "duration_ms": 1727,
+      "peak_dbfs": -5.47,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "d947a3a5cecd061e62b97efbe8d6d0a2e3b5c41bf0f964399f18ac0b3380883f"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-olhar-look",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Quero olhar as fotos da viagem.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "f35e33d64deb62229b88e004287af957261985105085b2658e4494ad9297fadf",
+    "path": "media/daily/2026-12-28/window-example-f35e33d64deb62229b88e004/audio.mp3",
+    "timings": [
+      {
+        "word": "Quero",
+        "start": 0.0,
+        "end": 0.28
+      },
+      {
+        "word": "olhar",
+        "start": 0.28,
+        "end": 0.52
+      },
+      {
+        "word": "as",
+        "start": 0.52,
+        "end": 0.72
+      },
+      {
+        "word": "fotos",
+        "start": 0.72,
+        "end": 1.04
+      },
+      {
+        "word": "da",
+        "start": 1.04,
+        "end": 1.28
+      },
+      {
+        "word": "viagem.",
+        "start": 1.28,
+        "end": 1.78
+      }
+    ],
+    "technical": {
+      "duration_ms": 2011,
+      "peak_dbfs": -5.41,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "7b439936c78d04880ea7ab64653886674b2b135e904b14e5c4578dfc2a62ae28"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-ou",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Prefere suco de laranja ou de uva?",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "c5db2ff42e756601904dee180a1ef4c27b462b41e20ba09d7c595671235a25d1",
+    "path": "media/daily/2026-12-28/window-example-c5db2ff42e756601904dee18/audio.mp3",
+    "timings": [
+      {
+        "word": "Prefere",
+        "start": 0.0,
+        "end": 0.52
+      },
+      {
+        "word": "suco",
+        "start": 0.52,
+        "end": 0.84
+      },
+      {
+        "word": "de",
+        "start": 0.84,
+        "end": 0.96
+      },
+      {
+        "word": "laranja",
+        "start": 0.96,
+        "end": 1.44
+      },
+      {
+        "word": "ou",
+        "start": 1.44,
+        "end": 1.54
+      },
+      {
+        "word": "de",
+        "start": 1.54,
+        "end": 1.66
+      },
+      {
+        "word": "uva.",
+        "start": 1.66,
+        "end": 1.98
+      }
+    ],
+    "technical": {
+      "duration_ms": 2137,
+      "peak_dbfs": -6.21,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "074b90413091aaab5573eab91c12a4dfeb1ff104800a446bb81ac8d10bb31ece"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-dizer-say",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Preciso dizer uma coisa ao gerente.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "3302b49116663aabf348f179f964f82e33328490048e62c19a6508f98bf2e4ec",
+    "path": "media/daily/2026-12-28/window-example-3302b49116663aabf348f179/audio.mp3",
+    "timings": [
+      {
+        "word": "Preciso",
+        "start": 0.0,
+        "end": 0.48
+      },
+      {
+        "word": "dizer",
+        "start": 0.48,
+        "end": 0.72
+      },
+      {
+        "word": "uma",
+        "start": 0.72,
+        "end": 0.92
+      },
+      {
+        "word": "coisa",
+        "start": 0.92,
+        "end": 1.2
+      },
+      {
+        "word": "ao",
+        "start": 1.2,
+        "end": 1.38
+      },
+      {
+        "word": "gerente.",
+        "start": 1.38,
+        "end": 1.78
+      }
+    ],
+    "technical": {
+      "duration_ms": 1997,
+      "peak_dbfs": -6.45,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "847ce3cd7e964dfbc6728b359ce08a0a4b06c274111f02f502e16eed654e9d34"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-e-greeting",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "E aí, como foi o fim de semana?",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "f235e497bc00982ad7afe2e4731b6ee1dc46310f66d02694139833e39a4971d6",
+    "path": "media/daily/2026-12-28/window-example-f235e497bc00982ad7afe2e4/audio.mp3",
+    "timings": [
+      {
+        "word": "E",
+        "start": 0.0,
+        "end": 0.2
+      },
+      {
+        "word": "aí,",
+        "start": 0.2,
+        "end": 0.4
+      },
+      {
+        "word": "como",
+        "start": 0.7,
+        "end": 0.94
+      },
+      {
+        "word": "foi",
+        "start": 0.94,
+        "end": 1.26
+      },
+      {
+        "word": "o",
+        "start": 1.26,
+        "end": 1.38
+      },
+      {
+        "word": "fim",
+        "start": 1.38,
+        "end": 1.56
+      },
+      {
+        "word": "de",
+        "start": 1.56,
+        "end": 1.68
+      },
+      {
+        "word": "semana?",
+        "start": 1.68,
+        "end": 1.98
+      }
+    ],
+    "technical": {
+      "duration_ms": 2383,
+      "peak_dbfs": -6.39,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "3fc0bfa2a46d05c2117fd815155eaf598bf31e5c75dc60c7bb95fa84e5bdb0dc"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-trabalhar-work",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Ela gosta de trabalhar perto de casa.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "f7c5aeac0adfab2e28534fdfa9ef85ec5449523e125594b7d76e87ae04099000",
+    "path": "media/daily/2026-12-28/window-example-f7c5aeac0adfab2e28534fdf/audio.mp3",
+    "timings": [
+      {
+        "word": "Ela",
+        "start": 0.0,
+        "end": 0.24
+      },
+      {
+        "word": "gosta",
+        "start": 0.24,
+        "end": 0.56
+      },
+      {
+        "word": "de",
+        "start": 0.56,
+        "end": 0.82
+      },
+      {
+        "word": "trabalhar",
+        "start": 0.82,
+        "end": 1.2
+      },
+      {
+        "word": "perto",
+        "start": 1.2,
+        "end": 1.5
+      },
+      {
+        "word": "de",
+        "start": 1.5,
+        "end": 1.76
+      },
+      {
+        "word": "casa.",
+        "start": 1.76,
+        "end": 2.02
+      }
+    ],
+    "technical": {
+      "duration_ms": 2379,
+      "peak_dbfs": -4.12,
+      "rms_dbfs": -22.46,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "25fc10c650f24606743979e3506e34f5b58292587e423b4d8dc5c4a658ed2b93"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-assim-manner",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Faça assim para abrir a tampa.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "56e214f002873039b543e2b442d98f4760eae08bec96ccc39f5aaf6262c0685a",
+    "path": "media/daily/2026-12-28/window-example-56e214f002873039b543e2b4/audio.mp3",
+    "timings": [
+      {
+        "word": "Faça",
+        "start": 0.0,
+        "end": 0.44
+      },
+      {
+        "word": "assim",
+        "start": 0.44,
+        "end": 0.66
+      },
+      {
+        "word": "para",
+        "start": 0.66,
+        "end": 0.84
+      },
+      {
+        "word": "abrir",
+        "start": 0.84,
+        "end": 1.06
+      },
+      {
+        "word": "a",
+        "start": 1.06,
+        "end": 1.22
+      },
+      {
+        "word": "tampa.",
+        "start": 1.22,
+        "end": 1.66
+      }
+    ],
+    "technical": {
+      "duration_ms": 1825,
+      "peak_dbfs": -3.92,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "f409f4eded56494476d191b447b0874282766f739b739031e69f0737ce4079bb"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-como-how",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Como você chegou tão cedo hoje?",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "82d86c7a2c1d5b3094ca64dcd9def3122d6a4672fa6b267ed72ab7513f468c54",
+    "path": "media/daily/2026-12-28/window-example-82d86c7a2c1d5b3094ca64dc/audio.mp3",
+    "timings": [
+      {
+        "word": "Como",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "word": "você",
+        "start": 0.22,
+        "end": 0.52
+      },
+      {
+        "word": "chegou",
+        "start": 0.52,
+        "end": 0.8
+      },
+      {
+        "word": "tão",
+        "start": 0.8,
+        "end": 1.08
+      },
+      {
+        "word": "cedo",
+        "start": 1.08,
+        "end": 1.52
+      },
+      {
+        "word": "hoje?",
+        "start": 1.52,
+        "end": 1.78
+      }
+    ],
+    "technical": {
+      "duration_ms": 1992,
+      "peak_dbfs": -7.1,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "18a5c8bd8d129c3a3b0bdc701b7a5d4301ad878255951ce60a5c2703ae90ceab"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-esperar-wait",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Vou esperar você perto da entrada.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "ff8804be6658fc8b79c9c2ece9797241f624defb32d34e15b3c3fb21d1903591",
+    "path": "media/daily/2026-12-28/window-example-ff8804be6658fc8b79c9c2ec/audio.mp3",
+    "timings": [
+      {
+        "word": "Vou",
+        "start": 0.0,
+        "end": 0.26
+      },
+      {
+        "word": "esperar",
+        "start": 0.26,
+        "end": 0.56
+      },
+      {
+        "word": "você",
+        "start": 0.56,
+        "end": 0.88
+      },
+      {
+        "word": "perto",
+        "start": 0.88,
+        "end": 1.22
+      },
+      {
+        "word": "da",
+        "start": 1.22,
+        "end": 1.5
+      },
+      {
+        "word": "entrada.",
+        "start": 1.5,
+        "end": 1.8
+      }
+    ],
+    "technical": {
+      "duration_ms": 2200,
+      "peak_dbfs": -5.92,
+      "rms_dbfs": -22.46,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "0b0d482d78e571850c2329a376b7d5f5064358524623cdd9e4416f30b6f5c783"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-irmao-sibling",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Meu irmão mora em outra cidade.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "07175dd19d10f6cb4e18eaf3395a8cd07e6f50383712d84cc637a82217ec728f",
+    "path": "media/daily/2026-12-28/window-example-07175dd19d10f6cb4e18eaf3/audio.mp3",
+    "timings": [
+      {
+        "word": "Meu",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "word": "irmão",
+        "start": 0.22,
+        "end": 0.58
+      },
+      {
+        "word": "mora",
+        "start": 0.58,
+        "end": 0.9
+      },
+      {
+        "word": "em",
+        "start": 0.9,
+        "end": 0.98
+      },
+      {
+        "word": "outra",
+        "start": 0.98,
+        "end": 1.26
+      },
+      {
+        "word": "cidade.",
+        "start": 1.26,
+        "end": 1.56
+      }
+    ],
+    "technical": {
+      "duration_ms": 1964,
+      "peak_dbfs": -7.75,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "060579cf44b27b802dba248d414ef643f22f9b7f0846827db35684955f571e5c"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-mano-address",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Vem comigo, mano, que eu te mostro.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "44dfd8a7286c9bc24845ab87ac26d6e38815c9060a792304e06910f3d21334eb",
+    "path": "media/daily/2026-12-28/window-example-44dfd8a7286c9bc24845ab87/audio.mp3",
+    "timings": [
+      {
+        "word": "Vem",
+        "start": 0.0,
+        "end": 0.28
+      },
+      {
+        "word": "comigo,",
+        "start": 0.28,
+        "end": 0.74
+      },
+      {
+        "word": "Mano,",
+        "start": 0.88,
+        "end": 1.34
+      },
+      {
+        "word": "que",
+        "start": 1.64,
+        "end": 1.78
+      },
+      {
+        "word": "eu",
+        "start": 1.78,
+        "end": 1.88
+      },
+      {
+        "word": "te",
+        "start": 1.88,
+        "end": 1.98
+      },
+      {
+        "word": "mostro.",
+        "start": 1.98,
+        "end": 2.44
+      }
+    ],
+    "technical": {
+      "duration_ms": 2579,
+      "peak_dbfs": -5.68,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "8cd82abde98b1336e4690b777343fe657dbbd9190811dece760886b9974f1349"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-compadre",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Obrigado, compadre, pela ajuda com a mudança.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "8a47ca9b011b72d05afe761089043bf1393b2dab7e1b705ea8b48fc85cb6311b",
+    "path": "media/daily/2026-12-28/window-example-8a47ca9b011b72d05afe7610/audio.mp3",
+    "timings": [
+      {
+        "word": "Obrigado,",
+        "start": 0.0,
+        "end": 0.72
+      },
+      {
+        "word": "compadre,",
+        "start": 0.9,
+        "end": 1.54
+      },
+      {
+        "word": "pela",
+        "start": 1.8,
+        "end": 2.0
+      },
+      {
+        "word": "ajuda",
+        "start": 2.0,
+        "end": 2.22
+      },
+      {
+        "word": "com",
+        "start": 2.22,
+        "end": 2.44
+      },
+      {
+        "word": "a",
+        "start": 2.44,
+        "end": 2.48
+      },
+      {
+        "word": "mudança.",
+        "start": 2.48,
+        "end": 2.98
+      }
+    ],
+    "technical": {
+      "duration_ms": 3181,
+      "peak_dbfs": -3.65,
+      "rms_dbfs": -22.43,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "564670d8c0055470399ce105b5f702aa848ab8e862325ecd2b352fa1b47dc88f"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-la-urge",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Vai lá e pergunta o preço.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "0a609a5d9e8a3a761434563e30f67fdae4b038893c515325a8211fb2d50a0d9a",
+    "path": "media/daily/2026-12-28/window-example-0a609a5d9e8a3a761434563e/audio.mp3",
+    "timings": [
+      {
+        "word": "Vai",
+        "start": 0.0,
+        "end": 0.26
+      },
+      {
+        "word": "lá",
+        "start": 0.26,
+        "end": 0.46
+      },
+      {
+        "word": "e",
+        "start": 0.46,
+        "end": 0.6
+      },
+      {
+        "word": "pergunta",
+        "start": 0.6,
+        "end": 0.92
+      },
+      {
+        "word": "o",
+        "start": 0.92,
+        "end": 1.12
+      },
+      {
+        "word": "preço.",
+        "start": 1.12,
+        "end": 1.28
+      }
+    ],
+    "technical": {
+      "duration_ms": 1644,
+      "peak_dbfs": -3.01,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "44f455e84b71203e463c37670ceae2279400074b56f8b40331c7b8835ac6309e"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-muito-degree",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O parque ficou muito bonito na primavera.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "f1b538677bf2b40adaecd80a927e1487ad92183fae655e56acdb75895518a60e",
+    "path": "media/daily/2026-12-28/window-example-f1b538677bf2b40adaecd80a/audio.mp3",
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.16
+      },
+      {
+        "word": "parque",
+        "start": 0.16,
+        "end": 0.5
+      },
+      {
+        "word": "ficou",
+        "start": 0.5,
+        "end": 0.78
+      },
+      {
+        "word": "muito",
+        "start": 0.78,
+        "end": 1.06
+      },
+      {
+        "word": "bonito",
+        "start": 1.06,
+        "end": 1.48
+      },
+      {
+        "word": "na",
+        "start": 1.48,
+        "end": 1.66
+      },
+      {
+        "word": "primavera.",
+        "start": 1.66,
+        "end": 2.32
+      }
+    ],
+    "technical": {
+      "duration_ms": 2458,
+      "peak_dbfs": -2.76,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "5f885dd3d818465e3d36db4f3e5e913a70a05de3983b7d9a8a331e786a51de7e"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-pai-father",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Meu pai trabalha perto da estação.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "ab74c1998f5d9499a1d89eccc61abc246b6469b63695d09fd7ce53f031d9d7d5",
+    "path": "media/daily/2026-12-28/window-example-ab74c1998f5d9499a1d89ecc/audio.mp3",
+    "timings": [
+      {
+        "word": "Meu",
+        "start": 0.0,
+        "end": 0.18
+      },
+      {
+        "word": "pai",
+        "start": 0.18,
+        "end": 0.4
+      },
+      {
+        "word": "trabalha",
+        "start": 0.4,
+        "end": 0.92
+      },
+      {
+        "word": "perto",
+        "start": 0.92,
+        "end": 1.12
+      },
+      {
+        "word": "da",
+        "start": 1.12,
+        "end": 1.34
+      },
+      {
+        "word": "estação.",
+        "start": 1.34,
+        "end": 1.9
+      }
+    ],
+    "technical": {
+      "duration_ms": 2084,
+      "peak_dbfs": -2.98,
+      "rms_dbfs": -22.43,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "734b48b19dc3b9c98ce0560ca7c0d654d20e38d0cd7c2f56c23ba9079c329ae6"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-poder-possible",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Pode chover no fim da tarde.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "b5910a4da06924940ff8669211f41b5b4a7f7d58c7b61d165ed8958d41d64b90",
+    "path": "media/daily/2026-12-28/window-example-b5910a4da06924940ff86692/audio.mp3",
+    "timings": [
+      {
+        "word": "Pode",
+        "start": 0.0,
+        "end": 0.26
+      },
+      {
+        "word": "chover",
+        "start": 0.26,
+        "end": 0.56
+      },
+      {
+        "word": "no",
+        "start": 0.56,
+        "end": 0.68
+      },
+      {
+        "word": "fim",
+        "start": 0.68,
+        "end": 0.86
+      },
+      {
+        "word": "da",
+        "start": 0.86,
+        "end": 1.04
+      },
+      {
+        "word": "tarde.",
+        "start": 1.04,
+        "end": 1.34
+      }
+    ],
+    "technical": {
+      "duration_ms": 1600,
+      "peak_dbfs": -4.25,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "5260ea4859eac04fc972ed7f81abddbe4d179c1821a4fc341faf387b4ed30fa3"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-saber",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Eu sei consertar esse tipo de relógio.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "906d943229a46b4a49d87b0c19d7be05790472841ee3a04d552de2f807288da2",
+    "path": "media/daily/2026-12-28/window-example-906d943229a46b4a49d87b0c/audio.mp3",
+    "timings": [
+      {
+        "word": "Eu",
+        "start": 0.0,
+        "end": 0.16
+      },
+      {
+        "word": "sei",
+        "start": 0.16,
+        "end": 0.32
+      },
+      {
+        "word": "consertar",
+        "start": 0.32,
+        "end": 0.86
+      },
+      {
+        "word": "esse",
+        "start": 0.86,
+        "end": 1.0
+      },
+      {
+        "word": "tipo",
+        "start": 1.0,
+        "end": 1.28
+      },
+      {
+        "word": "de",
+        "start": 1.28,
+        "end": 1.42
+      },
+      {
+        "word": "relógio.",
+        "start": 1.42,
+        "end": 1.96
+      }
+    ],
+    "technical": {
+      "duration_ms": 2114,
+      "peak_dbfs": -3.3,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "1ad1efa7b6afb0a8dcea046204b32297e13d57e1397aa8cf738099bad5d40384"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-tambem",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Minha irmã também gosta de cozinhar.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "8c4f79eb84b48d3c367bbd7e203fc45a77a1ba7382ee9e30631b16001f3b0a70",
+    "path": "media/daily/2026-12-28/window-example-8c4f79eb84b48d3c367bbd7e/audio.mp3",
+    "timings": [
+      {
+        "word": "Minha",
+        "start": 0.0,
+        "end": 0.32
+      },
+      {
+        "word": "irmã",
+        "start": 0.32,
+        "end": 0.64
+      },
+      {
+        "word": "também",
+        "start": 0.64,
+        "end": 0.82
+      },
+      {
+        "word": "gosta",
+        "start": 0.82,
+        "end": 1.14
+      },
+      {
+        "word": "de",
+        "start": 1.14,
+        "end": 1.38
+      },
+      {
+        "word": "cozinhar.",
+        "start": 1.38,
+        "end": 1.84
+      }
+    ],
+    "technical": {
+      "duration_ms": 2017,
+      "peak_dbfs": -5.33,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "a5588539bfd8a18d822c60aa04434eee7c980e3740796d0d1cccfd6def8bf115"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-ja-ever",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Você já visitou uma biblioteca antiga?",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "7367d0b012cee44a32d7e6a36e593238a526bcf3b6e37c1e02a59b04c7a20e89",
+    "path": "media/daily/2026-12-28/window-example-7367d0b012cee44a32d7e6a3/audio.mp3",
+    "timings": [
+      {
+        "word": "Você",
+        "start": 0.0,
+        "end": 0.3
+      },
+      {
+        "word": "já",
+        "start": 0.3,
+        "end": 0.5
+      },
+      {
+        "word": "visitou",
+        "start": 0.5,
+        "end": 0.9
+      },
+      {
+        "word": "uma",
+        "start": 0.9,
+        "end": 1.02
+      },
+      {
+        "word": "biblioteca",
+        "start": 1.02,
+        "end": 1.56
+      },
+      {
+        "word": "antiga?",
+        "start": 1.56,
+        "end": 2.0
+      }
+    ],
+    "technical": {
+      "duration_ms": 2209,
+      "peak_dbfs": -2.17,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "7ba9be16690fe2cb3e0417d22a538ff8d66113688a4490889d540faa9444309c"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-mais-additional",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Posso pedir mais uma xícara de café?",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "a2730f0c89feeb604a04f1bc602c789acfea52b0dff9ad230765fd534c55058d",
+    "path": "media/daily/2026-12-28/window-example-a2730f0c89feeb604a04f1bc/audio.mp3",
+    "timings": [
+      {
+        "word": "Posso",
+        "start": 0.0,
+        "end": 0.32
+      },
+      {
+        "word": "pedir",
+        "start": 0.32,
+        "end": 0.48
+      },
+      {
+        "word": "mais",
+        "start": 0.48,
+        "end": 0.72
+      },
+      {
+        "word": "uma",
+        "start": 0.72,
+        "end": 0.92
+      },
+      {
+        "word": "xícara",
+        "start": 0.92,
+        "end": 1.28
+      },
+      {
+        "word": "de",
+        "start": 1.28,
+        "end": 1.38
+      },
+      {
+        "word": "café?",
+        "start": 1.38,
+        "end": 1.64
+      }
+    ],
+    "technical": {
+      "duration_ms": 1910,
+      "peak_dbfs": -3.11,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "6f9dcab761cc22310f554d5d87b9a2358f037c1a29f36541dd182c9b3dbc9522"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-ser-affirmative",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "É, esse caminho é melhor mesmo.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "70993cee31f27caad8e09364acb92b00a87a7fafc09f562590b044cd47638c98",
+    "path": "media/daily/2026-12-28/window-example-70993cee31f27caad8e09364/audio.mp3",
+    "timings": [
+      {
+        "word": "É,",
+        "start": 0.0,
+        "end": 0.26
+      },
+      {
+        "word": "esse",
+        "start": 0.56,
+        "end": 0.76
+      },
+      {
+        "word": "caminho",
+        "start": 0.76,
+        "end": 1.02
+      },
+      {
+        "word": "é",
+        "start": 1.02,
+        "end": 1.2
+      },
+      {
+        "word": "melhor",
+        "start": 1.2,
+        "end": 1.46
+      },
+      {
+        "word": "mesmo.",
+        "start": 1.46,
+        "end": 1.7
+      }
+    ],
+    "technical": {
+      "duration_ms": 2080,
+      "peak_dbfs": -5.84,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "246e1dda81d0d19ba313fb4f1ba3537027a0931cbaee3739174d694c86a53b5a"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-seu-your",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Coloque seu nome no canto da folha.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "191216613b088bd9622b6609a88a04b52bce4aff70d4367db55a80ea54bee4ca",
+    "path": "media/daily/2026-12-28/window-example-191216613b088bd9622b6609/audio.mp3",
+    "timings": [
+      {
+        "word": "Coloque",
+        "start": 0.0,
+        "end": 0.44
+      },
+      {
+        "word": "seu",
+        "start": 0.44,
+        "end": 0.6
+      },
+      {
+        "word": "nome",
+        "start": 0.6,
+        "end": 0.82
+      },
+      {
+        "word": "no",
+        "start": 0.82,
+        "end": 0.98
+      },
+      {
+        "word": "canto",
+        "start": 0.98,
+        "end": 1.32
+      },
+      {
+        "word": "da",
+        "start": 1.32,
+        "end": 1.42
+      },
+      {
+        "word": "folha.",
+        "start": 1.42,
+        "end": 1.86
+      }
+    ],
+    "technical": {
+      "duration_ms": 2025,
+      "peak_dbfs": -5.37,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "4910f36255d33de32e6f484f45c849051c4fb9847ec1e5d17fde14870665c81f"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-comecar-start",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "A reunião vai começar em cinco minutos.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "3e5bc3a0c7e9b641dba9b92de3670187942282ae5bfb23a89fbdd02ae11cddff",
+    "path": "media/daily/2026-12-28/window-example-3e5bc3a0c7e9b641dba9b92d/audio.mp3",
+    "timings": [
+      {
+        "word": "A",
+        "start": 0.0,
+        "end": 0.2
+      },
+      {
+        "word": "reunião",
+        "start": 0.2,
+        "end": 0.66
+      },
+      {
+        "word": "vai",
+        "start": 0.66,
+        "end": 0.82
+      },
+      {
+        "word": "começar",
+        "start": 0.82,
+        "end": 1.28
+      },
+      {
+        "word": "em",
+        "start": 1.28,
+        "end": 1.46
+      },
+      {
+        "word": "cinco",
+        "start": 1.46,
+        "end": 1.7
+      },
+      {
+        "word": "minutos.",
+        "start": 1.7,
+        "end": 2.14
+      }
+    ],
+    "technical": {
+      "duration_ms": 2498,
+      "peak_dbfs": -4.42,
+      "rms_dbfs": -22.46,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "75fc30171d60bc0605cc72f035c1639b02ae6715cf4f466c4e32d83504673b7e"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-mais-no-longer",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Ela não trabalha mais naquele bairro.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "724954bf428d349186479cfda6546f8693a3428ef544caf57cd363a34cbb15dd",
+    "path": "media/daily/2026-12-28/window-example-724954bf428d349186479cfd/audio.mp3",
+    "timings": [
+      {
+        "word": "Ela",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "word": "não",
+        "start": 0.22,
+        "end": 0.36
+      },
+      {
+        "word": "trabalha",
+        "start": 0.36,
+        "end": 0.86
+      },
+      {
+        "word": "mais",
+        "start": 0.86,
+        "end": 1.02
+      },
+      {
+        "word": "naquele",
+        "start": 1.02,
+        "end": 1.46
+      },
+      {
+        "word": "bairro.",
+        "start": 1.46,
+        "end": 2.0
+      }
+    ],
+    "technical": {
+      "duration_ms": 2057,
+      "peak_dbfs": -3.34,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "33ce6672a60e327bc2446f0f873a960fd575d771f196b2c26e3621fdb17b953e"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-mesmo-really",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Você quer mesmo vender aquela bicicleta?",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "e2bc136791eef7afe1ee59734f01c1047e890f33a688219b83fbb1259b1e54f7",
+    "path": "media/daily/2026-12-28/window-example-e2bc136791eef7afe1ee5973/audio.mp3",
+    "timings": [
+      {
+        "word": "Você",
+        "start": 0.0,
+        "end": 0.26
+      },
+      {
+        "word": "quer",
+        "start": 0.26,
+        "end": 0.44
+      },
+      {
+        "word": "mesmo",
+        "start": 0.44,
+        "end": 0.76
+      },
+      {
+        "word": "vender",
+        "start": 0.76,
+        "end": 1.02
+      },
+      {
+        "word": "aquela",
+        "start": 1.02,
+        "end": 1.34
+      },
+      {
+        "word": "bicicleta?",
+        "start": 1.34,
+        "end": 2.14
+      }
+    ],
+    "technical": {
+      "duration_ms": 2286,
+      "peak_dbfs": -4.76,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "b2d6123db04d5d62a19da0154d56bfb8207cae8a1dce00bb3e1aecd48934ef3e"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-ne-tag",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O ônibus ainda vai passar, né?",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "039ce17c1913be62039a2c615df3f605c96b14da18cf6017f70c2124c965533f",
+    "path": "media/daily/2026-12-28/window-example-039ce17c1913be62039a2c61/audio.mp3",
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.2
+      },
+      {
+        "word": "ônibus",
+        "start": 0.2,
+        "end": 0.66
+      },
+      {
+        "word": "ainda",
+        "start": 0.66,
+        "end": 0.86
+      },
+      {
+        "word": "vai",
+        "start": 0.86,
+        "end": 1.08
+      },
+      {
+        "word": "passar,",
+        "start": 1.08,
+        "end": 1.4
+      },
+      {
+        "word": "né?",
+        "start": 1.54,
+        "end": 1.68
+      }
+    ],
+    "technical": {
+      "duration_ms": 1889,
+      "peak_dbfs": -6.84,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "93f7ceaf86d30c8d9118e950c109c6d9c3b0a2c3b2b208f922628f8bb14d9b7f"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-nome-name",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Escreva seu nome no formulário azul.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "ac99ae0486ea234e1a6c1c39cadd0bc5df26287abd591670ef1b9acc32c11f60",
+    "path": "media/daily/2026-12-28/window-example-ac99ae0486ea234e1a6c1c39/audio.mp3",
+    "timings": [
+      {
+        "word": "Escreva",
+        "start": 0.0,
+        "end": 0.54
+      },
+      {
+        "word": "seu",
+        "start": 0.54,
+        "end": 0.68
+      },
+      {
+        "word": "nome",
+        "start": 0.68,
+        "end": 0.9
+      },
+      {
+        "word": "no",
+        "start": 0.9,
+        "end": 1.04
+      },
+      {
+        "word": "formulário",
+        "start": 1.04,
+        "end": 1.62
+      },
+      {
+        "word": "azul.",
+        "start": 1.62,
+        "end": 1.84
+      }
+    ],
+    "technical": {
+      "duration_ms": 2146,
+      "peak_dbfs": -6.69,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "a52d6563fb6ffe2f4dd92f43beb356e0640c6031d09332765ec5ca51f5db4a42"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-seu-address",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Seu distraído, você esqueceu a sua bolsa!",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "1020ca99eee82256b0e51eeb2791228808240d9443ca14eb4faf29c6b9aa5e6c",
+    "path": "media/daily/2026-12-28/window-example-1020ca99eee82256b0e51eeb/audio.mp3",
+    "timings": [
+      {
+        "word": "Seu",
+        "start": 0.0,
+        "end": 0.38
+      },
+      {
+        "word": "distraído,",
+        "start": 0.38,
+        "end": 0.94
+      },
+      {
+        "word": "você",
+        "start": 1.04,
+        "end": 1.22
+      },
+      {
+        "word": "esqueceu",
+        "start": 1.22,
+        "end": 1.64
+      },
+      {
+        "word": "a",
+        "start": 1.64,
+        "end": 1.74
+      },
+      {
+        "word": "sua",
+        "start": 1.74,
+        "end": 1.82
+      },
+      {
+        "word": "bolsa.",
+        "start": 1.82,
+        "end": 2.36
+      }
+    ],
+    "technical": {
+      "duration_ms": 2521,
+      "peak_dbfs": -5.53,
+      "rms_dbfs": -22.46,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "ea9844e73c92442ed5f1fd57388de96129fd8dbedad5e0b6ff69c4e5bbab0197"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-ter-perfect",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Eu tenho pensado muito sobre isso.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "f8a15dbb7fb5b8a53df5778ba6b5bd2c9c5d13cd9b083b9bedb25d237802df71",
+    "path": "media/daily/2026-12-28/window-example-f8a15dbb7fb5b8a53df5778b/audio.mp3",
+    "timings": [
+      {
+        "word": "Eu",
+        "start": 0.0,
+        "end": 0.16
+      },
+      {
+        "word": "tenho",
+        "start": 0.16,
+        "end": 0.38
+      },
+      {
+        "word": "pensado",
+        "start": 0.38,
+        "end": 0.92
+      },
+      {
+        "word": "muito",
+        "start": 0.92,
+        "end": 1.16
+      },
+      {
+        "word": "sobre",
+        "start": 1.16,
+        "end": 1.5
+      },
+      {
+        "word": "isso.",
+        "start": 1.5,
+        "end": 1.82
+      }
+    ],
+    "technical": {
+      "duration_ms": 2026,
+      "peak_dbfs": -3.72,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "c2866afa18ba537bba9f056be390d6aaa33ba4ab517ec2e12c09a3b0246e5d15"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-expr-qual-e-greeting",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Qual é, tudo bem com você?",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "07d37983dcd766c6efd17ac670de436e35ecc4256bd4e5a6aff6916b82c035d8",
+    "path": "media/daily/2026-12-28/window-example-07d37983dcd766c6efd17ac6/audio.mp3",
+    "timings": [
+      {
+        "word": "Qual",
+        "start": 0.0,
+        "end": 0.2
+      },
+      {
+        "word": "é?",
+        "start": 0.2,
+        "end": 0.44
+      },
+      {
+        "word": "Tudo",
+        "start": 0.76,
+        "end": 0.9
+      },
+      {
+        "word": "bem",
+        "start": 0.9,
+        "end": 1.12
+      },
+      {
+        "word": "com",
+        "start": 1.12,
+        "end": 1.28
+      },
+      {
+        "word": "você?",
+        "start": 1.28,
+        "end": 1.6
+      }
+    ],
+    "technical": {
+      "duration_ms": 1873,
+      "peak_dbfs": -4.97,
+      "rms_dbfs": -22.46,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "f5783d9d2030255e1cdd189352185ffd6eb3e6983ffc21b973c8205b46762d1f"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-ali-location",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O caixa fica ali perto da porta.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "12336df91c85fe9e9e8c73d866f8c87f63dff783c1aeef4d4ced2b9d691f7b03",
+    "path": "media/daily/2026-12-28/window-example-12336df91c85fe9e9e8c73d8/audio.mp3",
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.16
+      },
+      {
+        "word": "caixa",
+        "start": 0.16,
+        "end": 0.48
+      },
+      {
+        "word": "fica",
+        "start": 0.48,
+        "end": 0.76
+      },
+      {
+        "word": "ali",
+        "start": 0.76,
+        "end": 1.0
+      },
+      {
+        "word": "perto",
+        "start": 1.0,
+        "end": 1.28
+      },
+      {
+        "word": "da",
+        "start": 1.28,
+        "end": 1.5
+      },
+      {
+        "word": "porta.",
+        "start": 1.5,
+        "end": 1.74
+      }
+    ],
+    "technical": {
+      "duration_ms": 2141,
+      "peak_dbfs": -2.91,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "f0972391e2d550fda7221881e40a8c5eaed30718d6fa3ad292b5c648db55761e"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-caralho-exclamation",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Caralho, que susto eu levei agora!",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "3d709d7a841af845b336c4c946b013ef33c480dab454bfbb60a5dc04fccc8621",
+    "path": "media/daily/2026-12-28/window-example-3d709d7a841af845b336c4c9/audio.mp3",
+    "timings": [
+      {
+        "word": "Caralho,",
+        "start": 0.0,
+        "end": 0.62
+      },
+      {
+        "word": "que",
+        "start": 0.76,
+        "end": 0.82
+      },
+      {
+        "word": "susto",
+        "start": 0.82,
+        "end": 1.16
+      },
+      {
+        "word": "eu",
+        "start": 1.16,
+        "end": 1.24
+      },
+      {
+        "word": "levei",
+        "start": 1.24,
+        "end": 1.56
+      },
+      {
+        "word": "agora.",
+        "start": 1.56,
+        "end": 1.78
+      }
+    ],
+    "technical": {
+      "duration_ms": 2136,
+      "peak_dbfs": -4.94,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "4bbfa10e3277a6ecf553e64f534d879574f143af371c8f7c89da04f952d19737"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-chegar",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "A encomenda chegou antes do almoço.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "f080762eff951bd42fd75093711af8db98f6bb90f22906616e0a2bc1f952d35d",
+    "path": "media/daily/2026-12-28/window-example-f080762eff951bd42fd75093/audio.mp3",
+    "timings": [
+      {
+        "word": "A",
+        "start": 0.0,
+        "end": 0.18
+      },
+      {
+        "word": "encomenda",
+        "start": 0.18,
+        "end": 0.6
+      },
+      {
+        "word": "chegou",
+        "start": 0.6,
+        "end": 0.86
+      },
+      {
+        "word": "antes",
+        "start": 0.86,
+        "end": 1.2
+      },
+      {
+        "word": "do",
+        "start": 1.2,
+        "end": 1.38
+      },
+      {
+        "word": "almoço.",
+        "start": 1.38,
+        "end": 1.88
+      }
+    ],
+    "technical": {
+      "duration_ms": 2053,
+      "peak_dbfs": -6.26,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "5a23006788f74e122ca3bcc729e9bc4f783677616c486049745762928d93d661"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-chegar-approach",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Chega mais perto para ver a foto.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "e58aab020d52838c48867e71db626c3e9b21e984db28d0fe6736a8072767ebd0",
+    "path": "media/daily/2026-12-28/window-example-e58aab020d52838c48867e71/audio.mp3",
+    "timings": [
+      {
+        "word": "Chega",
+        "start": 0.0,
+        "end": 0.36
+      },
+      {
+        "word": "mais",
+        "start": 0.36,
+        "end": 0.56
+      },
+      {
+        "word": "perto",
+        "start": 0.56,
+        "end": 0.9
+      },
+      {
+        "word": "para",
+        "start": 0.9,
+        "end": 1.12
+      },
+      {
+        "word": "ver",
+        "start": 1.12,
+        "end": 1.26
+      },
+      {
+        "word": "a",
+        "start": 1.26,
+        "end": 1.36
+      },
+      {
+        "word": "foto.",
+        "start": 1.36,
+        "end": 1.62
+      }
+    ],
+    "technical": {
+      "duration_ms": 1916,
+      "peak_dbfs": -5.82,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "56b295ff3af4b1e4240517c64e0247f74a56272f102749578ad3386906b25993"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-coisa-thing",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Tem uma coisa estranha nessa gaveta.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "41759efa7be9a078f9178753f6bc939733d79e66780a60215954935c74f7f871",
+    "path": "media/daily/2026-12-28/window-example-41759efa7be9a078f9178753/audio.mp3",
+    "timings": [
+      {
+        "word": "tem",
+        "start": 0.0,
+        "end": 0.2
+      },
+      {
+        "word": "uma",
+        "start": 0.2,
+        "end": 0.34
+      },
+      {
+        "word": "coisa",
+        "start": 0.34,
+        "end": 0.64
+      },
+      {
+        "word": "estranha",
+        "start": 0.64,
+        "end": 1.16
+      },
+      {
+        "word": "nessa",
+        "start": 1.16,
+        "end": 1.34
+      },
+      {
+        "word": "gaveta.",
+        "start": 1.34,
+        "end": 1.88
+      }
+    ],
+    "technical": {
+      "duration_ms": 2043,
+      "peak_dbfs": -6.21,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "cd54394a337238e38a736edeabea379d17751e747ae39223ddc5b7f6b368b743"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-em-domain",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Ela trabalha em pesquisa de alimentos.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "068725f68cf292d540d98c0ee93de1ef75957781130a31539b4cf732c42f5aa8",
+    "path": "media/daily/2026-12-28/window-example-068725f68cf292d540d98c0e/audio.mp3",
+    "timings": [
+      {
+        "word": "ela",
+        "start": 0.0,
+        "end": 0.26
+      },
+      {
+        "word": "trabalha",
+        "start": 0.26,
+        "end": 0.82
+      },
+      {
+        "word": "em",
+        "start": 0.82,
+        "end": 0.86
+      },
+      {
+        "word": "pesquisa",
+        "start": 0.86,
+        "end": 1.3
+      },
+      {
+        "word": "de",
+        "start": 1.3,
+        "end": 1.44
+      },
+      {
+        "word": "alimentos.",
+        "start": 1.44,
+        "end": 1.64
+      }
+    ],
+    "technical": {
+      "duration_ms": 2164,
+      "peak_dbfs": -3.38,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "5fb4ee092d20d3ff1e02bd4882919158d58cdabde6942d71df74759d709ad108"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-entrar-place",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Vamos entrar pela porta da frente.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "9957bf9950fa75d992c471422210031c77f3f2e3d0b9a4d554fa26c53137781b",
+    "path": "media/daily/2026-12-28/window-example-9957bf9950fa75d992c47142/audio.mp3",
+    "timings": [
+      {
+        "word": "Vamos",
+        "start": 0.0,
+        "end": 0.28
+      },
+      {
+        "word": "entrar",
+        "start": 0.28,
+        "end": 0.58
+      },
+      {
+        "word": "pela",
+        "start": 0.58,
+        "end": 0.86
+      },
+      {
+        "word": "porta",
+        "start": 0.86,
+        "end": 1.16
+      },
+      {
+        "word": "da",
+        "start": 1.16,
+        "end": 1.36
+      },
+      {
+        "word": "frente.",
+        "start": 1.36,
+        "end": 1.64
+      }
+    ],
+    "technical": {
+      "duration_ms": 2017,
+      "peak_dbfs": -3.54,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "77c0364cd2ba0acf97ac74b2d659efc335bf718db322652b58cb9f8b5db56edd"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-logo-soon",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "A gente vai voltar logo para casa.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "c03e06e1b08072d9a371ea3bd9a4387c8e2ede691dd8ccee19f902133032d635",
+    "path": "media/daily/2026-12-28/window-example-c03e06e1b08072d9a371ea3b/audio.mp3",
+    "timings": [
+      {
+        "word": "a",
+        "start": 0.0,
+        "end": 0.16
+      },
+      {
+        "word": "gente",
+        "start": 0.16,
+        "end": 0.3
+      },
+      {
+        "word": "vai",
+        "start": 0.3,
+        "end": 0.48
+      },
+      {
+        "word": "voltar",
+        "start": 0.48,
+        "end": 0.76
+      },
+      {
+        "word": "logo",
+        "start": 0.76,
+        "end": 1.1
+      },
+      {
+        "word": "para",
+        "start": 1.1,
+        "end": 1.32
+      },
+      {
+        "word": "casa.",
+        "start": 1.32,
+        "end": 1.58
+      }
+    ],
+    "technical": {
+      "duration_ms": 1941,
+      "peak_dbfs": -5.1,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "d52afc9805984e38c54955a693c096185aa8fad2137fdf4f9f392e4d586c6ca1"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-tirar-remove",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Preciso tirar os sapatos antes de entrar.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "09ceb49254d7e012ef939d94f03f086badb0128ffe0c6fc8e36dbd0cb360549f",
+    "path": "media/daily/2026-12-28/window-example-09ceb49254d7e012ef939d94/audio.mp3",
+    "timings": [
+      {
+        "word": "Preciso",
+        "start": 0.0,
+        "end": 0.44
+      },
+      {
+        "word": "tirar",
+        "start": 0.44,
+        "end": 0.7
+      },
+      {
+        "word": "os",
+        "start": 0.7,
+        "end": 0.88
+      },
+      {
+        "word": "sapatos",
+        "start": 0.88,
+        "end": 1.4
+      },
+      {
+        "word": "antes",
+        "start": 1.4,
+        "end": 1.68
+      },
+      {
+        "word": "de",
+        "start": 1.68,
+        "end": 1.82
+      },
+      {
+        "word": "entrar.",
+        "start": 1.82,
+        "end": 2.06
+      }
+    ],
+    "technical": {
+      "duration_ms": 2339,
+      "peak_dbfs": -3.4,
+      "rms_dbfs": -22.46,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "2dd651ac2b1cd7a4216e327d7745b7dc41fb33eed077e172108feb4445058ecb"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-tiro",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Ouvi um tiro distante durante a madrugada.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "4a8204164ebe7ceeacf809ed4d98dc84370b0637f53f81d5862254f0d254ea51",
+    "path": "media/daily/2026-12-28/window-example-4a8204164ebe7ceeacf809ed/audio.mp3",
+    "timings": [
+      {
+        "word": "Ouvi",
+        "start": 0.0,
+        "end": 0.34
+      },
+      {
+        "word": "um",
+        "start": 0.34,
+        "end": 0.46
+      },
+      {
+        "word": "tiro",
+        "start": 0.46,
+        "end": 0.66
+      },
+      {
+        "word": "distante",
+        "start": 0.66,
+        "end": 1.1
+      },
+      {
+        "word": "durante",
+        "start": 1.1,
+        "end": 1.3
+      },
+      {
+        "word": "a",
+        "start": 1.3,
+        "end": 1.52
+      },
+      {
+        "word": "madrugada.",
+        "start": 1.52,
+        "end": 2.1
+      }
+    ],
+    "technical": {
+      "duration_ms": 2307,
+      "peak_dbfs": -5.0,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "6dfcf0c5385d56f2f2ede347a59bc5817754d8b44501a2f4fc4ad28215af0454"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-valeu-acknowledge",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Valeu pela carona até a estação.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "c137596eeae97297af96cdad39f62c1e600cf65c7a3000b5b20630fac2466836",
+    "path": "media/daily/2026-12-28/window-example-c137596eeae97297af96cdad/audio.mp3",
+    "timings": [
+      {
+        "word": "Valeu",
+        "start": 0.0,
+        "end": 0.34
+      },
+      {
+        "word": "pela",
+        "start": 0.34,
+        "end": 0.48
+      },
+      {
+        "word": "Carona",
+        "start": 0.48,
+        "end": 0.92
+      },
+      {
+        "word": "até",
+        "start": 0.92,
+        "end": 1.26
+      },
+      {
+        "word": "a",
+        "start": 1.26,
+        "end": 1.36
+      },
+      {
+        "word": "estação.",
+        "start": 1.36,
+        "end": 1.9
+      }
+    ],
+    "technical": {
+      "duration_ms": 2079,
+      "peak_dbfs": -4.62,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "c95978555e39e7d5b71ca0f37170dd5beb562b458306588292449bb4f6a8b82e"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-expr-espera-ai",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Espera aí que eu já estou indo.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "289c5501a42afc87e8e05f870b3603b7e22fa4f892f79b0a392778c6ecc76a0a",
+    "path": "media/daily/2026-12-28/window-example-289c5501a42afc87e8e05f87/audio.mp3",
+    "timings": [
+      {
+        "word": "Espera",
+        "start": 0.0,
+        "end": 0.6
+      },
+      {
+        "word": "aí",
+        "start": 0.6,
+        "end": 0.74
+      },
+      {
+        "word": "que",
+        "start": 0.74,
+        "end": 0.86
+      },
+      {
+        "word": "eu",
+        "start": 0.86,
+        "end": 0.98
+      },
+      {
+        "word": "já",
+        "start": 0.98,
+        "end": 1.1
+      },
+      {
+        "word": "estou",
+        "start": 1.1,
+        "end": 1.38
+      },
+      {
+        "word": "indo.",
+        "start": 1.38,
+        "end": 1.64
+      }
+    ],
+    "technical": {
+      "duration_ms": 1896,
+      "peak_dbfs": -5.12,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "ac06c8fc064501512b40ba282c444b6ee2444ecf8923ba3cbf7ae2c468f6c3a7"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-com-accompaniment",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Vou ao cinema com meus amigos.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "eb15b346da462c099908202440e859ac030ce1198cba04b6ef0548132550ea1e",
+    "path": "media/daily/2026-12-28/window-example-eb15b346da462c0999082024/audio.mp3",
+    "timings": [
+      {
+        "word": "Vou",
+        "start": 0.0,
+        "end": 0.28
+      },
+      {
+        "word": "ao",
+        "start": 0.28,
+        "end": 0.4
+      },
+      {
+        "word": "cinema",
+        "start": 0.4,
+        "end": 0.68
+      },
+      {
+        "word": "com",
+        "start": 0.68,
+        "end": 0.98
+      },
+      {
+        "word": "meus",
+        "start": 0.98,
+        "end": 1.16
+      },
+      {
+        "word": "amigos.",
+        "start": 1.16,
+        "end": 1.5
+      }
+    ],
+    "technical": {
+      "duration_ms": 1891,
+      "peak_dbfs": -5.97,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "4610c7e1788e28c801643abf060893479894dc3fceebf679b86a1ca82db09abf"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-de-time",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "A loja abre de manhã bem cedo.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "e4c841636d96291fbcc5d154a80d77b95a5ddae6786aef80aa7a603031f495cf",
+    "path": "media/daily/2026-12-28/window-example-e4c841636d96291fbcc5d154/audio.mp3",
+    "timings": [
+      {
+        "word": "A",
+        "start": 0.0,
+        "end": 0.18
+      },
+      {
+        "word": "loja",
+        "start": 0.18,
+        "end": 0.48
+      },
+      {
+        "word": "abre",
+        "start": 0.48,
+        "end": 0.68
+      },
+      {
+        "word": "de",
+        "start": 0.68,
+        "end": 0.84
+      },
+      {
+        "word": "manhã",
+        "start": 0.84,
+        "end": 1.18
+      },
+      {
+        "word": "bem",
+        "start": 1.18,
+        "end": 1.32
+      },
+      {
+        "word": "cedo.",
+        "start": 1.32,
+        "end": 1.78
+      }
+    ],
+    "technical": {
+      "duration_ms": 1953,
+      "peak_dbfs": -4.3,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "6e45147049517a5cb6977ef43614e799c134270b745371dc6727975a194c0502"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-ja-already",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Quando cheguei ela já tinha saído.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "b4f92a5dfb86fa1a063e4ee1e3bb3126723c15251ff9f65cb30a0b2b79ea6683",
+    "path": "media/daily/2026-12-28/window-example-b4f92a5dfb86fa1a063e4ee1/audio.mp3",
+    "timings": [
+      {
+        "word": "quando",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "word": "cheguei",
+        "start": 0.22,
+        "end": 0.68
+      },
+      {
+        "word": "ela",
+        "start": 0.68,
+        "end": 0.78
+      },
+      {
+        "word": "já",
+        "start": 0.78,
+        "end": 0.98
+      },
+      {
+        "word": "tinha",
+        "start": 0.98,
+        "end": 1.22
+      },
+      {
+        "word": "saído.",
+        "start": 1.22,
+        "end": 1.72
+      }
+    ],
+    "technical": {
+      "duration_ms": 1909,
+      "peak_dbfs": -4.75,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "673fa94efe85830190f7191747eb4483287a8647f4ffc4473065d7912b995309"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-parar-stop",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O motorista precisa parar no próximo sinal.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "9999dd3f1748b4e137ffb7710154a6c93719dc42cbdbf432ef8a781a45ca08ea",
+    "path": "media/daily/2026-12-28/window-example-9999dd3f1748b4e137ffb771/audio.mp3",
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.14
+      },
+      {
+        "word": "motorista",
+        "start": 0.14,
+        "end": 0.68
+      },
+      {
+        "word": "precisa",
+        "start": 0.68,
+        "end": 0.96
+      },
+      {
+        "word": "parar",
+        "start": 0.96,
+        "end": 1.38
+      },
+      {
+        "word": "no",
+        "start": 1.38,
+        "end": 1.54
+      },
+      {
+        "word": "próximo",
+        "start": 1.54,
+        "end": 1.84
+      },
+      {
+        "word": "sinal.",
+        "start": 1.84,
+        "end": 2.38
+      }
+    ],
+    "technical": {
+      "duration_ms": 2594,
+      "peak_dbfs": -4.23,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "826dc48716bbbaeb952efc5fde59daf245dbde579e6c1226f48b56cced4f88df"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-porra-thing",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Quem deixou essa porra na minha mesa?",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "0a05aa8449f3e6be0941d7195e54ee54724dc8918fadbd18636132db6c65a93e",
+    "path": "media/daily/2026-12-28/window-example-0a05aa8449f3e6be0941d719/audio.mp3",
+    "timings": [
+      {
+        "word": "Quem",
+        "start": 0.0,
+        "end": 0.2
+      },
+      {
+        "word": "deixou",
+        "start": 0.2,
+        "end": 0.62
+      },
+      {
+        "word": "essa",
+        "start": 0.62,
+        "end": 0.8
+      },
+      {
+        "word": "porra",
+        "start": 0.8,
+        "end": 1.18
+      },
+      {
+        "word": "na",
+        "start": 1.18,
+        "end": 1.28
+      },
+      {
+        "word": "minha",
+        "start": 1.28,
+        "end": 1.46
+      },
+      {
+        "word": "mesa?",
+        "start": 1.46,
+        "end": 1.82
+      }
+    ],
+    "technical": {
+      "duration_ms": 2075,
+      "peak_dbfs": -7.85,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "23758ab9092d930cd36740f9ce5e4c1e573cb0c0cd65a119bb81cfb17baaa92f"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-pra-intensity",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O passeio foi divertido pra caramba.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "f3ed173f762d7f9311e24234617bda078bc46805ce38db7248e800dd8aab6d1c",
+    "path": "media/daily/2026-12-28/window-example-f3ed173f762d7f9311e24234/audio.mp3",
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.18
+      },
+      {
+        "word": "passeio",
+        "start": 0.18,
+        "end": 0.68
+      },
+      {
+        "word": "foi",
+        "start": 0.68,
+        "end": 0.8
+      },
+      {
+        "word": "divertido",
+        "start": 0.8,
+        "end": 1.32
+      },
+      {
+        "word": "pra",
+        "start": 1.32,
+        "end": 1.48
+      },
+      {
+        "word": "caramba.",
+        "start": 1.48,
+        "end": 1.94
+      }
+    ],
+    "technical": {
+      "duration_ms": 2145,
+      "peak_dbfs": -3.59,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "9d94935bcb335fcb5b04b975e69c2ccf53af5e2434a1d41e47d045eac4d84cf6"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-te-direct",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Eu te vi perto do mercado.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "ea6d36641b6d8b3a76977ff6691214eae707dc9e161c93af5548a162018998ef",
+    "path": "media/daily/2026-12-28/window-example-ea6d36641b6d8b3a76977ff6/audio.mp3",
+    "timings": [
+      {
+        "word": "Eu",
+        "start": 0.0,
+        "end": 0.16
+      },
+      {
+        "word": "te",
+        "start": 0.16,
+        "end": 0.3
+      },
+      {
+        "word": "vi",
+        "start": 0.3,
+        "end": 0.42
+      },
+      {
+        "word": "perto",
+        "start": 0.42,
+        "end": 0.72
+      },
+      {
+        "word": "do",
+        "start": 0.72,
+        "end": 0.92
+      },
+      {
+        "word": "mercado.",
+        "start": 0.92,
+        "end": 1.14
+      }
+    ],
+    "technical": {
+      "duration_ms": 1662,
+      "peak_dbfs": -3.08,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "66586188c6c45b9a3811efb04a8fed3c8ea380d37a44ffc2e39ae76605d273ee"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-teu-independent",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Este caderno azul é teu?",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "177ebbab3b8ded3e46a2dedde5f2ef5d79038e5c35af114c0d9cc1702099e789",
+    "path": "media/daily/2026-12-28/window-example-177ebbab3b8ded3e46a2dedd/audio.mp3",
+    "timings": [
+      {
+        "word": "Este",
+        "start": 0.0,
+        "end": 0.28
+      },
+      {
+        "word": "caderno",
+        "start": 0.28,
+        "end": 0.86
+      },
+      {
+        "word": "azul",
+        "start": 0.86,
+        "end": 1.14
+      },
+      {
+        "word": "é",
+        "start": 1.14,
+        "end": 1.34
+      },
+      {
+        "word": "teu.",
+        "start": 1.34,
+        "end": 1.58
+      }
+    ],
+    "technical": {
+      "duration_ms": 1831,
+      "peak_dbfs": -4.0,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "a3303580b4bb675b905fe742abda0727064fd5a36679fbdd4a87c9091ee396d5"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-deixar-allow",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O professor deixou a turma sair cedo.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "8fbd9b61fa0220b6b5fe7349f2b11e0aa685b75b56e465c04a0bbc68e870dd1f",
+    "path": "media/daily/2026-12-28/window-example-8fbd9b61fa0220b6b5fe7349/audio.mp3",
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.16
+      },
+      {
+        "word": "professor",
+        "start": 0.16,
+        "end": 0.64
+      },
+      {
+        "word": "deixou",
+        "start": 0.64,
+        "end": 1.08
+      },
+      {
+        "word": "a",
+        "start": 1.08,
+        "end": 1.16
+      },
+      {
+        "word": "turma",
+        "start": 1.16,
+        "end": 1.52
+      },
+      {
+        "word": "sair",
+        "start": 1.52,
+        "end": 1.74
+      },
+      {
+        "word": "cedo.",
+        "start": 1.74,
+        "end": 2.18
+      }
+    ],
+    "technical": {
+      "duration_ms": 2321,
+      "peak_dbfs": -5.56,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "c93c1b4d97bb6b95de17d99c8a1f0188bb2203769b6fd27d935ad30cbd787903"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-em-time",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "As aulas começam em fevereiro.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "34d286e9fef9085981c15a7ac0b38425f9fb7b57817c938c392115e787146987",
+    "path": "media/daily/2026-12-28/window-example-34d286e9fef9085981c15a7a/audio.mp3",
+    "timings": [
+      {
+        "word": "As",
+        "start": 0.0,
+        "end": 0.28
+      },
+      {
+        "word": "aulas",
+        "start": 0.28,
+        "end": 0.58
+      },
+      {
+        "word": "começam",
+        "start": 0.58,
+        "end": 1.12
+      },
+      {
+        "word": "em",
+        "start": 1.12,
+        "end": 1.24
+      },
+      {
+        "word": "fevereiro.",
+        "start": 1.24,
+        "end": 1.74
+      }
+    ],
+    "technical": {
+      "duration_ms": 1885,
+      "peak_dbfs": -4.98,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "e3028e25cfbea18714ed808ed90f430a5e62504f045ff5a6e2e3f880b4dbb2a3"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-embora-away",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Ele foi embora antes do jantar.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "8fd4bd2a2a511d0f69d4e11eaa25ab06f8f612ae53d478313b68b34f173c8f74",
+    "path": "media/daily/2026-12-28/window-example-8fd4bd2a2a511d0f69d4e11e/audio.mp3",
+    "timings": [
+      {
+        "word": "Ele",
+        "start": 0.0,
+        "end": 0.24
+      },
+      {
+        "word": "foi",
+        "start": 0.24,
+        "end": 0.42
+      },
+      {
+        "word": "embora",
+        "start": 0.42,
+        "end": 0.7
+      },
+      {
+        "word": "antes",
+        "start": 0.7,
+        "end": 1.04
+      },
+      {
+        "word": "do",
+        "start": 1.04,
+        "end": 1.22
+      },
+      {
+        "word": "jantar.",
+        "start": 1.22,
+        "end": 1.64
+      }
+    ],
+    "technical": {
+      "duration_ms": 1839,
+      "peak_dbfs": -6.18,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "bc80ba0bb007fe4b046a325c1019ea8da66bc2de7de72c1b054a5604786b12dc"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-gostar-like",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Ela gosta de ouvir histórias antigas.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "ce487302c6879d55e4de7e9fdb079bd7b39aeabc3051d8bcfeca80a7be4b963b",
+    "path": "media/daily/2026-12-28/window-example-ce487302c6879d55e4de7e9f/audio.mp3",
+    "timings": [
+      {
+        "word": "Ela",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "word": "gosta",
+        "start": 0.22,
+        "end": 0.52
+      },
+      {
+        "word": "de",
+        "start": 0.52,
+        "end": 0.76
+      },
+      {
+        "word": "ouvir",
+        "start": 0.76,
+        "end": 1.0
+      },
+      {
+        "word": "histórias",
+        "start": 1.0,
+        "end": 1.44
+      },
+      {
+        "word": "antigas.",
+        "start": 1.44,
+        "end": 2.1
+      }
+    ],
+    "technical": {
+      "duration_ms": 2312,
+      "peak_dbfs": -3.99,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "6c81d54b634deddbe94c9eb140e91b7c6af5018a0bf984a7917a61cd1a652401"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-maluco-adjective",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Você ficou maluco com essa ideia?",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "333eb81c80003eb841a4495afc7a9f360c8bbb0e42859beca524fbaef603762a",
+    "path": "media/daily/2026-12-28/window-example-333eb81c80003eb841a4495a/audio.mp3",
+    "timings": [
+      {
+        "word": "Você",
+        "start": 0.0,
+        "end": 0.26
+      },
+      {
+        "word": "ficou",
+        "start": 0.26,
+        "end": 0.54
+      },
+      {
+        "word": "maluco",
+        "start": 0.54,
+        "end": 1.0
+      },
+      {
+        "word": "com",
+        "start": 1.0,
+        "end": 1.12
+      },
+      {
+        "word": "essa",
+        "start": 1.12,
+        "end": 1.24
+      },
+      {
+        "word": "ideia?",
+        "start": 1.24,
+        "end": 1.56
+      }
+    ],
+    "technical": {
+      "duration_ms": 1925,
+      "peak_dbfs": -4.48,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "689c66629d9e350391f2b539a2e1e3593718a4cd829304ae567ec2a8eb740d52"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-o-nominalizer",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Quero o azul que está na vitrine.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "2f304f024cacd60e0aa864be160b4004226026cc6d12294126520ce3b49c42bc",
+    "path": "media/daily/2026-12-28/window-example-2f304f024cacd60e0aa864be/audio.mp3",
+    "timings": [
+      {
+        "word": "Quero",
+        "start": 0.0,
+        "end": 0.32
+      },
+      {
+        "word": "o",
+        "start": 0.32,
+        "end": 0.42
+      },
+      {
+        "word": "azul",
+        "start": 0.42,
+        "end": 0.7
+      },
+      {
+        "word": "que",
+        "start": 0.7,
+        "end": 0.9
+      },
+      {
+        "word": "está",
+        "start": 0.9,
+        "end": 1.12
+      },
+      {
+        "word": "na",
+        "start": 1.12,
+        "end": 1.26
+      },
+      {
+        "word": "vitrine.",
+        "start": 1.26,
+        "end": 1.76
+      }
+    ],
+    "technical": {
+      "duration_ms": 2024,
+      "peak_dbfs": -6.28,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "37e6999ba186f2374b354e146ec0755b137b7013c06050368716a6c490ca43aa"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-problema-issue",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Tivemos um problema com o computador.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "25da15914838250f14f19f298a5a4677e35dba6fbfa295a59686d4bccc3e2ef0",
+    "path": "media/daily/2026-12-28/window-example-25da15914838250f14f19f29/audio.mp3",
+    "timings": [
+      {
+        "word": "tivemos",
+        "start": 0.0,
+        "end": 0.5
+      },
+      {
+        "word": "um",
+        "start": 0.5,
+        "end": 0.58
+      },
+      {
+        "word": "problema",
+        "start": 0.58,
+        "end": 0.94
+      },
+      {
+        "word": "com",
+        "start": 0.94,
+        "end": 1.18
+      },
+      {
+        "word": "o",
+        "start": 1.18,
+        "end": 1.26
+      },
+      {
+        "word": "computador.",
+        "start": 1.26,
+        "end": 1.72
+      }
+    ],
+    "technical": {
+      "duration_ms": 1956,
+      "peak_dbfs": -6.8,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "f2296fe8d10eca4eae69fd1a0309651fb3c04a650560ff1966576269a934414a"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-ser-event",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O encontro é amanhã na biblioteca.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "2413d3297e6050b9190447ba336296838ae5817ff256b0baaf23d07f62392961",
+    "path": "media/daily/2026-12-28/window-example-2413d3297e6050b9190447ba/audio.mp3",
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.14
+      },
+      {
+        "word": "encontro",
+        "start": 0.14,
+        "end": 0.56
+      },
+      {
+        "word": "é",
+        "start": 0.56,
+        "end": 0.62
+      },
+      {
+        "word": "amanhã",
+        "start": 0.62,
+        "end": 0.92
+      },
+      {
+        "word": "na",
+        "start": 0.92,
+        "end": 1.02
+      },
+      {
+        "word": "biblioteca.",
+        "start": 1.02,
+        "end": 1.7
+      }
+    ],
+    "technical": {
+      "duration_ms": 1892,
+      "peak_dbfs": -8.89,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "5b4a28f7994b6657fbf989b46d59100ef19043e4ccd14d69aa7dda47b3bb2b78"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-tudo-all",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Guardei tudo dentro da bolsa grande.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "6ff7007a9e49123bc0bf9c7c0473565299789c6b04c53b48b9b8b7ff1a662e43",
+    "path": "media/daily/2026-12-28/window-example-6ff7007a9e49123bc0bf9c7c/audio.mp3",
+    "timings": [
+      {
+        "word": "Guardei",
+        "start": 0.0,
+        "end": 0.42
+      },
+      {
+        "word": "tudo",
+        "start": 0.42,
+        "end": 0.66
+      },
+      {
+        "word": "dentro",
+        "start": 0.66,
+        "end": 0.94
+      },
+      {
+        "word": "da",
+        "start": 0.94,
+        "end": 1.16
+      },
+      {
+        "word": "bolsa",
+        "start": 1.16,
+        "end": 1.58
+      },
+      {
+        "word": "grande.",
+        "start": 1.58,
+        "end": 1.94
+      }
+    ],
+    "technical": {
+      "duration_ms": 2225,
+      "peak_dbfs": -4.97,
+      "rms_dbfs": -22.44,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "35ec821880d787706de12fd54c0b42bb1a92bbc511f0f029d361d5a4eeb61f7f"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-br-ver-sight",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Da janela consigo ver o rio.",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "d9816d0862f5003ea795ec38fa5b8f94fae0aa0c76455f51bd01b7bb2dff5f42",
+    "path": "media/daily/2026-12-28/window-example-d9816d0862f5003ea795ec38/audio.mp3",
+    "timings": [
+      {
+        "word": "Da",
+        "start": 0.0,
+        "end": 0.18
+      },
+      {
+        "word": "janela",
+        "start": 0.18,
+        "end": 0.62
+      },
+      {
+        "word": "consigo",
+        "start": 0.62,
+        "end": 0.98
+      },
+      {
+        "word": "ver",
+        "start": 0.98,
+        "end": 1.24
+      },
+      {
+        "word": "o",
+        "start": 1.24,
+        "end": 1.34
+      },
+      {
+        "word": "rio.",
+        "start": 1.34,
+        "end": 1.66
+      }
+    ],
+    "technical": {
+      "duration_ms": 1836,
+      "peak_dbfs": -6.75,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "79079437e2b29fcfcd8710b28580b48146914993725e76dc3034e8f5117c8f5d"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  },
+  {
+    "sense": "cdd-expr-como-e-que",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Como é que você aprendeu essa receita?",
+    "speaker": "pt_BR-cadu-medium",
+    "role": "primary",
+    "revision": 1,
+    "sha256": "c5589a0d4cad070ccdf1167deefdf1c7c08819f3bb9e8bd4e62d7e39792e9cb0",
+    "path": "media/daily/2026-12-28/window-example-c5589a0d4cad070ccdf1167d/audio.mp3",
+    "timings": [
+      {
+        "word": "Como",
+        "start": 0.0,
+        "end": 0.26
+      },
+      {
+        "word": "é",
+        "start": 0.26,
+        "end": 0.36
+      },
+      {
+        "word": "que",
+        "start": 0.36,
+        "end": 0.46
+      },
+      {
+        "word": "você",
+        "start": 0.46,
+        "end": 0.7
+      },
+      {
+        "word": "aprendeu",
+        "start": 0.7,
+        "end": 1.18
+      },
+      {
+        "word": "essa",
+        "start": 1.18,
+        "end": 1.34
+      },
+      {
+        "word": "receita?",
+        "start": 1.34,
+        "end": 2.0
+      }
+    ],
+    "technical": {
+      "duration_ms": 2197,
+      "peak_dbfs": -5.01,
+      "rms_dbfs": -22.45,
+      "model_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+      "config_sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+      "recipe_sha256": "cce19fe606a47fd1c58c0688aa4ee6f325c780fe59f58031eeb361fdb90536bf"
+    },
+    "validation": "Exact ASR text, word timings and measured signal",
+    "rights": "Original teaching sentence; pinned Piper Cadu voice."
+  }
+]

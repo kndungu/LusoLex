@@ -62,3 +62,21 @@ it('makes a standalone cleared pronunciation accessible before the remaining car
   expect(hydrated.entries[0].media.word_audio).toBe('shared-audio:'+recording.sha256);
   expect(isStudyReady(hydrated.entries[0],hydrated)).toBe(false);
 });
+
+it('supplements a source word with an original example without overriding an existing example or locale', async () => {
+  const {default: examples} = await import('../../media/original-examples.json', {with:{type:'json'}});
+  const [key, teaching] = Object.entries(examples.entries)[0];
+  const id = key.split(':')[0];
+  const entry: Entry = {...practice.entries[0],id,lemma:teaching.lemma,locale:'pt-BR',example:undefined,pronunciation:undefined,media:{}};
+  const pack: Pack = {...source,kind:'source',locale:'pt-BR',entries:[entry]};
+  const enriched = enrichSharedPack(pack);
+  expect(enriched.entries[0].example).toEqual(teaching.example);
+  const { pronunciationFor } = await import('./pronunciations');
+  const audio = pronunciationFor({sense:id,locale:'pt-BR',kind:'example',text:teaching.example.sentence});
+  expect(audio?.timings?.length).toBeGreaterThan(0);
+  expect(sharedAudioDigest(enriched.entries[0].media.example_audio)).toEqual(audio?.sha256);
+  expect(isStudyReady(enriched.entries[0],enriched)).toBe(false);
+  expect(enrichSharedPack({...pack,locale:'pt-PT'}).entries[0].example).toBeUndefined();
+  const existing = practice.entries[0].example!;
+  expect(enrichSharedPack({...pack,entries:[{...entry,example:existing}]}).entries[0].example).toEqual(existing);
+});

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Review skipping with shared-word deferrals, restoration, and cloud synchronization.",
-  "next_action": "Continue daily media production with next 15 prepared Cidade candidates and A Marcha do Sporting teaching enrichments.",
+  "last_completed_unit": "Priority audio catch-up: 29 recovered primary words, 93 new timed original examples, and 157 recovered Google recordings.",
+  "next_action": "Continue priority window audio repair and complete the remaining teaching material; run python3 -m author.first_third_report before the next batch.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
   "blockers": [],
@@ -222,8 +222,12 @@
     "supabase/migrations/20261219000100_source_pack_covers.sql",
     "supabase/migrations/20261226000100_curated_vocabulary.sql",
     "tests/test_media_day.py",
-    "tests/test_source_media.py"
+    "tests/test_source_media.py",
+    "media/original-examples.json",
+    "reports/priority-example-audio.json",
+    "reports/first-third-word-audio.json",
+    "reports/google-pronunciations.json"
   ],
-  "updated_at": "2026-12-28T02:55:06.897558+00:00",
+  "updated_at": "2026-12-28T03:08:26.078160+00:00",
   "status": "running"
 }

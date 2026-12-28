@@ -1,0 +1,813 @@
+{
+  "schemaVersion": 1,
+  "entries": {
+    "cdd-br-rapaz-address:pt-BR": {
+      "lemma": "rapaz",
+      "example": {
+        "sentence": "Escuta, rapaz, o ônibus já está chegando.",
+        "translation": "Listen, man, the bus is already coming.",
+        "answer": "rapaz"
+      }
+    },
+    "cdd-br-se-conditional:pt-BR": {
+      "lemma": "se",
+      "example": {
+        "sentence": "Se chover amanhã eu fico em casa.",
+        "translation": "If it rains tomorrow I'll stay home.",
+        "answer": "Se"
+      }
+    },
+    "cdd-br-ter-existential:pt-BR": {
+      "lemma": "ter",
+      "example": {
+        "sentence": "Tem uma farmácia perto da praça.",
+        "translation": "There's a pharmacy near the square.",
+        "answer": "Tem"
+      }
+    },
+    "cdd-br-dar-transfer:pt-BR": {
+      "lemma": "dar",
+      "example": {
+        "sentence": "Vou dar um presente ao meu primo.",
+        "translation": "I'm going to give my cousin a present.",
+        "answer": "dar"
+      }
+    },
+    "cdd-br-nada:pt-BR": {
+      "lemma": "nada",
+      "example": {
+        "sentence": "Não encontrei nada dentro da caixa.",
+        "translation": "I found nothing inside the box.",
+        "answer": "nada"
+      }
+    },
+    "cdd-br-sair-leave:pt-BR": {
+      "lemma": "sair",
+      "example": {
+        "sentence": "A gente vai sair depois do almoço.",
+        "translation": "We're going to go out after lunch.",
+        "answer": "sair"
+      }
+    },
+    "cdd-br-ficar-remain:pt-BR": {
+      "lemma": "ficar",
+      "example": {
+        "sentence": "Quero ficar aqui mais um pouco.",
+        "translation": "I want to stay here a little longer.",
+        "answer": "ficar"
+      }
+    },
+    "cdd-br-agora-now:pt-BR": {
+      "lemma": "agora",
+      "example": {
+        "sentence": "Eu preciso falar com você agora.",
+        "translation": "I need to talk to you now.",
+        "answer": "agora"
+      }
+    },
+    "cdd-br-me-indirect:pt-BR": {
+      "lemma": "me",
+      "example": {
+        "sentence": "Ela me deu um livro ontem.",
+        "translation": "She gave me a book yesterday.",
+        "answer": "me"
+      }
+    },
+    "cdd-br-mim:pt-BR": {
+      "lemma": "mim",
+      "example": {
+        "sentence": "Este bilhete é só para mim.",
+        "translation": "This note is just for me.",
+        "answer": "mim"
+      }
+    },
+    "cdd-br-moleque-address:pt-BR": {
+      "lemma": "moleque",
+      "example": {
+        "sentence": "Ei, moleque, cuidado com a bicicleta!",
+        "translation": "Hey, kid, watch out for the bicycle!",
+        "answer": "moleque"
+      }
+    },
+    "cdd-br-quem:pt-BR": {
+      "lemma": "quem",
+      "example": {
+        "sentence": "Quem deixou a luz da cozinha acesa?",
+        "translation": "Who left the kitchen light on?",
+        "answer": "Quem"
+      }
+    },
+    "cdd-br-saber-know:pt-BR": {
+      "lemma": "saber",
+      "example": {
+        "sentence": "Eu sei onde fica a estação.",
+        "translation": "I know where the station is.",
+        "answer": "sei"
+      }
+    },
+    "cdd-br-aquele-det:pt-BR": {
+      "lemma": "aquele",
+      "example": {
+        "sentence": "Você conhece aquele senhor de azul?",
+        "translation": "Do you know that man in blue?",
+        "answer": "aquele"
+      }
+    },
+    "cdd-br-e-follow-up:pt-BR": {
+      "lemma": "e",
+      "example": {
+        "sentence": "E o seu irmão vai junto?",
+        "translation": "And is your brother coming along?",
+        "answer": "E"
+      }
+    },
+    "cdd-br-falar-report:pt-BR": {
+      "lemma": "falar",
+      "example": {
+        "sentence": "Ela falou que chegaria mais tarde.",
+        "translation": "She said she would arrive later.",
+        "answer": "falou"
+      }
+    },
+    "cdd-br-de-reference:pt-BR": {
+      "lemma": "de",
+      "example": {
+        "sentence": "A entrada fica perto de uma árvore.",
+        "translation": "The entrance is near a tree.",
+        "answer": "de"
+      }
+    },
+    "cdd-br-estar-location:pt-BR": {
+      "lemma": "estar",
+      "example": {
+        "sentence": "O livro está em cima da mesa.",
+        "translation": "The book is on the table.",
+        "answer": "está"
+      }
+    },
+    "cdd-br-bandido-criminal:pt-BR": {
+      "lemma": "bandido",
+      "example": {
+        "sentence": "O bandido fugiu pela porta dos fundos.",
+        "translation": "The criminal escaped through the back door.",
+        "answer": "bandido"
+      }
+    },
+    "cdd-br-um-count:pt-BR": {
+      "lemma": "um",
+      "example": {
+        "sentence": "Só falta um minuto para começar.",
+        "translation": "There's only one minute left before it starts.",
+        "answer": "um"
+      }
+    },
+    "cdd-br-vir-come:pt-BR": {
+      "lemma": "vir",
+      "example": {
+        "sentence": "Você pode vir aqui depois do trabalho?",
+        "translation": "Can you come here after work?",
+        "answer": "vir"
+      }
+    },
+    "cdd-br-achar-think:pt-BR": {
+      "lemma": "achar",
+      "example": {
+        "sentence": "Eu acho que ele tem razão.",
+        "translation": "I think he's right.",
+        "answer": "acho"
+      }
+    },
+    "cdd-br-em-object:pt-BR": {
+      "lemma": "em",
+      "example": {
+        "sentence": "Pensei em você durante a viagem.",
+        "translation": "I thought of you during the trip.",
+        "answer": "em"
+      }
+    },
+    "cdd-br-em-state:pt-BR": {
+      "lemma": "em",
+      "example": {
+        "sentence": "Estamos em dúvida sobre o horário.",
+        "translation": "We're unsure about the time.",
+        "answer": "em"
+      }
+    },
+    "cdd-br-moleque-boy:pt-BR": {
+      "lemma": "moleque",
+      "example": {
+        "sentence": "O moleque soltou uma pipa no parque.",
+        "translation": "The boy flew a kite in the park.",
+        "answer": "moleque"
+      }
+    },
+    "cdd-br-mais-degree:pt-BR": {
+      "lemma": "mais",
+      "example": {
+        "sentence": "Esse caminho é mais curto que aquele.",
+        "translation": "This route is shorter than that one.",
+        "answer": "mais"
+      }
+    },
+    "cdd-br-que-causal:pt-BR": {
+      "lemma": "que",
+      "example": {
+        "sentence": "Leva o casaco que vai esfriar.",
+        "translation": "Take your coat because it's going to get cold.",
+        "answer": "que"
+      }
+    },
+    "cdd-br-ser-possessive:pt-BR": {
+      "lemma": "ser",
+      "example": {
+        "sentence": "A bicicleta vermelha é da minha irmã.",
+        "translation": "The red bicycle belongs to my sister.",
+        "answer": "é"
+      }
+    },
+    "cdd-br-de-content:pt-BR": {
+      "lemma": "de",
+      "example": {
+        "sentence": "Comprei uma garrafa de suco natural.",
+        "translation": "I bought a bottle of fresh juice.",
+        "answer": "de"
+      }
+    },
+    "cdd-br-ficar-become:pt-BR": {
+      "lemma": "ficar",
+      "example": {
+        "sentence": "Meu irmão ficou feliz com a notícia.",
+        "translation": "My brother became happy at the news.",
+        "answer": "ficou"
+      }
+    },
+    "cdd-br-morrer:pt-BR": {
+      "lemma": "morrer",
+      "example": {
+        "sentence": "Sem água essa planta pode morrer.",
+        "translation": "Without water this plant may die.",
+        "answer": "morrer"
+      }
+    },
+    "cdd-br-se-pronominal:pt-BR": {
+      "lemma": "se",
+      "example": {
+        "sentence": "Ela se lembrou do meu aniversário.",
+        "translation": "She remembered my birthday.",
+        "answer": "se"
+      }
+    },
+    "cdd-br-calma-call:pt-BR": {
+      "lemma": "calma",
+      "example": {
+        "sentence": "Calma, ainda temos tempo para resolver isso.",
+        "translation": "Calm down, we still have time to sort this out.",
+        "answer": "Calma"
+      }
+    },
+    "cdd-br-me-direct:pt-BR": {
+      "lemma": "me",
+      "example": {
+        "sentence": "Ela me viu na feira ontem.",
+        "translation": "She saw me at the market yesterday.",
+        "answer": "me"
+      }
+    },
+    "cdd-br-pegar-catch:pt-BR": {
+      "lemma": "pegar",
+      "example": {
+        "sentence": "O gato pegou a bolinha no ar.",
+        "translation": "The cat caught the little ball in the air.",
+        "answer": "pegou"
+      }
+    },
+    "cdd-br-olhar-look:pt-BR": {
+      "lemma": "olhar",
+      "example": {
+        "sentence": "Quero olhar as fotos da viagem.",
+        "translation": "I want to look at the photos from the trip.",
+        "answer": "olhar"
+      }
+    },
+    "cdd-br-ou:pt-BR": {
+      "lemma": "ou",
+      "example": {
+        "sentence": "Prefere suco de laranja ou de uva?",
+        "translation": "Do you prefer orange juice or grape juice?",
+        "answer": "ou"
+      }
+    },
+    "cdd-br-dizer-say:pt-BR": {
+      "lemma": "dizer",
+      "example": {
+        "sentence": "Preciso dizer uma coisa ao gerente.",
+        "translation": "I need to tell the manager something.",
+        "answer": "dizer"
+      }
+    },
+    "cdd-br-e-greeting:pt-BR": {
+      "lemma": "e",
+      "example": {
+        "sentence": "E aí, como foi o fim de semana?",
+        "translation": "Hey, how was your weekend?",
+        "answer": "E"
+      }
+    },
+    "cdd-br-trabalhar-work:pt-BR": {
+      "lemma": "trabalhar",
+      "example": {
+        "sentence": "Ela gosta de trabalhar perto de casa.",
+        "translation": "She likes working close to home.",
+        "answer": "trabalhar"
+      }
+    },
+    "cdd-br-assim-manner:pt-BR": {
+      "lemma": "assim",
+      "example": {
+        "sentence": "Faça assim para abrir a tampa.",
+        "translation": "Do it this way to open the lid.",
+        "answer": "assim"
+      }
+    },
+    "cdd-br-como-how:pt-BR": {
+      "lemma": "como",
+      "example": {
+        "sentence": "Como você chegou tão cedo hoje?",
+        "translation": "How did you get here so early today?",
+        "answer": "Como"
+      }
+    },
+    "cdd-br-esperar-wait:pt-BR": {
+      "lemma": "esperar",
+      "example": {
+        "sentence": "Vou esperar você perto da entrada.",
+        "translation": "I'll wait for you near the entrance.",
+        "answer": "esperar"
+      }
+    },
+    "cdd-br-irmao-sibling:pt-BR": {
+      "lemma": "irmão",
+      "example": {
+        "sentence": "Meu irmão mora em outra cidade.",
+        "translation": "My brother lives in another city.",
+        "answer": "irmão"
+      }
+    },
+    "cdd-br-mano-address:pt-BR": {
+      "lemma": "mano",
+      "example": {
+        "sentence": "Vem comigo, mano, que eu te mostro.",
+        "translation": "Come with me, bro, and I'll show you.",
+        "answer": "mano"
+      }
+    },
+    "cdd-br-te-indirect:pt-BR": {
+      "lemma": "te",
+      "example": {
+        "sentence": "Vou te mandar o endereço ainda hoje.",
+        "translation": "I'll send you the address later today.",
+        "answer": "te"
+      }
+    },
+    "cdd-br-compadre:pt-BR": {
+      "lemma": "compadre",
+      "example": {
+        "sentence": "Obrigado, compadre, pela ajuda com a mudança.",
+        "translation": "Thanks, buddy, for helping with the move.",
+        "answer": "compadre"
+      }
+    },
+    "cdd-br-la-urge:pt-BR": {
+      "lemma": "lá",
+      "example": {
+        "sentence": "Vai lá e pergunta o preço.",
+        "translation": "Go on and ask the price.",
+        "answer": "lá"
+      }
+    },
+    "cdd-br-muito-degree:pt-BR": {
+      "lemma": "muito",
+      "example": {
+        "sentence": "O parque ficou muito bonito na primavera.",
+        "translation": "The park became very beautiful in spring.",
+        "answer": "muito"
+      }
+    },
+    "cdd-br-pai-father:pt-BR": {
+      "lemma": "pai",
+      "example": {
+        "sentence": "Meu pai trabalha perto da estação.",
+        "translation": "My dad works near the station.",
+        "answer": "pai"
+      }
+    },
+    "cdd-br-poder-possible:pt-BR": {
+      "lemma": "poder",
+      "example": {
+        "sentence": "Pode chover no fim da tarde.",
+        "translation": "It might rain late in the afternoon.",
+        "answer": "pode"
+      }
+    },
+    "cdd-br-saber:pt-BR": {
+      "lemma": "saber",
+      "example": {
+        "sentence": "Eu sei consertar esse tipo de relógio.",
+        "translation": "I know how to fix this type of clock.",
+        "answer": "sei"
+      }
+    },
+    "cdd-br-tambem:pt-BR": {
+      "lemma": "também",
+      "example": {
+        "sentence": "Minha irmã também gosta de cozinhar.",
+        "translation": "My sister likes cooking too.",
+        "answer": "também"
+      }
+    },
+    "cdd-br-ja-ever:pt-BR": {
+      "lemma": "já",
+      "example": {
+        "sentence": "Você já visitou uma biblioteca antiga?",
+        "translation": "Have you ever visited an old library?",
+        "answer": "já"
+      }
+    },
+    "cdd-br-mais-additional:pt-BR": {
+      "lemma": "mais",
+      "example": {
+        "sentence": "Posso pedir mais uma xícara de café?",
+        "translation": "Can I order another cup of coffee?",
+        "answer": "mais"
+      }
+    },
+    "cdd-br-ser-affirmative:pt-BR": {
+      "lemma": "ser",
+      "example": {
+        "sentence": "É, esse caminho é melhor mesmo.",
+        "translation": "Yeah, that route really is better.",
+        "answer": "É"
+      }
+    },
+    "cdd-br-seu-your:pt-BR": {
+      "lemma": "seu",
+      "example": {
+        "sentence": "Coloque seu nome no canto da folha.",
+        "translation": "Put your name in the corner of the page.",
+        "answer": "seu"
+      }
+    },
+    "cdd-br-comecar-start:pt-BR": {
+      "lemma": "começar",
+      "example": {
+        "sentence": "A reunião vai começar em cinco minutos.",
+        "translation": "The meeting will start in five minutes.",
+        "answer": "começar"
+      }
+    },
+    "cdd-br-comigo:pt-BR": {
+      "lemma": "comigo",
+      "example": {
+        "sentence": "Você quer almoçar comigo na praça?",
+        "translation": "Do you want to have lunch with me in the square?",
+        "answer": "comigo"
+      }
+    },
+    "cdd-br-mais-no-longer:pt-BR": {
+      "lemma": "mais",
+      "example": {
+        "sentence": "Ela não trabalha mais naquele bairro.",
+        "translation": "She doesn't work in that neighborhood anymore.",
+        "answer": "mais"
+      }
+    },
+    "cdd-br-mesmo-really:pt-BR": {
+      "lemma": "mesmo",
+      "example": {
+        "sentence": "Você quer mesmo vender aquela bicicleta?",
+        "translation": "Do you really want to sell that bicycle?",
+        "answer": "mesmo"
+      }
+    },
+    "cdd-br-ne-tag:pt-BR": {
+      "lemma": "né",
+      "example": {
+        "sentence": "O ônibus ainda vai passar, né?",
+        "translation": "The bus is still coming, right?",
+        "answer": "né"
+      }
+    },
+    "cdd-br-nome-name:pt-BR": {
+      "lemma": "nome",
+      "example": {
+        "sentence": "Escreva seu nome no formulário azul.",
+        "translation": "Write your name on the blue form.",
+        "answer": "nome"
+      }
+    },
+    "cdd-br-seu-address:pt-BR": {
+      "lemma": "seu",
+      "example": {
+        "sentence": "Seu distraído, você esqueceu a sua bolsa!",
+        "translation": "You scatterbrain, you forgot your bag!",
+        "answer": "Seu"
+      }
+    },
+    "cdd-br-ter-perfect:pt-BR": {
+      "lemma": "ter",
+      "example": {
+        "sentence": "Eu tenho pensado muito sobre isso.",
+        "translation": "I've been thinking a lot about that.",
+        "answer": "tenho"
+      }
+    },
+    "cdd-expr-qual-e-greeting:pt-BR": {
+      "lemma": "qual é?",
+      "example": {
+        "sentence": "Qual é, tudo bem com você?",
+        "translation": "What's up, are you doing okay?",
+        "answer": "Qual é"
+      }
+    },
+    "cdd-br-ali-location:pt-BR": {
+      "lemma": "ali",
+      "example": {
+        "sentence": "O caixa fica ali perto da porta.",
+        "translation": "The checkout is over there near the door.",
+        "answer": "ali"
+      }
+    },
+    "cdd-br-caralho-exclamation:pt-BR": {
+      "lemma": "caralho",
+      "example": {
+        "sentence": "Caralho, que susto eu levei agora!",
+        "translation": "Fuck, I just got such a fright!",
+        "answer": "Caralho"
+      }
+    },
+    "cdd-br-chegar:pt-BR": {
+      "lemma": "chegar",
+      "example": {
+        "sentence": "A encomenda chegou antes do almoço.",
+        "translation": "The package arrived before lunch.",
+        "answer": "chegou"
+      }
+    },
+    "cdd-br-chegar-approach:pt-BR": {
+      "lemma": "chegar",
+      "example": {
+        "sentence": "Chega mais perto para ver a foto.",
+        "translation": "Come closer so you can see the photo.",
+        "answer": "Chega"
+      }
+    },
+    "cdd-br-coisa-thing:pt-BR": {
+      "lemma": "coisa",
+      "example": {
+        "sentence": "Tem uma coisa estranha nessa gaveta.",
+        "translation": "There's something strange in this drawer.",
+        "answer": "coisa"
+      }
+    },
+    "cdd-br-em-domain:pt-BR": {
+      "lemma": "em",
+      "example": {
+        "sentence": "Ela trabalha em pesquisa de alimentos.",
+        "translation": "She works in food research.",
+        "answer": "em"
+      }
+    },
+    "cdd-br-entrar-place:pt-BR": {
+      "lemma": "entrar",
+      "example": {
+        "sentence": "Vamos entrar pela porta da frente.",
+        "translation": "Let's enter through the front door.",
+        "answer": "entrar"
+      }
+    },
+    "cdd-br-logo-soon:pt-BR": {
+      "lemma": "logo",
+      "example": {
+        "sentence": "A gente vai voltar logo para casa.",
+        "translation": "We'll go back home soon.",
+        "answer": "logo"
+      }
+    },
+    "cdd-br-porque-reason:pt-BR": {
+      "lemma": "porque",
+      "example": {
+        "sentence": "Levei guarda-chuva porque o céu escureceu.",
+        "translation": "I took an umbrella because the sky darkened.",
+        "answer": "porque"
+      }
+    },
+    "cdd-br-roubar-steal:pt-BR": {
+      "lemma": "roubar",
+      "example": {
+        "sentence": "Tentaram roubar a bicicleta na rua.",
+        "translation": "They tried to steal the bicycle in the street.",
+        "answer": "roubar"
+      }
+    },
+    "cdd-br-tirar-remove:pt-BR": {
+      "lemma": "tirar",
+      "example": {
+        "sentence": "Preciso tirar os sapatos antes de entrar.",
+        "translation": "I need to take off my shoes before entering.",
+        "answer": "tirar"
+      }
+    },
+    "cdd-br-tiro:pt-BR": {
+      "lemma": "tiro",
+      "example": {
+        "sentence": "Ouvi um tiro distante durante a madrugada.",
+        "translation": "I heard a distant gunshot in the early morning.",
+        "answer": "tiro"
+      }
+    },
+    "cdd-br-valeu-acknowledge:pt-BR": {
+      "lemma": "valer",
+      "example": {
+        "sentence": "Valeu pela carona até a estação.",
+        "translation": "Thanks for the lift to the station.",
+        "answer": "Valeu"
+      }
+    },
+    "cdd-expr-espera-ai:pt-BR": {
+      "lemma": "espera aí",
+      "example": {
+        "sentence": "Espera aí que eu já estou indo.",
+        "translation": "Wait a second, I'm on my way.",
+        "answer": "Espera aí"
+      }
+    },
+    "cdd-br-causa-reason:pt-BR": {
+      "lemma": "causa",
+      "example": {
+        "sentence": "A chuva foi a causa do atraso.",
+        "translation": "The rain caused the delay.",
+        "answer": "causa"
+      }
+    },
+    "cdd-br-com-accompaniment:pt-BR": {
+      "lemma": "com",
+      "example": {
+        "sentence": "Vou ao cinema com meus amigos.",
+        "translation": "I'm going to the cinema with my friends.",
+        "answer": "com"
+      }
+    },
+    "cdd-br-de-time:pt-BR": {
+      "lemma": "de",
+      "example": {
+        "sentence": "A loja abre de manhã bem cedo.",
+        "translation": "The shop opens very early in the morning.",
+        "answer": "de"
+      }
+    },
+    "cdd-br-ja-already:pt-BR": {
+      "lemma": "já",
+      "example": {
+        "sentence": "Quando cheguei ela já tinha saído.",
+        "translation": "When I arrived she had already left.",
+        "answer": "já"
+      }
+    },
+    "cdd-br-parar-stop:pt-BR": {
+      "lemma": "parar",
+      "example": {
+        "sentence": "O motorista precisa parar no próximo sinal.",
+        "translation": "The driver needs to stop at the next light.",
+        "answer": "parar"
+      }
+    },
+    "cdd-br-porra-thing:pt-BR": {
+      "lemma": "porra",
+      "example": {
+        "sentence": "Quem deixou essa porra na minha mesa?",
+        "translation": "Who left this damn thing on my desk?",
+        "answer": "porra"
+      }
+    },
+    "cdd-br-pra-intensity:pt-BR": {
+      "lemma": "para",
+      "example": {
+        "sentence": "O passeio foi divertido pra caramba.",
+        "translation": "The outing was extremely fun.",
+        "answer": "pra"
+      }
+    },
+    "cdd-br-te-direct:pt-BR": {
+      "lemma": "te",
+      "example": {
+        "sentence": "Eu te vi perto do mercado.",
+        "translation": "I saw you near the market.",
+        "answer": "te"
+      }
+    },
+    "cdd-br-teu-independent:pt-BR": {
+      "lemma": "teu",
+      "example": {
+        "sentence": "Este caderno azul é teu?",
+        "translation": "Is this blue notebook yours?",
+        "answer": "teu"
+      }
+    },
+    "cdd-br-deixar-allow:pt-BR": {
+      "lemma": "deixar",
+      "example": {
+        "sentence": "O professor deixou a turma sair cedo.",
+        "translation": "The teacher let the class leave early.",
+        "answer": "deixou"
+      }
+    },
+    "cdd-br-em-time:pt-BR": {
+      "lemma": "em",
+      "example": {
+        "sentence": "As aulas começam em fevereiro.",
+        "translation": "Classes start in February.",
+        "answer": "em"
+      }
+    },
+    "cdd-br-embora-away:pt-BR": {
+      "lemma": "embora",
+      "example": {
+        "sentence": "Ele foi embora antes do jantar.",
+        "translation": "He left before dinner.",
+        "answer": "embora"
+      }
+    },
+    "cdd-br-gostar-like:pt-BR": {
+      "lemma": "gostar",
+      "example": {
+        "sentence": "Ela gosta de ouvir histórias antigas.",
+        "translation": "She likes listening to old stories.",
+        "answer": "gosta"
+      }
+    },
+    "cdd-br-malandro-streetwise:pt-BR": {
+      "lemma": "malandro",
+      "example": {
+        "sentence": "O malandro sempre sabia negociar preços.",
+        "translation": "The streetwise guy always knew how to negotiate prices.",
+        "answer": "malandro"
+      }
+    },
+    "cdd-br-maluco-adjective:pt-BR": {
+      "lemma": "maluco",
+      "example": {
+        "sentence": "Você ficou maluco com essa ideia?",
+        "translation": "Have you gone crazy with that idea?",
+        "answer": "maluco"
+      }
+    },
+    "cdd-br-o-nominalizer:pt-BR": {
+      "lemma": "o",
+      "example": {
+        "sentence": "Quero o azul que está na vitrine.",
+        "translation": "I want the blue one that's in the display window.",
+        "answer": "o"
+      }
+    },
+    "cdd-br-problema-issue:pt-BR": {
+      "lemma": "problema",
+      "example": {
+        "sentence": "Tivemos um problema com o computador.",
+        "translation": "We had a problem with the computer.",
+        "answer": "problema"
+      }
+    },
+    "cdd-br-ser-event:pt-BR": {
+      "lemma": "ser",
+      "example": {
+        "sentence": "O encontro é amanhã na biblioteca.",
+        "translation": "The meeting takes place tomorrow in the library.",
+        "answer": "é"
+      }
+    },
+    "cdd-br-tudo-all:pt-BR": {
+      "lemma": "tudo",
+      "example": {
+        "sentence": "Guardei tudo dentro da bolsa grande.",
+        "translation": "I put everything inside the big bag.",
+        "answer": "tudo"
+      }
+    },
+    "cdd-br-ver-sight:pt-BR": {
+      "lemma": "ver",
+      "example": {
+        "sentence": "Da janela consigo ver o rio.",
+        "translation": "From the window I can see the river.",
+        "answer": "ver"
+      }
+    },
+    "cdd-expr-como-e-que:pt-BR": {
+      "lemma": "como é que",
+      "example": {
+        "sentence": "Como é que você aprendeu essa receita?",
+        "translation": "How did you learn that recipe?",
+        "answer": "Como é que"
+      }
+    }
+  }
+}

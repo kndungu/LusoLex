@@ -14,6 +14,7 @@ def main():
     config=json.loads((root/"config.json").read_text())
     catalog=json.loads(Path("media/pronunciations.json").read_text())["recordings"]
     shared=json.loads(Path("media/shared-complete-cards.json").read_text())["entries"]
+    original=json.loads(Path("media/original-examples.json").read_text())["entries"]
     records={(r["sense"],r["locale"],r["kind"],r["text"]) for r in catalog if r.get("role")!="alternate"}
     cloud={(r["sense"],r["locale"],r["kind"],r["text"]) for r in catalog if r["speaker"].startswith("pt-")}
     words=set()
@@ -28,8 +29,9 @@ def main():
             media=entry.get("media",{})
             word=(sense,locale,"word",entry["lemma"])
             if media.get("word_audio") or word in records or sense+":"+locale in shared:words.add(sense)
-            if entry.get("example"):
-                example=(sense,locale,"example",entry["example"]["sentence"])
+            teaching=entry.get("example") or original.get(sense+":"+locale,{}).get("example")
+            if teaching:
+                example=(sense,locale,"example",teaching["sentence"])
                 if media.get("example_audio") or example in records or sense+":"+locale in shared:sentences.add(sense)
                 if (media.get("example_audio") and media.get("word_audio") and entry.get("pronunciation",{}).get("status")=="verified"):prepared.add(sense)
                 if example in cloud:enhanced.add(sense)

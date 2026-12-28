@@ -74,17 +74,23 @@ def run(args):
         save_receipt(folder/"first-third-scope.json",{"selectedIds":sorted(selected),"total":len(ordered),"target":len(selected)})
     jobs={}
     profiles=json.loads(Path("media/teaching-profiles.json").read_text())["entries"]
+    originals=json.loads(Path("media/original-examples.json").read_text())["entries"]
+    primary={(r["sense"],r["locale"],r["kind"],r["text"]) for r in catalog["recordings"] if r.get("role")!="alternate"}
     for collection in sorted(collections,key=len):
         for entry in collection:
             if selected is not None and entry["id"] not in selected: continue
-            if not entry.get("example") or not entry.get("pronunciation") or entry["pronunciation"].get("status")!="verified": continue
+            original=originals.get(entry["id"]+":"+entry["locale"])
+            central_example=original and original["lemma"]==entry["lemma"] and not entry.get("example")
+            if central_example:
+                entry={**entry,"example":original["example"]}
+            elif not entry.get("example") or entry.get("pronunciation",{}).get("status")!="verified": continue
             content=[("example",entry["example"]["sentence"]),("word",entry["lemma"])]
             for example in ([] if args.core_only else profiles.get(entry["id"],{}).get("examples",[])):
                 sentence=example["sentence"]
                 if 4<=len(sentence.split())<=9 and re.fullmatch(r"[^\W\d_]+(?: +[^\W\d_]+)*[.!?]",sentence):
                     content.append(("example",sentence))
             for kind,text in content:
-                if not entry.get("media",{}).get("example_audio" if kind=="example" else "word_audio"): continue
+                if not entry.get("media",{}).get("example_audio" if kind=="example" else "word_audio") and (entry["id"],entry["locale"],kind,text) not in primary: continue
                 voices=POLICY.get((entry["locale"],kind),[])
                 if args.core_only and entry["locale"]=="pt-BR":
                     voices=sorted(voices,key=lambda v:v[0].endswith("Aoede"))
