@@ -27,6 +27,7 @@ export function SyncWorkspace({
   save,
   close,
   busy,
+  playing,
   ready,
   pending,
 }: {
@@ -38,9 +39,10 @@ export function SyncWorkspace({
   now: () => number;
   duration: number;
   seek: (line: number) => void;
-  save: (value: TimingDraft) => void;
+  save: (value: TimingDraft, selectionOnly?: boolean) => void;
   close: (publish: boolean) => void;
   busy: boolean;
+  playing: boolean;
   ready: boolean;
   pending: boolean;
 }) {
@@ -67,27 +69,28 @@ export function SyncWorkspace({
     setHistory((h) => [...h.slice(-49), value]);
     save(next);
   }
-  function place(time: number, advance: boolean) {
+  function place(time: number, advance: boolean, line = selected) {
+    const existing = marks.get(line);
     const startMs = Math.round(time - offsetMs);
     if (!Number.isFinite(startMs) || startMs < 0 || time < 0 || (duration && time >= duration)) {
       setError('Choose a position within the recording and after the timing offset.');
       return;
     }
-    const other = cues.filter((c) => c.line !== selected);
-    if (other.some((c) => (c.line < selected ? c.startMs >= startMs : c.startMs <= startMs))) {
+    const other = cues.filter((c) => c.line !== line);
+    if (other.some((c) => (c.line < line ? c.startMs >= startMs : c.startMs <= startMs))) {
       setError('Choose a time after the preceding line and before the next marked line.');
       return;
     }
     const cue = {
-      ...mark,
-      line: selected,
+      ...existing,
+      line,
       startMs,
-      endMs: mark?.endMs === undefined ? undefined : mark.endMs + startMs - mark.startMs,
+      endMs: existing?.endMs === undefined ? undefined : existing.endMs + startMs - existing.startMs,
     };
     edit({
       ...value,
       cues: [...other, cue].sort((a, b) => a.startMs - b.startMs),
-      selected: advance ? Math.min(selected + 1, lines.length - 1) : selected,
+      selected: advance ? Math.min(line + 1, lines.length - 1) : line,
     });
   }
   useEffect(() => {
@@ -110,7 +113,7 @@ export function SyncWorkspace({
   });
   function select(line: number) {
     setError('');
-    save({ ...value, selected: line });
+    save({ ...value, selected: line }, true);
   }
   return (
     <>
@@ -136,7 +139,7 @@ export function SyncWorkspace({
         </div>
         <button className="apply-sync" disabled={!marks.size} onClick={() => close(true)}>
           <Check size={16} />
-          Save timing
+          Done
         </button>
       </header>
       {!preview && (
@@ -151,9 +154,9 @@ export function SyncWorkspace({
                   ? 'Saving…'
                   : pending
                     ? 'On this device'
-                    : track.timingDraft
-                      ? 'Draft saved'
-                      : 'Tap a line to select'}
+                    : playing
+                      ? 'Tap a line to time it'
+                      : 'Play to time · Tap to select'}
               </small>
             </div>
             <progress aria-label="Timed lyrics" value={marks.size} max={lines.length} />
@@ -165,7 +168,7 @@ export function SyncWorkspace({
                     key={i}
                     ref={i === selected ? focus : undefined}
                     aria-current={i === selected}
-                    onClick={() => select(i)}
+                    onClick={() => (playing && ready ? place(now(), true, i) : select(i))}
                   >
                     <small>{String(i + 1).padStart(2, '0')}</small>
                     <span lang="pt">{text}</span>

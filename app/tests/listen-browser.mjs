@@ -204,8 +204,8 @@ try {
   await page.getByRole('button', { name: 'Fix timing' }).click();
   await page.getByRole('button', { name: 'Clear mark' }).click();
   await page.getByText('1 / 2 timed').waitFor();
-  await page.getByText('Draft saved', { exact: true }).waitFor();
-  assert.equal(companion.tracks[0].cues.length, 2);
+  await page.getByText('Play to time · Tap to select', { exact: true }).waitFor();
+  assert.equal(companion.tracks[0].cues.length, 1);
   assert.equal(companion.tracks[0].timingDraft.cues.length, 1);
   const second = await device();
   const tablet = await second.newPage();
@@ -238,7 +238,7 @@ try {
   await page.getByRole('button', { name: 'Undo', exact: true }).click();
   await page.getByText('2 / 2 timed').waitFor();
   await page.getByRole('button', { name: 'All lines +0.25s' }).click();
-  await page.getByRole('button', { name: 'Save timing' }).click();
+  await page.getByRole('button', { name: 'Done', exact: true }).click();
   await page.getByRole('button', { name: 'Fix timing' }).waitFor();
   await page.locator('.listen-tools button:enabled').filter({ hasText: 'Fix timing' }).waitFor();
   assert.equal(companion.tracks[0].offsetMs, 250);
@@ -248,6 +248,25 @@ try {
   await page.getByRole('button', { name: 'Fixture play' }).waitFor();
   assert.equal(companion.active, 'abcdefghijk');
   assert.equal(companion.tracks[0].cues.length, 2);
+  // The actual tapped row wins over the selection. No confirmation or Done required.
+  await page.getByRole('button', { name: 'Fix timing' }).click();
+  const rows = page.locator('.sync-list button');
+  const before = companion.revision;
+  await rows.nth(1).click();
+  assert.equal(companion.revision, before);
+  await page.getByRole('button', { name: 'Fixture play' }).click();
+  await page.getByRole('button', { name: '+3s', exact: true }).click();
+  await rows.first().click();
+  await page.getByText('Tap a line to time it', { exact: true }).waitFor();
+  assert.ok(companion.tracks[0].cues[0].startMs >= 2750);
+  await page.getByRole('button', { name: '+3s', exact: true }).click();
+  await rows.nth(1).click();
+  await page.getByText('Tap a line to time it', { exact: true }).waitFor();
+  assert.ok(companion.tracks[0].cues[1].startMs >= 5750);
+  await page.reload();
+  await page.getByRole('button', { name: 'Fix timing' }).click();
+  assert.match(await rows.nth(1).locator('time').innerText(), /^0:06/);
+  await page.getByRole('button', { name: 'Back to Listen' }).click();
   if (process.env.LISTEN_SCREEN)
     await page.screenshot({ path: process.env.LISTEN_SCREEN + 'cinema.png', fullPage: true });
   await page.getByRole('button', { name: 'Replay line 2' }).click();

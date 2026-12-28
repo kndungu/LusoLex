@@ -186,10 +186,10 @@ The existing private companion JSON stores translations and timings. Schema 6 ad
 
 ## Sync lyrics
 
-Open a song in Listen and choose **Sync lines**, **Fix timing** or **Resume sync**. Play the recording and tap **Line starts now** or press Space at each line. You can also pause and scrub to mark a precise position. Select a row to correct it, preview its start, clear its mark or nudge it by 250 ms. Use the all-lines controls to correct a constant delay. Skip leaves a gap for later. Undo is local to this editing session.
+Open a song in Listen and choose **Sync lines**, **Fix timing** or **Resume sync**. While playing, tap the lyric as you hear it. Each tap timestamps that row and automatically saves it to Listen. Alternatively, tap **Line starts now** or press Space to time the highlighted row. You can also pause and scrub to mark a precise position. While paused, select a row to correct it, preview its start, clear its mark or nudge it by 250 ms. Use the all-lines controls to correct a constant delay. Skip leaves a gap for later. Undo is local to this editing session.
 
-**Preview** follows the working timeline. The back arrow leaves it as a draft. **Save timing** applies the marked lines to Listen and clears the draft, even if some lines are still unmarked. Replacing lyrics prompts before removing a draft.
+**Preview** follows the working timeline. The back arrow and **Done** return to Listen. No confirmation is required for new marks. **Done** can also apply a draft created by an earlier release. Replacing lyrics prompts before removing a draft.
 
-Each recording keeps its own optional `timingDraft` with cues, offset and selected row inside the account's private pack companion. Wait for **Draft saved** before switching devices. Reopen Listen on the other signed-in device, then choose **Resume sync**. Local files must be attached separately. Playback position, speed and undo history are session controls.
+Each recording keeps its own optional `timingDraft` with cues, offset and selected row inside the account's private pack companion. Wait for **Saving…** to clear and check that no offline or error notice remains before switching devices. Reopen Listen on the other signed-in device, then choose **Resume sync** or **Fix timing**. Local files must be attached separately. Playback position, speed and undo history are session controls.
 
 Offline changes queue in IndexedDB. Reopen the pack online to retry if the editor was closed. Saves use the companion revision to reject conflicting writes. Finish on one device before editing on another. Loading the cloud version discards local changes. No additional database migration is required.

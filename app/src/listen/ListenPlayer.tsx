@@ -927,12 +927,19 @@ function TrackView({
           now={() => (player.current?.getCurrentTime() ?? 0) * 1000}
           duration={duration}
           seek={seek}
-          save={(next) => {
+          playing={playing}
+          save={(next, selectionOnly) => {
             setSession(next);
-            saveTrack({ ...track, timingDraft: next });
+            if (selectionOnly) return;
+            saveTrack({
+              ...track,
+              cues: next.cues,
+              offsetMs: next.offsetMs,
+              timingDraft: next.cues.length < track.lines.length ? next : undefined,
+            });
           }}
           close={(publish) => {
-            if (publish)
+            if (publish && track.timingDraft && !busy)
               saveTrack({ ...track, cues: session.cues, offsetMs: session.offsetMs, timingDraft: undefined });
             setSession(undefined);
             setPreview(false);
