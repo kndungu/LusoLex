@@ -35,6 +35,7 @@ export class StudyDatabase extends Dexie {
   outbox!: EntityTable<PendingOperation, 'order'>;
   cloudState!: EntityTable<CloudState, 'key'>;
   lexiconPacks!: EntityTable<Pack, 'key'>;
+  listenAudio!: EntityTable<{hash:string;file:Blob},'hash'>;
   listenCompanions!: EntityTable<Companion & { pending?: boolean }, 'collectionId'>;
   sourceMaps!: EntityTable<SourceMap & { packKey: string }, 'packKey'>;
 
@@ -52,6 +53,7 @@ export class StudyDatabase extends Dexie {
     });
     this.version(2).stores({ outbox: '++order', cloudState: 'key' });
     this.version(3).stores({ lexiconPacks: 'key', sourceMaps: 'packKey' });
+    this.version(6).stores({listenAudio:'hash'});
     this.version(5).stores({ listenCompanions: 'collectionId' });
     this.version(4).stores({ sessions: 'id, &sessionId' }).upgrade(async (transaction) => {
       const sessions = transaction.table<Session, string>('sessions');

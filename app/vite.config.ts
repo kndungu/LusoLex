@@ -102,7 +102,7 @@ export default defineConfig(({ mode }) => {
           icons: iconManifest.icons?.map((icon) => ({ ...icon, src: base + icon.src.replace(/^\//, '') })),
         },
         workbox: {
-          globPatterns: ['**/*.{html,js,css,svg,png,ico,webp,woff2,webmanifest}', 'shared-media/audio-*.json'],
+          globPatterns: ['**/*.{html,js,css,svg,png,ico,webp,woff2,webmanifest}', 'shared-media/audio-*.json','assets/rain-*.mp3'],
           maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
           globIgnores: ['**/source-audio-worker-*.js'],
           runtimeCaching: [{

@@ -73,3 +73,23 @@ it('matches repeated words while leaving ambiguous forms and word fragments alon
     { id: '1', start: 10, end: 14 },
   ]);
 });
+
+it('uses supplied word times, respects offsets and removes stale marks after text changes', () => {
+  const parsed = lyricImport(
+    '[offset:100]\n[00:02.00]<00:02.00>A <00:02.40>rua <00:03.01>acorda.\n[00:04.00]O dia começa.',
+  );
+  expect(parsed.lines).toEqual(['A rua acorda.', 'O dia começa.']);
+  expect(parsed.cues[0].wordStarts).toEqual([0, 400, 1010]);
+  expect(parsed.cues[1].wordStarts).toBeUndefined();
+  const track = { videoId, ...parsed, english: ['The street wakes up.', 'The day begins.'] };
+  const corrected = editLyrics(track, 'A rua acordou.\nO dia começa.');
+  expect(corrected.cues[0].wordStarts).toBeUndefined();
+  expect(corrected.english).toBeUndefined();
+  expect(corrected.offsetMs).toBe(-100);
+  expect(editLyrics(track, parsed.lines.join('\n')).english).toEqual(track.english);
+});
+it('does not guess missing word timings', () => {
+  const partial = lyricImport('[00:02]<00:02.10>O dia começa.');
+  expect(partial.lines).toEqual(['O dia começa.']);
+  expect(partial.cues[0].wordStarts).toBeUndefined();
+});

@@ -19,7 +19,11 @@ try {
     if (process.env.LISTEN_SCREEN)
       await page.screenshot({ path: process.env.LISTEN_SCREEN + width + '.png', fullPage: true });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert.equal(await page.locator('.lyric-english').count(), 0);
+    await button('English').click();
+    await page.getByText('It might rain late this afternoon.').waitFor();
     await button('Listen first').click();
+    assert.equal(await page.locator('.lyric-english').count(), 0);
     await button('Replay line').click();
     await page.waitForFunction(() => {
       const a = document.querySelector('.listen-sample audio');

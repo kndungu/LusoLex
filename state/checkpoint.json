@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Listen deployed with Supabase discovery and private companion tables. Local tests and live RLS checks passed.",
+  "last_completed_unit": "Full-screen Listen, private English and responsive app redesign verified locally.",
   "next_action": "Continue Google-first daily audio production. Targeted review of the remaining 89 legacy-only items before promotion. Start with python3 -m author.google_audio --replace-legacy.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
@@ -234,7 +234,7 @@
     "app/src/listen/listen.test.ts",
     "app/tests/listen-browser.mjs"
   ],
-  "updated_at": "2026-12-28T15:10:08.470118+00:00",
+  "updated_at": "2026-12-28T15:28:43.178259+00:00",
   "status": "running",
   "listen_followup": {
     "pending": [
@@ -244,11 +244,12 @@
     ],
     "test_command": "cd app && ./node_modules/.bin/vitest run",
     "quality_checks": [
-      "94 Vitest tests",
-      "tsc",
+      "96 Vitest checks and tsc",
       "Pages build",
-      "Chrome 390 light and 1024 dark with local audio",
-      "Mock cloud and YouTube timing, correction, undo and reload"
+      "real local audio and on-device translation in Chrome",
+      "fixture song creation, English, YouTube, timing and local audio reload",
+      "browser study, offline, sentence, progress, activity, Deep Dive and celebration suites",
+      "responsive routes at 320, 390, 768 and 1280 pixels"
     ],
     "next_command": "cd app && ./node_modules/.bin/vitest run"
   }

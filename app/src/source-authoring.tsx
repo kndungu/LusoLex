@@ -1,4 +1,7 @@
-import { listenEnabled } from './listen/model';
+import {translateLines} from './listen/english';
+import {saveCompanion} from './listen/cloud';
+import {storeAudio} from './listen/local';
+import { listenEnabled,lyricImport,trackSchema } from './listen/model';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { BookOpenText, FilePlus2 } from 'lucide-react';
 import type { Session } from '@supabase/supabase-js';
@@ -26,12 +29,16 @@ function locationLabel(location: SourceDocument['segments'][number]['location'])
 
 export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
   account: Session; busy: boolean; perform: (action: () => Promise<void>) => void;
-  onClose: () => void; onSaved: (pack: Pack, listenSearch?: string) => Promise<void>;
+  onClose: () => void; onSaved: (pack: Pack, listenSearch?: string,warning?:string) => Promise<void>;
 }) {
   const database = useStudyDatabase();
   const [title, setTitle] = useState('');
   const [artist,setArtist]=useState('');
+  const timing=useRef<ReturnType<typeof lyricImport>|undefined>(undefined);
+  const [autoEnglish,setAutoEnglish]=useState(true);
+  const [translation,setTranslation]=useState<AbortController>();
   const [findRecording,setFindRecording]=useState(true);
+  useEffect(()=>()=>translation?.abort(),[translation]);
   const [locale, setLocale] = useState<Locale>('pt-BR');
   const [type, setType] = useState<SourceType>('song');
   const [input, setInput] = useState('');
@@ -76,8 +83,33 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
     const defaultTitle = file?.name.replace(/\.[^.]+$/, '')
       || document.segments[0].text.replace(/\s+/g, ' ').trim().slice(0, 70);
     collectionId.current ??= 'source-' + await hashSource(crypto.randomUUID());
-    await onSaved(await saveSourcePack(database, account, (title.trim() || defaultTitle || sourceLabels[type]).slice(0, 200),
-      locale, document, cards, collectionId.current), listenEnabled && type==='song' && findRecording && title.trim() ? [title.trim(),artist.trim()].filter(Boolean).join(' ').slice(0,200):undefined);
+    const created=await saveSourcePack(database, account, (title.trim() || defaultTitle || sourceLabels[type]).slice(0, 200),
+      locale, document, cards, collectionId.current);
+    let warning:string|undefined;
+    if(listenEnabled && (type==='song'||type==='audio')){
+      const lines=document.segments.map(s=>s.text);
+      let english:string[]|undefined;
+      if(autoEnglish && lines.length>3000)warning='Pack saved. Listen supports up to 3,000 lines.';
+      if(autoEnglish && lines.length<=3000){
+        const controller=new AbortController();
+        setTranslation(controller);
+        try {english=await translateLines(lines,setActivity,controller.signal);}
+        catch { if(!controller.signal.aborted)warning='Pack saved. English could not be prepared. Tap English in Listen to retry.'; }
+        finally {setTranslation(undefined);}
+      }
+      setActivity('Finishing your listening setup…');
+      try{
+        const local=type==='audio'&&file&&file.type.startsWith('audio/')?await storeAudio(database,file):undefined;
+        const timed=timing.current;
+        const sourceTiming=timed && created.sourceHash && timed.lines.length===lines.length && timed.lines.every((line,i)=>line===lines[i])?{hash:created.sourceHash,cues:timed.cues,offsetMs:timed.offsetMs}:undefined;
+        if(local||english||sourceTiming)await saveCompanion(account,database,{
+          sourceTiming,collectionId:created.id,revision:0,active:local?.videoId??null,
+          sourceEnglish:english&&created.sourceHash?{hash:created.sourceHash,lines:english}:undefined,
+          tracks:local?[{...local,lines,english,offsetMs:0,cues:document.segments.flatMap(({location},line)=>location.type==='time'?[{line,startMs:location.start,endMs:location.end}]:[])}]:[]
+        });
+      } catch { warning='Pack saved. Open Listen to check the recording and retry sync.'; }
+    }
+    await onSaved(created, listenEnabled && type==='song' && findRecording && title.trim() ? [title.trim(),artist.trim()].filter(Boolean).join(' ').slice(0,200):undefined,warning);
   }
 
   function analyze(event: FormEvent<HTMLFormElement>) {
@@ -85,13 +117,19 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
     const preview = (event.nativeEvent as SubmitEvent).submitter?.getAttribute('value') === 'preview';
     perform(async () => {
       try {
+        timing.current=undefined;
         let document: SourceDocument;
         if (isFileSource(type)) {
           if (!file) throw new Error('Choose a file for the selected source type.');
           document = await importSourceFile(type, file, start, end, setActivity);
         } else {
           if (!input.trim()) throw new Error('Add some Portuguese text.');
-          document = importSource(type, input);
+          if(type==='song' && /\[\d{1,3}:\d{2}|^WEBVTT|\d{2}:\d{2}:\d{2}[,.]\d{3}\s*-->/m.test(input)){
+            const parsed=lyricImport(input);
+            if(!trackSchema.safeParse({videoId:'timed-input',...parsed}).success)throw new Error('Check the lyric timestamps for overlapping or invalid lines.');
+            timing.current=parsed;
+            document=importSource(type,parsed.lines.join('\n'));
+          }else document = importSource(type, input);
         }
         setActivity('Matching vocabulary…');
         const senses = await loadSharedLexicon(database, account);
@@ -135,6 +173,8 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
       <h2 id="create-pack-heading"><FilePlus2 size={20} aria-hidden="true" /> Create a pack</h2>
       <button type="button" className="button subtle compact" onClick={onClose} disabled={busy}>Close</button>
     </div>
+    {activity && <p className="muted small" role="status">{activity}</p>}
+    {translation&&<button type="button" className="button secondary" onClick={()=>translation.abort()}>Skip English for now</button>}
     {!source ? <form className="preferences-form source-form" onSubmit={analyze}>
       <label className="input-label">Pack title (optional)
         <input maxLength={200} value={title} onChange={(event) => setTitle(event.target.value)} />
@@ -154,13 +194,16 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
           </select>
         </label>
       </div>
+      {listenEnabled && (type==='song'||type==='audio')&&<><label><input type="checkbox" checked={autoEnglish} onChange={event=>setAutoEnglish(event.target.checked)}/> Prepare English translations on this device</label>
+      {autoEnglish&&<p className="small muted">English stays hidden until you ask. The first use may download about 115 MB. Translations sync privately.</p>}
+      {type==='audio'&&<p className="small muted">Your recording stays on this device. Choose the same file on other devices to listen.</p>}</>}
       {listenEnabled && type==='song' && <><label className="input-label">Artist or club (optional)<input maxLength={100} value={artist} onChange={event=>setArtist(event.target.value)}/></label><label><input type="checkbox" checked={findRecording} onChange={event=>setFindRecording(event.target.checked)}/> Find on YouTube after importing</label>{findRecording&&<p className="muted small">Enter a song title to search YouTube. The song title and artist will be sent to YouTube.</p>}</>}
       {!isFileSource(type) && <label className="input-label">Portuguese source text
         <textarea required rows={7} maxLength={SOURCE_MAX_BYTES} value={input} onChange={(event) => setInput(event.target.value)}
           placeholder={type === 'subtitles' ? 'Paste SRT or WebVTT subtitles' : 'Paste the lyrics, poem, or passage'} />
       </label>}
       <label className="input-label">{isFileSource(type) ? 'Open a source file' : 'Or open a source file'}
-        <input type="file" accept=".txt,.srt,.vtt,.epub,.pdf,.png,.jpg,.jpeg,.webp,.mp3,.m4a,.mp4,.wav,.ogg,.opus,.webm" onChange={(event) => {
+        <input type="file" accept=".txt,.lrc,.srt,.vtt,.epub,.pdf,.png,.jpg,.jpeg,.webp,.mp3,.m4a,.mp4,.wav,.ogg,.opus,.webm" onChange={(event) => {
           const picked = event.currentTarget.files?.[0];
           event.currentTarget.value = '';
           if (!picked) return;
@@ -175,7 +218,8 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
           else perform(async () => {
             if (picked.size > SOURCE_MAX_BYTES) throw new Error('Choose a text file up to 100 KB.');
             setInput(await picked.text());
-            if (/\.(srt|vtt)$/i.test(name)) setType('subtitles');
+            if (/\.lrc$/i.test(name))setType('song');
+            else if (/\.(srt|vtt)$/i.test(name)) setType('subtitles');
             else if (isFileSource(type)) setType('text');
           });
         }} />
@@ -191,7 +235,7 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
             onChange={(event) => setEnd(event.target.value ? Number(event.target.value) : undefined)} />
         </label>
       </div>}
-      {activity && <p className="muted small" role="status">{activity}</p>}
+
       <div className="source-import-actions">
         <button type="submit" className="button primary" disabled={busy}>{busy ? 'Working…' : 'Import automatically'}</button>
         <button type="submit" value="preview" className="button secondary" disabled={busy}>Preview import</button>

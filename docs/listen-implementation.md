@@ -167,8 +167,19 @@ Read AGENTS.md and docs/listen-implementation.md. Implement tickets 0 through 8 
 1. Press Play. The active line should change at 2.5 and 5.5 seconds.
 2. Tap **guarda-chuva** to pause and see “umbrella”. **Hear in context** starts that line again.
 3. Choose **Listen first** and replay a line. Playback should pause at the boundary. Reveal the line, then advance with **Next line**.
-4. Return to Follow. Tap a line number to resume there.
+4. Return to Follow. Tap the play icon beside a timed line to resume there.
 
 The nine-second sample combines existing pt-BR Charon example recordings in media/daily/2026-12-28 from google-0091ac968b379e533d74ef7d, google-d7069bc0ae93cc10e614fb14 and google-7d2c712db29ae1af043ece97. Their padded lengths are 2.5, 3 and 3.5 seconds. The recording stays outside the cloud companion model.
 
 Run `node tests/listen-demo.mjs` from app with the preview URL described above. Use Vite preview or a server that supports media byte ranges. This exercises actual local audio in Chrome. The separate `node tests/listen-browser.mjs` uses simulated YouTube and cloud responses for attachment, lyric correction, timing undo, offset and reload. Physical devices and authenticated YouTube remain separate checks.
+
+
+## Full-screen player release
+
+The player takes over the app shell while open. Use Library to exit. YouTube stays visible above the lyrics in portrait, with a split layout on short landscape screens. Native audio uses the same controls. The 80 MB file limit applies to attaching local playback audio. The existing speech transcription importer has a separate, smaller limit.
+
+Song creation accepts pasted lyrics or LRC. The first recording can use the supplied timeline. New recordings start with independent timing. Enhanced LRC only highlights words when every token has a matching start. For best results, put a timestamp before each word. Listen also accepts SRT and WebVTT through Edit lyrics.
+
+The optional English step is enabled by default for songs and recording imports. It deduplicates identical lines, restores occurrence order and uses an installed browser translator or the pinned [OPUS Marian model](https://huggingface.co/Xenova/opus-mt-ROMANCE-en/tree/f60feaabe8bb435a5871e7702b25f53a01e770f8). Allow about 115 MB for first-use model weights plus runtime assets. Skip or cancel to continue without translation. English can be generated later in Listen. Lines over 500 characters need splitting. Machine translations may miss idioms. Changing lyrics invalidates the track translation and removes word timing from changed lines.
+
+The existing private companion JSON stores translations and timings. Schema 6 adds an account-local IndexedDB table for attached audio, addressed by the file digest. No audio bytes or file paths are included in cloud requests. To restore a local track on another device or after clearing storage, choose Recording options, Change recording, then select the identical audio file.

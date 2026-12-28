@@ -11,15 +11,23 @@ export const cueSchema = z.object({
   line: z.number().int().nonnegative(),
   startMs: millis,
   endMs: millis.optional(),
+  wordStarts: z.array(millis).max(4000).optional(),
 });
 export const trackSchema = z
   .object({
+    localHash: z
+      .string()
+      .regex(/^[a-f0-9]{64}$/)
+      .optional(),
+    english: z.array(z.string().min(1).max(4000)).max(3000).optional(),
     videoId: videoSchema,
     lines: z.array(z.string().min(1).max(4000)).max(3000),
     cues: z.array(cueSchema).max(3000),
     offsetMs: z.number().int().min(-60000).max(60000),
   })
   .superRefine((track, ctx) => {
+    if (track.english && track.english.length !== track.lines.length)
+      ctx.addIssue({ code: 'custom', message: 'English lines do not match' });
     track.cues.forEach((cue, i) => {
       if (
         cue.line >= track.lines.length ||
@@ -32,6 +40,16 @@ export const trackSchema = z
   });
 export const companionSchema = z
   .object({
+    sourceTiming: z
+      .object({
+        hash: z.string(),
+        cues: z.array(cueSchema).max(3000),
+        offsetMs: z.number().int().min(-60000).max(60000),
+      })
+      .optional(),
+    sourceEnglish: z
+      .object({ hash: z.string(), lines: z.array(z.string().min(1).max(4000)).max(3000) })
+      .optional(),
     collectionId: z.string().regex(/^source-[a-f0-9]{64}$/),
     revision: z.number().int().nonnegative(),
     active: videoSchema.nullable(),
@@ -87,11 +105,12 @@ export function songPack(pack: Pack, map?: SourceMap) {
   return (
     pack.kind === 'source' &&
     (map?.document.type === 'song' ||
+      map?.document.type === 'audio' ||
       ['vitoria-sc', 'sporting-chant', 'sporting-march'].includes(pack.cover ?? ''))
   );
 }
 export function lyricsFromSource(map?: SourceMap): Pick<Track, 'lines' | 'cues'> {
-  if (!map || isCuratedSource(map.document) || !['song', 'subtitles'].includes(map.document.type))
+  if (!map || isCuratedSource(map.document) || !['song', 'subtitles', 'audio'].includes(map.document.type))
     return { lines: [], cues: [] };
   // Timing belongs to a particular recording. Explicit imports may attach timestamps.
   return { lines: map.document.segments.map((segment) => segment.text), cues: [] };
@@ -115,14 +134,37 @@ export function lyricImport(input: string): Pick<Track, 'lines' | 'cues' | 'offs
   let timed = false;
   for (const raw of text.split(/\r?\n/)) {
     const tags = [...raw.matchAll(/\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\]/g)];
-    const line = raw.replace(/\[\d{1,3}:\d{2}(?:[.:]\d{1,3})?\]/g, '').trim();
+    const marked = raw.replace(/\[\d{1,3}:\d{2}(?:[.:]\d{1,3})?\]/g, '').trim();
+    const wordTags = [...marked.matchAll(/<(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?>/g)];
+    const line = marked.replace(/<\d{1,3}:\d{2}(?:[.:]\d{1,3})?>/g, '').trim();
     if (!line || /^\[[a-z]+:.*\]$/i.test(line)) continue;
     if (tags.length) timed = true;
     if (!tags.length) lines.push(line);
     for (const tag of tags) {
       if (Number(tag[2]) >= 60) throw new Error('Invalid LRC seconds.');
       const startMs = Number(tag[1]) * 60000 + Number(tag[2]) * 1000 + Number((tag[3] ?? '').padEnd(3, '0'));
-      cues.push({ line: lines.length, startMs });
+      const words = line.split(/\s+/);
+      const relative = wordTags.map(
+        (t) => Number(t[1]) * 60000 + Number(t[2]) * 1000 + Number((t[3] ?? '').padEnd(3, '0')) - startMs,
+      );
+      // Only highlight words when every token has a supplied timestamp.
+      const precise =
+        relative.length >= words.length &&
+        tags.length === 1 &&
+        words.every((word, i) => {
+          const tag = wordTags[i];
+          return (
+            marked.slice(tag.index! + tag[0].length, wordTags[i + 1]?.index).trim() === word &&
+            Number(tag[2]) < 60 &&
+            relative[i] >= 0 &&
+            (!i || relative[i] >= relative[i - 1])
+          );
+        });
+      cues.push({
+        line: lines.length,
+        startMs,
+        ...(precise ? { wordStarts: relative.slice(0, words.length) } : {}),
+      });
       lines.push(line);
     }
   }
@@ -161,11 +203,23 @@ export function activeCue(track: Track, positionMs: number, durationMs: number):
 export function editLyrics(track: Track, text: string, reset = false): Track {
   const imported = lyricImport(text);
   if (!imported.lines.length) throw new Error('Add at least one line before saving.');
+  if (
+    track.english &&
+    (track.lines.length !== imported.lines.length ||
+      track.lines.some((line, i) => line !== imported.lines[i]))
+  )
+    track = { ...track, english: undefined };
   if (!reset && !imported.cues.length && track.cues.length) {
     if (imported.lines.length !== track.lines.length) {
       throw new Error('The line count changed. Choose Reset timing to replace the current marks.');
     }
-    return trackSchema.parse({ ...track, lines: imported.lines });
+    return trackSchema.parse({
+      ...track,
+      lines: imported.lines,
+      cues: track.cues.map((c) =>
+        track.lines[c.line] === imported.lines[c.line] ? c : { ...c, wordStarts: undefined },
+      ),
+    });
   }
   return trackSchema.parse({ ...track, ...imported });
 }

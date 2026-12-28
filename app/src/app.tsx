@@ -13,7 +13,7 @@ import brandSymbol from '../../reference/lusolex-icon-library-v1.0.0/masters/sym
 import beachCover from '../../pilot-media/illustrations/cdd-br-praia-v1.webp?no-inline';
 import filmCover from '../../pilot-media/illustrations/cdd-br-fotografo-v1.webp?no-inline';
 import {
-  ArrowRight, BookOpenText, Focus, Headphones, ChartNoAxesCombined, Check, ChevronDown,
+  Play, AudioLines, ArrowRight, BookOpenText, Focus, Headphones, ChartNoAxesCombined, Check, ChevronDown,
   CircleHelp, Clapperboard, CloudDownload, DatabaseBackup, FolderInput, LayoutGrid, LibraryBig,
   ListFilter, Search, Settings2, WifiOff, X,
 } from 'lucide-react';
@@ -441,17 +441,17 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
           onClick={() => { setNotice(''); setStudyOffer(undefined); }}><X size={17} /></button></div>}
         {studyOffer && page === 'library' && <SourceStudyOffer pack={studyOffer} snapshot={snapshot}
           busy={busy} onStudy={() => { learn('learn', studyOffer); setStudyOffer(undefined); }} />}
-        {snapshot && page === 'today' && account && focus && listenEnabled && songCollections.has(focus.id) && <button className="button secondary compact" onClick={()=>{setListenQuery(undefined);go('listen',focus.id);}}>Continue listening · {focus.title}</button>}
         {page === 'listen' && listenEnabled && account && listenPack && <ListenPlayer key={listenPack.id} account={account} pack={listenPack} initialQuery={listenQuery} onBack={()=>{setBrowsing(listenPack.id);setListenQuery(undefined);go('library');}}/>}
         {page === 'listen' && listenEnabled && studyCollection==='demo' && <ListenDemo/>}
         {page === 'listen' && studyCollection!=='demo' && (!listenEnabled || !account || !listenPack) && <p className="muted">Open a downloaded song pack in Library to listen.</p>}
-        {snapshot && page === 'today' && <Today vocabulary={vocabulary!} pack={focus} snapshot={snapshot} now={now}
+        {snapshot && page === 'today' && <Today onListen={account&&focus&&listenEnabled&&songCollections.has(focus.id)?()=>{setListenQuery(undefined);go('listen',focus.id);}:undefined} vocabulary={vocabulary!} pack={focus} snapshot={snapshot} now={now}
           busy={busy} audio={practiceAudio} saved={saved} onPractice={() => {if (!recommend(() => go('practice'))) go('practice');}} onTuition={() => openTuition()} onStart={startDaily} onAlternative={continueElsewhere} onLibrary={() => go('library')} />}
         {snapshot && page === 'practice' && <SentencePractice snapshot={snapshot} now={now} onSentenceComplete={(id,result) => celebrateReview(() => recordSentenceCompletion(id, database, new Date(), result))} />}
         {snapshot && page === 'tuition' && !visibleTuition && <Blank icon={<Check size={24} />} title="Deep Dives are caught up"><a href="#today">Back to Today</a></Blank>}
         {snapshot && pack && page === 'library' && <>
           {account && cloudSourceAuthoring && creatingSource && <SourceCreator account={account} busy={busy} perform={perform} onClose={() => setCreatingSource(false)}
-              onSaved={async (created, listenSearch) => {
+              onSaved={async (created, listenSearch,warning) => {
+                if(warning)setError(warning);
                 await selectCloudCollection(database, created.id);
                 setBrowsing(created.id);
                 setCreatingSource(false);
@@ -466,10 +466,10 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
             releases={cloud.catalog.filter((release) => !snapshot.packs.some((item) => item.id === release.collection_id))}
             busy={busy} downloading={downloading} onChoose={chooseOnlinePack} onRetry={cloud.syncNow} />}
           {buffer && snapshot.packs.some(pack => pack.kind !== 'practice') && <details className="quiet-tools"><summary>Study buffer</summary><BufferPanel buffer={buffer} hasFocus={Boolean(focus && focus.kind !== 'practice')} /></details>}
-          {listenEnabled && <a className="button subtle compact" href="#listen/demo">Try Listen · 9 sec</a>}
+          {listenEnabled && <a className="sample-link" href="#listen/demo"><AudioLines size={22}/><span>Try Listen<small>Depois da chuva · 9 sec</small></span><Play size={16} fill="currentColor"/></a>}
           </aside>
           <div className="dictionary-pane">
-          {account && libraryPack && listenEnabled && songCollections.has(libraryPack.id) && <button className="button primary" onClick={()=>{setListenQuery(undefined);go('listen',libraryPack.id);}}>Play song</button>}
+          {account && libraryPack && listenEnabled && songCollections.has(libraryPack.id) && <div className="library-player"><AudioLines size={24}/><div><small>Listen</small><strong>{libraryPack.title}</strong></div><button className="listen-launch" onClick={()=>{setListenQuery(undefined);go('listen',libraryPack.id);}}><Play size={15} fill="currentColor"/>{libraryPack.edition==='Audio or video recording'?'Play audio':'Play song'}</button></div>}
           {libraryPack?.kind === 'source' && <SourceExplorer key={'source:' + libraryPack.key} pack={libraryPack}
             refresh={account && cloudSourceAuthoring ? { run: () => refreshSource(libraryPack), disabled: busy || !online } : undefined}/>}
           {libraryPack && <Library key={libraryPack.key} pack={libraryPack} snapshot={snapshot} voices={voices} />}
@@ -538,8 +538,8 @@ function SourceStudyOffer({ pack, snapshot, busy, onStudy }: {
   </section>;
 }
 
-function Today({ vocabulary, pack, snapshot, now, busy, audio, saved, onPractice, onTuition, onStart, onAlternative, onLibrary }: {
-  vocabulary: Vocabulary; pack?: Pack; snapshot: StudySnapshot; now: Date; busy: boolean; audio: boolean;
+function Today({ onListen,vocabulary, pack, snapshot, now, busy, audio, saved, onPractice, onTuition, onStart, onAlternative, onLibrary }: {
+  onListen?:()=>void;vocabulary: Vocabulary; pack?: Pack; snapshot: StudySnapshot; now: Date; busy: boolean; audio: boolean;
   saved: import('./tuition').TuitionCase[]; onPractice: () => void; onTuition: () => void;
   onAlternative: (pack: Pack) => void; onStart: (intent: 'review' | 'learn' | 'daily') => void; onLibrary: () => void;
 }) {
@@ -581,7 +581,8 @@ function Today({ vocabulary, pack, snapshot, now, busy, audio, saved, onPractice
         <span className="eyebrow">{finished ? 'All words studied' : 'Current focus'}</span>
         <h2>{pack?.title.replace(' (full-film preview)', '') ?? 'Choose a collection'}</h2>
         {pack && <PackBar key={pack.key} pack={pack} vocabulary={vocabulary} compact/>}
-        <button className="feature-link" onClick={onLibrary}>{finished ? 'Choose your next focus' : 'Change focus'} <ArrowRight size={15}/></button>
+        <div className="focus-actions">{onListen&&<button className="listen-launch" onClick={onListen}><Play size={15} fill="currentColor"/> Listen</button>}
+        <button className="feature-link" onClick={onLibrary}>{finished ? 'Choose your next focus' : 'Change focus'} <ArrowRight size={15}/></button></div>
       </div>
     </section>
     <aside className="daily-summary" aria-label="Daily progress">

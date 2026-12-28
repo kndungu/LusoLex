@@ -57,7 +57,7 @@ const cards = [
     anchors: [{ segment: 0, start: 2, end: 5 }],
   },
 ];
-let companion;
+let companion, created;
 const browser = await chromium.launch({
   executablePath: process.env.LUSOLEX_CHROME,
   headless: true,
@@ -83,6 +83,39 @@ try {
             : [],
         sessions: [],
       });
+    if (pathname.endsWith('/save_lusolex_source_pack')) {
+      const data = route.request().postDataJSON();
+      const pack_key = data.pack_id + '@1.0.0';
+      created = {
+        row: {
+          ...row,
+          title: data.pack_title,
+          locale: data.pack_locale,
+          source_id: data.source_key,
+          pack_key,
+          collection_id: data.pack_id,
+          entry_count: data.card_selection.length,
+        },
+        source: data.document,
+        definition: data.card_selection,
+      };
+      companion = undefined;
+      return json(pack_key);
+    }
+    if (
+      created &&
+      pathname.endsWith('/study_source_releases') &&
+      searchParams.get('pack_key') === 'eq.' + created.row.pack_key
+    )
+      return json(
+        searchParams.get('select') === 'definition' ? [{ definition: created.definition }] : [created.row],
+      );
+    if (
+      created &&
+      pathname.endsWith('/study_source_documents') &&
+      searchParams.get('source_id') === 'eq.' + created.row.source_id
+    )
+      return json([{ source: created.source }]);
     if (pathname.endsWith('/study_source_releases'))
       return json(searchParams.get('pack_key') ? [{ definition: cards }] : [row]);
     if (pathname.endsWith('/study_source_documents')) return json([{ source: document }]);
@@ -123,7 +156,20 @@ try {
   `,
     }),
   );
+  await context.addInitScript(() =>
+    Object.defineProperty(window, 'Translator', {
+      configurable: true,
+      value: {
+        availability: async () => 'available',
+        create: async () => ({
+          translate: async (text) => (text.includes('rua') ? 'The street wakes up.' : 'The day begins.'),
+          destroy() {},
+        }),
+      },
+    }),
+  );
   const page = await context.newPage();
+  page.setDefaultTimeout(10000);
   const errors = [];
   page.on('pageerror', (err) => errors.push(err.message));
   await page.goto(url + '#library');
@@ -165,9 +211,41 @@ try {
   await page.getByRole('button', { name: 'Fixture play' }).waitFor();
   assert.equal(companion.active, 'abcdefghijk');
   assert.equal(companion.tracks[0].cues.length, 2);
+  if (process.env.LISTEN_SCREEN)
+    await page.screenshot({ path: process.env.LISTEN_SCREEN + 'cinema.png', fullPage: true });
+  await page.getByRole('button', { name: 'Replay line 2' }).click();
+  await page.getByRole('button', { name: 'English', exact: true }).click();
+  await page.getByText('The day begins.', { exact: true }).waitFor();
+  assert.equal(companion.tracks[0].english[1], 'The day begins.');
+  await page.locator('.recording-menu summary').click();
+  await page.getByRole('button', { name: 'Change recording' }).click();
+  await page.getByLabel('Or use audio from this device').setInputFiles('src/listen/rain.mp3');
+  await page.locator('.audio-only').waitFor();
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await page.waitForFunction(() => document.querySelector('.listen-sample audio')?.currentTime > 0.1);
+  assert.equal(companion.tracks.length, 2);
+  assert.ok(companion.tracks[1].localHash);
+  assert.ok(!JSON.stringify(companion).includes('blob:'));
+  await page.reload();
+  await page.waitForFunction(() => document.querySelector('.listen-sample audio')?.duration > 8);
+  await page.getByRole('button', { name: 'Library', exact: true }).click();
+  await page.getByRole('button', { name: 'Create a pack' }).click();
+  await page.getByLabel('Pack title (optional)').fill('The morning');
+  await page
+    .getByLabel('Portuguese source text')
+    .fill('[00:00.00]<00:00.00>A <00:00.35>rua <00:00.60>acorda\n[00:04.00]O dia começa');
+  await page.getByRole('button', { name: 'Import automatically' }).click();
+  await page.getByRole('button', { name: 'Use recording' }).click();
+  await page.getByRole('button', { name: 'Fixture play' }).waitFor();
+  assert.equal(companion.tracks[0].lines[0], 'A rua acorda');
+  assert.deepEqual(companion.tracks[0].cues[0].wordStarts, [0, 350, 600]);
+  assert.equal(companion.tracks[0].english[0], 'The street wakes up.');
+  assert.equal(await page.locator('.lyric-english').count(), 0);
+  await page.getByRole('button', { name: 'English', exact: true }).click();
+  await page.getByText('The street wakes up.', { exact: true }).waitFor();
   assert.deepEqual(errors, []);
   console.log(
-    'PASS mobile source installation, search, attachment, timed lyric import, seeking, listen first and persisted reload',
+    'PASS mobile source installation, search, attachment, timed lyric import, seeking, listen first persisted reload, local playback, timed song creation and English',
   );
 } finally {
   await browser.close();

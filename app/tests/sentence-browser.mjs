@@ -50,6 +50,7 @@ try {
   await page.getByRole('button',{name:'Skip',exact:true}).click();
   await page.getByRole('button',{name:'Revisit skipped sentences'}).click();
   await page.getByRole('button',{name:'Skip',exact:true}).waitFor();
+  await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),undefined,{timeout:30000});
   await context.setOffline(true);
   await page.reload();
   await page.getByRole('button',{name:'Skip',exact:true}).waitFor();

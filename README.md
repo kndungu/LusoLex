@@ -36,6 +36,18 @@ Change your focus whenever you discover a new song. Your accumulated learning hi
   </tr>
 </table>
 
+## Hear the words in context
+
+<img align="right" src="docs/screenshots/listen.png" width="188" alt="Full-screen Listen player following the Portuguese spoken sample Depois da chuva">
+
+[Try the nine-second player](https://kndungu.github.io/LusoLex/#listen/demo). Press Play and tap a linked word to pause for its meaning. Choose **Listen first** to hide the text, hear a line, and reveal it when ready.
+
+Open a song in Library and choose **Play song**. Select a YouTube recording or attach audio from your device. Add lyrics you have permission to use. Timed LRC files follow the recording, and enhanced LRC can highlight each word. With plain text, use **Sync lines** to mark the starts yourself.
+
+English is hidden until you ask. Machine translation runs on your device. Your private pack stores the result, so you can read it on your other devices. Local audio stays on the device where you selected it.
+
+<br clear="right">
+
 ## Bring your own Portuguese
 
 | What you want to understand | What LusoLex accepts |

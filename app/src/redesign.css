@@ -243,3 +243,100 @@ body:has(.word-sheet[open]) {overflow:hidden}
 .tuition-progress .tuition-row {flex-wrap:wrap;overflow-wrap:anywhere}
 .tuition-progress details {margin:8px 0;font-size:.92rem}
 .tuition-progress summary {color:var(--action);cursor:pointer}
+
+/* The player palette carries through the navigation and study surfaces. */
+:root {
+  --canvas:light-dark(#f3f6f2,#081c20);
+  --paper:light-dark(#fff,#10292e);
+  --ink:light-dark(#103137,#f2faf6);
+  --action:light-dark(#006857,#a9f6d5);
+  --edge:light-dark(#dce6e0,#284449);
+  --soft-green:light-dark(#d6f4e7,#17443e);
+  --radius:22px;
+  --night:linear-gradient(120deg,#0b2b34,#11534f);
+  --mint:#a9f6d5;
+}
+.page-heading h1 {font-size:clamp(2.4rem,4.4vw,3.55rem);letter-spacing:-.055em}
+.page-heading {margin-bottom:clamp(18px,2.4vw,30px)}
+.topbar{border-color:transparent}
+.main-nav .active-link {background:var(--ink);color:var(--paper)}
+.button {border-radius:16px}
+.button.primary,.button.secondary.compact {border-radius:28px}
+.button.primary {font-weight:650}
+.feature,.daily-summary,.agenda,.week-summary {border-radius:26px}
+.feature {background:var(--night);min-height:274px}
+.feature h2 {font-size:clamp(2rem,3.2vw,3rem)}
+.feature-body {width:72%}
+.focus-actions {display:flex;align-items:center;gap:6px 17px;flex-wrap:wrap;margin-top:15px}
+.feature-link {min-height:40px;padding:0}
+.listen-launch {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:43px;white-space:nowrap;background:var(--mint);color:#082e32;border:none;font-size:.9rem;font-weight:650;border-radius:28px;padding:9px 18px}
+.listen-launch:hover {background:#d7ffec}
+.agenda,.week-summary {align-self:start;padding:clamp(18px,2vw,28px);background:var(--paper);border:1px solid var(--edge)}
+.today-layout {gap:20px}
+.daily-summary {gap:22px}
+.agenda h2,.week-activity h2,.daily-summary h2,.settings-grid>.section-panel>h2,.collections>h2 {font:500 1.55rem/1.15 var(--display-type)}
+.agenda-icon {border-radius:50%}
+.agenda-list>.agenda-extra:nth-child(2) .agenda-icon {background:light-dark(#e3edff,#243e53);color:light-dark(#295285,#c4ddff)}
+.agenda>a.agenda-extra .agenda-icon {background:var(--warm);color:var(--warm-ink)}
+.agenda>.agenda-extra:last-child,.week-summary .ll-lifetime {padding-bottom:0}
+.agenda-extra .button {min-width:94px}
+.library-player,.sample-link {display:flex;align-items:center;gap:14px;border-radius:20px;background:var(--night);color:white;padding:18px 20px;margin-bottom:16px;min-width:0}
+.library-player>div,.sample-link span {flex:1;min-width:0;overflow-wrap:anywhere}
+.library-player small {display:block;text-transform:uppercase;letter-spacing:.14em;color:var(--mint);margin-bottom:4px;font-size:.67rem}
+.library-player strong {font:500 1.35rem/1.12 var(--display-type)}
+.library-player>svg {color:var(--mint)}
+.sample-link {text-decoration:none;padding:14px 16px;font-weight:620;font-size:.9rem;margin-top:14px}
+.sample-link small{display:block;color:#b8dcd4;font-weight:450;margin-top:3px}
+.shelf .organized-collection:has([aria-pressed=true]) {border-color:var(--action);background:var(--soft-green)}
+.shelf .organized-collection .collection-card {background:transparent}
+.practice-room .practice-goal,.activity-hero,.study-card-listening .study-stage {background:var(--night);color:#f3fff9;border-radius:24px}
+.practice-room .practice-goal {padding:20px 24px}
+.practice-goal .session-progress,.practice-goal .session-progress span{color:#e1fff5}
+.practice-goal progress {accent-color:var(--mint)}
+.practice-room .waveform i {background:linear-gradient(#2bbf95,#08756c)}
+.practice-empty,.sentence-builder,.session-container .study-card,.learner-progress .panel,.settings-grid .panel {border-radius:24px}
+.settings-grid .settings-tools summary {padding-block:22px}
+.view-switch {border-radius:26px;padding:5px}
+.view-switch button,.view-switch button[aria-pressed=true] {border-radius:24px}
+.view-switch button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+@media(min-width:1160px){
+  .app-shell:not(:has(.now-playing)){padding-left:206px}
+  .topbar{position:fixed;inset:0 auto 0 0;width:206px;background:var(--paper);border-right:1px solid var(--edge);z-index:5}
+  .topbar-inner{display:flex;align-items:stretch;justify-content:flex-start;flex-direction:column;padding:34px 18px;height:100%;gap:44px}
+  .brand {padding-left:9px}
+  .main-nav{display:flex;flex-direction:column;align-items:stretch;gap:7px}
+  .main-nav a{min-height:49px;gap:13px;border-radius:16px;padding:0 18px}
+  .main-nav a:last-child{margin-top:22px}
+  .offline-indicator{margin-top:auto;padding:16px}
+  .page{padding-top:38px}
+}
+@media(min-width:741px) and (max-width:970px){
+  .today-layout{grid-template-columns:minmax(0,1.35fr) minmax(270px,1fr);gap:14px}
+  .agenda,.week-summary{padding:16px}
+  .agenda-preview,.agenda-extra{gap:9px}
+  .feature-body{width:80%}
+}
+@media(max-width:740px){
+  .page {padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+  .main-nav {inset:auto 10px max(9px,env(safe-area-inset-bottom));background:var(--paper);padding:5px;border-radius:24px;border:1px solid var(--edge);box-shadow:0 6px 25px #061e231c}
+  .main-nav a {border-radius:19px}
+  .today-layout{gap:18px}
+  .feature{min-height:192px;border-radius:23px}
+  .feature-body{width:78%}
+  .feature h2{font-size:clamp(1.7rem,6.8vw,2.15rem);margin:8px 0 12px}
+  .focus-actions{margin-top:9px;gap:2px 12px}
+  .focus-actions .listen-launch {min-height:39px;padding:7px 13px}
+  .feature-link{font-size:.77rem;min-height:36px}
+  .agenda,.week-summary{width:100%;padding:16px;border-radius:21px}
+  .agenda h2,.week-activity h2 {font-size:1.32rem}
+  .agenda-extra .button{min-width:0}
+  .daily-summary{padding-inline:4px}
+  .shelf .collections {margin-bottom:14px}
+  .library-player {padding:14px;gap:9px}
+  .library-player strong{font-size:1.12rem}
+  .library-player>svg {display:none}
+  .library-player .listen-launch {padding-inline:13px;font-size:.82rem}
+  .sample-link {background:transparent;color:var(--action);padding:6px 0;gap:9px}
+  .sample-link span{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .sample-link small{color:var(--muted);margin:0}
+}
