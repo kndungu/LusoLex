@@ -1,6 +1,6 @@
 import { AnswerField, ExerciseCue, exerciseMode, useLanguageRetry } from './exercise-cue';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import { Check, ChevronLeft, Mic, X, Lightbulb, Focus, Clock, Eye, Ellipsis, StepForward } from 'lucide-react';
+import { Check, ChevronLeft, Mic, X, Lightbulb, Focus, Clock, Eye, StepForward } from 'lucide-react';
 import { Rating, type Grade } from 'ts-fsrs';
 import { cardHints } from './card-hints';
 import { advanceSession, saveDraft, submitAnswer, useCardHint, skipReview } from './db';
@@ -40,7 +40,7 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
   const [revealed, setRevealed] = useState(false);
   const promptHeading = useRef<HTMLHeadingElement>(null);
   const onAudioFailure = useCallback(() => setAudioFailed(true), []);
-  const onPlayback = useCallback(() => setHeard(true), []);
+  const onPlayback = useCallback(() => { setHeard(true); setAudioFailed(false); }, []);
   const voice = pack.kind === 'practice' ? localeVoice(voices, prompt.locale) : undefined;
   useEffect(() => {
     promptHeading.current?.focus({ preventScroll: true });
@@ -99,9 +99,7 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
     perform(async () => { await submitAnswer(sessionId, cursor, answer, new Date(), database, false, value); });
   }
 
-  const tools = useRef<HTMLDialogElement>(null);
   const missed = feedback?.result === 'incorrect';
-  const hasOptions = !intro && !feedback && (session.type === 'review' || self || listening || picture || prompt.format === 'picture-recognition');
   const saveLabel = saved ? 'In Deep Dive · Undo' : 'Add to Deep Dive';
   function skip() {
     performReview(async () => {
@@ -127,8 +125,6 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
       {!self && <button type="button" className="button subtle" disabled={busy || !audioReady} aria-label="Reveal answer"
         onClick={() => perform(async () => { await submitAnswer(sessionId, cursor, '', new Date(), database, true); })}>
         <Eye size={17}/>Reveal</button>}
-      {audioFailed && listening && <button type="button" className="button subtle" disabled={busy}
-        onClick={() => next(true)}>Skip unavailable audio</button>}
     </div>
   </>;
   return <div className="session-container">
@@ -143,21 +139,7 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
     <progress max={session.prompts.length} value={cursor} aria-label="Session progress" />
     <article data-mode={mode} className={`panel session-panel study-card study-card-${variant}`}>
       <div className="study-stage">
-      <div className="recall-header">
-        <ExerciseCue mode={mode}/>
-        {hasOptions && <button className="recall-icon" type="button" aria-label="More card options" aria-haspopup="dialog"
-          onClick={() => tools.current?.showModal()}><Ellipsis size={22}/></button>}
-      </div>
-      {hasOptions && <dialog ref={tools} className="card-options" aria-label="Card options"
-        onClick={event => { if (event.target === event.currentTarget) tools.current?.close(); }}>
-        <div onClick={event => { if ((event.target as Element).closest('button')) tools.current?.close(); }}>
-          <header><strong>Card options</strong><button className="recall-icon" type="button" aria-label="Close card options"><X size={19}/></button></header>
-          {skipButton}
-          {self ? <button className="button subtle" disabled={busy} type="button" onClick={() => next(false, true)}><StepForward size={17}/>Defer exercise</button>
-            : listening ? <button className="button subtle" disabled={busy} type="button" onClick={() => next(true)}><StepForward size={17}/>Defer audio</button>
-            : (picture || prompt.format === 'picture-recognition') && <button className="button subtle" type="button" disabled={busy} onClick={() => next(false, true)}><StepForward size={17}/>Defer picture</button>}
-        </div>
-      </dialog>}
+      <ExerciseCue mode={mode}/>
       {!listening && <small className="exercise-locale">{prompt.locale}</small>}
       <h1 ref={promptHeading} tabIndex={-1} className={intro ? 'study-term' : undefined}
         lang={intro ? prompt.locale : undefined}>{title}</h1>
@@ -187,6 +169,16 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
       {prompt.supporting && !guard.direction && !intro && <p className="muted">{prompt.supporting}</p>}
       {pronunciation && <AudioButton sense={prompt.entryId} locale={prompt.locale} kind={prompt.audio === entry?.media.example_audio ? 'example' : 'word'} id={prompt.audio} text={prompt.cue} label="Listen to reference" voice={voice}
         onFailure={onAudioFailure} onPlayback={onPlayback} />}
+      {!feedback && !intro && (listening || pronunciation) && <div className="stage-defer">
+        {audioFailed && <small role="status">Audio unavailable</small>}
+        <button className="button subtle" type="button" disabled={busy} onClick={() => next(listening, pronunciation)}>
+          <StepForward size={17} aria-hidden="true"/>Defer audio
+        </button>
+      </div>}
+      {!intro && !feedback && !listening && !pronunciation && (self || picture || prompt.format === 'picture-recognition') &&
+        <button className="button subtle stage-defer-action" type="button" disabled={busy} onClick={() => next(false, true)}>
+          <StepForward size={17} aria-hidden="true"/>{self ? 'Defer exercise' : 'Defer picture'}
+        </button>}
       </div>
       {!intro && !feedback && !self && <form onSubmit={submit} className="answer-form">
         {prompt.choices ? <fieldset className={prompt.imageChoices ? 'choices image-choices' : 'choices'} disabled={busy || !audioReady}>

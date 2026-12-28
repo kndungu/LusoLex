@@ -220,11 +220,9 @@ body:has(.word-sheet[open]) {overflow:hidden}
 .hint-copy {width:100%;padding:12px 16px;border-radius:14px;background:var(--soft-neutral);font-size:.94rem;overflow-wrap:anywhere}
 .hint-copy p+p {margin-top:5px}
 .hint-copy small {display:block;color:var(--muted);margin-top:8px}
-.recall-header {display:grid;align-items:center;justify-items:center;width:100%;min-height:44px}
-.recall-header > * {grid-area:1/1}
-.recall-header .exercise-cue {max-width:calc(100% - 78px);text-align:center}
-.recall-icon {display:grid;place-items:center;justify-self:end;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer}
-.recall-icon:hover,.recall-icon[aria-pressed=true] {background:color-mix(in srgb,currentColor 10%,transparent)}
+.stage-defer {display:flex;flex-direction:column;align-items:center;gap:2px}
+.stage-defer .button,.stage-defer-action {min-height:44px;font-size:.85rem;padding:6px 12px;gap:6px}
+.study-card-listening .stage-defer .button,.study-card-listening .stage-defer small {color:#e6fff6}
 .recall-tools {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
 .recall-tools:empty {display:none}
 .recall-tools .button.subtle {min-height:44px;padding:6px 9px;gap:6px;font-size:.88rem}
@@ -232,11 +230,6 @@ body:has(.word-sheet[open]) {overflow:hidden}
 .study-card .hint-copy {margin-top:6px;text-align:left}
 .missed-tools {width:min(calc(100% - 32px),500px);margin:8px auto;justify-content:center;gap:4px 12px}
 .missed-tools .button[aria-pressed=true] {background:var(--soft-green)}
-.card-options {padding:0;margin:auto;border:1px solid var(--edge);background:var(--paper);color:var(--ink);border-radius:20px;width:min(340px,calc(100vw - 32px))}
-.card-options::backdrop {background:#061f2580}
-.card-options > div {display:grid;padding:10px 12px 14px}
-.card-options header {display:flex;align-items:center;justify-content:space-between;padding-left:12px;border-bottom:1px solid var(--edge);margin-bottom:6px}
-.card-options .button.subtle {justify-content:flex-start;min-height:48px;padding-inline:12px}
 @media(max-width:380px) {
   .missed-tools .button.subtle {font-size:.8rem;padding-inline:4px}
   .missed-tools {column-gap:6px}

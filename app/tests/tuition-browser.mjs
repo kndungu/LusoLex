@@ -22,9 +22,7 @@ try {
   await page.getByText('janela',{exact:true}).waitFor();
   await page.getByRole('button',{name:'Hint',exact:true}).click();
   await page.locator('.hint-copy').waitFor();
-  await page.getByRole('button',{name:'More card options'}).click();
-  assert.equal(await page.getByRole('button',{name:/Deep Dive/}).count(),0);
-  await page.keyboard.press('Escape');
+  assert.equal(await page.getByRole('button',{name:/More card options|Skip for now|Deep Dive/}).count(),0);
   await page.getByLabel('Your answer').fill('door');
   await page.getByRole('button',{name:'Check answer'}).click();
   await page.getByRole('button',{name:'Add to Deep Dive'}).click();
