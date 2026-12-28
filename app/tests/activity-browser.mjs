@@ -25,8 +25,13 @@ try {
     assert.ok((await page.locator('.daily-result').innerText()).toLowerCase().includes(name.toLowerCase()));
   }
   await page.getByRole('button', { name: 'Lifetime', exact: true }).click();
+  assert.equal(await page.locator('.month-volume i').count(),2);
+  await page.locator('.lifetime-months button:has(i)').last().click();
+  assert.equal(await page.locator('.activity-days i').count(),1);
+  await page.getByRole('button', { name: 'Lifetime', exact: true }).click();
   await page.getByRole('heading', { name: '2 answers', exact: true }).waitFor();
   await page.getByRole('button', { name: 'View calendar' }).last().click();
+  assert.equal(await page.locator('.activity-mini-days i').count(),1);
   await page.getByRole('button', { name: new RegExp(`June ${past.getUTCFullYear()}, 1 answer`) }).click();
   const day = page.getByRole('button', { name: new RegExp(`15 June ${past.getUTCFullYear()}, 1 of 30 answers`) });
   await day.click();
@@ -53,6 +58,7 @@ try {
   await page.getByRole('link', { name: 'Full history' }).click();
   await page.getByRole('button', { name: 'Lifetime', exact: true }).click();
   await page.getByRole('button', { name: 'View calendar' }).last().click();
+  assert.equal(await page.locator('.activity-mini-days i').count(),1);
   await page.getByRole('button', { name: new RegExp(`June ${past.getUTCFullYear()}, 1 answer`) }).click();
   await day.waitFor();
   assert.deepEqual(errors, []);

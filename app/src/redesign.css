@@ -369,3 +369,13 @@ body:has(.word-sheet[open]) {overflow:hidden}
 .daily-result small {display:block;margin-top:4px;color:var(--muted);font-size:.78rem}
 .activity-calendar .activity-summary {text-align:center;margin:15px 0 0;font-size:.77rem}
 .monthly-study .activity-days small:first-of-type { grid-column:1 }
+.activity-lifetime {container-type:inline-size}
+.lifetime-months {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));row-gap:14px;margin-top:12px}
+.lifetime-months button {display:grid;justify-items:center;gap:2px;min-width:0;background:transparent;color:var(--ink);border:0;border-radius:12px;padding:4px 0}
+.lifetime-months button:not(:disabled):hover {background:var(--soft-neutral)}
+.month-volume {display:grid;place-items:center;width:min(100%,64px);aspect-ratio:1}
+.month-volume i {display:block;aspect-ratio:1;border-radius:50%}
+.lifetime-months small {color:var(--muted);font-size:.77rem}
+.lifetime-months strong {font-size:.8rem;font-weight:600}
+@container (max-width:620px) {.lifetime-months {grid-template-columns:repeat(6,minmax(0,1fr))}}
+@container (max-width:280px) {.lifetime-months {grid-template-columns:repeat(4,minmax(0,1fr))}}

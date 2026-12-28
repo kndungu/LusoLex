@@ -120,7 +120,7 @@ export function ActivityCalendar({ snapshot, now }: { snapshot: StudySnapshot; n
   function selectMonth(value: number) { setSelection(monthStart(year, value)); setView('month'); }
   const lifetime = history.totals(history.first,nextDate(history.today)).total;
   const years = Array.from({ length: Number(history.today.slice(0, 4)) - Number(history.first.slice(0, 4)) + 1 }, (_, i) => Number(history.today.slice(0, 4)) - i);
-  const yearly = years.map(y => ({ year: y, months: Array.from({ length: 12 }, (_, m) => history.totals(monthStart(y, m), monthStart(y, m + 1)).total) }));
+  const yearly = view !== 'lifetime' ? [] : years.map(y => ({ year: y, months: Array.from({ length: 12 }, (_, m) => history.totals(monthStart(y, m), monthStart(y, m + 1)).total) }));
   const max = Math.max(1, ...yearly.flatMap(item => item.months));
   return <section className="activity-history" aria-labelledby="activity-title">
     <div className="activity-heading activity-tabs-row"><h2 id="activity-title">Study activity</h2>
@@ -147,16 +147,23 @@ export function ActivityCalendar({ snapshot, now }: { snapshot: StudySnapshot; n
       </div>
     </div>}
     {view === 'lifetime' && <div className="panel section-panel activity-lifetime">
-      <h3 className="activity-lifetime-total">{answerLabel(history.totals(history.first, nextDate(history.today)).total)}</h3>
-      <p className="muted small">{lifetime ? `Since ${dateFormatter({ dateStyle: 'medium' }).format(dayTime(history.first))}` : 'Your study history starts with your first answer.'}</p>
+      <h3 className="activity-lifetime-total">{answerLabel(lifetime)}</h3>
+      <p className="muted small">{lifetime ? `Since ${dateFormatter({ dateStyle: 'medium' }).format(dayTime(history.first))}` : 'No '+measure.toLowerCase()+' recorded yet.'}</p>
       {lifetime > 0 && <Totals history={history} start={history.first} end={nextDate(history.today)} />}
       {lifetime > 0 && yearly.map(({ year: y, months }) => <section key={y} className="activity-year">
         <div className="activity-heading"><h3>{y}</h3><button type="button" className="button subtle compact" onClick={() => selectYear(y)}>View calendar <ArrowRight size={15} /></button></div>
         {yearly.length > 1 && <Totals history={history} start={monthStart(y, 0)} end={monthStart(y + 1, 0)} />}
-        <div className="activity-year-bars">{months.map((count, m) => {
+        <div className="lifetime-months">{months.map((count, m) => {
           const a = monthStart(y, m), b = monthStart(y, m + 1), available = a <= history.today && b > history.first;
+          // A single scale across years keeps the same monthly total visually comparable.
+          const scale = Math.sqrt(count / max);
           return <button type="button" key={m} disabled={!available} aria-label={`${monthLabel.format(dayTime(a))}, ${answerLabel(count)}`} onClick={() => { setSelection(a); setView('month'); }}>
-            <span className={`activity-bar${available ? '' : ' unavailable-bar'}`}><span style={{ height: `${count / max * 100}%` }} /></span><small>{shortMonth.format(dayTime(a))}</small></button>;
+            <span className="month-volume">{count > 0 && <i aria-hidden="true" style={{
+              width: (24 + 74 * scale) + '%', backgroundColor: `color-mix(in srgb, var(--study-dot) ${30 + 70 * scale}%, var(--paper))`
+            }}/>}</span>
+            <small>{shortMonth.format(dayTime(a))}</small>
+            <strong>{available ? fmt.format(count) : '–'}</strong>
+          </button>;
         })}</div>
       </section>)}
     </div>}
