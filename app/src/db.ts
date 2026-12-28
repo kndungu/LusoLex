@@ -8,7 +8,7 @@ import { isTuitionMarker, manualStart, manualRemove, tuitionCases, tuitionPrompt
 import { activityGoalKey, activatePendingGoal, sentenceCompletionKey, sentenceReviewKey } from './activity';
 import { practice } from './practice';
 import {
-  cardId, dailyPlan, defaultSettings, globalDailyPlan, gradeAnswer, isListeningSkill, isSelfAssessment, isStudyReady, makeLearningPrompts, makeReviewPrompt, refreshContextualPrompt, mixedReviewId, mixedReviewKey, previewRating,
+  cardId, dailyPlan, defaultSettings, isSnoozed, mergeReviewSnoozes, nextReviewSnooze, reviewSnoozeKey, type ReviewSnooze, globalDailyPlan, gradeAnswer, isListeningSkill, isSelfAssessment, isStudyReady, makeLearningPrompts, makeReviewPrompt, refreshContextualPrompt, mixedReviewId, mixedReviewKey, previewRating,
   queueReviews, schedule, type Introduction, type Progress, type Review, type Session, type SentenceReview, type Settings, type Skill,
 } from './study';
 
@@ -97,7 +97,7 @@ export async function publishProductionPriority(database: StudyDatabase, report:
 }
 
 export async function reconcileDownloadedSessions(database: StudyDatabase) {
-  await database.transaction('rw', [database.sessions, database.packs, database.reviews, database.progress, database.cloudState, database.outbox], async () => {
+  await database.transaction('rw', [database.sessions, database.packs, database.reviews, database.progress, database.settings, database.cloudState, database.outbox], async () => {
     for (const session of await database.sessions.toArray()) await reconcileStudySession(database, session);
   });
 }
@@ -129,14 +129,16 @@ export async function initialize(database = db) {
   });
 }
 
-export async function reconcileStudySession(database: StudyDatabase, session: Session) {
+export async function reconcileStudySession(database: StudyDatabase, session: Session, now = new Date()) {
   const pending = session.prompts.slice(session.cursor);
   const keys = [...new Set(pending.map(prompt => prompt.packKey ?? session.packKey))];
   const packs = await database.packs.bulkGet(keys);
   const byKey = new Map(packs.filter((pack): pack is Pack => Boolean(pack)).map(pack => [pack.key, pack]));
   // Wait for the cloud installer to supply missing releases. Do not lose their saved prompts.
   if (keys.some(key => !byKey.has(key))) return;
+  const settings = (await database.settings.get("settings"))?.value ?? defaultSettings;
   const ready = pending.filter(prompt => {
+    if (session.type === "review" && !(prompt === pending[0] && session.feedback) && isSnoozed(settings, prompt.entryId, now)) return false;
     const pack = byKey.get(prompt.packKey ?? session.packKey)!;
     const entry = pack.entries.find(entry => entry.id === prompt.entryId);
     return entry && isStudyReady(entry, pack);
@@ -195,12 +197,16 @@ export async function updateSettings(value: Settings, database = db) {
     const goals = { ...previous.activityGoals, ...value.activityGoals };
     const sentenceReviews = { ...value.sentenceReviews, ...previous.sentenceReviews };
     const sentenceCompletions = { ...value.sentenceCompletions, ...previous.sentenceCompletions };
-    const updated = { ...value, ...(Object.keys(goals).length ? { activityGoals: goals } : {}),
+    const reviewSnoozes = mergeReviewSnoozes(previous.reviewSnoozes, value.reviewSnoozes);
+    const updated = { ...value, ...(Object.keys(reviewSnoozes).length ? { reviewSnoozes } : {}), ...(Object.keys(goals).length ? { activityGoals: goals } : {}),
       ...(Object.keys(sentenceReviews).length ? { sentenceReviews } : {}),
       ...(Object.keys(sentenceCompletions).length ? { sentenceCompletions } : {}) };
     await database.settings.put({ key: 'settings', value: updated });
     for (const key of Object.keys(updated) as (keyof Settings)[]) {
-      if (key !== 'activityGoals' && key !== 'sentenceCompletions' && key !== 'sentenceReviews' && updated[key] !== previous[key]) await queueCloud(database, 'setting', key, updated[key]);
+      if (key !== 'reviewSnoozes' && key !== 'activityGoals' && key !== 'sentenceCompletions' && key !== 'sentenceReviews' && updated[key] !== previous[key]) await queueCloud(database, 'setting', key, updated[key]);
+    }
+    for (const [id, snooze] of Object.entries(reviewSnoozes)) {
+      if (snooze !== previous.reviewSnoozes?.[id]) await queueCloud(database, "setting", reviewSnoozeKey + id, snooze);
     }
     for (const [id, review] of Object.entries(sentenceReviews)) {
       if (!previous.sentenceReviews?.[id]) await queueCloud(database, 'setting', sentenceReviewKey + id, review);
@@ -248,7 +254,7 @@ function compareVersions(first: string, second: string) {
 }
 
 export async function installPack(pack: Pack, assets: Asset[], database = db) {
-  return database.transaction('rw', database.packs, database.assets, database.collections, async () => {
+  return database.transaction('rw', [database.packs, database.assets, database.collections, database.settings, database.outbox, database.cloudState], async () => {
     for (const asset of assets) {
       const current = await database.assets.get(asset.id);
       if (current && current.mime !== asset.mime) throw new Error('An existing checksum has conflicting media types');
@@ -267,6 +273,13 @@ export async function installPack(pack: Pack, assets: Asset[], database = db) {
     await database.packs.add(enrichSharedPack(pack));
     const active = await database.collections.get(pack.id);
     const current = active && await database.packs.get(active.packKey);
+    if (!active && pack.kind !== "practice") {
+      const settings = (await database.settings.get("settings"))?.value ?? defaultSettings;
+      for (const entry of pack.entries) {
+        const item = settings.reviewSnoozes?.[entry.id];
+        if (item?.count && item.packIds && !item.packIds.includes(pack.id)) await writeReviewSnooze(database, entry.id, { count: 0, at: new Date().toISOString() });
+      }
+    }
     const stage = { practice: 0, draft: 1, pilot: 2, preview: 3, complete: 4, course: 4, source: 4 };
     if (!current || stage[pack.kind] > stage[current.kind]
       || (stage[pack.kind] === stage[current.kind] && compareVersions(pack.version, current.version) > 0)) {
@@ -293,7 +306,7 @@ export async function startSession(packKey: string, intent: 'learn' | 'review', 
     if (!pack) throw new Error('This collection is unavailable');
     const existing = await database.sessions.get(pack.id);
     if (existing) {
-      await reconcileStudySession(database, existing);
+      await reconcileStudySession(database, existing, now);
       const saved = await database.sessions.get(pack.id);
       if (saved?.type === intent) return true;
       if (saved?.type === 'review' && intent === 'learn') {
@@ -336,7 +349,7 @@ async function activePacks(database: StudyDatabase) {
 export async function startMixedReview(focusId: string | undefined, practiceAudio: boolean, now = new Date(), database = db, selectedSkills?: readonly Skill[]) {
   return database.transaction('rw', [database.packs, database.collections, database.settings, database.introductions,
     database.progress, database.sessions, database.outbox, database.cloudState, database.reviews], async () => {
-    for (const session of await database.sessions.toArray()) await reconcileStudySession(database, session);
+    for (const session of await database.sessions.toArray()) await reconcileStudySession(database, session, now);
     const sessions = await database.sessions.toArray();
     const saved = sessions.find(({ id }) => id === mixedReviewId)
       ?? sessions.filter(({ type }) => type === 'review').sort((a, b) => a.createdAt.localeCompare(b.createdAt))[0];
@@ -405,7 +418,7 @@ export async function advanceSession(
 ) {
   return database.transaction('rw', [
     database.sessions, database.packs, database.progress, database.reviews, database.introductions,
-    database.outbox, database.cloudState,
+    database.outbox, database.cloudState, database.settings,
   ], async () => {
     const session = await database.sessions.where('sessionId').equals(sessionId).first();
     if (!session || session.sessionId !== sessionId || session.cursor !== index) return false;
@@ -441,6 +454,50 @@ export async function advanceSession(
   });
 }
 
+async function writeReviewSnooze(database: StudyDatabase, entryId: string, item: ReviewSnooze) {
+  const settings = (await database.settings.get('settings'))?.value ?? defaultSettings;
+  if ((settings.reviewSnoozes?.[entryId]?.at ?? '') > item.at) return;
+  await database.settings.put({ key: 'settings', value: { ...settings, reviewSnoozes: { ...settings.reviewSnoozes, [entryId]: item } } });
+  await queueCloud(database, 'setting', reviewSnoozeKey + entryId, item);
+}
+
+export async function restoreReviewWord(entryId: string, database = db, now = new Date()) {
+  await database.transaction('rw', database.settings, database.outbox, async () => {
+    await writeReviewSnooze(database, entryId, { count: 0, at: now.toISOString() });
+  });
+}
+
+export async function skipReview(sessionId: string, index: number, now = new Date(), database = db) {
+  return database.transaction('rw', [database.sessions, database.settings, database.collections, database.outbox, database.cloudState, database.packs, database.reviews, database.progress], async () => {
+    const session = await database.sessions.where('sessionId').equals(sessionId).first();
+    if (!session || session.type !== 'review' || session.cursor !== index || session.feedback) return false;
+    const prompt = session.prompts[index];
+    const settings = (await database.settings.get('settings'))?.value ?? defaultSettings;
+    const enrolled = (await database.cloudState.get("sync"))?.enrolled ?? [];
+    const packIds = [...new Set([...(await database.collections.toArray()).map(pack => pack.id), ...enrolled])];
+    const item = nextReviewSnooze(settings, prompt.entryId, now, packIds);
+    await writeReviewSnooze(database, prompt.entryId, item);
+    if (item.until) {
+      for (const other of await database.sessions.toArray()) {
+        if (other.id !== session.id && other.type === "review") await reconcileStudySession(database, other, now);
+      }
+    }
+    const remaining = session.prompts.slice(index + 1);
+    const others = remaining.filter(card => card.entryId !== prompt.entryId);
+    const deferred = item.until ? [] : [prompt, ...remaining.filter(card => card.entryId === prompt.entryId)];
+    const prompts = [...session.prompts.slice(0, index + 1), ...others, ...deferred];
+    if (prompts.length === index + 1) {
+      await database.sessions.delete(session.id);
+      await queueCloud(database, 'pack-session', session.id, null);
+      return 'finished';
+    }
+    const updated = { ...session, prompts, cursor: index + 1, draft: '', hintLevel: undefined, feedback: undefined };
+    await database.sessions.put(updated);
+    await queueCloud(database, 'pack-session', session.id, updated);
+    return 'advanced';
+  });
+}
+
 async function recordReview(database: StudyDatabase, review: Review, desired = review.rating) {
   if (await database.reviews.get(review.id)) return;
   const rating = review.result === 'incorrect' ? Rating.Again
@@ -448,13 +505,17 @@ async function recordReview(database: StudyDatabase, review: Review, desired = r
   const old = await database.progress.get(cardId(review.entryId, review.skill));
   await database.reviews.add({ ...review, rating });
   await queueCloud(database, 'review', review.id, { ...review, rating });
+  if (!isTuitionMarker(review) && review.result === 'correct' && !review.assisted && !review.selfAssessed) {
+    const settings = (await database.settings.get('settings'))?.value ?? defaultSettings;
+    if (settings.reviewSnoozes?.[review.entryId]?.count) await writeReviewSnooze(database, review.entryId, { count: 0, at: review.at });
+  }
   if (!isTuitionMarker(review)) await database.progress.put(schedule(review.entryId, review.skill, old, review.result, rating,
     new Date(review.at), review.retention, review.assisted || review.selfAssessed));
 }
 
 export async function endSession(sessionId: string, database = db) {
   await database.transaction('rw', [
-    database.sessions, database.outbox, database.cloudState, database.reviews, database.progress,
+    database.sessions, database.outbox, database.cloudState, database.reviews, database.progress, database.settings,
   ], async () => {
     const session = await database.sessions.where('sessionId').equals(sessionId).first();
     if (session?.sessionId === sessionId) {

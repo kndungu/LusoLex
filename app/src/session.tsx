@@ -1,9 +1,9 @@
 import { AnswerField, ExerciseCue, exerciseMode, useLanguageRetry } from './exercise-cue';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import { Check, ChevronLeft, Mic, X, Lightbulb, Bookmark } from 'lucide-react';
+import { Check, ChevronLeft, Mic, X, Lightbulb, Bookmark, Clock } from 'lucide-react';
 import { Rating, type Grade } from 'ts-fsrs';
 import { cardHints } from './card-hints';
-import { advanceSession, saveDraft, submitAnswer, useCardHint } from './db';
+import { advanceSession, saveDraft, submitAnswer, useCardHint, skipReview } from './db';
 import { AssetImage, AudioButton, localeVoice } from './media';
 import type { Pack } from './pack';
 import { useStudyDatabase } from './study-database-context';
@@ -213,6 +213,10 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
       </>}
       {(intro || feedback) && <button type="button" className="button primary study-check" disabled={busy} onClick={() => next()}>
         {cursor + 1 === session.prompts.length ? 'Finish session' : 'Continue'}
+      </button>}
+      {session.type === 'review' && !feedback && <button className="button subtle dive-save" type="button" disabled={busy}
+        onClick={() => perform(async () => { if (await skipReview(sessionId, cursor, new Date(), database) === 'finished') await onFinish(); })}>
+        <Clock size={17}/> Skip for now
       </button>}
       <button className="button subtle dive-save" type="button" aria-pressed={saved} disabled={busy} onClick={onToggle}>
         {saved ? <Check size={17}/> : <Bookmark size={17}/>}

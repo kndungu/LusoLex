@@ -1,8 +1,8 @@
 import { z } from 'zod';
-import { activityDateSchema, activityGoalSchema, introductionSchema, mergeStudyHistory, reviewSchema, seedSchema, sentenceReviewSchema, settingsSchema } from './backup';
+import { activityDateSchema, activityGoalSchema, introductionSchema, mergeStudyHistory, reviewSchema, reviewSnoozeSchema, seedSchema, sentenceReviewSchema, settingsSchema } from './backup';
 import { activityGoalKey, sentenceCompletionKey, sentenceReviewKey } from './activity';
 import { activatePendingActivityGoal, reconcileStudySession, collectionId, initialCloudState, type CloudOperation, type StudyDatabase } from './db';
-import { cardId, defaultSettings, mixedReviewId, mixedReviewKey, contextKinds, exerciseFormats, skills, type Settings } from './study';
+import { cardId, defaultSettings, mergeReviewSnoozes, reviewSnoozeKey, mixedReviewId, mixedReviewKey, contextKinds, exerciseFormats, skills, type Settings } from './study';
 
 const keySchema = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/);
 const text = z.string().max(1000);
@@ -118,6 +118,11 @@ export async function syncStudy(database: StudyDatabase, exchange: Exchange, sig
             break;
           }
           case 'setting':
+            if (key.startsWith(reviewSnoozeKey)) {
+              const id = key.slice(reviewSnoozeKey.length);
+              settings.reviewSnoozes = mergeReviewSnoozes(settings.reviewSnoozes, { [id]: reviewSnoozeSchema.parse(value) });
+              break;
+            }
             if (pending.some((op) => op.kind === kind && op.key === key)) break;
             if (key.startsWith(activityGoalKey)) {
               const date = activityDateSchema.parse(key.slice(activityGoalKey.length));
@@ -130,7 +135,7 @@ export async function syncStudy(database: StudyDatabase, exchange: Exchange, sig
             } else if (key.startsWith(sentenceCompletionKey)) {
               const id = z.uuid().parse(key.slice(sentenceCompletionKey.length));
               settings.sentenceCompletions = { ...settings.sentenceCompletions, [id]: z.iso.datetime().parse(value) };
-            } else if (key !== 'activityGoals' && key !== 'sentenceCompletions' && key !== 'sentenceReviews' && settingsSchema.keyof().safeParse(key).success) {
+            } else if (key !== 'reviewSnoozes' && key !== 'activityGoals' && key !== 'sentenceCompletions' && key !== 'sentenceReviews' && settingsSchema.keyof().safeParse(key).success) {
               Object.assign(settings, { [key]: value });
             }
             break;

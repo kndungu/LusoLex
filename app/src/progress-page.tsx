@@ -10,7 +10,7 @@ import { summarizeProgress, type LearningDimension } from './progress-summary';
 import { SourceExplorer } from './source-authoring';
 import { PackCrest } from './pack-cover';
 import { missingEnrichment } from './enrichment';
-import { coverage, skillLabels, type Skill } from './study';
+import { coverage, isSnoozed, snoozePriority, skillLabels, type Skill } from './study';
 import { ActivityCalendar } from './study-activity';
 import { TodayPlanCards } from './today-plan-cards';
 
@@ -52,10 +52,11 @@ function timestamp(ms: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-export function ProgressPage({ account, active, snapshot, now, practiceAudio, busy, onPractice, onBrowse, onReview, tuitionPanel }: {
+export function ProgressPage({ account, active, snapshot, now, practiceAudio, busy, onPractice, onBrowse, onReview, tuitionPanel, onRestoreWord }: {
   account?: Session; tuitionPanel?: ReactNode; active?: Pack; snapshot: StudySnapshot; now: Date; practiceAudio: boolean; busy: boolean;
   onPractice: (pack: Pack, intent: 'learn' | 'review') => void;
   onBrowse: (pack: Pack) => void;
+  onRestoreWord: (id: string) => void;
   onReview: (skills?: readonly Skill[]) => void;
 }) {
   const [view,setView] = useState('Overview');
@@ -94,6 +95,15 @@ export function ProgressPage({ account, active, snapshot, now, practiceAudio, bu
     {view === 'Overview' && <>
     <ActivityCalendar snapshot={snapshot} now={now} />
     <VocabularyPanel snapshot={snapshot} vocabulary={summary} account={account}/>
+    {Object.entries(snapshot.config.reviewSnoozes ?? {}).some(([id]) => isSnoozed(snapshot.config, id, now) || snoozePriority(snapshot.config, id, now)) &&
+      <section className="panel section-panel"><h2>Skipped words</h2>
+        <p className="muted small">These words return automatically. Bring any of them back sooner.</p>
+        {Object.entries(snapshot.config.reviewSnoozes ?? {}).filter(([id]) => isSnoozed(snapshot.config, id, now) || snoozePriority(snapshot.config, id, now)).map(([id, item]) => {
+          const entry = allWords.find(word => word.id === id);
+          return <div key={id} className="tuition-row"><div><strong>{entry?.lemma ?? id}</strong> <span className="muted small">{item.until && isSnoozed(snapshot.config, id, now) ? 'Returns ' + item.until : 'Later in review'}</span></div>
+            <button type="button" className="button subtle compact" disabled={busy} onClick={() => onRestoreWord(id)}>Restore</button></div>;
+        })}
+      </section>}
     <AudioCoverage snapshot={snapshot} active={active} now={now}/>
     </>}
     {view === 'Deep Dive' && tuitionPanel}

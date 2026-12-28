@@ -38,7 +38,9 @@ export const isEnglishAnswer = (skill: Prompt['skill']) => skill === 'meaning' |
 export const isProduction = (skill: Prompt['skill']) => skill === 'production' || skill === 'production-native';
 export type Result = 'correct' | 'near_miss' | 'incorrect';
 export type SentenceReview = { slowed?: boolean; sentenceId: string; at: string; rating: 1 | 2 | 3; retention: number };
-export type Settings = { accent?: 'source' | 'pt-BR' | 'pt-PT' | 'both'; sentenceReviews?: Record<string, SentenceReview>; dailyNew: number; dailySentences?: number; sentenceCompletions?: Record<string, string>; retention: number; timezone: string; spoilers: boolean; activityGoals?: Record<string, number> };
+export type ReviewSnooze = { count: number; at: string; until?: string; packIds?: string[] };
+export const reviewSnoozeKey = "review-snooze:";
+export type Settings = { reviewSnoozes?: Record<string, ReviewSnooze>; accent?: 'source' | 'pt-BR' | 'pt-PT' | 'both'; sentenceReviews?: Record<string, SentenceReview>; dailyNew: number; dailySentences?: number; sentenceCompletions?: Record<string, string>; retention: number; timezone: string; spoilers: boolean; activityGoals?: Record<string, number> };
 export type Progress = {
   id: string; entryId: string; skill: Skill; algorithm: 'ts-fsrs/5.4.2'; card: Card;
   delayedRecall: boolean;
@@ -191,6 +193,33 @@ export function coverage(pack: Pack, states: Progress[], now: Date, mastered = r
   return { total, familiar, mastered, fraction: total ? familiar / total : null, segments };
 }
 
+export function isSnoozed(settings: Settings, entryId: string, now: Date) {
+  const item = settings.reviewSnoozes?.[entryId];
+  return Boolean(item?.count && item.until && item.until > dayKey(now, settings.timezone));
+}
+
+export function snoozePriority(settings: Settings, entryId: string, now: Date) {
+  const item = settings.reviewSnoozes?.[entryId];
+  return Number(Boolean(item?.count && dayKey(new Date(item.at), settings.timezone) === dayKey(now, settings.timezone)));
+}
+
+export function nextReviewSnooze(settings: Settings, entryId: string, now: Date, packIds: string[]): ReviewSnooze {
+  const previous = settings.reviewSnoozes?.[entryId];
+  const count = Math.min(5, (previous?.count ?? 0) + 1);
+  const delay = [0, 0, 1, 3, 7, 14][count];
+  const date = new Date(dayKey(now, settings.timezone) + 'T00:00:00Z');
+  date.setUTCDate(date.getUTCDate() + delay);
+  return { count, at: now.toISOString(), packIds, ...(delay ? { until: date.toISOString().slice(0, 10) } : {}) };
+}
+
+export function mergeReviewSnoozes(previous: Settings['reviewSnoozes'], incoming: Settings['reviewSnoozes']) {
+  const merged = { ...previous };
+  for (const [id, item] of Object.entries(incoming ?? {})) {
+    if (!merged[id] || item.at >= merged[id].at) merged[id] = item;
+  }
+  return merged;
+}
+
 export function dailyPlan(pack: Pack, introductions: Introduction[], progress: Progress[], settings: Settings, now: Date, practiceAudio = false, unrestricted = false) {
   const today = dayKey(now, settings.timezone);
   const introduced = new Map(introductions.map(({ entryId, introducedAt }) => [entryId, new Date(introducedAt)]));
@@ -201,7 +230,7 @@ export function dailyPlan(pack: Pack, introductions: Introduction[], progress: P
   if (pack.kind !== 'practice' && pack.kind !== 'course') {
     entries.sort((a, b) => (b.frequency ?? 0) - (a.frequency ?? 0) || a.id.localeCompare(b.id));
   }
-  const due = entries.filter((entry) => introduced.has(entry.id)).flatMap((entry) => (
+  const due = entries.filter((entry) => introduced.has(entry.id) && !isSnoozed(settings, entry.id, now)).flatMap((entry) => (
     availableSkills(entry, pack.kind === 'practice' && practiceAudio,
       Boolean(pack.sourceContexts?.[entry.id]), pack.sourceAudioLocales?.[entry.id]).flatMap((skill) => {
       const state = states.get(cardId(entry.id, skill));
@@ -214,7 +243,7 @@ export function dailyPlan(pack: Pack, introductions: Introduction[], progress: P
         repetitions: state?.card.reps ?? 0, lapses: state?.card.lapses ?? 0,
         learning: state?.card.state !== State.Review }] : [];
     })
-  )).sort((a, b) => a.due.getTime() - b.due.getTime()
+  )).sort((a, b) => snoozePriority(settings, a.entry.id, now) - snoozePriority(settings, b.entry.id, now) || a.due.getTime() - b.due.getTime()
     || a.entry.id.localeCompare(b.entry.id) || skills.indexOf(a.skill) - skills.indexOf(b.skill));
   return { allowance, learnedToday, due: unrestricted ? due : limitNewSkills(due, progress, settings, now, introductions), studyReady: entries.length,
     next: entries.filter((entry) => !introduced.has(entry.id)).slice(0, allowance) };
@@ -236,7 +265,7 @@ export function globalDailyPlan(packs: Pack[], focus: Pack | undefined, introduc
       if (!unique.has(id)) unique.set(id, { ...item, pack });
     }
   }
-  const allDue = [...unique.values()].sort((a, b) => a.due.getTime() - b.due.getTime()
+  const allDue = [...unique.values()].sort((a, b) => snoozePriority(settings, a.entry.id, now) - snoozePriority(settings, b.entry.id, now) || a.due.getTime() - b.due.getTime()
     || a.entry.id.localeCompare(b.entry.id) || skills.indexOf(a.skill) - skills.indexOf(b.skill));
   const due = limitNewSkills(allDue, progress, settings, now, introductions);
   const focusPlan = plans.find(({ pack }) => pack.id === focus?.id)?.plan;

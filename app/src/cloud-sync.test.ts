@@ -323,3 +323,27 @@ it('merges sentence progress and the configurable target across offline devices 
   expect((await readStudy(restored)).config.sentenceReviews).toEqual(backup.settings.sentenceReviews);
   expect(Object.keys((await readStudy(restored)).config.sentenceCompletions ?? {})).toHaveLength(2);
 });
+
+it('synchronizes a skipped word and its manual restoration between devices', async () => {
+  const { skipReview, restoreReviewWord } = await import('./db');
+  const [laptop, tablet] = await Promise.all([device(), device()]);
+  const exchange = server();
+  await startSession(practice.key, 'learn', false, now, laptop);
+  const started = (await readStudy(laptop)).sessions[0]!;
+  await advanceSession(started.sessionId, 0, {}, now, laptop);
+  await endSession(started.sessionId, laptop);
+  await startSession(practice.key, 'review', false, now, laptop);
+  const review = (await readStudy(laptop)).sessions[0]!;
+  const word = review.prompts[0].entryId;
+  await skipReview(review.sessionId, 0, now, laptop);
+  await syncStudy(laptop, exchange);
+  await syncStudy(tablet, exchange);
+  const first = await readStudy(tablet);
+  expect(first.config.reviewSnoozes?.[word]?.count).toBe(1);
+  expect(first.reviews).toHaveLength(0);
+  await restoreReviewWord(word, tablet, new Date(now.getTime() + 1000));
+  await syncStudy(tablet, exchange);
+  await syncStudy(laptop, exchange);
+  expect((await readStudy(laptop)).config.reviewSnoozes?.[word]?.count).toBe(0);
+  expect(previewBackup(await makeBackup(laptop)).settings.reviewSnoozes?.[word]?.count).toBe(0);
+});

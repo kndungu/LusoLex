@@ -15,7 +15,7 @@ import {
   CircleHelp, Clapperboard, CloudDownload, DatabaseBackup, FolderInput, LayoutGrid, LibraryBig,
   ListFilter, Search, Settings2, WifiOff, X,
 } from 'lucide-react';
-import { activatePack, db, endSession, initialize, installPack, readStudy, recordSentenceCompletion, selectCloudCollection, startMixedReview, startSession, StudyDatabase, updateSettings, type StudySnapshot } from './db';
+import { activatePack, db, endSession, initialize, installPack, readStudy, recordSentenceCompletion, restoreReviewWord, selectCloudCollection, startMixedReview, startSession, StudyDatabase, updateSettings, type StudySnapshot } from './db';
 import { makeBackup, previewBackup, restoreBackup, settingsSchema, type Backup } from './backup';
 import { AssetImage, AudioButton, localeVoice, useVoices } from './media';
 import { syncPackCatalog } from './pack-catalog';
@@ -459,7 +459,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
         {snapshot && pack && page === 'progress' && <ProgressPage account={account} active={selectionUnavailable ? undefined : pack} snapshot={snapshot} now={now}
           practiceAudio={practiceAudio} busy={busy} onPractice={(target, intent) => learn(intent, target)}
           tuitionPanel={<TuitionProgress cases={tuition} snapshot={snapshot} onStudy={openTuition} onRemove={item => perform(() => startTuition(item.entry.id,item.skill,database,new Date(),true))} />}
-          onBrowse={browsePack} onReview={(selectedSkills) => startDaily('review', selectedSkills)} />}
+          onRestoreWord={id => perform(() => restoreReviewWord(id, database))} onBrowse={browsePack} onReview={(selectedSkills) => startDaily('review', selectedSkills)} />}
         {snapshot && pack && page === 'settings' && <Preferences key={JSON.stringify(snapshot.config)}
           snapshot={snapshot} busy={busy} perform={perform} notify={setNotice}
           select={(id) => account ? selectCloudCollection(database, id) : selectGuestCollection(id)}
@@ -488,7 +488,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
                 if (currentRound.some(item => item.key === round[index] && inQueue(item))) { setRoundIndex(index); break; }
               }
             } })} />}
-        {snapshot && page === 'study' && !visibleTuition && session && sessionPack && sessionEntry && sessionReady && <SessionView key={`${session.sessionId}:${session.cursor}:${session.prompts[session.cursor]?.reference ?? ''}`}
+        {snapshot && page === 'study' && !visibleTuition && session && sessionPack && sessionEntry && sessionReady && <SessionView key={`${session.sessionId}:${session.cursor}:${session.prompts[session.cursor]?.entryId}:${session.prompts[session.cursor]?.skill}:${session.prompts[session.cursor]?.reference ?? ''}`}
           saved={saved.some(item => item.entry.id === sessionEntry.id)}
           onToggle={() => perform(async () => {
             const previous = saved.find(item => item.entry.id === sessionEntry.id);

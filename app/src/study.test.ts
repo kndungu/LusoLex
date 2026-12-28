@@ -578,3 +578,32 @@ it('refreshes ambiguous saved ir prompts without losing the review position or u
   expect(current.prompts[2]).toEqual(unrelated);
   expect(current.prompts[1].answers).toContain('going to');
 });
+
+describe('review snoozing', () => {
+  it('moves a word behind other cards, defers it without a grade, and lets it be restored', async () => {
+    const { skipReview, restoreReviewWord } = await import('./db');
+    const database = newDb();
+    await initialize(database);
+    const entries = practice.entries.slice(0, 3);
+    await database.introductions.bulkPut(entries.map(entry => ({ entryId: entry.id, introducedAt: FIRST_DAY.toISOString() })));
+    await startSession(practice.key, 'review', false, FIRST_DAY, database);
+    const original = (await database.sessions.toArray())[0];
+    const word = original.prompts[0].entryId;
+    expect(await skipReview(original.sessionId, 0, FIRST_DAY, database)).toBe('advanced');
+    let session = (await database.sessions.toArray())[0];
+    expect(session.prompts[session.cursor].entryId).not.toBe(word);
+    expect(session.prompts.at(-1)?.entryId).toBe(word);
+    // Jump to the postponed card to isolate skipping from the review scheduler.
+    await database.sessions.put({ ...session, cursor: session.prompts.length - 1 });
+    expect(await skipReview(session.sessionId, session.prompts.length - 1, FIRST_DAY, database)).toBe('finished');
+    const snoozed = await readStudy(database);
+    expect(snoozed.reviews).toHaveLength(0);
+    expect(snoozed.progress).toHaveLength(0);
+    expect(dailyPlan(practice, snoozed.introductions, [], snoozed.config, FIRST_DAY).due.some(item => item.entry.id === word)).toBe(false);
+    const tomorrow = new Date(FIRST_DAY.getTime() + 86400000);
+    expect(dailyPlan(practice, snoozed.introductions, [], snoozed.config, tomorrow).due.some(item => item.entry.id === word)).toBe(true);
+    await restoreReviewWord(word, database, new Date(FIRST_DAY.getTime() + 1000));
+    const restored = await readStudy(database);
+    expect(dailyPlan(practice, restored.introductions, [], restored.config, FIRST_DAY).due.some(item => item.entry.id === word)).toBe(true);
+  });
+});

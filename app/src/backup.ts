@@ -22,7 +22,9 @@ export const sentenceReviewSchema = z.object({
   rating: z.union([z.literal(1), z.literal(2), z.literal(3)]), retention: z.number().min(.7).max(.99),
 }).strict();
 
+export const reviewSnoozeSchema = z.object({ count: z.number().int().min(0).max(5), at: z.iso.datetime(), until: z.iso.date().optional(), packIds: z.array(z.string()).optional() }).strict();
 export const settingsSchema = z.object({
+  reviewSnoozes: z.record(z.string(), reviewSnoozeSchema).optional(),
   sentenceReviews: z.record(z.uuid(), sentenceReviewSchema).optional(),
   accent: z.enum(['source','pt-BR','pt-PT','both']).optional(),
   dailyNew: z.number().int().min(0).max(60),
@@ -92,9 +94,9 @@ export async function restoreBackup(input: Backup, restoreSettings: boolean, dat
     if (await database.sessions.get('active')) throw new Error('Finish or end the current session before restoring');
     const count = await mergeStudyHistory(database, backup, true);
     if (restoreSettings) await updateSettings(backup.settings, database);
-    else if (backup.settings.sentenceCompletions || backup.settings.sentenceReviews) {
+    else if (backup.settings.sentenceCompletions || backup.settings.sentenceReviews || backup.settings.reviewSnoozes) {
       const current = (await database.settings.get("settings"))?.value;
-      if (current) await updateSettings({ ...current, sentenceReviews: backup.settings.sentenceReviews, sentenceCompletions: backup.settings.sentenceCompletions }, database);
+      if (current) await updateSettings({ ...current, reviewSnoozes: backup.settings.reviewSnoozes, sentenceReviews: backup.settings.sentenceReviews, sentenceCompletions: backup.settings.sentenceCompletions }, database);
     }
     return count;
   });
