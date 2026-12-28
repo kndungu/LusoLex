@@ -470,7 +470,8 @@ export async function restoreReviewWord(entryId: string, database = db, now = ne
 export async function skipReview(sessionId: string, index: number, now = new Date(), database = db) {
   return database.transaction('rw', [database.sessions, database.settings, database.collections, database.outbox, database.cloudState, database.packs, database.reviews, database.progress], async () => {
     const session = await database.sessions.where('sessionId').equals(sessionId).first();
-    if (!session || session.type !== 'review' || session.cursor !== index || session.feedback) return false;
+    if (!session || session.type !== 'review' || session.cursor !== index || (session.feedback && session.feedback.result !== 'incorrect')) return false;
+    if (session.feedback) await recordReview(database, session.feedback);
     const prompt = session.prompts[index];
     const settings = (await database.settings.get('settings'))?.value ?? defaultSettings;
     const enrolled = (await database.cloudState.get("sync"))?.enrolled ?? [];

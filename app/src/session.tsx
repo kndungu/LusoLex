@@ -1,6 +1,6 @@
 import { AnswerField, ExerciseCue, exerciseMode, useLanguageRetry } from './exercise-cue';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import { Check, ChevronLeft, Mic, X, Lightbulb, Bookmark, Clock } from 'lucide-react';
+import { Check, ChevronLeft, Mic, X, Lightbulb, Bookmark, Clock, Eye, Ellipsis, StepForward } from 'lucide-react';
 import { Rating, type Grade } from 'ts-fsrs';
 import { cardHints } from './card-hints';
 import { advanceSession, saveDraft, submitAnswer, useCardHint, skipReview } from './db';
@@ -99,15 +99,37 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
     perform(async () => { await submitAnswer(sessionId, cursor, answer, new Date(), database, false, value); });
   }
 
-  const hintPanel = <div className="card-hints">
+  const tools = useRef<HTMLDialogElement>(null);
+  const missed = feedback?.result === 'incorrect';
+  const saveLabel = saved ? 'In Deep Dive · Undo' : 'Add to Deep Dive';
+  function skip() {
+    performReview(async () => {
+      if (await skipReview(sessionId, cursor, new Date(), database) === 'finished') await onFinish();
+    });
+  }
+  const saveButton = <button className="button subtle" type="button" aria-pressed={saved}
+    aria-label={saveLabel} disabled={busy} onClick={onToggle}>
+    {saved ? <Check size={17}/> : <Bookmark size={17}/>}
+    {saved ? 'Saved · Undo' : missed && session.type === 'review' ? 'Deep Dive' : 'Add to Deep Dive'}
+  </button>;
+  const skipButton = session.type === 'review' && <button className="button subtle" type="button"
+    disabled={busy} onClick={skip}><Clock size={17}/>Skip for now</button>;
+  const assistance = <>
     {level > 0 && <div className="hint-copy" role="status">{hints.slice(0, level).map(text => <p key={text}>{text}</p>)}
       <small>Assisted recall · This card will come back sooner.</small></div>}
-    {level < hints.length && <button className="button subtle compact" type="button" disabled={busy || !audioReady}
-      onClick={() => perform(async () => {
-        if (level === 1 && distractor && answer === distractor) updateDraft('');
-        await useCardHint(sessionId, cursor, database);
-      })}><Lightbulb size={17}/>{level ? 'Another hint' : 'Hint'}</button>}
-  </div>;
+    <div className="recall-tools">
+      {level < hints.length && <button className="button subtle" type="button" disabled={busy || !audioReady}
+        onClick={() => perform(async () => {
+          if (level === 1 && distractor && answer === distractor) updateDraft('');
+          await useCardHint(sessionId, cursor, database);
+        })}><Lightbulb size={17}/>{level ? 'Another hint' : 'Hint'}</button>}
+      {!self && <button type="button" className="button subtle" disabled={busy || !audioReady} aria-label="Reveal answer"
+        onClick={() => perform(async () => { await submitAnswer(sessionId, cursor, '', new Date(), database, true); })}>
+        <Eye size={17}/>Reveal</button>}
+      {audioFailed && listening && <button type="button" className="button subtle" disabled={busy}
+        onClick={() => next(true)}>Skip unavailable audio</button>}
+    </div>
+  </>;
   return <div className="session-container">
     <header className="session-header">
       <button className="button subtle back-link" type="button" onClick={onBack}>
@@ -120,7 +142,25 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
     <progress max={session.prompts.length} value={cursor} aria-label="Session progress" />
     <article data-mode={mode} className={`panel session-panel study-card study-card-${variant}`}>
       <div className="study-stage">
-      <ExerciseCue mode={mode}/>
+      <div className="recall-header">
+        <ExerciseCue mode={mode}/>
+        {!missed && (intro || feedback
+          ? <button className="recall-icon" type="button" aria-label={saveLabel} title={saveLabel}
+              aria-pressed={saved} disabled={busy} onClick={onToggle}><Bookmark size={19} fill={saved ? 'currentColor' : 'none'}/></button>
+          : <button className="recall-icon" type="button" aria-label="More card options" aria-haspopup="dialog"
+              onClick={() => tools.current?.showModal()}><Ellipsis size={22}/></button>)}
+      </div>
+      {!intro && !feedback && <dialog ref={tools} className="card-options" aria-label="Card options"
+        onClick={event => { if (event.target === event.currentTarget) tools.current?.close(); }}>
+        <div onClick={event => { if ((event.target as Element).closest('button')) tools.current?.close(); }}>
+          <header><strong>Card options</strong><button className="recall-icon" type="button" aria-label="Close card options"><X size={19}/></button></header>
+          {saveButton}
+          {skipButton}
+          {self ? <button className="button subtle" disabled={busy} type="button" onClick={() => next(false, true)}><StepForward size={17}/>Defer exercise</button>
+            : listening ? <button className="button subtle" disabled={busy} type="button" onClick={() => next(true)}><StepForward size={17}/>Defer audio</button>
+            : (picture || prompt.format === 'picture-recognition') && <button className="button subtle" type="button" disabled={busy} onClick={() => next(false, true)}><StepForward size={17}/>Defer picture</button>}
+        </div>
+      </dialog>}
       {!listening && <small className="exercise-locale">{prompt.locale}</small>}
       <h1 ref={promptHeading} tabIndex={-1} className={intro ? 'study-term' : undefined}
         lang={intro ? prompt.locale : undefined}>{title}</h1>
@@ -161,13 +201,8 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
             {prompt.imageChoices ? <AssetImage id={prompt.imageChoices.find(({ label }) => label === choice)!.image} label={choice} /> : choice}
           </label>)}
         </fieldset> : <AnswerField prompt={prompt} value={answer} guard={guard} disabled={busy || !audioReady} onChange={updateDraft}/>}
-        {hintPanel}
+        {assistance}
         <button type="submit" className="button primary study-check" disabled={!answer.trim() || busy || !audioReady}>Check answer</button>
-        <button type="button" className="button subtle" disabled={busy || !audioReady}
-          onClick={() => perform(async () => { await submitAnswer(sessionId, cursor, '', new Date(), database, true); })}>Reveal answer</button>
-        {(picture || prompt.format === 'picture-recognition') && <button type="button" className="button subtle" disabled={busy} onClick={() => next(false, true)}>Defer picture</button>}
-        {listening && <button type="button" className="button subtle" disabled={busy}
-          onClick={() => next(true)}>{audioFailed ? 'Skip unavailable audio' : 'Defer audio'}</button>}
       </form>}
       {self && !feedback && <div className="self-assessment">
         <p>{pronunciation ? 'Listen, say it aloud, and compare your rhythm and sounds.'
@@ -179,7 +214,7 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
             updateDraft(event.target.value);
           }} />
         </label>}
-        {!revealed && hintPanel}
+        {!revealed && assistance}
         {!revealed ? <button className="button primary study-check" type="button" disabled={busy || (listening && !heard)}
           onClick={() => setRevealed(true)}>Show reference</button> : <>
           <div className="study-reference"><span className="muted small">Reference</span>
@@ -192,7 +227,6 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
               className="button secondary" onClick={() => assess(value)}>{label}</button>)}
           </fieldset>
         </>}
-        <button className="button subtle" disabled={busy} type="button" onClick={() => next(false, true)}>Defer exercise</button>
       </div>}
       {draftError && !feedback && <div role="alert" className="feedback incorrect">{draftError}</div>}
       {feedback && <>
@@ -211,17 +245,10 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
           ))}
         </fieldset>}
       </>}
+      {missed && <div className="recall-tools missed-tools">{saveButton}{skipButton}</div>}
       {(intro || feedback) && <button type="button" className="button primary study-check" disabled={busy} onClick={() => next()}>
         {cursor + 1 === session.prompts.length ? 'Finish session' : 'Continue'}
       </button>}
-      {session.type === 'review' && !feedback && <button className="button subtle dive-save" type="button" disabled={busy}
-        onClick={() => perform(async () => { if (await skipReview(sessionId, cursor, new Date(), database) === 'finished') await onFinish(); })}>
-        <Clock size={17}/> Skip for now
-      </button>}
-      <button className="button subtle dive-save" type="button" aria-pressed={saved} disabled={busy} onClick={onToggle}>
-        {saved ? <Check size={17}/> : <Bookmark size={17}/>}
-        {saved ? 'In Deep Dive · Undo' : hint ? 'Add to Deep Dive · Recommended' : 'Add to Deep Dive'}
-      </button>
     </article>
   </div>;
 }

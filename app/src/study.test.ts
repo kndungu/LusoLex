@@ -580,6 +580,24 @@ it('refreshes ambiguous saved ir prompts without losing the review position or u
 });
 
 describe('review snoozing', () => {
+  it('records an incorrect answer once when postponing that word after grading', async () => {
+    const { skipReview } = await import('./db');
+    const database = newDb();
+    await initialize(database);
+    await database.introductions.bulkPut(practice.entries.slice(0, 3).map(entry => ({
+      entryId: entry.id, introducedAt: FIRST_DAY.toISOString(),
+    })));
+    await startSession(practice.key, 'review', false, FIRST_DAY, database);
+    const session = (await database.sessions.toArray())[0];
+    await submitAnswer(session.sessionId, 0, 'wrong', FIRST_DAY, database);
+    expect(await skipReview(session.sessionId, 0, FIRST_DAY, database)).toBe('advanced');
+    expect(await skipReview(session.sessionId, 0, FIRST_DAY, database)).toBe(false);
+    const snapshot = await readStudy(database);
+    expect(snapshot.reviews).toMatchObject([{ entryId: session.prompts[0].entryId, result: 'incorrect', rating: Rating.Again }]);
+    expect(snapshot.sessions[0].feedback).toBeUndefined();
+    expect(snapshot.sessions[0].prompts.at(-1)).toEqual(session.prompts[0]);
+  });
+
   it('moves a word behind other cards, defers it without a grade, and lets it be restored', async () => {
     const { skipReview, restoreReviewWord } = await import('./db');
     const database = newDb();
