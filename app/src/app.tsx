@@ -1,4 +1,4 @@
-import { ListenPlayer } from './listen/ListenPlayer';
+import { ListenPlayer, ListenDemo } from './listen/ListenPlayer';
 import { listenEnabled, songPack } from './listen/model';
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { liveQuery } from 'dexie';
@@ -443,7 +443,8 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
           busy={busy} onStudy={() => { learn('learn', studyOffer); setStudyOffer(undefined); }} />}
         {snapshot && page === 'today' && account && focus && listenEnabled && songCollections.has(focus.id) && <button className="button secondary compact" onClick={()=>{setListenQuery(undefined);go('listen',focus.id);}}>Continue listening · {focus.title}</button>}
         {page === 'listen' && listenEnabled && account && listenPack && <ListenPlayer key={listenPack.id} account={account} pack={listenPack} initialQuery={listenQuery} onBack={()=>{setBrowsing(listenPack.id);setListenQuery(undefined);go('library');}}/>}
-        {page === 'listen' && (!listenEnabled || !account || !listenPack) && <p className="muted">Open a downloaded song pack in Library to listen.</p>}
+        {page === 'listen' && listenEnabled && studyCollection==='demo' && <ListenDemo/>}
+        {page === 'listen' && studyCollection!=='demo' && (!listenEnabled || !account || !listenPack) && <p className="muted">Open a downloaded song pack in Library to listen.</p>}
         {snapshot && page === 'today' && <Today vocabulary={vocabulary!} pack={focus} snapshot={snapshot} now={now}
           busy={busy} audio={practiceAudio} saved={saved} onPractice={() => {if (!recommend(() => go('practice'))) go('practice');}} onTuition={() => openTuition()} onStart={startDaily} onAlternative={continueElsewhere} onLibrary={() => go('library')} />}
         {snapshot && page === 'practice' && <SentencePractice snapshot={snapshot} now={now} onSentenceComplete={(id,result) => celebrateReview(() => recordSentenceCompletion(id, database, new Date(), result))} />}
@@ -465,6 +466,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
             releases={cloud.catalog.filter((release) => !snapshot.packs.some((item) => item.id === release.collection_id))}
             busy={busy} downloading={downloading} onChoose={chooseOnlinePack} onRetry={cloud.syncNow} />}
           {buffer && snapshot.packs.some(pack => pack.kind !== 'practice') && <details className="quiet-tools"><summary>Study buffer</summary><BufferPanel buffer={buffer} hasFocus={Boolean(focus && focus.kind !== 'practice')} /></details>}
+          {listenEnabled && <a className="button subtle compact" href="#listen/demo">Try Listen · 9 sec</a>}
           </aside>
           <div className="dictionary-pane">
           {account && libraryPack && listenEnabled && songCollections.has(libraryPack.id) && <button className="button primary" onClick={()=>{setListenQuery(undefined);go('listen',libraryPack.id);}}>Play song</button>}

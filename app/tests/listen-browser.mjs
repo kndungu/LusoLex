@@ -2,37 +2,115 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { chromium } from 'playwright';
 
-const url=process.env.LUSOLEX_PREVIEW_URL;
-const endpoint=process.env.LUSOLEX_TEST_SUPABASE_URL;
-if(!url||!endpoint)throw new Error('Provide preview and configured Supabase URLs.');
-const user={id:'11111111-1111-4111-8111-111111111111',aud:'authenticated',role:'authenticated',email:'learner@example.test',created_at:'2026-01-01T00:00:00Z'};
-const token={access_token:'fixture-token',refresh_token:'fixture-refresh',token_type:'bearer',expires_in:3600,expires_at:Math.floor(Date.now()/1000)+3600,user};
-const document={type:'song',segments:[{text:'A rua acorda',location:{type:'line',number:1}},{text:'O dia começa',location:{type:'line',number:2}}]};
-function canonical(value){return Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(key=>[key,canonical(value[key])])):value;}
-const source_id=createHash('sha256').update(JSON.stringify(canonical(document))).digest('hex');
-const collection_id='source-'+source_id;
-const row={title:'Original test song',source_id,collection_id,pack_key:collection_id+'@1.0.0',current_release:true,locale:'pt-PT',entry_count:1};
-const cards=[{sense:{kind:'draft',id:'draft-'+'b'.repeat(64),word:'rua',meaning:'street'},anchors:[{segment:0,start:2,end:5}]}];
+const url = process.env.LUSOLEX_PREVIEW_URL;
+const endpoint = process.env.LUSOLEX_TEST_SUPABASE_URL;
+if (!url || !endpoint) throw new Error('Provide preview and configured Supabase URLs.');
+const user = {
+  id: '11111111-1111-4111-8111-111111111111',
+  aud: 'authenticated',
+  role: 'authenticated',
+  email: 'learner@example.test',
+  created_at: '2026-01-01T00:00:00Z',
+};
+const token = {
+  access_token: 'fixture-token',
+  refresh_token: 'fixture-refresh',
+  token_type: 'bearer',
+  expires_in: 3600,
+  expires_at: Math.floor(Date.now() / 1000) + 3600,
+  user,
+};
+const document = {
+  type: 'song',
+  segments: [
+    { text: 'A rua acorda', location: { type: 'line', number: 1 } },
+    { text: 'O dia começa', location: { type: 'line', number: 2 } },
+  ],
+};
+function canonical(value) {
+  return Array.isArray(value)
+    ? value.map(canonical)
+    : value && typeof value === 'object'
+      ? Object.fromEntries(
+          Object.keys(value)
+            .sort()
+            .map((key) => [key, canonical(value[key])]),
+        )
+      : value;
+}
+const source_id = createHash('sha256')
+  .update(JSON.stringify(canonical(document)))
+  .digest('hex');
+const collection_id = 'source-' + source_id;
+const row = {
+  title: 'Original test song',
+  source_id,
+  collection_id,
+  pack_key: collection_id + '@1.0.0',
+  current_release: true,
+  locale: 'pt-PT',
+  entry_count: 1,
+};
+const cards = [
+  {
+    sense: { kind: 'draft', id: 'draft-' + 'b'.repeat(64), word: 'rua', meaning: 'street' },
+    anchors: [{ segment: 0, start: 2, end: 5 }],
+  },
+];
 let companion;
-const browser=await chromium.launch({executablePath:process.env.LUSOLEX_CHROME,headless:true,args:['--disable-background-networking']});
+const browser = await chromium.launch({
+  executablePath: process.env.LUSOLEX_CHROME,
+  headless: true,
+  args: ['--disable-background-networking'],
+});
 try {
-  const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
-  await context.addInitScript(({key,value})=>localStorage.setItem(key,JSON.stringify(value)),{key:'sb-'+new URL(endpoint).hostname.split('.')[0]+'-auth-token',value:token});
-  await context.route(endpoint+'/**',async route=>{
-    const {pathname,searchParams}=new URL(route.request().url());
-    const json=data=>route.fulfill({json:data});
-    if(pathname.endsWith('/sync_lusolex_v2')) return json({changes:route.request().postDataJSON().after_sequence===0?[{sequence:1,kind:'selection',key:'collection',value:collection_id}]:[],sessions:[]});
-    if(pathname.endsWith('/study_source_releases')) return json(searchParams.get('pack_key')?[{definition:cards}]:[row]);
-    if(pathname.endsWith('/study_source_documents')) return json([{source:document}]);
-    if(pathname.endsWith('/study_listen_companions')) return json(companion?[{companion}]:[]);
-    if(pathname.endsWith('/save_lusolex_listen')) {const {data,base_revision}=route.request().postDataJSON();companion={...data,revision:base_revision+1};return json(companion);}
-    if(pathname.endsWith('/youtube-discovery'))return json([{videoId:'abcdefghijk',title:'Original test song',channel:'Fixture artist',channelId:'fixture',eligible:true}]);
-    if(pathname.endsWith('/user'))return json(user);
-    if(pathname.endsWith('/token'))return json(token);
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    serviceWorkers: 'block',
+  });
+  await context.addInitScript(({ key, value }) => localStorage.setItem(key, JSON.stringify(value)), {
+    key: 'sb-' + new URL(endpoint).hostname.split('.')[0] + '-auth-token',
+    value: token,
+  });
+  await context.route(endpoint + '/**', async (route) => {
+    const { pathname, searchParams } = new URL(route.request().url());
+    const json = (data) => route.fulfill({ json: data });
+    if (pathname.endsWith('/sync_lusolex_v2'))
+      return json({
+        changes:
+          route.request().postDataJSON().after_sequence === 0
+            ? [{ sequence: 1, kind: 'selection', key: 'collection', value: collection_id }]
+            : [],
+        sessions: [],
+      });
+    if (pathname.endsWith('/study_source_releases'))
+      return json(searchParams.get('pack_key') ? [{ definition: cards }] : [row]);
+    if (pathname.endsWith('/study_source_documents')) return json([{ source: document }]);
+    if (pathname.endsWith('/study_listen_companions')) return json(companion ? [{ companion }] : []);
+    if (pathname.endsWith('/save_lusolex_listen')) {
+      const { data, base_revision } = route.request().postDataJSON();
+      companion = { ...data, revision: base_revision + 1 };
+      return json(companion);
+    }
+    if (pathname.endsWith('/youtube-discovery'))
+      return json([
+        {
+          videoId: 'abcdefghijk',
+          title: 'Original test song',
+          channel: 'Fixture artist',
+          channelId: 'fixture',
+          eligible: true,
+        },
+      ]);
+    if (pathname.endsWith('/user')) return json(user);
+    if (pathname.endsWith('/token')) return json(token);
     return json([]);
   });
   // This fake implements the documented player boundary. It loads no remote media.
-  await context.route('https://www.youtube.com/iframe_api',route=>route.fulfill({contentType:'application/javascript',body:`
+  await context.route('https://www.youtube.com/iframe_api', (route) =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: `
     window.YT={Player:class {
       constructor(element,options){this.events=options.events;this.time=0;this.rate=1;this.interval=undefined;const b=document.createElement('button');b.textContent='Fixture play';element.append(b);b.onclick=()=>this.playVideo();this.element=element;setTimeout(()=>this.events.onReady({target:this}),10);}
       getCurrentTime(){return this.time} getDuration(){return 30} getAvailablePlaybackRates(){return [0.75,1]} getPlaybackRate(){return this.rate}
@@ -42,28 +120,55 @@ try {
       pauseVideo(){clearInterval(this.interval);this.events.onStateChange({data:2,target:this})}
       destroy(){clearInterval(this.interval);this.element.remove();}
     }};window.onYouTubeIframeAPIReady();
-  `}));
-  const page=await context.newPage();
-  const errors=[];page.on('pageerror',err=>errors.push(err.message));
-  await page.goto(url+'#library');
-  await page.getByRole('button',{name:'Play song'}).click({timeout:20000});
-  await page.getByRole('button',{name:'Find on YouTube'}).click();
-  await page.getByRole('button',{name:'Use recording'}).click();
-  await page.getByRole('button',{name:'Fixture play'}).waitFor();
-  await page.getByRole('button',{name:'Edit lyrics'}).click();
-  await page.getByRole('textbox',{name:'Your lyrics or timed LRC, SRT or WebVTT'}).fill('[00:00.00]A rua acorda\n[00:04.00]O dia começa');
-  await page.getByRole('button',{name:'Save lyrics'}).click();
-  await page.getByRole('button',{name:'Replay line 2'}).waitFor({state:'visible'});
-  await page.getByRole('button',{name:'Replay line 2'}).click();
+  `,
+    }),
+  );
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(err.message));
+  await page.goto(url + '#library');
+  await page.getByRole('button', { name: 'Play song' }).click({ timeout: 20000 });
+  await page.getByRole('button', { name: 'Find on YouTube' }).click();
+  await page.getByRole('button', { name: 'Use recording' }).click();
+  await page.getByRole('button', { name: 'Fixture play' }).waitFor();
+  await page.getByRole('button', { name: 'Edit lyrics' }).click();
+  await page
+    .getByRole('textbox', { name: 'Your lyrics or timed LRC, SRT or WebVTT' })
+    .fill('[00:00.00]A rua acorda\n[00:04.00]O dia começa');
+  await page.getByRole('button', { name: 'Save lyrics' }).click();
+  await page.getByRole('button', { name: 'Replay line 2' }).waitFor({ state: 'visible' });
+  await page.getByRole('button', { name: 'Replay line 2' }).click();
   await page.locator('.listen-line.current').getByText('O dia começa').waitFor();
-  await page.getByRole('button',{name:'Listen first'}).click();
-  await page.getByRole('button',{name:'Reveal line'}).click();
+  await page.getByRole('button', { name: 'Listen first' }).click();
+  await page.getByRole('button', { name: 'Reveal line' }).click();
   await page.locator('.listen-line.current').getByText('O dia começa').waitFor();
-  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.getByRole('button', { name: 'Follow', exact: true }).click();
+  await page.getByRole('button', { name: 'Edit lyrics' }).click();
+  const field = page.getByRole('textbox', { name: 'Your lyrics or timed LRC, SRT or WebVTT' });
+  await field.fill('A rua acorda!\nO dia começa');
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  assert.equal(await field.inputValue(), 'A rua acorda!\nO dia começa');
+  await page.getByRole('button', { name: 'Save lyrics' }).click();
+  await page.getByRole('button', { name: 'Fix timing' }).click();
+  await page.getByRole('button', { name: 'Clear mark' }).click();
+  await page.getByText('1 / 2 timed').waitFor();
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await page.getByText('2 / 2 timed').waitFor();
+  await page.getByRole('button', { name: 'All lines +0.25s' }).click();
+  await page.getByRole('button', { name: 'Save timing' }).click();
+  await page.getByRole('button', { name: 'Fix timing' }).waitFor();
+  await page.locator('.listen-tools button:enabled').filter({ hasText: 'Fix timing' }).waitFor();
+  assert.equal(companion.tracks[0].offsetMs, 250);
+  assert.equal(companion.tracks[0].lines[0], 'A rua acorda!');
   await page.reload();
-  await page.getByRole('button',{name:'Fixture play'}).waitFor();
-  assert.equal(companion.active,'abcdefghijk');
-  assert.equal(companion.tracks[0].cues.length,2);
-  assert.deepEqual(errors,[]);
-  console.log('PASS mobile source installation, search, attachment, timed lyric import, seeking, listen first and persisted reload');
-}finally{await browser.close();}
+  await page.getByRole('button', { name: 'Fixture play' }).waitFor();
+  assert.equal(companion.active, 'abcdefghijk');
+  assert.equal(companion.tracks[0].cues.length, 2);
+  assert.deepEqual(errors, []);
+  console.log(
+    'PASS mobile source installation, search, attachment, timed lyric import, seeking, listen first and persisted reload',
+  );
+} finally {
+  await browser.close();
+}

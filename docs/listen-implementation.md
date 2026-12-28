@@ -159,3 +159,16 @@ Serve the built site under /LusoLex/ and run browser tests with LUSOLEX_PREVIEW_
 ## Prompt for the implementing agent
 
 Read AGENTS.md and docs/listen-implementation.md. Implement tickets 0 through 8 in order, starting with the fresh-install regression test. Keep YouTube discovery, visible embedded playback, private lyrics, working line sync and dictionary lookup in the first release. Use the existing central vocabulary IDs. Work one ticket at a time and leave a brief checkpoint after each. Continue with fixtures when credentials are missing. Record which live tests remain. Do not claim completion based on a mock provider. Defer the Later increments section.
+
+## Repeatable playback check
+
+[Open Depois da chuva](https://kndungu.github.io/LusoLex/#listen/demo) or choose **Try Listen** in Library. The sample uses the same transcript, playback clock, line controls and lookup panel as a song pack. Its three spoken examples have a small standalone glossary. No account, YouTube request, pack import or progress change is needed.
+
+1. Press Play. The active line should change at 2.5 and 5.5 seconds.
+2. Tap **guarda-chuva** to pause and see “umbrella”. **Hear in context** starts that line again.
+3. Choose **Listen first** and replay a line. Playback should pause at the boundary. Reveal the line, then advance with **Next line**.
+4. Return to Follow. Tap a line number to resume there.
+
+The nine-second sample combines existing pt-BR Charon example recordings in media/daily/2026-12-28 from google-0091ac968b379e533d74ef7d, google-d7069bc0ae93cc10e614fb14 and google-7d2c712db29ae1af043ece97. Their padded lengths are 2.5, 3 and 3.5 seconds. The recording stays outside the cloud companion model.
+
+Run `node tests/listen-demo.mjs` from app with the preview URL described above. Use Vite preview or a server that supports media byte ranges. This exercises actual local audio in Chrome. The separate `node tests/listen-browser.mjs` uses simulated YouTube and cloud responses for attachment, lyric correction, timing undo, offset and reload. Physical devices and authenticated YouTube remain separate checks.

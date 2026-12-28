@@ -8,7 +8,7 @@
 
 <p align="center">Turn a favourite song, film, poem or book into a vocabulary collection. Learn something new every day and keep it in memory with spaced repetition.</p>
 
-<p align="center"><a href="https://kndungu.github.io/LusoLex/"><strong>Open LusoLex →</strong></a> · <a href="docs/source-packs.md">Create a pack</a> · <a href="docs/hosting.md">Install on your device</a></p>
+<p align="center"><a href="https://kndungu.github.io/LusoLex/"><strong>Open LusoLex →</strong></a> · <a href="https://kndungu.github.io/LusoLex/#listen/demo">Try Listen in 9 seconds</a> · <a href="docs/source-packs.md">Create a pack</a> · <a href="docs/hosting.md">Install on your device</a></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/today-dark.png">

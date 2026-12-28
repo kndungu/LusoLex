@@ -234,7 +234,7 @@
     "app/src/listen/listen.test.ts",
     "app/tests/listen-browser.mjs"
   ],
-  "updated_at": "2026-12-28T09:39:16.835444+00:00",
+  "updated_at": "2026-12-28T15:10:08.470118+00:00",
   "status": "running",
   "listen_followup": {
     "pending": [
@@ -242,6 +242,14 @@
       "Vitória recording selection and private matching lyrics",
       "Pilot recording timing correction"
     ],
-    "test_command": "cd app && ./node_modules/.bin/vitest run"
+    "test_command": "cd app && ./node_modules/.bin/vitest run",
+    "quality_checks": [
+      "94 Vitest tests",
+      "tsc",
+      "Pages build",
+      "Chrome 390 light and 1024 dark with local audio",
+      "Mock cloud and YouTube timing, correction, undo and reload"
+    ],
+    "next_command": "cd app && ./node_modules/.bin/vitest run"
   }
 }
