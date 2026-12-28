@@ -1,6 +1,6 @@
 import { AnswerField, ExerciseCue, exerciseMode, useLanguageRetry } from './exercise-cue';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import { Check, ChevronLeft, Mic, X, Lightbulb, Bookmark, Clock, Eye, Ellipsis, StepForward } from 'lucide-react';
+import { Check, ChevronLeft, Mic, X, Lightbulb, Focus, Clock, Eye, Ellipsis, StepForward } from 'lucide-react';
 import { Rating, type Grade } from 'ts-fsrs';
 import { cardHints } from './card-hints';
 import { advanceSession, saveDraft, submitAnswer, useCardHint, skipReview } from './db';
@@ -101,6 +101,7 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
 
   const tools = useRef<HTMLDialogElement>(null);
   const missed = feedback?.result === 'incorrect';
+  const hasOptions = !intro && !feedback && (session.type === 'review' || self || listening || picture || prompt.format === 'picture-recognition');
   const saveLabel = saved ? 'In Deep Dive · Undo' : 'Add to Deep Dive';
   function skip() {
     performReview(async () => {
@@ -109,8 +110,8 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
   }
   const saveButton = <button className="button subtle" type="button" aria-pressed={saved}
     aria-label={saveLabel} disabled={busy} onClick={onToggle}>
-    {saved ? <Check size={17}/> : <Bookmark size={17}/>}
-    {saved ? 'Saved · Undo' : missed && session.type === 'review' ? 'Deep Dive' : 'Add to Deep Dive'}
+    {saved ? <Check size={17}/> : <Focus size={17}/>}
+    {saved ? 'Saved · Undo' : session.type === 'review' ? 'Deep Dive' : 'Add to Deep Dive'}
   </button>;
   const skipButton = session.type === 'review' && <button className="button subtle" type="button"
     disabled={busy} onClick={skip}><Clock size={17}/>Skip for now</button>;
@@ -144,17 +145,13 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
       <div className="study-stage">
       <div className="recall-header">
         <ExerciseCue mode={mode}/>
-        {!missed && (intro || feedback
-          ? <button className="recall-icon" type="button" aria-label={saveLabel} title={saveLabel}
-              aria-pressed={saved} disabled={busy} onClick={onToggle}><Bookmark size={19} fill={saved ? 'currentColor' : 'none'}/></button>
-          : <button className="recall-icon" type="button" aria-label="More card options" aria-haspopup="dialog"
-              onClick={() => tools.current?.showModal()}><Ellipsis size={22}/></button>)}
+        {hasOptions && <button className="recall-icon" type="button" aria-label="More card options" aria-haspopup="dialog"
+          onClick={() => tools.current?.showModal()}><Ellipsis size={22}/></button>}
       </div>
-      {!intro && !feedback && <dialog ref={tools} className="card-options" aria-label="Card options"
+      {hasOptions && <dialog ref={tools} className="card-options" aria-label="Card options"
         onClick={event => { if (event.target === event.currentTarget) tools.current?.close(); }}>
         <div onClick={event => { if ((event.target as Element).closest('button')) tools.current?.close(); }}>
           <header><strong>Card options</strong><button className="recall-icon" type="button" aria-label="Close card options"><X size={19}/></button></header>
-          {saveButton}
           {skipButton}
           {self ? <button className="button subtle" disabled={busy} type="button" onClick={() => next(false, true)}><StepForward size={17}/>Defer exercise</button>
             : listening ? <button className="button subtle" disabled={busy} type="button" onClick={() => next(true)}><StepForward size={17}/>Defer audio</button>

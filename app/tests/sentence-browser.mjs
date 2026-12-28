@@ -43,8 +43,7 @@ try {
   await page.getByRole('button',{name:'Record yourself'}).click();
   await page.getByRole('button',{name:'Stop recording'}).click();
   await page.getByRole('button',{name:'Check words on device'}).waitFor();
-  await page.getByRole('button',{name:/Add .* to Deep Dive/}).click();
-  await page.getByRole('button',{name:'In Deep Dive'}).waitFor();
+  assert.equal(await page.getByRole('button',{name:/Deep Dive/}).count(),0);
   await page.getByRole('button',{name:'Next sentence'}).click();
   await page.getByRole('button',{name:'Skip',exact:true}).waitFor();
   assert.equal(await tiles.filter({hasText:/^café$/i}).count(),0);

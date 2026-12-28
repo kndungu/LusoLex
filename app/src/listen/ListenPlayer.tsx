@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Bookmark, Clock, Repeat, Search, Video } from 'lucide-react';
+import { ArrowLeft, Clock, Repeat, Search, Video } from 'lucide-react';
 import type { Session } from '@supabase/supabase-js';
 import type { Pack } from '../pack';
-import { startTuition } from '../db';
 import { AudioButton } from '../media';
 import { recalledMeanings } from '../study';
 import { useStudyDatabase } from '../study-database-context';
@@ -145,7 +144,6 @@ function TrackView({track,map,pack,busy,saveTrack}:{track:Track;map?:SourceMap;p
   const [draft,setDraft]=useState(track.cues);
   const [selected,setSelected]=useState(0);
   const [word,setWord]=useState<{id:string;term:string;gloss:string}>();
-  const [wordSaved,setWordSaved]=useState(false);
   const [wordStatus,setWordStatus]=useState('');
   const wordEntry=pack.entries.find(entry=>entry.id===word?.id);
   useEffect(()=>{
@@ -237,7 +235,7 @@ function TrackView({track,map,pack,busy,saveTrack}:{track:Track;map?:SourceMap;p
       if(anchor.start<cursor||anchor.end>line.length)continue;
       const entry=pack.entries.find(e=>e.id===anchor.id);if(!entry)continue;
       nodes.push(line.slice(cursor,anchor.start));
-      nodes.push(<button key={anchor.start} className="lyric-word" onClick={()=>{player.current?.pauseVideo();setWord({id:entry.id,term:line.slice(anchor.start,anchor.end),gloss:entry.gloss});setWordSaved(false);setWordStatus('');}}>{line.slice(anchor.start,anchor.end)}</button>);
+      nodes.push(<button key={anchor.start} className="lyric-word" onClick={()=>{player.current?.pauseVideo();setWord({id:entry.id,term:line.slice(anchor.start,anchor.end),gloss:entry.gloss});setWordStatus('');}}>{line.slice(anchor.start,anchor.end)}</button>);
       cursor=anchor.end;
     }
     nodes.push(line.slice(cursor));return nodes;
@@ -269,7 +267,7 @@ function TrackView({track,map,pack,busy,saveTrack}:{track:Track;map?:SourceMap;p
         <div className="listen-tools"><button className="button secondary compact" disabled={busy} onClick={()=>saveTrack({...track,offsetMs:Math.max(-60000,track.offsetMs-250)})}>All lines −0.25s</button><button className="button secondary compact" disabled={busy} onClick={()=>saveTrack({...track,offsetMs:Math.min(60000,track.offsetMs+250)})}>All lines +0.25s</button></div>
       </div>}
       {!track.lines.length?<p className="muted">Play the recording, or add your own lyrics to follow along.</p>:!track.cues.length?<p className="muted small">Lyrics are ready to read. Sync lines to follow the recording.</p>:null}
-      {word&&<aside className="listen-word"><strong>{word.term}</strong>{wordEntry&&wordEntry.lemma!==word.term&&<p className="muted small">{wordEntry.lemma}</p>}<p>{word.gloss}</p>{wordStatus&&<small>{wordStatus}</small>}{wordEntry&&<AudioButton key={wordEntry.id} sense={wordEntry.id} locale={wordEntry.locale} kind="word" id={wordEntry.media.word_audio} text={wordEntry.lemma} label="Pronunciation" onPlayback={()=>player.current?.pauseVideo()}/>}<button className="button secondary compact" disabled={wordSaved} onClick={()=>void startTuition(word.id,'meaning',database).then(()=>setWordSaved(true)).catch(e=>setProblem(errorMessage(e)))}><Bookmark size={16}/>{wordSaved?'Added to Deep Dive':'Add to Deep Dive'}</button><button className="button subtle compact" onClick={()=>setWord(undefined)}>Close</button></aside>}
+      {word&&<aside className="listen-word"><strong>{word.term}</strong>{wordEntry&&wordEntry.lemma!==word.term&&<p className="muted small">{wordEntry.lemma}</p>}<p>{word.gloss}</p>{wordStatus&&<small>{wordStatus}</small>}{wordEntry&&<AudioButton key={wordEntry.id} sense={wordEntry.id} locale={wordEntry.locale} kind="word" id={wordEntry.media.word_audio} text={wordEntry.lemma} label="Pronunciation" onPlayback={()=>player.current?.pauseVideo()}/>}<button className="button subtle compact" onClick={()=>setWord(undefined)}>Close</button></aside>}
       {!follow&&<button className="button secondary compact" onClick={()=>{setFollow(true);currentLine.current?.scrollIntoView({block:'nearest'});}}>Back to current line</button>}
       <div className="listen-lines" onWheel={()=>setFollow(false)} onTouchMove={()=>setFollow(false)}>
         {blind&&!revealed?<div className="listen-line current"><h2>What did you hear?</h2><button className="button primary" onClick={()=>{player.current?.pauseVideo();setRevealed(true);}}>Reveal line</button></div>:track.lines.map((line,index)=>blind&&cue?.line!==index?null:<div key={index} ref={cue?.line===index?currentLine:undefined} className={'listen-line'+(cue?.line===index?' current':'')} aria-current={cue?.line===index?'true':undefined}>

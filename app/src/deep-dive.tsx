@@ -134,7 +134,7 @@ export function TuitionProgress({ cases, onStudy, onRemove, snapshot }: {
     <div className="tuition-summary"><div><b>{saved.length}</b><small>Saved</small></div>
       <div><b>{graduates.length}</b><small>Graduated</small></div><div><b>{retention}</b><small>Delayed recall</small></div></div>
     {saved.length ? <button className="button primary" onClick={() => onStudy()}>Start Deep Dive · {Math.min(saved.length,5)} {saved.length === 1 ? 'word' : 'words'}</button>
-      : <p className="muted">Tap “Add to Deep Dive” on a study card to practise it here.</p>}
+      : <p className="muted">After a wrong answer, tap Deep Dive to practise that word here.</p>}
     {saved.map(item => <div className="tuition-row" key={item.key}>
       <div><b>{item.entry.lemma}</b> · {item.entry.gloss}<small>{skillLabels[item.skill]} · {item.pack.title}</small>
         <details><summary>Word details</summary><p>{teachingProfile(item.entry).explanation}</p>

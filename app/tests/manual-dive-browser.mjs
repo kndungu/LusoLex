@@ -23,8 +23,8 @@ try {
   await page.getByText('Start here · Deep Dive · 5').waitFor();
   await button('Learn new words').click();
   await button('Continue anyway').click();
-  await button('In Deep Dive · Undo').click();
-  await button('Add to Deep Dive').click();
+  assert.equal(await button('In Deep Dive · Undo').count(),0);
+  assert.equal(await button('Add to Deep Dive').count(),0);
   await go('Today');
   await go('Practice');
   await page.getByRole('heading',{name:'Practice',exact:true}).waitFor();

@@ -446,7 +446,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
         {page === 'listen' && (!listenEnabled || !account || !listenPack) && <p className="muted">Open a downloaded song pack in Library to listen.</p>}
         {snapshot && page === 'today' && <Today vocabulary={vocabulary!} pack={focus} snapshot={snapshot} now={now}
           busy={busy} audio={practiceAudio} saved={saved} onPractice={() => {if (!recommend(() => go('practice'))) go('practice');}} onTuition={() => openTuition()} onStart={startDaily} onAlternative={continueElsewhere} onLibrary={() => go('library')} />}
-        {snapshot && page === 'practice' && <SentencePractice savedIds={saved.map(item=>item.entry.id)} onSave={(entryId,locale)=>perform(()=>startTuition(entryId,locale==='pt-PT'?'listening-meaning-pt-PT':'listening-meaning',database,new Date()))} snapshot={snapshot} now={now} onSentenceComplete={(id,result) => celebrateReview(() => recordSentenceCompletion(id, database, new Date(), result))} />}
+        {snapshot && page === 'practice' && <SentencePractice snapshot={snapshot} now={now} onSentenceComplete={(id,result) => celebrateReview(() => recordSentenceCompletion(id, database, new Date(), result))} />}
         {snapshot && page === 'tuition' && !visibleTuition && <Blank icon={<Check size={24} />} title="Deep Dives are caught up"><a href="#today">Back to Today</a></Blank>}
         {snapshot && pack && page === 'library' && <>
           {account && cloudSourceAuthoring && creatingSource && <SourceCreator account={account} busy={busy} perform={perform} onClose={() => setCreatingSource(false)}
@@ -510,7 +510,8 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
           onToggle={() => perform(async () => {
             const previous = saved.find(item => item.entry.id === sessionEntry.id);
             const skill = session.prompts[session.cursor].skill;
-            await startTuition(sessionEntry.id,previous?.skill ?? (skill === 'introduce' ? 'meaning' : skill),database,new Date(),Boolean(previous));
+            if (skill === 'introduce' || session.feedback?.result !== 'incorrect') return;
+            await startTuition(sessionEntry.id,previous?.skill ?? skill,database,new Date(),Boolean(previous));
           })}
           session={session} pack={sessionPack} voices={voices} busy={busy} perform={perform} performReview={performReview} hint={hint}
           onBack={() => go('today')} onFinish={finishStudy} />}
