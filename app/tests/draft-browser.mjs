@@ -21,6 +21,7 @@ try {
   await page.getByText('Cidade de Deus (text draft) is available offline.', { exact: true }).waitFor();
   await page.getByRole('link', { name: 'Library', exact: true }).click();
   await page.getByText('Draft film vocabulary.', { exact: false }).waitFor();
+  await page.getByRole('button',{name:'Browse words'}).click();
   await page.getByText('40 words', { exact: true }).waitFor();
   await page.getByRole('textbox', { name: 'Search words' }).fill('a gente');
   await page.getByRole('button', { name: /a gente/ }).click();

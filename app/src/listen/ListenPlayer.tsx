@@ -50,11 +50,13 @@ export function ListenPlayer({
   account,
   pack,
   onBack,
+  backLabel,
   initialQuery,
 }: {
   account: Session;
   pack: Pack;
   onBack: () => void;
+  backLabel: string;
   initialQuery?: string;
 }) {
   const database = useStudyDatabase();
@@ -269,7 +271,7 @@ export function ListenPlayer({
     >
       <div className="listen-heading">
         <button className="button subtle compact" onClick={onBack}>
-          <ArrowLeft size={17} /> Library
+          <ArrowLeft size={17} /> {backLabel}
         </button>
         <span>
           <AudioLines size={15} /> Listen
@@ -502,8 +504,8 @@ export function ListenDemo() {
   return (
     <section className="listen-room now-playing audio-only demo-scene">
       <div className="listen-heading">
-        <a href="#library" className="button subtle compact">
-          <ArrowLeft size={17} /> Library
+        <a href="#listen" className="button subtle compact">
+          <ArrowLeft size={17} /> Listen
         </a>
         <span>
           <AudioLines size={15} /> Now playing

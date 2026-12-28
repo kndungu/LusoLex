@@ -212,6 +212,8 @@ try {
   tablet.setDefaultTimeout(10000);
   await tablet.setViewportSize({ width: 1024, height: 768 });
   await tablet.goto(url + '#library');
+  await tablet.getByRole('link',{name:'Listen',exact:true}).click();
+  await tablet.getByRole('heading',{name:'More to listen to'}).waitFor();
   await tablet.getByRole('button', { name: 'Play song' }).click();
   await tablet.getByRole('button', { name: 'Resume sync' }).click();
   await tablet.getByText('1 / 2 timed').waitFor();

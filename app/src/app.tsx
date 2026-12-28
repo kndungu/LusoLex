@@ -45,11 +45,12 @@ import { TodayPlanCards } from './today-plan-cards';
 const pages = [
   { id: 'today', label: 'Today', icon: LayoutGrid },
   { id: 'practice', label: 'Practice', icon: BookOpenText },
+  { id: 'listen', label: 'Listen', icon: AudioLines },
   { id: 'library', label: 'Library', icon: LibraryBig },
   { id: 'progress', label: 'Progress', icon: ChartNoAxesCombined },
   { id: 'settings', label: 'Settings', icon: Settings2 },
 ] as const;
-type Page = typeof pages[number]['id'] | 'study' | 'tuition' | 'listen';
+type Page = typeof pages[number]['id'] | 'study' | 'tuition';
 type Perform = (action: () => Promise<void>) => void;
 const number = new Intl.NumberFormat('en');
 const dateLabel = new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric' });
@@ -68,7 +69,7 @@ function currentRoute(): { page: Page; studyCollection?: string } {
   const listen = /^listen\/([A-Za-z0-9][A-Za-z0-9_.-]{0,99})$/.exec(value);
   if (listen) return { page: 'listen', studyCollection: listen[1] };
   if (value === 'tuition') return { page: 'tuition' };
-  return { page: pages.find(({ id }) => id === value)?.id ?? 'today' };
+  return { page: pages.find(({ id }) => id === value && (id !== 'listen' || listenEnabled))?.id ?? 'today' };
 }
 
 function timestamp(ms: number) {
@@ -224,6 +225,14 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
     if(snapshot && listenEnabled) void Promise.all(snapshot.packs.filter(item=>item.kind==='source').map(async item=>songPack(item,await database.sourceMaps.get(item.key))?item.id:undefined)).then(ids=>{if(live)setSongCollections(new Set(ids.filter((id):id is string=>Boolean(id))));});
     return()=>{live=false;};
   },[snapshot,database]);
+  const [fromListen,setFromListen] = useState(false);
+  const songs = account && listenEnabled ? (snapshot?.packs ?? []).filter(p => songCollections.has(p.id))
+    .sort((a,b) => Number(b.id === focus?.id) - Number(a.id === focus?.id) || a.title.localeCompare(b.title)) : [];
+  function playCollection(id: string) {
+    setFromListen(page === 'listen');
+    setListenQuery(undefined);
+    go('listen',id);
+  }
   const listenPack = snapshot?.packs.find(item=>item.id===studyCollection);
   const libraryPack = snapshot?.packs.find((candidate) => candidate.id === browsing) ?? focus;
   const session = snapshot?.sessions.find(({ id }) => id === (studyCollection ?? (selectionUnavailable ? selected : pack?.id)))
@@ -395,7 +404,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
 
   if (!snapshot && !fatal) return null;
 
-  const title = page === 'library' ? 'Library' : page === 'progress' ? 'Progress' : page === 'settings' ? 'Settings' : page === 'practice' ? 'Practice' : 'Today';
+  const title = page === 'listen' ? 'Listen' : page === 'library' ? 'Library' : page === 'progress' ? 'Progress' : page === 'settings' ? 'Settings' : page === 'practice' ? 'Practice' : 'Today';
   return <div className="app-shell" data-page={page}>
     <dialog ref={promptRef} className="dive-dialog" aria-labelledby="dive-title" onCancel={() => setPendingAction(undefined)}>
       <Focus size={32}/><h2 id="dive-title">Start with Deep Dive?</h2>
@@ -415,17 +424,18 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
         <span>LusoLex</span>
       </a>
       <nav className="main-nav" aria-label="Main navigation">
-        {pages.map(({ id, icon: Icon, label }) => <a href={`#${id}`} key={id} onClick={event => {
+        {pages.filter(p => p.id !== 'listen' || listenEnabled).map(({ id, icon: Icon, label }) => <a href={`#${id}`} key={id} onClick={event => {
             if (id === 'practice' && page !== 'practice' && recommend(() => go('practice'))) event.preventDefault();
           }}
           className={page === id || (id === 'today' && page === 'study') ? 'active-link' : undefined}
           aria-current={page === id ? 'page' : undefined}><Icon size={17} aria-hidden="true" /> <span>{label}</span></a>)}
       </nav>
+      {listenEnabled && <a className="settings-shortcut" href="#settings" aria-label="Settings" aria-current={page === 'settings' ? 'page' : undefined}><Settings2 size={21}/></a>}
       {!online && <span className="offline-indicator" role="status"><WifiOff size={17} aria-hidden="true" /> Offline</span>}
     </div></header>
     <ListeningProvider snapshot={snapshot ?? undefined} voices={voices}><main className="workspace" id="main-content" ref={workspace} tabIndex={-1}>
       <div className="page">
-        {page !== 'study' && page !== 'tuition' && page !== 'listen' && <header className={page === 'today' ? 'page-heading today-heading' : 'page-heading'}>
+        {page !== 'study' && page !== 'tuition' && (page !== 'listen' || !studyCollection) && <header className={page === 'today' ? 'page-heading today-heading' : 'page-heading'}>
           <h1>{title}</h1>
           {page === 'library' && account && cloudSourceAuthoring && !creatingSource &&
             <button type="button" className="button primary compact" disabled={!online || busy} onClick={() => setCreatingSource(true)}>Create a pack</button>}
@@ -441,10 +451,12 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
           onClick={() => { setNotice(''); setStudyOffer(undefined); }}><X size={17} /></button></div>}
         {studyOffer && page === 'library' && <SourceStudyOffer pack={studyOffer} snapshot={snapshot}
           busy={busy} onStudy={() => { learn('learn', studyOffer); setStudyOffer(undefined); }} />}
-        {page === 'listen' && listenEnabled && account && listenPack && <ListenPlayer key={listenPack.id} account={account} pack={listenPack} initialQuery={listenQuery} onBack={()=>{setBrowsing(listenPack.id);setListenQuery(undefined);go('library');}}/>}
+        {page === 'listen' && listenEnabled && !studyCollection && <ListenHome songs={songs} play={playCollection}
+          create={account && cloudSourceAuthoring ? () => {setCreatingSource(true);go('library');} : undefined} />}
+        {page === 'listen' && listenEnabled && account && listenPack && <ListenPlayer key={listenPack.id} account={account} pack={listenPack} backLabel={fromListen ? 'Listen' : 'Library'} initialQuery={listenQuery} onBack={()=>{if (!fromListen) setBrowsing(listenPack.id);setListenQuery(undefined);go(fromListen ? 'listen' : 'library');}}/>}
         {page === 'listen' && listenEnabled && studyCollection==='demo' && <ListenDemo/>}
-        {page === 'listen' && studyCollection!=='demo' && (!listenEnabled || !account || !listenPack) && <p className="muted">Open a downloaded song pack in Library to listen.</p>}
-        {snapshot && page === 'today' && <Today onListen={account&&focus&&listenEnabled&&songCollections.has(focus.id)?()=>{setListenQuery(undefined);go('listen',focus.id);}:undefined} vocabulary={vocabulary!} pack={focus} snapshot={snapshot} now={now}
+        {page === 'listen' && studyCollection && studyCollection!=='demo' && (!listenEnabled || !account || !listenPack) && <p className="muted">This recording is unavailable. <a href="#library">Browse Library</a></p>}
+        {snapshot && page === 'today' && <Today onListen={account&&focus&&listenEnabled&&songCollections.has(focus.id)?()=>playCollection(focus.id):undefined} vocabulary={vocabulary!} pack={focus} snapshot={snapshot} now={now}
           busy={busy} audio={practiceAudio} saved={saved} onPractice={() => {if (!recommend(() => go('practice'))) go('practice');}} onTuition={() => openTuition()} onStart={startDaily} onAlternative={continueElsewhere} onLibrary={() => go('library')} />}
         {snapshot && page === 'practice' && <SentencePractice snapshot={snapshot} now={now} onSentenceComplete={(id,result) => celebrateReview(() => recordSentenceCompletion(id, database, new Date(), result))} />}
         {snapshot && page === 'tuition' && !visibleTuition && <Blank icon={<Check size={24} />} title="Deep Dives are caught up"><a href="#today">Back to Today</a></Blank>}
@@ -455,25 +467,23 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
                 await selectCloudCollection(database, created.id);
                 setBrowsing(created.id);
                 setCreatingSource(false);
-                if (listenEnabled && listenSearch) { setListenQuery(listenSearch);go('listen',created.id); }
+                if (listenEnabled && listenSearch) { setFromListen(false);setListenQuery(listenSearch);go('listen',created.id); }
                 else offerSourceStudy(created, `${created.title} was saved to your account.`);
               }} />}
-          <div className="library-layout">
-          <aside className="shelf">
+          <div className="pack-shelf">
+          {listenEnabled && <ListenFeature song={songs.find(p=>p.id===libraryPack?.id) ?? songs[0]} play={playCollection}/>}
           <Collections sessions={snapshot.sessions} packs={snapshot.packs} focus={focus?.id} browsed={libraryPack?.id} vocabulary={vocabulary!}
-            busy={busy} onBrowse={setBrowsing} onFocus={selectCollection} />
+            busy={busy} onBrowse={id=>{setBrowsing(id);requestAnimationFrame(()=>document.getElementById('pack-dictionary')?.focus());}} onFocus={selectCollection} />
+          <div id="pack-dictionary" tabIndex={-1} className="dictionary-pane">
+          {libraryPack?.kind === 'source' && <SourceExplorer key={'source:' + libraryPack.key} pack={libraryPack}
+            refresh={account && cloudSourceAuthoring ? { run: () => refreshSource(libraryPack), disabled: busy || !online } : undefined}/>}
+          {libraryPack && <Library key={libraryPack.key} pack={libraryPack} snapshot={snapshot} voices={voices} />}
+          </div>
           {cloudAuth && <AvailablePacks account={Boolean(account)} online={online} state={cloud.catalogState}
             releases={cloud.catalog.filter((release) => !snapshot.packs.some((item) => item.id === release.collection_id))}
             busy={busy} downloading={downloading} onChoose={chooseOnlinePack} onRetry={cloud.syncNow} />}
           {buffer && snapshot.packs.some(pack => pack.kind !== 'practice') && <details className="quiet-tools"><summary>Study buffer</summary><BufferPanel buffer={buffer} hasFocus={Boolean(focus && focus.kind !== 'practice')} /></details>}
-          {listenEnabled && <a className="sample-link" href="#listen/demo"><AudioLines size={22}/><span>Try Listen<small>Depois da chuva · 9 sec</small></span><Play size={16} fill="currentColor"/></a>}
-          </aside>
-          <div className="dictionary-pane">
-          {account && libraryPack && listenEnabled && songCollections.has(libraryPack.id) && <div className="library-player"><AudioLines size={24}/><div><small>Listen</small><strong>{libraryPack.title}</strong></div><button className="listen-launch" onClick={()=>{setListenQuery(undefined);go('listen',libraryPack.id);}}><Play size={15} fill="currentColor"/>{libraryPack.edition==='Audio or video recording'?'Play audio':'Play song'}</button></div>}
-          {libraryPack?.kind === 'source' && <SourceExplorer key={'source:' + libraryPack.key} pack={libraryPack}
-            refresh={account && cloudSourceAuthoring ? { run: () => refreshSource(libraryPack), disabled: busy || !online } : undefined}/>}
-          {libraryPack && <Library key={libraryPack.key} pack={libraryPack} snapshot={snapshot} voices={voices} />}
-          </div></div>
+          </div>
         </>}
         {snapshot && pack && page === 'progress' && <ProgressPage account={account} active={selectionUnavailable ? undefined : pack} snapshot={snapshot} now={now}
           practiceAudio={practiceAudio} busy={busy} onPractice={(target, intent) => learn(intent, target)}
@@ -612,6 +622,31 @@ function Today({ onListen,vocabulary, pack, snapshot, now, busy, audio, saved, o
   </div>;
 }
 
+function ListenFeature({song,play}: {song?:Pack;play:(id:string)=>void}) {
+  return <section className="library-player spotlight" aria-label="Featured recording">
+    <div className="disc">{song?.cover ? <PackCrest pack={song} size={48}/> : <AudioLines size={32}/>}</div>
+    <div className="track-info"><small>{song ? 'Listen' : 'Listen · 9 sec sample'}</small>
+      <strong>{song?.title ?? 'Depois da chuva'}</strong>
+      <span>Follow the words as you listen</span>
+    </div>
+    {song ? <button className="listen-launch" onClick={()=>play(song.id)}><Play size={15} fill="currentColor"/>{song.edition==='Audio or video recording'?'Play audio':'Play song'}</button>
+      : <a className="listen-launch" href="#listen/demo"><Play size={15} fill="currentColor"/>Try Listen</a>}
+  </section>;
+}
+
+function ListenHome({songs,play,create}: {songs:Pack[];play:(id:string)=>void;create?:()=>void}) {
+  return <div className="listen-home">
+    <ListenFeature song={songs[0]} play={play}/>
+    <div className="activity-heading"><h2>{songs.length ? 'More to listen to' : 'Your recordings'}</h2>{create && <button className="button secondary compact" onClick={create}>Create a pack</button>}</div>
+    {!songs.length && <p className="muted">Add a song or audio pack from your <a href="#library">Library</a> to listen here.</p>}
+    {songs.slice(1).map(p=><button key={p.id} className="recording-row" onClick={()=>play(p.id)}>
+      {p.cover ? <PackCrest pack={p} size={42}/> : <Headphones size={24}/>}
+      <span><strong>{p.title}</strong><small>{number.format(p.entries.length)} {p.entries.length===1?'word':'words'}</small></span><Play size={17} fill="currentColor"/>
+    </button>)}
+    {songs.length>0 && <a className="recording-row" href="#listen/demo"><AudioLines size={24}/><span>Depois da chuva<small>Sample · 9 sec</small></span><Play size={17}/></a>}
+  </div>;
+}
+
 function Collections({ sessions, packs, focus, browsed, vocabulary, busy, onBrowse, onFocus }: {
   sessions: StudySnapshot['sessions']; packs: Pack[]; focus?: string; browsed?: string; vocabulary: Vocabulary; busy: boolean;
   onBrowse: (id: string) => void; onFocus: (id: string) => void;
@@ -619,23 +654,16 @@ function Collections({ sessions, packs, focus, browsed, vocabulary, busy, onBrow
   const started = vocabulary.startedIds;
   const ordered = [...packs].sort((a,b) => Number(b.id === focus) - Number(a.id === focus)
     || Number(a.kind === 'practice') - Number(b.kind === 'practice') || a.title.localeCompare(b.title));
-  const shelf = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const row = shelf.current?.querySelector<HTMLElement>('[aria-pressed=true]')?.parentElement;
-    if (row && shelf.current && shelf.current.scrollWidth > shelf.current.clientWidth) {
-      shelf.current.scrollLeft += row.getBoundingClientRect().left - shelf.current.getBoundingClientRect().left;
-    }
-  }, [browsed, focus]);
   return <section className="collections organized-collections" aria-labelledby="collection-title">
     <h2 id="collection-title">Collections <small>{packs.length}</small></h2>
-    <div className="collection-grid" ref={shelf}>{ordered.map((pack) => {
+    <div className="collection-grid">{ordered.map((pack) => {
         const film = pack.id === filmId;
         const Icon = film ? Clapperboard : BookOpenText;
         return <article className="panel organized-collection" key={pack.id}>
-          <button type="button" className="collection-card" aria-pressed={browsed === pack.id} disabled={busy} onClick={() => onBrowse(pack.id)}>
+          <button type="button" className="collection-card" aria-label={pack.title + ' · Browse vocabulary'} aria-pressed={browsed === pack.id} disabled={busy} onClick={() => onBrowse(pack.id)}>
             {pack.cover ? <PackCrest pack={pack} size={38} /> : film ? <img className="collection-film-art" src={filmCover} alt="" /> : <Icon size={22} aria-hidden="true" />}
             <span><strong>{pack.title}</strong><small>{focus === pack.id ? 'Current focus · ' : ''}{pack.entries.filter(entry => !started.has(entry.id) && isStudyReady(entry, pack)).length} ready to learn{sessions.some(session => session.type === 'learn' && session.id === pack.id) ? ' · Learning paused' : ''}</small></span>
-            {browsed === pack.id && <Check size={18} aria-hidden="true" />}
+            <Search size={17} aria-hidden="true" />
           </button>
           <PackBar pack={pack} vocabulary={vocabulary} compact/>
           {focus !== pack.id && <button type="button" className="button subtle compact collection-focus" disabled={busy} onClick={() => { onBrowse(pack.id); onFocus(pack.id); }}>Make learning focus</button>}
@@ -684,9 +712,11 @@ function Library({ pack, snapshot, voices }: { pack: Pack; snapshot: StudySnapsh
   const searchInput = useRef<HTMLInputElement>(null);
   const fold = (text: string) => text.toLocaleLowerCase('pt').normalize('NFD').replace(/\p{M}/gu, '');
   const phrase = fold(search.trim());
+  const [expanded,setExpanded] = useState(false);
+  const visible = expanded || Boolean(phrase);
   const registers = [...new Set(pack.entries.map((entry) => entry.register))].sort();
   const film = ['draft', 'pilot', 'preview', 'complete'].includes(pack.kind);
-  const filtered = pack.entries.filter((entry) => (!register || entry.register === register)
+  const filtered = !visible ? [] : pack.entries.filter((entry) => (!register || entry.register === register)
     && (!phrase || [entry.lemma, entry.gloss, entry.comparison?.lemma ?? '', ...entry.forms].some((text) => fold(text).includes(phrase))));
   filtered.sort((a, b) => {
     if (sort === 'chronological') return (a.first_ms ?? Infinity) - (b.first_ms ?? Infinity) || a.id.localeCompare(b.id);
@@ -700,11 +730,13 @@ function Library({ pack, snapshot, voices }: { pack: Pack; snapshot: StudySnapsh
       <span>Draft film vocabulary. Counts reflect reviewed occurrences. Pronunciation and media are pending.</span>
     </div>}
 
+    <div className="activity-heading"><h2>{pack.title}</h2><button className="button subtle compact" aria-expanded={visible}
+      onClick={()=>{setExpanded(!visible);setSearch('');setActive(undefined);setRegister('');setLimit(60);}}>{visible ? 'Hide words' : 'Browse words'}</button></div>
     <div className="library-toolbar">
       <label className="search-field"><Search size={20} /><span className="sr-only">Search words</span>
         <input ref={searchInput} placeholder="Search words or meanings" value={search}
           onChange={(event) => { setSearch(event.target.value); setLimit(60); }} /></label>
-      <label className="select-shell"><ListFilter size={17} /><span className="sr-only">Sort order</span>
+      {visible && <><label className="select-shell"><ListFilter size={17} /><span className="sr-only">Sort order</span>
         <select value={sort} onChange={(event) => setSort(event.target.value)}>
           <option value="frequency">{!film && pack.kind !== 'source' ? 'Collection order' : pack.kind === 'draft' ? 'Reviewed frequency' : 'Frequency'}</option>
           {film && <option value="chronological">{pack.kind === 'draft' ? 'First reviewed appearance' : 'First appearance'}</option>}
@@ -715,8 +747,9 @@ function Library({ pack, snapshot, voices }: { pack: Pack; snapshot: StudySnapsh
           <option value="">All registers</option>
           {registers.map((value) => <option key={value}>{value}</option>)}
         </select><ChevronDown size={16} className="select-chevron" /></label>}
+    </>}
     </div>
-    <div className="library-caption"><strong>{pack.title}</strong><span>{number.format(filtered.length)} {filtered.length === 1 ? 'word' : 'words'}</span></div>
+    {visible && <><div className="library-caption"><strong>{pack.title}</strong><span>{number.format(filtered.length)} {filtered.length === 1 ? 'word' : 'words'}</span></div>
     <div className={active ? 'library-grid with-detail' : 'library-grid'}>
       <div className="panel word-list">
         {filtered.slice(0, limit).map((entry) => <button key={entry.id} className={active?.id === entry.id ? 'word-row active-word' : 'word-row'}
@@ -738,7 +771,7 @@ function Library({ pack, snapshot, voices }: { pack: Pack; snapshot: StudySnapsh
           setActive(undefined);
           requestAnimationFrame(() => (activeRow.current?.isConnected ? activeRow.current : searchInput.current)?.focus());
         }} />}
-    </div>
+    </div></>}
   </>;
 }
 

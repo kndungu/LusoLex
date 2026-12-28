@@ -379,3 +379,45 @@ body:has(.word-sheet[open]) {overflow:hidden}
 .lifetime-months strong {font-size:.8rem;font-weight:600}
 @container (max-width:620px) {.lifetime-months {grid-template-columns:repeat(6,minmax(0,1fr))}}
 @container (max-width:280px) {.lifetime-months {grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Pack browsing and the Listen shelf */
+.settings-shortcut {display:none}
+.pack-shelf,.listen-home {display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.pack-shelf .collections,.pack-shelf .library-toolbar,.spotlight {margin:0}
+.pack-shelf .collection-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));align-items:start;gap:14px}
+.pack-shelf .organized-collection:has(.collection-card[aria-pressed=true]) {border-color:var(--action)}
+.pack-shelf .organized-collection .collection-card {background:transparent;min-height:84px;gap:14px}
+.pack-shelf .collection-card:hover {background:var(--soft-neutral)}
+.pack-shelf .collection-card small {margin-top:5px}
+.pack-shelf .dictionary-pane {scroll-margin-top:16px;min-width:0;padding:18px;border-radius:20px;background:var(--paper);border:1px solid var(--edge)}
+.pack-shelf .dictionary-pane h2 {font:500 1.26rem/1.2 var(--display-type);overflow-wrap:anywhere;min-width:0;flex:1}
+.pack-shelf .dictionary-pane .activity-heading button {flex-shrink:0}
+.pack-shelf .dictionary-pane .library-toolbar {margin-top:10px}
+.pack-shelf .library-caption {margin-top:16px}
+.spotlight {position:relative;isolation:isolate;overflow:hidden;padding:clamp(20px,4vw,36px);gap:20px;background:radial-gradient(ellipse at 86% 150%,#167a69,transparent 65%),var(--night);border-radius:24px}
+.spotlight::after {content:"";position:absolute;inset:-50% -10% -90% 50%;background:repeating-radial-gradient(circle at center,transparent 0 9px,#99ffe014 10px 11px);z-index:-1;pointer-events:none}
+.spotlight .disc {display:grid;place-items:center;flex:none;width:76px;height:76px;border-radius:50%;background:#092b31;color:var(--mint);box-shadow:0 0 0 1px #91e6ce44,0 0 0 7px #082a2d77,0 0 0 8px #91e6ce22}
+.spotlight .track-info strong {display:block;font-size:clamp(1.5rem,3vw,2.2rem);letter-spacing:-.03em}
+.track-info span {display:block;color:#bce0d8;font-size:.86rem;margin-top:8px}
+.spotlight .listen-launch {text-decoration:none;min-height:44px}
+.listen-home {gap:0}
+.listen-home .activity-heading {margin:28px 0 12px}
+.recording-row {display:flex;align-items:center;text-align:left;gap:16px;padding:17px 12px;background:none;border:0;border-bottom:1px solid var(--edge);text-decoration:none;color:var(--ink)}
+.recording-row:hover {background:var(--soft-neutral)}
+.recording-row span {min-width:0;flex:1;overflow-wrap:anywhere}
+.recording-row small {display:block;color:var(--muted);margin-top:4px}
+.recording-row svg {color:var(--action)}
+@media(max-width:740px) {
+  .topbar-inner:has(.settings-shortcut) .main-nav a[href="#settings"] {display:none}
+  .settings-shortcut {display:grid;place-items:center;min-width:44px;min-height:44px;margin-left:auto;color:var(--ink);border-radius:50%}
+  .settings-shortcut[aria-current] {background:var(--soft-neutral);color:var(--action)}
+  .spotlight {display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:22px}
+  .spotlight .disc {width:52px;height:52px}
+  .spotlight .listen-launch {grid-column:1/-1;width:100%}
+  .pack-shelf .dictionary-pane {padding:14px}
+}
+@media(min-width:741px) and (max-width:920px) {
+  .main-nav a {padding-inline:7px;gap:4px;font-size:.81rem}
+  .topbar-inner {gap:6px}
+  .topbar-inner .brand span {display:none}
+}

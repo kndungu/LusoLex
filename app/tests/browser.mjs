@@ -102,6 +102,7 @@ try {
     await page.getByLabel('Select a collection pack').setInputFiles(fixture);
     await page.getByText('QA snapshot is available offline.', { exact: true }).waitFor();
     await page.getByRole('link', { name: 'Library', exact: true }).click();
+    await page.getByRole('button', {name:'Browse words'}).click();
     await page.getByRole('button', { name: /café/ }).click();
     const word = page.getByRole('button', { name: 'Word', exact: true });
     const controls = word.locator('xpath=..');
@@ -124,6 +125,7 @@ try {
   assert.ok(await small.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   if (screenshots) await small.screenshot({ path: resolve(screenshots, 'mobile.png') });
   await small.getByRole('link', { name: 'Library', exact: true }).click();
+  await small.getByRole('button', {name:'Browse words'}).click();
   await small.getByRole('button', { name: /janela/ }).click();
   await small.getByRole('heading', { name: 'janela' }).waitFor();
   assert.deepEqual(errors, []);
