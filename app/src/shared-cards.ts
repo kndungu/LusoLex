@@ -41,9 +41,9 @@ export function enrichSharedPack(pack: Pack): Pack {
   const entries = pack.entries.map(entry => {
     const locale = pack.sourceAudioLocales?.[entry.id] ?? (pack.kind === 'source' ? pack.locale : entry.locale);
     let enriched = enrichSharedEntry(entry, locale);
-    if (enriched.example && (!enriched.media.word_audio || !enriched.media.example_audio)) {
+    if (!enriched.media.word_audio || (enriched.example && !enriched.media.example_audio)) {
       const word = pronunciationFor({sense:entry.id,locale,kind:'word',text:enriched.lemma});
-      const example = pronunciationFor({sense:entry.id,locale,kind:'example',text:enriched.example.sentence});
+      const example = enriched.example ? pronunciationFor({sense:entry.id,locale,kind:'example',text:enriched.example.sentence}) : undefined;
       const wordAudio = enriched.media.word_audio ?? (word && 'shared-audio:'+word.sha256);
       const exampleAudio = enriched.media.example_audio ?? (example && 'shared-audio:'+example.sha256);
       if (wordAudio !== enriched.media.word_audio || exampleAudio !== enriched.media.example_audio)

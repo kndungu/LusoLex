@@ -4,6 +4,9 @@ from collections import Counter
 import csv
 from datetime import datetime
 import fcntl
+from concurrent.futures import ThreadPoolExecutor
+from threading import Lock
+from urllib.error import HTTPError
 import json
 from hashlib import sha256
 import os
@@ -56,19 +59,46 @@ def run(args):
         collections.append(entries(p))
     with Path("reports/cidade-de-deus-reviewed-senses.csv").open() as f:
         freq={r["entry_id"]:int(r["reviewed_occurrences_only"]) for r in csv.DictReader(f)}
+    selected=None
+    if args.first_third:
+        ranks={}
+        for collection in sorted(collections,key=len):
+            for entry in collection:
+                sense=entry["id"]
+                if entry.get("pos","").lower()=="unreviewed" or not entry.get("gloss"): continue
+                ready=bool(entry.get("example") and entry.get("pronunciation",{}).get("status")=="verified" and entry.get("media",{}).get("example_audio"))
+                rank=(priority.get((sense,entry["locale"]),(3,0)),len(collection),not ready,-freq.get(sense,entry.get("frequency",0)),sense)
+                if sense not in ranks or rank<ranks[sense]: ranks[sense]=rank
+        ordered=sorted(ranks,key=ranks.get)
+        selected=set(ordered[:(len(ordered)+2)//3])
+        save_receipt(folder/"first-third-scope.json",{"selectedIds":sorted(selected),"total":len(ordered),"target":len(selected)})
     jobs={}
     profiles=json.loads(Path("media/teaching-profiles.json").read_text())["entries"]
     for collection in sorted(collections,key=len):
         for entry in collection:
+            if selected is not None and entry["id"] not in selected: continue
             if not entry.get("example") or not entry.get("pronunciation") or entry["pronunciation"].get("status")!="verified": continue
             content=[("example",entry["example"]["sentence"]),("word",entry["lemma"])]
-            for example in profiles.get(entry["id"],{}).get("examples",[]):
+            for example in ([] if args.core_only else profiles.get(entry["id"],{}).get("examples",[])):
                 sentence=example["sentence"]
                 if 4<=len(sentence.split())<=9 and re.fullmatch(r"[^\W\d_]+(?: +[^\W\d_]+)*[.!?]",sentence):
                     content.append(("example",sentence))
             for kind,text in content:
                 if not entry.get("media",{}).get("example_audio" if kind=="example" else "word_audio"): continue
-                for voice,role in POLICY.get((entry["locale"],kind),[]):
+                voices=POLICY.get((entry["locale"],kind),[])
+                if args.core_only and entry["locale"]=="pt-BR":
+                    voices=sorted(voices,key=lambda v:v[0].endswith("Aoede"))
+                    # One alternate is sufficient for the initial learning window.
+                    done=[(voice,role) for voice,role in voices if (entry["id"],entry["locale"],kind,text,voice) in existing]
+                    def rejected(voice):
+                        digest=sha256(json.dumps((text,voice),ensure_ascii=False).encode()).hexdigest()
+                        path=folder/(digest+".json")
+                        return path.exists() and json.loads(path.read_text()).get("status") in ("failed-validation","pending")
+                    available=[(voice,role) for voice,role in voices if not rejected(voice)]
+                    voices=done[:1] or available[:1] or voices[:1]
+                if args.core_only and entry["locale"]=="pt-PT" and kind=="example":
+                    voices=voices[:1]
+                for voice,role in voices:
                     row=dict(sense=entry["id"],locale=entry["locale"],kind=kind,text=text,speaker=voice,role=role)
                     key=identity(row)
                     if key not in jobs:
@@ -78,6 +108,9 @@ def run(args):
     usage=json.loads(ledger.read_text()) if ledger.exists() else {}
     status={"date":day,"planned":len(jobs),"released":len(jobs)-len(queue),"remaining":len(queue),"monthlyCharacters":usage.get(month,0),"monthlyLimit":config["monthly_characters"]}
     if not args.apply:
+        if args.refresh_report and not (args.first_third or args.core_only or args.locale):
+            failed=len([p for p in folder.glob("*.json") if len(p.stem) in (64,69) and json.loads(p.read_text()).get("status")=="failed-validation"])
+            save_receipt(Path("media/audio-production.json"),{**status,"accepted":0,"failed":failed})
         print(json.dumps(status)); return
     env={**os.environ,"CLOUDSDK_CONFIG":config["gcloud_config"],"CLOUDSDK_PYTHON":config["python"]}
     token=subprocess.check_output([config["gcloud"],"auth","application-default","print-access-token"],env=env,text=True).strip()
@@ -85,25 +118,36 @@ def run(args):
     os.environ["GOOGLE_TTS_QUOTA_PROJECT"]=config["project"]
     ffmpeg=subprocess.check_output([config["python"],"-c","import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())"],text=True).strip()
     pending=[]
+    budget_lock=Lock()
+    slots=0
+    # Group identical text and voice before generating so each actual clip is billed once.
+    groups={}
     for _,_,_,_,_,key,row in queue:
         if args.locale and row["locale"]!=args.locale: continue
-        if args.limit and len(pending)>=args.limit: break
-        digest=sha256(json.dumps(key[-2:],ensure_ascii=False).encode()).hexdigest()
+        groups.setdefault(key[-2:],[]).append(row)
+
+    def render(group):
+        nonlocal slots
+        row=group[0]
+        digest=sha256(json.dumps((row["text"],row["speaker"]),ensure_ascii=False).encode()).hexdigest()
         receipt_path=folder/(digest+".json")
         target=folder/(digest+".mp3")
         speaking_rate=None
         if receipt_path.exists() and json.loads(receipt_path.read_text()).get("status")=="failed-validation":
-            if "Wavenet" not in row["speaker"]: continue
+            if "Wavenet" not in row["speaker"]: return []
             speaking_rate=0.9
             receipt_path=folder/(digest+"-slow.json")
             target=folder/(digest+"-slow.mp3")
         elif args.retry:
-            continue
-        if receipt_path.exists():
-            receipt=json.loads(receipt_path.read_text())
-            if receipt.get("status") in ("pending","failed-validation"): continue
-            if receipt.get("sha256")!=hash_file(target): raise ValueError("Recording checksum changed")
-        else:
+            return []
+        with budget_lock:
+            if args.limit and slots>=args.limit: return []
+            if receipt_path.exists():
+                receipt=json.loads(receipt_path.read_text())
+                if receipt.get("status") in ("pending","failed-validation"): return []
+                if receipt.get("sha256")!=hash_file(target): raise ValueError("Recording checksum changed")
+            slots+=1
+        if not receipt_path.exists():
             audition=root/"auditions/google"/row["speaker"]/(sha256(row["text"].encode()).hexdigest()+".mp3")
             if audition.exists() and speaking_rate is None:
                 recorded=json.loads(audition.with_suffix(".json").read_text())
@@ -111,14 +155,20 @@ def run(args):
                 raw=audition.read_bytes()
             else:
                 cost=len(row["text"].encode("utf-8"))
-                if usage.get(month,0)+cost>config["monthly_characters"]: break
-                usage[month]=usage.get(month,0)+cost
-                save_receipt(ledger,usage)
-                save_receipt(receipt_path,{"status":"pending","characters":cost,"month":month})
+                with budget_lock:
+                    if usage.get(month,0)+cost>config["monthly_characters"]: return []
+                    usage[month]=usage.get(month,0)+cost
+                    save_receipt(ledger,usage)
+                    save_receipt(receipt_path,{"status":"pending","characters":cost,"month":month})
                 try: raw=request_audio("google",row["locale"],row["speaker"],row["text"],speaking_rate)
+                except HTTPError as error:
+                    # An explicit rejection did not return a recording. Preserve the receipt for inspection.
+                    save_receipt(receipt_path,{"status":"pending","characters":cost,"month":month,"httpStatus":error.code})
+                    print("Google rejected request:",error.code,flush=True)
+                    return []
                 except Exception as error:
-                    print("Google request stopped:",type(error).__name__,getattr(error,"code",""),"; existing local recordings remain available.",flush=True)
-                    break
+                    print("Google request stopped:",type(error).__name__,flush=True)
+                    return []
             with TemporaryDirectory(dir=folder) as temp:
                 temp=Path(temp)
                 source=temp/"raw.mp3";source.write_bytes(raw)
@@ -133,11 +183,16 @@ def run(args):
                     stats=measures(*wav_samples(decoded))
                 except (ValueError,subprocess.CalledProcessError):
                     save_receipt(receipt_path,{"status":"failed-validation"})
-                    continue
+                    return []
                 encoded.replace(target)
                 receipt={"status":"candidate","sha256":hash_file(target),"technical":stats,"speakingRate":speaking_rate or 1.0}
                 save_receipt(receipt_path,receipt)
-        pending.append({**row,"file":str(target.resolve()),"receipt":str(receipt_path.resolve()),"sha256":hash_file(target)})
+        return [{**item,"file":str(target.resolve()),"receipt":str(receipt_path.resolve()),"sha256":hash_file(target)} for item in group]
+
+    with ThreadPoolExecutor(max_workers=args.workers) as executor:
+        for result in executor.map(render,groups.values()):
+            pending.extend(result)
+    print(f"Prepared {len(pending)} candidates for speech validation.",flush=True)
     report=folder/(day+"-"+datetime.now().strftime("%H%M%S%f")+"-alignment.json")
     save_receipt(report,pending)
     if pending:
@@ -168,7 +223,11 @@ def run(args):
     save_receipt(public,catalog)
     status.update(released=sum(key in existing for key in jobs),remaining=sum(key not in existing for key in jobs),monthlyCharacters=usage.get(month,0),accepted=accepted)
     save_receipt(folder/"coverage.json",status)
-    save_receipt(Path("media/audio-production.json"),{**status,"failed":len([p for p in folder.glob("*.json") if len(p.stem) in (64,69) and json.loads(p.read_text()).get("status")=="failed-validation"])})
+    failed=len([p for p in folder.glob("*.json") if len(p.stem) in (64,69) and json.loads(p.read_text()).get("status")=="failed-validation"])
+    if args.first_third or args.core_only or args.locale:
+        save_receipt(folder/"focused-coverage.json",{**status,"failed":failed})
+    else:
+        save_receipt(Path("media/audio-production.json"),{**status,"failed":failed})
     print(json.dumps(status))
 
 
@@ -176,11 +235,15 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("packs",nargs="*",type=Path)
     parser.add_argument("--limit",type=int,default=0)
+    parser.add_argument("--workers",type=int,default=4)
+    parser.add_argument("--first-third",action="store_true")
+    parser.add_argument("--core-only",action="store_true")
     parser.add_argument("--locale",choices=["pt-BR","pt-PT"])
     parser.add_argument("--apply",action="store_true")
+    parser.add_argument("--refresh-report",action="store_true")
     parser.add_argument("--retry",action="store_true",help="Retry failed WaveNet recipes at 0.9 speed once.")
     args=parser.parse_args()
-    if args.limit<0: parser.error("Use a nonnegative limit")
+    if args.limit<0 or not 1<=args.workers<=8: parser.error("Use a nonnegative limit and one to eight workers")
     with Path("private/media-production/.audio-only.lock").open("a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
         run(args)

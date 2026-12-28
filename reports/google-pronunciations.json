@@ -7829,5 +7829,6755 @@
     },
     "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
     "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "pt-de-mais",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "de mais",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "cbf975ade894c4ed315450ca8f74a5e6a64001441deedf1c1c3d5d34a2b131b9",
+    "path": "media/daily/2026-12-28/google-cbf975ade894c4ed315450ca/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 846,
+      "peak_dbfs": -9.09,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "pt-em-frente",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "em frente",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "846a222fde09d3f1c605658de96044c4e7a70d635b3c5e13ee03e690e0b0ff13",
+    "path": "media/daily/2026-12-28/google-846a222fde09d3f1c605658d/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 850,
+      "peak_dbfs": -8.08,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "pt-interjection-forca",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "força",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "553b7085d20963f611b2afcbc49a2bc8f6b38cfaa309f8e08b913bfc712a6fd3",
+    "path": "media/daily/2026-12-28/google-553b7085d20963f611b2afcb/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 731,
+      "peak_dbfs": -6.89,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "pt-vamos-exhortative",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "vamos",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "b0831e5066e34f8166bc85821f649e02d48ac7a158407758eaa73e6c10a76019",
+    "path": "media/daily/2026-12-28/google-b0831e5066e34f8166bc8582/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 687,
+      "peak_dbfs": -8.08,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "pt-vsc-branquinhos",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "branquinhos",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "153f2f33d801268fa7c70616192a44d98ff9d4be9d0c80649c316a41e5ee2b64",
+    "path": "media/daily/2026-12-28/google-153f2f33d801268fa7c70616/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 976,
+      "peak_dbfs": -6.21,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-eu",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "eu",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "84319b15d7cf12ba151e43f0606524ec2e062b21af206d5b2a0447bdfeda517a",
+    "path": "media/daily/2026-12-28/google-84319b15d7cf12ba151e43f0/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 452,
+      "peak_dbfs": -11.62,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-teu",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "teu",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "26cf7c2d44a37284a820a0088ebdc986e7feda7273a11a6543d156d8f652d42c",
+    "path": "media/daily/2026-12-28/google-26cf7c2d44a37284a820a008/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 482,
+      "peak_dbfs": -9.31,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-assim-manner",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "assim",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "646c7d56478fecbf3a885a40331ad38b645dbb752c23cbf134b1704ff2aca302",
+    "path": "media/daily/2026-12-28/google-646c7d56478fecbf3a885a40/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 662,
+      "peak_dbfs": -8.46,
+      "rms_dbfs": -22.43
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-la-urge",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "lá",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "435cabfdeef458eef2376be56c3fef9fa081581f0bd74ba3e29e8b63d1aaaded",
+    "path": "media/daily/2026-12-28/google-435cabfdeef458eef2376be5/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 497,
+      "peak_dbfs": -7.28,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-comigo",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "comigo",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "920953c4b354129c7cb0e04cab9df2aa0b49d2df615acbbfb4e5aeb20ca64713",
+    "path": "media/daily/2026-12-28/google-920953c4b354129c7cb0e04c/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 676,
+      "peak_dbfs": -11.66,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-ver-sight",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "ver",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "aaa228b9fc545b6cbca68d9859c54fae86a494c56a0f817bcac2bb2ae1619bdd",
+    "path": "media/daily/2026-12-28/google-aaa228b9fc545b6cbca68d98/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 524,
+      "peak_dbfs": -10.16,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-muito-quantity",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "muito",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "8c7ae72184b094cd40dec7180d1fb90a751eb3a6f915747f678d50d1f0050919",
+    "path": "media/daily/2026-12-28/google-8c7ae72184b094cd40dec718/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 650,
+      "peak_dbfs": -11.37,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-ate-limit",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "até",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "04a194a430326ce578ea7572a7601e801b7255abb89e5f6f4e85358b1cb1972e",
+    "path": "media/daily/2026-12-28/google-04a194a430326ce578ea7572/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 551,
+      "peak_dbfs": -7.83,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-todo-all",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "todo",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "c1373c46ca8fa18324a5046eedceeaf5d61ceaf01807d9630ebd86360ea02ce5",
+    "path": "media/daily/2026-12-28/google-c1373c46ca8fa18324a5046e/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 543,
+      "peak_dbfs": -9.07,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-poder-ability",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "poder",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "c4e2608694da3f1478031015357e32f99fb10879b153ba077752c30eab5e6432",
+    "path": "media/daily/2026-12-28/google-c4e2608694da3f1478031015/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 580,
+      "peak_dbfs": -9.74,
+      "rms_dbfs": -22.46
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-nosso-independent",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "nosso",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "0dfa489e8f172535b5f5f4873c0e432c0e4f511e58ba14cf884912d3a9407c21",
+    "path": "media/daily/2026-12-28/google-0dfa489e8f172535b5f5f487/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 703,
+      "peak_dbfs": -7.82,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-onde-position",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "onde",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "c8c973b52a5ebddf4a414fd7f60177039f11a052ee42591353ea83871a13703d",
+    "path": "media/daily/2026-12-28/google-c8c973b52a5ebddf4a414fd7/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 532,
+      "peak_dbfs": -8.64,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-amar-love",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "amar",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "9032f486a175f095aa943f16d481a25c487325f22523c5782c84e0ea02fd29ef",
+    "path": "media/daily/2026-12-28/google-9032f486a175f095aa943f16/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 661,
+      "peak_dbfs": -10.21,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-fim-end",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "fim",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "2fb9f1f2989a3b62430e5182421f418b592faf535f5c00f482f4009893bddccc",
+    "path": "media/daily/2026-12-28/google-2fb9f1f2989a3b62430e5182/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 562,
+      "peak_dbfs": -10.29,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-mundo-world",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "mundo",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "df5d1c15debc7e427d43f6e05758993a0e8d933909ca51914a96f1c1f46afb53",
+    "path": "media/daily/2026-12-28/google-df5d1c15debc7e427d43f6e0/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 669,
+      "peak_dbfs": -12.96,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "pt-contraction-pelo",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "pelo",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "3951615e31b04e3620ac6927332e88fe9737bbdddb6094d2555426339692492d",
+    "path": "media/daily/2026-12-28/google-3951615e31b04e3620ac6927/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 547,
+      "peak_dbfs": -7.81,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "pt-core-cantar",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "cantar",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "e74aff40ccc19e0437be1a018da0a54380f943dd77ca2654e60f38e5f0d91b24",
+    "path": "media/daily/2026-12-28/google-e74aff40ccc19e0437be1a01/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 689,
+      "peak_dbfs": -7.61,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "pt-leao-lion",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "leão",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "8c69cbfaedd152fec7e3c389fdc4ffc64ac163af32094544d1e8e10e03b19287",
+    "path": "media/daily/2026-12-28/google-8c69cbfaedd152fec7e3c389/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 671,
+      "peak_dbfs": -7.62,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "pt-melhor-best",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "melhor",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "507105a1e93c82d5059c868adcf75f414bed66adf4ba05fec217ed912e09b2b3",
+    "path": "media/daily/2026-12-28/google-507105a1e93c82d5059c868a/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 706,
+      "peak_dbfs": -11.04,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "pt-nascer-birth",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "nascer",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "d5245f5dbaa6c3a4d94fde4c6fd8eee1f1114b3392cb78120f75231071457f91",
+    "path": "media/daily/2026-12-28/google-d5245f5dbaa6c3a4d94fde4c/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 800,
+      "peak_dbfs": -8.99,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "pt-neto-grandchild",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "neto",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "3edf6889549c2b4b1c97865f049a63c8ceb4aebab969336ec8ceed73aca264d4",
+    "path": "media/daily/2026-12-28/google-3edf6889549c2b4b1c97865f/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 670,
+      "peak_dbfs": -9.07,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "pt-preposition-a-infinitive",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "a",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "2e1d37f848fd9fd9684ca65cc20c9ff613786b84bffc6846afd80090adeae30e",
+    "path": "media/daily/2026-12-28/google-2e1d37f848fd9fd9684ca65c/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 328,
+      "peak_dbfs": -8.69,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "pt-signo-symbol",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "signo",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "000e2e20b175952138bec8f0308d1599fd1d738087981e98e1e5499d73d205ad",
+    "path": "media/daily/2026-12-28/google-000e2e20b175952138bec8f0/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 770,
+      "peak_dbfs": -10.49,
+      "rms_dbfs": -22.46
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "pt-verde-colour",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "verde",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "ff84265f65a6348a6ae581d462f576f1bc97fbe569f976326c57704edf14ab7e",
+    "path": "media/daily/2026-12-28/google-ff84265f65a6348a6ae581d4/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 692,
+      "peak_dbfs": -8.47,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "pt-vitoria-win",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "vitória",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "9d7319fc735387a759e4147a5318cee27a58449d0af26e9a45c5b804892f6baf",
+    "path": "media/daily/2026-12-28/google-9d7319fc735387a759e4147a/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 838,
+      "peak_dbfs": -8.63,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "pt-viva-cheer",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "viva",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "7acabdd88ae726bc9aef8e29875dc2a1b171de30029c876d28d5155dc34c3748",
+    "path": "media/daily/2026-12-28/google-7acabdd88ae726bc9aef8e29/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 660,
+      "peak_dbfs": -9.47,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-voce",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "você",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "c3262193f5e11e98086dc4de37c42d11ceabbdb9405ff174614f5c4db95986ed",
+    "path": "media/daily/2026-12-28/google-c3262193f5e11e98086dc4de/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 751,
+      "peak_dbfs": -7.2,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-em-place",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O gato dorme em uma caixa de papelão.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "ca16b2857a8fa2511da4f4fc7e137e9e328d36448f6dd93f798f6afc199f567e",
+    "path": "media/daily/2026-12-28/google-ca16b2857a8fa2511da4f4fc/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.4
+      },
+      {
+        "word": "gato",
+        "start": 0.4,
+        "end": 0.68
+      },
+      {
+        "word": "dorme",
+        "start": 0.68,
+        "end": 1.2
+      },
+      {
+        "word": "em",
+        "start": 1.2,
+        "end": 1.28
+      },
+      {
+        "word": "uma",
+        "start": 1.28,
+        "end": 1.46
+      },
+      {
+        "word": "caixa",
+        "start": 1.46,
+        "end": 1.82
+      },
+      {
+        "word": "de",
+        "start": 1.82,
+        "end": 1.96
+      },
+      {
+        "word": "papelão.",
+        "start": 1.96,
+        "end": 2.5
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2628,
+      "peak_dbfs": -6.34,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-e-addition",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Comprei pão e queijo para o café da manhã.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "96fca76aed7db70a28c01675a919ca21a75c6e17fe16c0ca542087add635e69d",
+    "path": "media/daily/2026-12-28/google-96fca76aed7db70a28c01675/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Comprei",
+        "start": 0.0,
+        "end": 0.62
+      },
+      {
+        "word": "pão",
+        "start": 0.62,
+        "end": 0.8
+      },
+      {
+        "word": "e",
+        "start": 0.8,
+        "end": 0.88
+      },
+      {
+        "word": "queijo",
+        "start": 0.88,
+        "end": 1.26
+      },
+      {
+        "word": "para",
+        "start": 1.26,
+        "end": 1.42
+      },
+      {
+        "word": "o",
+        "start": 1.42,
+        "end": 1.56
+      },
+      {
+        "word": "café",
+        "start": 1.56,
+        "end": 1.84
+      },
+      {
+        "word": "da",
+        "start": 1.84,
+        "end": 2.0
+      },
+      {
+        "word": "manhã.",
+        "start": 2.0,
+        "end": 2.38
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2561,
+      "peak_dbfs": -5.57,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-cara-person",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Aquele cara da padaria lembrou do meu nome.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "381ff2148d637af8786500589940c12225f9b127827ac1ed149b679143affec3",
+    "path": "media/daily/2026-12-28/google-381ff2148d637af878650058/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "Aquele",
+        "start": 0.0,
+        "end": 0.32
+      },
+      {
+        "word": "cara",
+        "start": 0.32,
+        "end": 0.58
+      },
+      {
+        "word": "da",
+        "start": 0.58,
+        "end": 0.74
+      },
+      {
+        "word": "padaria",
+        "start": 0.74,
+        "end": 1.26
+      },
+      {
+        "word": "lembrou",
+        "start": 1.26,
+        "end": 1.76
+      },
+      {
+        "word": "do",
+        "start": 1.76,
+        "end": 1.9
+      },
+      {
+        "word": "meu",
+        "start": 1.9,
+        "end": 2.06
+      },
+      {
+        "word": "nome.",
+        "start": 2.06,
+        "end": 2.34
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2594,
+      "peak_dbfs": -5.46,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-que-complement",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "A professora explicou que a biblioteca fecharia cedo.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "5456f6a6f97d339954e99da5c3032f95bccfcc6f0a5ca4088fd557a1644a52a9",
+    "path": "media/daily/2026-12-28/google-5456f6a6f97d339954e99da5/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "A",
+        "start": 0.0,
+        "end": 0.28
+      },
+      {
+        "word": "professora",
+        "start": 0.28,
+        "end": 0.76
+      },
+      {
+        "word": "explicou",
+        "start": 0.76,
+        "end": 1.26
+      },
+      {
+        "word": "que",
+        "start": 1.26,
+        "end": 1.5
+      },
+      {
+        "word": "a",
+        "start": 1.5,
+        "end": 1.58
+      },
+      {
+        "word": "Biblioteca",
+        "start": 1.58,
+        "end": 2.22
+      },
+      {
+        "word": "fecharia",
+        "start": 2.22,
+        "end": 2.76
+      },
+      {
+        "word": "cedo.",
+        "start": 2.76,
+        "end": 3.24
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 3597,
+      "peak_dbfs": -5.38,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-ele",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "ele",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "7a375066e9d622d31393f5c8d146cf7a927ca392ad7660b39ba93eccfcb2d14b",
+    "path": "media/daily/2026-12-28/google-7a375066e9d622d31393f5c8/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 735,
+      "peak_dbfs": -7.23,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-expr-a-gente",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "A gente decidiu consertar a bicicleta em vez de comprar outra.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "7217d6be71e19a2097876bee59fdb8ac62430009c6888e16f3fe131ecb48124a",
+    "path": "media/daily/2026-12-28/google-7217d6be71e19a2097876bee/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "A",
+        "start": 0.0,
+        "end": 0.24
+      },
+      {
+        "word": "gente",
+        "start": 0.24,
+        "end": 0.36
+      },
+      {
+        "word": "decidiu",
+        "start": 0.36,
+        "end": 1.02
+      },
+      {
+        "word": "consertar",
+        "start": 1.02,
+        "end": 1.6
+      },
+      {
+        "word": "a",
+        "start": 1.6,
+        "end": 1.74
+      },
+      {
+        "word": "bicicleta",
+        "start": 1.74,
+        "end": 2.32
+      },
+      {
+        "word": "em",
+        "start": 2.32,
+        "end": 2.4
+      },
+      {
+        "word": "vez",
+        "start": 2.4,
+        "end": 2.52
+      },
+      {
+        "word": "de",
+        "start": 2.52,
+        "end": 2.68
+      },
+      {
+        "word": "comprar",
+        "start": 2.68,
+        "end": 2.98
+      },
+      {
+        "word": "outra.",
+        "start": 2.98,
+        "end": 3.34
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 3686,
+      "peak_dbfs": -5.12,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-expr-a-gente",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "a gente",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "3ebb09c6b42231eeadfa119ce23f2ee27b22f2216351fafd67bd0abe9175d463",
+    "path": "media/daily/2026-12-28/google-3ebb09c6b42231eeadfa119c/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 733,
+      "peak_dbfs": -6.35,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-estar-progressive",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "As crianças estão pintando a parede do pátio.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "7b379895991c21ac26755e815925c9bde4d37aa3d1735796cbb84e5e6925ffa9",
+    "path": "media/daily/2026-12-28/google-7b379895991c21ac26755e81/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "As",
+        "start": 0.0,
+        "end": 0.38
+      },
+      {
+        "word": "crianças",
+        "start": 0.38,
+        "end": 0.7
+      },
+      {
+        "word": "estão",
+        "start": 0.7,
+        "end": 1.12
+      },
+      {
+        "word": "pintando",
+        "start": 1.12,
+        "end": 1.6
+      },
+      {
+        "word": "a",
+        "start": 1.6,
+        "end": 1.72
+      },
+      {
+        "word": "parede",
+        "start": 1.72,
+        "end": 2.04
+      },
+      {
+        "word": "do",
+        "start": 2.04,
+        "end": 2.18
+      },
+      {
+        "word": "pátio?",
+        "start": 2.18,
+        "end": 2.68
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2871,
+      "peak_dbfs": -2.88,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-estar-condition",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Hoje a sala está fria.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "44b6627eca7e044f1b15b3f8643a2fcf0c9c2a7072701d7d3b077388ea47c109",
+    "path": "media/daily/2026-12-28/google-44b6627eca7e044f1b15b3f8/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Hoje",
+        "start": 0.0,
+        "end": 0.5
+      },
+      {
+        "word": "a",
+        "start": 0.5,
+        "end": 0.62
+      },
+      {
+        "word": "sala",
+        "start": 0.62,
+        "end": 0.94
+      },
+      {
+        "word": "está",
+        "start": 0.94,
+        "end": 1.16
+      },
+      {
+        "word": "fria.",
+        "start": 1.16,
+        "end": 1.62
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1769,
+      "peak_dbfs": -4.62,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-aqui",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "aqui",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "c9530eb628d3001cce2c529d3611d21786fcf2ab26ddaf74c7a9bd23b3e3df16",
+    "path": "media/daily/2026-12-28/google-c9530eb628d3001cce2c529d/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 921,
+      "peak_dbfs": -1.97,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-querer",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Eu quero aprender a fazer pão.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "0d77f5618ef0628a61221e3826c1856d90f18724137d733013697f044847a220",
+    "path": "media/daily/2026-12-28/google-0d77f5618ef0628a61221e38/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Eu",
+        "start": 0.0,
+        "end": 0.18
+      },
+      {
+        "word": "quero",
+        "start": 0.18,
+        "end": 0.38
+      },
+      {
+        "word": "aprender",
+        "start": 0.38,
+        "end": 0.78
+      },
+      {
+        "word": "a",
+        "start": 0.78,
+        "end": 0.96
+      },
+      {
+        "word": "fazer",
+        "start": 0.96,
+        "end": 1.18
+      },
+      {
+        "word": "pão.",
+        "start": 1.18,
+        "end": 1.54
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1708,
+      "peak_dbfs": -5.72,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-ai-intro",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Aí, deixa eu te contar uma coisa.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "2be8b80284fe4560d035498f6ba1e481fb89178f5dc3441544bbffa64d9f9201",
+    "path": "media/daily/2026-12-28/google-2be8b80284fe4560d035498f/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Aí,",
+        "start": 0.0,
+        "end": 0.26
+      },
+      {
+        "word": "deixa",
+        "start": 0.4,
+        "end": 0.52
+      },
+      {
+        "word": "eu",
+        "start": 0.52,
+        "end": 0.62
+      },
+      {
+        "word": "te",
+        "start": 0.62,
+        "end": 0.7
+      },
+      {
+        "word": "contar",
+        "start": 0.7,
+        "end": 1.02
+      },
+      {
+        "word": "uma",
+        "start": 1.02,
+        "end": 1.24
+      },
+      {
+        "word": "coisa.",
+        "start": 1.24,
+        "end": 1.6
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1826,
+      "peak_dbfs": -6.01,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-ai-place",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Deixe o copo aí, perto de você.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "99608193edf9dcff18d18430d11d9f48d62dfb6c4ffea681f0cf1b6ffed6a1be",
+    "path": "media/daily/2026-12-28/google-99608193edf9dcff18d18430/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Deixe",
+        "start": 0.0,
+        "end": 0.42
+      },
+      {
+        "word": "o",
+        "start": 0.42,
+        "end": 0.54
+      },
+      {
+        "word": "copo",
+        "start": 0.54,
+        "end": 0.82
+      },
+      {
+        "word": "aí",
+        "start": 0.82,
+        "end": 1.06
+      },
+      {
+        "word": "perto",
+        "start": 1.06,
+        "end": 1.6
+      },
+      {
+        "word": "de",
+        "start": 1.6,
+        "end": 1.82
+      },
+      {
+        "word": "você.",
+        "start": 1.82,
+        "end": 2.18
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2539,
+      "peak_dbfs": -4.03,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-de-complement",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "A vontade de rir passou logo.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "e5de1cd0a8528195bab433a66a0760cf6bc052deeb53d9920db42a771c656e4e",
+    "path": "media/daily/2026-12-28/google-e5de1cd0a8528195bab433a6/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "A",
+        "start": 0.0,
+        "end": 0.2
+      },
+      {
+        "word": "vontade",
+        "start": 0.2,
+        "end": 0.5
+      },
+      {
+        "word": "de",
+        "start": 0.5,
+        "end": 0.8
+      },
+      {
+        "word": "rir",
+        "start": 0.8,
+        "end": 1.08
+      },
+      {
+        "word": "passou",
+        "start": 1.08,
+        "end": 1.36
+      },
+      {
+        "word": "logo.",
+        "start": 1.36,
+        "end": 1.76
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2081,
+      "peak_dbfs": -5.47,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-pra-recipient",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Separei uma fatia pra você.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "ff0f80597204dffef96bff31946665e3e4b6f2c9dfec6a8b8d785e17a166f6d4",
+    "path": "media/daily/2026-12-28/google-ff0f80597204dffef96bff31/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Separei",
+        "start": 0.0,
+        "end": 0.62
+      },
+      {
+        "word": "uma",
+        "start": 0.62,
+        "end": 0.76
+      },
+      {
+        "word": "fatia",
+        "start": 0.76,
+        "end": 1.26
+      },
+      {
+        "word": "pra",
+        "start": 1.26,
+        "end": 1.42
+      },
+      {
+        "word": "você.",
+        "start": 1.42,
+        "end": 1.74
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2018,
+      "peak_dbfs": -3.3,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-pra-recipient",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "para",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "19234162e93e85bc6ce6476c890d970b202195bf73aa6b72c0644ca1ce3f639e",
+    "path": "media/daily/2026-12-28/google-19234162e93e85bc6ce6476c/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 583,
+      "peak_dbfs": -5.9,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-pra",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "para",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "19234162e93e85bc6ce6476c890d970b202195bf73aa6b72c0644ca1ce3f639e",
+    "path": "media/daily/2026-12-28/google-19234162e93e85bc6ce6476c/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 583,
+      "peak_dbfs": -5.9,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-pra-direction",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "para",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "19234162e93e85bc6ce6476c890d970b202195bf73aa6b72c0644ca1ce3f639e",
+    "path": "media/daily/2026-12-28/google-19234162e93e85bc6ce6476c/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 583,
+      "peak_dbfs": -5.9,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-meu-address",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Calma, meu amigo, ainda dá tempo.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "494782a09bc35f8b9664ef5a25da89400558e03fca539a27475ae11f6dc7386e",
+    "path": "media/daily/2026-12-28/google-494782a09bc35f8b9664ef5a/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Calma",
+        "start": 0.0,
+        "end": 0.64
+      },
+      {
+        "word": "meu",
+        "start": 0.64,
+        "end": 0.78
+      },
+      {
+        "word": "amigo,",
+        "start": 0.78,
+        "end": 1.18
+      },
+      {
+        "word": "ainda",
+        "start": 1.38,
+        "end": 1.58
+      },
+      {
+        "word": "dá",
+        "start": 1.58,
+        "end": 1.76
+      },
+      {
+        "word": "tempo.",
+        "start": 1.76,
+        "end": 2.16
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2443,
+      "peak_dbfs": -3.86,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-que-focus",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Foi a Lia que achou a chave.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "d44703881be06eed14c0192093fac999dd4df65d79b638f40d24c78b8a965ce5",
+    "path": "media/daily/2026-12-28/google-d44703881be06eed14c01920/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "foi",
+        "start": 0.0,
+        "end": 0.26
+      },
+      {
+        "word": "a",
+        "start": 0.26,
+        "end": 0.38
+      },
+      {
+        "word": "lia",
+        "start": 0.38,
+        "end": 0.66
+      },
+      {
+        "word": "que",
+        "start": 0.66,
+        "end": 0.78
+      },
+      {
+        "word": "achou",
+        "start": 0.78,
+        "end": 1.08
+      },
+      {
+        "word": "a",
+        "start": 1.08,
+        "end": 1.18
+      },
+      {
+        "word": "chave.",
+        "start": 1.18,
+        "end": 1.6
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1806,
+      "peak_dbfs": -6.86,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-mas",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O passeio foi curto, mas valeu a pena.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "741e416868e649cd4ca3d9466a59b1328b6543cda01f29980bc1bc5f5d329245",
+    "path": "media/daily/2026-12-28/google-741e416868e649cd4ca3d946/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.18
+      },
+      {
+        "word": "passeio",
+        "start": 0.18,
+        "end": 0.6
+      },
+      {
+        "word": "foi",
+        "start": 0.6,
+        "end": 0.74
+      },
+      {
+        "word": "curto,",
+        "start": 0.74,
+        "end": 1.2
+      },
+      {
+        "word": "mas",
+        "start": 1.42,
+        "end": 1.56
+      },
+      {
+        "word": "valeu",
+        "start": 1.56,
+        "end": 1.94
+      },
+      {
+        "word": "a",
+        "start": 1.94,
+        "end": 2.02
+      },
+      {
+        "word": "pena.",
+        "start": 2.02,
+        "end": 2.32
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2535,
+      "peak_dbfs": -5.42,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-que-interrogative",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O que você colocou na mochila?",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "0e54c300eae15c5fbed57eb553cf47ba32ec02ff956c155550b0ebbce489a4e8",
+    "path": "media/daily/2026-12-28/google-0e54c300eae15c5fbed57eb5/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.2
+      },
+      {
+        "word": "que",
+        "start": 0.2,
+        "end": 0.34
+      },
+      {
+        "word": "você",
+        "start": 0.34,
+        "end": 0.64
+      },
+      {
+        "word": "colocou",
+        "start": 0.64,
+        "end": 1.12
+      },
+      {
+        "word": "na",
+        "start": 1.12,
+        "end": 1.26
+      },
+      {
+        "word": "mochila?",
+        "start": 1.26,
+        "end": 1.74
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1901,
+      "peak_dbfs": -5.2,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-isso",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Você pode guardar isso na segunda gaveta?",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "7726c1e4de8feaf9063052c849e34f52d0153a9994b1d8f8955a5ca2260713cd",
+    "path": "media/daily/2026-12-28/google-7726c1e4de8feaf9063052c8/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Você",
+        "start": 0.0,
+        "end": 0.3
+      },
+      {
+        "word": "pode",
+        "start": 0.3,
+        "end": 0.62
+      },
+      {
+        "word": "guardar",
+        "start": 0.62,
+        "end": 1.04
+      },
+      {
+        "word": "isso",
+        "start": 1.04,
+        "end": 1.3
+      },
+      {
+        "word": "na",
+        "start": 1.3,
+        "end": 1.42
+      },
+      {
+        "word": "segunda",
+        "start": 1.42,
+        "end": 1.76
+      },
+      {
+        "word": "gaveta.",
+        "start": 1.76,
+        "end": 2.34
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2562,
+      "peak_dbfs": -6.42,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-isso",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "isso",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "672287f603036127ed21baca4ee6c2994ceb012ad84e0ec174bb35ae61521813",
+    "path": "media/daily/2026-12-28/google-672287f603036127ed21baca/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 700,
+      "peak_dbfs": -5.77,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-porra-exclamation",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Porra, esqueci o guarda-chuva de novo!",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "d532cb2be9bb3818089ef31079e6f814ec5e4929c1f49bf779c49ed449bdd4bf",
+    "path": "media/daily/2026-12-28/google-d532cb2be9bb3818089ef310/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "Porra,",
+        "start": 0.0,
+        "end": 0.36
+      },
+      {
+        "word": "esqueci",
+        "start": 0.42,
+        "end": 0.78
+      },
+      {
+        "word": "o",
+        "start": 0.78,
+        "end": 0.86
+      },
+      {
+        "word": "guarda",
+        "start": 0.86,
+        "end": 1.14
+      },
+      {
+        "word": "chuva",
+        "start": 1.14,
+        "end": 1.44
+      },
+      {
+        "word": "de",
+        "start": 1.44,
+        "end": 1.56
+      },
+      {
+        "word": "novo.",
+        "start": 1.56,
+        "end": 1.84
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2120,
+      "peak_dbfs": -5.54,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-porra-exclamation",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "porra",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "1a8ff4f297d6f33523bb1a05aef6ff221f7f037d79fdc5cd24cb7bf6c05896c8",
+    "path": "media/daily/2026-12-28/google-1a8ff4f297d6f33523bb1a05/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 486,
+      "peak_dbfs": -6.06,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-ir-directive",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Vamos montar a mesa antes que escureça.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "8d213ea7e6f049d2a2127b26daeef0ad9bb991f9d49aa2e68063d928d781547d",
+    "path": "media/daily/2026-12-28/google-8d213ea7e6f049d2a2127b26/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Vamos",
+        "start": 0.0,
+        "end": 0.28
+      },
+      {
+        "word": "montar",
+        "start": 0.28,
+        "end": 0.74
+      },
+      {
+        "word": "a",
+        "start": 0.74,
+        "end": 0.86
+      },
+      {
+        "word": "mesa",
+        "start": 0.86,
+        "end": 1.12
+      },
+      {
+        "word": "antes",
+        "start": 1.12,
+        "end": 1.5
+      },
+      {
+        "word": "que",
+        "start": 1.5,
+        "end": 1.72
+      },
+      {
+        "word": "escureça.",
+        "start": 1.72,
+        "end": 2.32
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2527,
+      "peak_dbfs": -5.59,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-ir-directive",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "ir",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "bd668c605d40be53b54e7bdb4b76628ab2d8bb19ab64f1a09601a2434190de3e",
+    "path": "media/daily/2026-12-28/google-bd668c605d40be53b54e7bdb/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 578,
+      "peak_dbfs": -7.85,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-ir-movement",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "ir",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "bd668c605d40be53b54e7bdb4b76628ab2d8bb19ab64f1a09601a2434190de3e",
+    "path": "media/daily/2026-12-28/google-bd668c605d40be53b54e7bdb/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 578,
+      "peak_dbfs": -7.85,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-la-place",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O ônibus para lá, do outro lado da praça.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "3139afde48a720213176f907c4fb5c014cbf0c314ba0dd828352f69c315e44a3",
+    "path": "media/daily/2026-12-28/google-3139afde48a720213176f907/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.44
+      },
+      {
+        "word": "ônibus",
+        "start": 0.44,
+        "end": 0.82
+      },
+      {
+        "word": "para",
+        "start": 0.82,
+        "end": 1.02
+      },
+      {
+        "word": "lá,",
+        "start": 1.02,
+        "end": 1.32
+      },
+      {
+        "word": "do",
+        "start": 1.64,
+        "end": 1.8
+      },
+      {
+        "word": "outro",
+        "start": 1.8,
+        "end": 2.08
+      },
+      {
+        "word": "lado",
+        "start": 2.08,
+        "end": 2.32
+      },
+      {
+        "word": "da",
+        "start": 2.32,
+        "end": 2.52
+      },
+      {
+        "word": "praça.",
+        "start": 2.52,
+        "end": 3.0
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 3364,
+      "peak_dbfs": -5.61,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-la-place",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "lá",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "0f5ff1c76c2daf8ade598fb1f67d47d043743865f9695a4d1172ea1a55337a1f",
+    "path": "media/daily/2026-12-28/google-0f5ff1c76c2daf8ade598fb1/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 532,
+      "peak_dbfs": -4.88,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-irmao-vocative",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Valeu pela ajuda, irmão.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "4faf713300d8fc01fa5d8ff376ef04b4264b9781e2865f04a3c18ea74290112b",
+    "path": "media/daily/2026-12-28/google-4faf713300d8fc01fa5d8ff3/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "Valeu",
+        "start": 0.0,
+        "end": 0.72
+      },
+      {
+        "word": "pela",
+        "start": 0.72,
+        "end": 0.9
+      },
+      {
+        "word": "ajuda,",
+        "start": 0.9,
+        "end": 1.16
+      },
+      {
+        "word": "irmão.",
+        "start": 1.34,
+        "end": 1.62
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1731,
+      "peak_dbfs": -5.44,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-irmao-vocative",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "irmão",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "8416865db9eba5d4f85b202c8b049a278d84b522380a52871f4bb002e8597dd6",
+    "path": "media/daily/2026-12-28/google-8416865db9eba5d4f85b202c/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 667,
+      "peak_dbfs": -9.36,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-matar-kill",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "A doença pode matar o animal.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "c7c057dafda5fb31476fb028e7483a647fa95d36cd5fde8bf0842e188add46c6",
+    "path": "media/daily/2026-12-28/google-c7c057dafda5fb31476fb028/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "A",
+        "start": 0.0,
+        "end": 0.18
+      },
+      {
+        "word": "doença",
+        "start": 0.18,
+        "end": 0.6
+      },
+      {
+        "word": "pode",
+        "start": 0.6,
+        "end": 0.86
+      },
+      {
+        "word": "matar",
+        "start": 0.86,
+        "end": 1.26
+      },
+      {
+        "word": "o",
+        "start": 1.26,
+        "end": 1.44
+      },
+      {
+        "word": "animal?",
+        "start": 1.44,
+        "end": 1.72
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2107,
+      "peak_dbfs": -6.61,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-matar-kill",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "matar",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "669c3b57697fc437421e1247d0df863abfefcd7365b74f2675d155f4dd8e9e28",
+    "path": "media/daily/2026-12-28/google-669c3b57697fc437421e1247/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 640,
+      "peak_dbfs": -5.88,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-que-relative",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O livro que você me deu é ótimo.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "14cbe731d61075862f09bd9a675c74a67af1127a503e69e1ec788ba1e6545f4e",
+    "path": "media/daily/2026-12-28/google-14cbe731d61075862f09bd9a/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.38
+      },
+      {
+        "word": "livro",
+        "start": 0.38,
+        "end": 0.66
+      },
+      {
+        "word": "que",
+        "start": 0.66,
+        "end": 0.86
+      },
+      {
+        "word": "você",
+        "start": 0.86,
+        "end": 1.12
+      },
+      {
+        "word": "me",
+        "start": 1.12,
+        "end": 1.26
+      },
+      {
+        "word": "deu",
+        "start": 1.26,
+        "end": 1.46
+      },
+      {
+        "word": "é",
+        "start": 1.46,
+        "end": 1.72
+      },
+      {
+        "word": "ótimo.",
+        "start": 1.72,
+        "end": 2.22
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2399,
+      "peak_dbfs": -5.91,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-ser-focus",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "É aqui que eu trabalho.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "c9b3f155e14f892ec167052c198e4b65ad761d3b5622bf73e74e7ae2c6f4fb1e",
+    "path": "media/daily/2026-12-28/google-c9b3f155e14f892ec167052c/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "É",
+        "start": 0.0,
+        "end": 0.36
+      },
+      {
+        "word": "aqui",
+        "start": 0.36,
+        "end": 0.56
+      },
+      {
+        "word": "que",
+        "start": 0.56,
+        "end": 0.68
+      },
+      {
+        "word": "eu",
+        "start": 0.68,
+        "end": 0.74
+      },
+      {
+        "word": "trabalho.",
+        "start": 0.74,
+        "end": 1.1
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1486,
+      "peak_dbfs": -4.54,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-fazer-do",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Vou fazer um exercício depois do almoço.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "8c558d8f2e22ecdff3ccdd410031aa1349adfceff3266fcea16c94922f4d7a22",
+    "path": "media/daily/2026-12-28/google-8c558d8f2e22ecdff3ccdd41/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Vou",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "word": "fazer",
+        "start": 0.22,
+        "end": 0.44
+      },
+      {
+        "word": "um",
+        "start": 0.44,
+        "end": 0.56
+      },
+      {
+        "word": "exercício",
+        "start": 0.56,
+        "end": 1.04
+      },
+      {
+        "word": "depois",
+        "start": 1.04,
+        "end": 1.26
+      },
+      {
+        "word": "do",
+        "start": 1.26,
+        "end": 1.42
+      },
+      {
+        "word": "almoço.",
+        "start": 1.42,
+        "end": 1.84
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1952,
+      "peak_dbfs": -6.16,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-fazer-do",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "fazer",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "59c43e88c7964ae2b647308b9ff1b56cd9fca7e8435dcb89c701b1e874a2f261",
+    "path": "media/daily/2026-12-28/google-59c43e88c7964ae2b647308b/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 676,
+      "peak_dbfs": -7.56,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-expr-vambora",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "vam'bora",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "6531aa050260bea29c39e68ec8c97a74b3114d403685a39e122f124f51963bcc",
+    "path": "media/daily/2026-12-28/google-6531aa050260bea29c39e68e/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 799,
+      "peak_dbfs": -7.79,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-boca-dealing",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Na reportagem, moradores disseram que a antiga boca fechou no mês passado.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "5e2146d81ece8a186df341a6fc7f5b36415401ed3c0d94fe16487e2d83e75ce0",
+    "path": "media/daily/2026-12-28/google-5e2146d81ece8a186df341a6/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "Na",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "word": "reportagem,",
+        "start": 0.22,
+        "end": 0.92
+      },
+      {
+        "word": "moradores",
+        "start": 1.3,
+        "end": 1.62
+      },
+      {
+        "word": "disseram",
+        "start": 1.62,
+        "end": 2.24
+      },
+      {
+        "word": "que",
+        "start": 2.24,
+        "end": 2.4
+      },
+      {
+        "word": "a",
+        "start": 2.4,
+        "end": 2.48
+      },
+      {
+        "word": "antiga",
+        "start": 2.48,
+        "end": 2.82
+      },
+      {
+        "word": "boca",
+        "start": 2.82,
+        "end": 3.1
+      },
+      {
+        "word": "fechou",
+        "start": 3.1,
+        "end": 3.6
+      },
+      {
+        "word": "no",
+        "start": 3.6,
+        "end": 3.74
+      },
+      {
+        "word": "mês",
+        "start": 3.74,
+        "end": 3.96
+      },
+      {
+        "word": "passado.",
+        "start": 3.96,
+        "end": 4.46
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 4822,
+      "peak_dbfs": -4.75,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-boca-dealing",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "boca",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "e8485b278075c3e7eea777ef52fbd7c6b1349d2895fbc2fcda9495f65757d9af",
+    "path": "media/daily/2026-12-28/google-e8485b278075c3e7eea777ef/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 866,
+      "peak_dbfs": -5.47,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-boca-mouth",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "boca",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "e8485b278075c3e7eea777ef52fbd7c6b1349d2895fbc2fcda9495f65757d9af",
+    "path": "media/daily/2026-12-28/google-e8485b278075c3e7eea777ef/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 866,
+      "peak_dbfs": -5.47,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-de-source",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Ela veio de Recife ontem.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "4f30588e32aac8790095bfda327508c3da14fdf1f1edef50414ece2db244527e",
+    "path": "media/daily/2026-12-28/google-4f30588e32aac8790095bfda/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Ela",
+        "start": 0.0,
+        "end": 0.28
+      },
+      {
+        "word": "veio",
+        "start": 0.28,
+        "end": 0.5
+      },
+      {
+        "word": "de",
+        "start": 0.5,
+        "end": 0.68
+      },
+      {
+        "word": "Recife",
+        "start": 0.68,
+        "end": 1.24
+      },
+      {
+        "word": "ontem.",
+        "start": 1.24,
+        "end": 1.72
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1978,
+      "peak_dbfs": -5.01,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-o-question",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O que você quer comer?",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "da5dc5eddf2c5f5ec53f23bb1c21422264db6142c562b88074d06e10f250a6b9",
+    "path": "media/daily/2026-12-28/google-da5dc5eddf2c5f5ec53f23bb/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.16
+      },
+      {
+        "word": "que",
+        "start": 0.16,
+        "end": 0.26
+      },
+      {
+        "word": "você",
+        "start": 0.26,
+        "end": 0.54
+      },
+      {
+        "word": "quer",
+        "start": 0.54,
+        "end": 0.74
+      },
+      {
+        "word": "comer?",
+        "start": 0.74,
+        "end": 1.06
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1366,
+      "peak_dbfs": -6.84,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-que-ter",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Tenho que sair cedo.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "56a9ca028390ad5767cd25b852f4d804cf9314da0773875ccfd9ac5e131b15e9",
+    "path": "media/daily/2026-12-28/google-56a9ca028390ad5767cd25b8/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Tenho",
+        "start": 0.0,
+        "end": 0.34
+      },
+      {
+        "word": "que",
+        "start": 0.34,
+        "end": 0.44
+      },
+      {
+        "word": "sair",
+        "start": 0.44,
+        "end": 0.72
+      },
+      {
+        "word": "cedo.",
+        "start": 0.72,
+        "end": 1.28
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1451,
+      "peak_dbfs": -5.29,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-ter-possess",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Ela tem três livros.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "a6cd7ca0ad02aab701a877e6aa9e8610f8cc047d12f661c0131e5940c9e2e5a9",
+    "path": "media/daily/2026-12-28/google-a6cd7ca0ad02aab701a877e6/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Ela",
+        "start": 0.0,
+        "end": 0.26
+      },
+      {
+        "word": "tem",
+        "start": 0.26,
+        "end": 0.44
+      },
+      {
+        "word": "três",
+        "start": 0.44,
+        "end": 0.78
+      },
+      {
+        "word": "livros.",
+        "start": 0.78,
+        "end": 1.4
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1610,
+      "peak_dbfs": -4.63,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-com-complement",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Ele sonha com uma viagem.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "09e5382df4ea2fae3785cc05dbd578403d45dec1a735cd594871a9a0dfd24423",
+    "path": "media/daily/2026-12-28/google-09e5382df4ea2fae3785cc05/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Ele",
+        "start": 0.0,
+        "end": 0.62
+      },
+      {
+        "word": "sonha",
+        "start": 0.62,
+        "end": 1.02
+      },
+      {
+        "word": "com",
+        "start": 1.02,
+        "end": 1.2
+      },
+      {
+        "word": "uma",
+        "start": 1.2,
+        "end": 1.4
+      },
+      {
+        "word": "viagem.",
+        "start": 1.4,
+        "end": 1.86
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2058,
+      "peak_dbfs": -5.85,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-com-complement",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "com",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "ba3707081a724349f4ece52c29dd41395d9a820d73986ebe56d252c936d3e6cb",
+    "path": "media/daily/2026-12-28/google-ba3707081a724349f4ece52c/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 696,
+      "peak_dbfs": -7.14,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-so-only",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Hoje eu trouxe só uma mochila.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "5b7c73562a30d0bb7e757fbcce3347922a6cad2de79771f7f6e0417e4320a4a3",
+    "path": "media/daily/2026-12-28/google-5b7c73562a30d0bb7e757fbc/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Hoje",
+        "start": 0.0,
+        "end": 0.64
+      },
+      {
+        "word": "eu",
+        "start": 0.64,
+        "end": 0.74
+      },
+      {
+        "word": "trouxe",
+        "start": 0.74,
+        "end": 1.1
+      },
+      {
+        "word": "só",
+        "start": 1.1,
+        "end": 1.34
+      },
+      {
+        "word": "uma",
+        "start": 1.34,
+        "end": 1.5
+      },
+      {
+        "word": "mochila.",
+        "start": 1.5,
+        "end": 2.02
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2285,
+      "peak_dbfs": -6.34,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-so-only",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "só",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "141337a983a0b7932d1cb62329a91c726aac54f522b357798fd817c2aefe1334",
+    "path": "media/daily/2026-12-28/google-141337a983a0b7932d1cb623/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 456,
+      "peak_dbfs": -8.29,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-foto",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "A foto do jardim ficou na gaveta.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "c82e20ddaffb63ac2c2d1735360eb1a1aeff60272d555ea74b7be289a6bb8d85",
+    "path": "media/daily/2026-12-28/google-c82e20ddaffb63ac2c2d1735/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "A",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "word": "foto",
+        "start": 0.22,
+        "end": 0.52
+      },
+      {
+        "word": "do",
+        "start": 0.52,
+        "end": 0.7
+      },
+      {
+        "word": "jardim",
+        "start": 0.7,
+        "end": 1.16
+      },
+      {
+        "word": "ficou",
+        "start": 1.16,
+        "end": 1.44
+      },
+      {
+        "word": "na",
+        "start": 1.44,
+        "end": 1.68
+      },
+      {
+        "word": "gaveta.",
+        "start": 1.68,
+        "end": 2.22
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2388,
+      "peak_dbfs": -6.82,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-foto",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "foto",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "ca50a620839ba75d2aba5c510516feb4a5ed4c7c0d9792d58dbb954bf0975bee",
+    "path": "media/daily/2026-12-28/google-ca50a620839ba75d2aba5c51/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 768,
+      "peak_dbfs": -6.62,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-eles",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Eles chegaram cedo para montar a exposição.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "ad39baec4a9a0148545f4446f1394913a40a0a6e06ac86d4583a0f6e3291fdff",
+    "path": "media/daily/2026-12-28/google-ad39baec4a9a0148545f4446/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "Eles",
+        "start": 0.0,
+        "end": 0.38
+      },
+      {
+        "word": "chegaram",
+        "start": 0.38,
+        "end": 0.82
+      },
+      {
+        "word": "cedo",
+        "start": 0.82,
+        "end": 1.24
+      },
+      {
+        "word": "para",
+        "start": 1.24,
+        "end": 1.42
+      },
+      {
+        "word": "montar",
+        "start": 1.42,
+        "end": 1.82
+      },
+      {
+        "word": "a",
+        "start": 1.82,
+        "end": 1.94
+      },
+      {
+        "word": "exposição.",
+        "start": 1.94,
+        "end": 2.58
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2779,
+      "peak_dbfs": -6.05,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-favela",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O projeto nasceu numa favela com uma associação de moradores ativa.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "253d1910af873ff7cfddcd318b58ef41641f421fa4ab153268689f71b6d467f5",
+    "path": "media/daily/2026-12-28/google-253d1910af873ff7cfddcd31/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.24
+      },
+      {
+        "word": "projeto",
+        "start": 0.24,
+        "end": 0.58
+      },
+      {
+        "word": "nasceu",
+        "start": 0.58,
+        "end": 1.06
+      },
+      {
+        "word": "numa",
+        "start": 1.06,
+        "end": 1.18
+      },
+      {
+        "word": "favela",
+        "start": 1.18,
+        "end": 1.8
+      },
+      {
+        "word": "com",
+        "start": 1.8,
+        "end": 1.9
+      },
+      {
+        "word": "uma",
+        "start": 1.9,
+        "end": 2.06
+      },
+      {
+        "word": "associação",
+        "start": 2.06,
+        "end": 2.62
+      },
+      {
+        "word": "de",
+        "start": 2.62,
+        "end": 2.74
+      },
+      {
+        "word": "moradores",
+        "start": 2.74,
+        "end": 3.24
+      },
+      {
+        "word": "ativa.",
+        "start": 3.24,
+        "end": 3.8
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 3955,
+      "peak_dbfs": -4.36,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-favela",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "favela",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "7e8ac1c9be9e278456384ef99db8fd214d1a0aecf9ed72a78a4f4e895a45edb5",
+    "path": "media/daily/2026-12-28/google-7e8ac1c9be9e278456384ef9/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 888,
+      "peak_dbfs": -6.89,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-mane",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Ele chamou o amigo de mané e logo pediu desculpa.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "634def7f21a6e2ec27fea440d333200645b277ba4c47b0e6e5a4e900620e0c51",
+    "path": "media/daily/2026-12-28/google-634def7f21a6e2ec27fea440/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "Ele",
+        "start": 0.0,
+        "end": 0.3
+      },
+      {
+        "word": "chamou",
+        "start": 0.3,
+        "end": 0.62
+      },
+      {
+        "word": "o",
+        "start": 0.62,
+        "end": 0.74
+      },
+      {
+        "word": "amigo",
+        "start": 0.74,
+        "end": 0.92
+      },
+      {
+        "word": "de",
+        "start": 0.92,
+        "end": 1.12
+      },
+      {
+        "word": "Mané",
+        "start": 1.12,
+        "end": 1.46
+      },
+      {
+        "word": "e",
+        "start": 1.46,
+        "end": 1.6
+      },
+      {
+        "word": "logo",
+        "start": 1.6,
+        "end": 1.74
+      },
+      {
+        "word": "pediu",
+        "start": 1.74,
+        "end": 2.1
+      },
+      {
+        "word": "desculpa.",
+        "start": 2.1,
+        "end": 2.6
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2723,
+      "peak_dbfs": -7.24,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-mane",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "mané",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "090edff002cfec6a0799d6faa743920ded1bb93d4dc75a47c42828dceba7e520",
+    "path": "media/daily/2026-12-28/google-090edff002cfec6a0799d6fa/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 648,
+      "peak_dbfs": -8.31,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-ninguem",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Ninguém avisou que a reunião mudou de sala.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "60c50ad58d45806444411fdb90af52e7516876e0152513e878e74cdd5065fead",
+    "path": "media/daily/2026-12-28/google-60c50ad58d45806444411fdb/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "Ninguém",
+        "start": 0.0,
+        "end": 0.4
+      },
+      {
+        "word": "avisou",
+        "start": 0.4,
+        "end": 0.94
+      },
+      {
+        "word": "que",
+        "start": 0.94,
+        "end": 1.12
+      },
+      {
+        "word": "a",
+        "start": 1.12,
+        "end": 1.22
+      },
+      {
+        "word": "reunião",
+        "start": 1.22,
+        "end": 1.66
+      },
+      {
+        "word": "mudou",
+        "start": 1.66,
+        "end": 2.06
+      },
+      {
+        "word": "de",
+        "start": 2.06,
+        "end": 2.24
+      },
+      {
+        "word": "sala.",
+        "start": 2.24,
+        "end": 2.64
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2856,
+      "peak_dbfs": -5.74,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-ela",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Deixei uma mensagem porque ela não estava no escritório.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "c74fc62ed668f335e752a69aaf7e0c82ef5a8b1e44f78a4c536f30e1faf5f502",
+    "path": "media/daily/2026-12-28/google-c74fc62ed668f335e752a69a/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "Deixei",
+        "start": 0.0,
+        "end": 0.66
+      },
+      {
+        "word": "uma",
+        "start": 0.66,
+        "end": 0.88
+      },
+      {
+        "word": "mensagem",
+        "start": 0.88,
+        "end": 1.52
+      },
+      {
+        "word": "porque",
+        "start": 1.52,
+        "end": 1.86
+      },
+      {
+        "word": "ela",
+        "start": 1.86,
+        "end": 2.08
+      },
+      {
+        "word": "não",
+        "start": 2.08,
+        "end": 2.24
+      },
+      {
+        "word": "estava",
+        "start": 2.24,
+        "end": 2.52
+      },
+      {
+        "word": "no",
+        "start": 2.52,
+        "end": 2.68
+      },
+      {
+        "word": "escritório.",
+        "start": 2.68,
+        "end": 3.28
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 3612,
+      "peak_dbfs": -4.69,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-falar",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Preciso falar com a diretora antes da reunião.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "0e7c04763c79dd169e014e1ef07cba2a7364ee91fc4e3fa8f27e7b235232821d",
+    "path": "media/daily/2026-12-28/google-0e7c04763c79dd169e014e1e/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "Preciso",
+        "start": 0.0,
+        "end": 0.62
+      },
+      {
+        "word": "falar",
+        "start": 0.62,
+        "end": 0.98
+      },
+      {
+        "word": "com",
+        "start": 0.98,
+        "end": 1.22
+      },
+      {
+        "word": "a",
+        "start": 1.22,
+        "end": 1.32
+      },
+      {
+        "word": "diretora",
+        "start": 1.32,
+        "end": 1.8
+      },
+      {
+        "word": "antes",
+        "start": 1.8,
+        "end": 2.22
+      },
+      {
+        "word": "da",
+        "start": 2.22,
+        "end": 2.44
+      },
+      {
+        "word": "reunião.",
+        "start": 2.44,
+        "end": 2.92
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 3190,
+      "peak_dbfs": -6.06,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-voces",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "vocês",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "74a1d2e3ed78a8d2071e7a5ac720ed5c4baea5bbabd71113e3c6695ee9566bbd",
+    "path": "media/daily/2026-12-28/google-74a1d2e3ed78a8d2071e7a5a/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 848,
+      "peak_dbfs": -5.24,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-maquina-camera",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Ela guardou a máquina fotográfica no armário.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "aeade8b675924c42dc33e1df3842cbf68bc6db0ea25f366c2e5e4c31e45cdec6",
+    "path": "media/daily/2026-12-28/google-aeade8b675924c42dc33e1df/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Ela",
+        "start": 0.0,
+        "end": 0.26
+      },
+      {
+        "word": "guardou",
+        "start": 0.26,
+        "end": 0.74
+      },
+      {
+        "word": "a",
+        "start": 0.74,
+        "end": 0.84
+      },
+      {
+        "word": "máquina",
+        "start": 0.84,
+        "end": 1.18
+      },
+      {
+        "word": "fotográfica",
+        "start": 1.18,
+        "end": 2.0
+      },
+      {
+        "word": "no",
+        "start": 2.0,
+        "end": 2.1
+      },
+      {
+        "word": "armário.",
+        "start": 2.1,
+        "end": 2.56
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2732,
+      "peak_dbfs": -5.51,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-maquina-camera",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "máquina",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "8dddd87da477f3ef8f36e98b6d275cfd0ea7d27feeaf65f3b61b1dbb39240082",
+    "path": "media/daily/2026-12-28/google-8dddd87da477f3ef8f36e98b/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 825,
+      "peak_dbfs": -2.95,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-sem",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Saí de casa sem os óculos e voltei para buscá-los.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "9a62aaff319d0bf0083b9ac08a9196ecc9bc03333ed70c1e898c54fe29123b9b",
+    "path": "media/daily/2026-12-28/google-9a62aaff319d0bf0083b9ac0/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "Saí",
+        "start": 0.0,
+        "end": 0.42
+      },
+      {
+        "word": "de",
+        "start": 0.42,
+        "end": 0.52
+      },
+      {
+        "word": "casa",
+        "start": 0.52,
+        "end": 0.82
+      },
+      {
+        "word": "sem",
+        "start": 0.82,
+        "end": 1.12
+      },
+      {
+        "word": "os",
+        "start": 1.12,
+        "end": 1.28
+      },
+      {
+        "word": "óculos",
+        "start": 1.28,
+        "end": 1.7
+      },
+      {
+        "word": "e",
+        "start": 1.7,
+        "end": 1.96
+      },
+      {
+        "word": "voltei",
+        "start": 1.96,
+        "end": 2.42
+      },
+      {
+        "word": "para",
+        "start": 2.42,
+        "end": 2.54
+      },
+      {
+        "word": "buscá",
+        "start": 2.54,
+        "end": 3.02
+      },
+      {
+        "word": "-los.",
+        "start": 3.02,
+        "end": 3.14
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 3446,
+      "peak_dbfs": -3.46,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-galinha-bird",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "galinha",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "68d9584d0ff12fe35a4a7492f63bea10f772d011f991ecf2cb723fdcac46f445",
+    "path": "media/daily/2026-12-28/google-68d9584d0ff12fe35a4a7492/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 696,
+      "peak_dbfs": -5.54,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-hoje",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "A biblioteca fecha mais cedo hoje por causa da manutenção.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "c8835b79754dffc299bf77a7ba697142546ea4976833b5a797a11775d0e2210f",
+    "path": "media/daily/2026-12-28/google-c8835b79754dffc299bf77a7/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "A",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "word": "biblioteca",
+        "start": 0.22,
+        "end": 0.88
+      },
+      {
+        "word": "fecha",
+        "start": 0.88,
+        "end": 1.24
+      },
+      {
+        "word": "mais",
+        "start": 1.24,
+        "end": 1.42
+      },
+      {
+        "word": "cedo",
+        "start": 1.42,
+        "end": 1.8
+      },
+      {
+        "word": "hoje",
+        "start": 1.8,
+        "end": 2.06
+      },
+      {
+        "word": "por",
+        "start": 2.06,
+        "end": 2.26
+      },
+      {
+        "word": "causa",
+        "start": 2.26,
+        "end": 2.52
+      },
+      {
+        "word": "da",
+        "start": 2.52,
+        "end": 2.72
+      },
+      {
+        "word": "manutenção.",
+        "start": 2.72,
+        "end": 3.48
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 3830,
+      "peak_dbfs": -5.45,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-nunca",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "nunca",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "d457233cf4cb4cf0bdc1a8a89bb1277983eb8618fd5264ea8ef7209ac6873e14",
+    "path": "media/daily/2026-12-28/google-d457233cf4cb4cf0bdc1a8a8/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 528,
+      "peak_dbfs": -9.37,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-sempre",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Minha vizinha sempre rega as plantas antes do café.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "f5151cbeb1ab7875850314d6144fca0b43083e89a24701e7e59ca5d501c07170",
+    "path": "media/daily/2026-12-28/google-f5151cbeb1ab7875850314d6/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "Minha",
+        "start": 0.0,
+        "end": 0.48
+      },
+      {
+        "word": "vizinha",
+        "start": 0.48,
+        "end": 0.88
+      },
+      {
+        "word": "sempre",
+        "start": 0.88,
+        "end": 1.3
+      },
+      {
+        "word": "rega",
+        "start": 1.3,
+        "end": 1.64
+      },
+      {
+        "word": "as",
+        "start": 1.64,
+        "end": 1.76
+      },
+      {
+        "word": "plantas",
+        "start": 1.76,
+        "end": 2.14
+      },
+      {
+        "word": "antes",
+        "start": 2.14,
+        "end": 2.38
+      },
+      {
+        "word": "do",
+        "start": 2.38,
+        "end": 2.56
+      },
+      {
+        "word": "café.",
+        "start": 2.56,
+        "end": 2.84
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 3334,
+      "peak_dbfs": -5.02,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-sempre",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "sempre",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "9a935cccdc9a32ad046c2720f6fe950e5007b28e79743dae5476bc6598a7900c",
+    "path": "media/daily/2026-12-28/google-9a935cccdc9a32ad046c2720/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 816,
+      "peak_dbfs": -6.64,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-mao-hand",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Lavei a mão antes de tocar na massa.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "bbf77a56283135a38ede568600ecfd36f50de7203be3ee769d875bb68feb4122",
+    "path": "media/daily/2026-12-28/google-bbf77a56283135a38ede5686/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Lavei",
+        "start": 0.0,
+        "end": 0.6
+      },
+      {
+        "word": "a",
+        "start": 0.6,
+        "end": 0.66
+      },
+      {
+        "word": "mão",
+        "start": 0.66,
+        "end": 0.82
+      },
+      {
+        "word": "antes",
+        "start": 0.82,
+        "end": 1.18
+      },
+      {
+        "word": "de",
+        "start": 1.18,
+        "end": 1.36
+      },
+      {
+        "word": "tocar",
+        "start": 1.36,
+        "end": 1.62
+      },
+      {
+        "word": "na",
+        "start": 1.62,
+        "end": 1.8
+      },
+      {
+        "word": "massa.",
+        "start": 1.8,
+        "end": 2.16
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2407,
+      "peak_dbfs": -3.98,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-mao-hand",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "mão",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "bf279a4a6a1f716c1191779954b55248dd3f96dbd1a6b3db1c38198caaece1b8",
+    "path": "media/daily/2026-12-28/google-bf279a4a6a1f716c11917799/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 456,
+      "peak_dbfs": -8.0,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-nos-subject",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Nós combinamos de devolver os livros na segunda-feira.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "260eccd65332d221310d88e52a1c4f88ac87867635539062c76a338b521d9485",
+    "path": "media/daily/2026-12-28/google-260eccd65332d221310d88e5/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "Nós",
+        "start": 0.0,
+        "end": 0.3
+      },
+      {
+        "word": "combinamos",
+        "start": 0.3,
+        "end": 0.92
+      },
+      {
+        "word": "de",
+        "start": 0.92,
+        "end": 1.06
+      },
+      {
+        "word": "devolver",
+        "start": 1.06,
+        "end": 1.48
+      },
+      {
+        "word": "os",
+        "start": 1.48,
+        "end": 1.68
+      },
+      {
+        "word": "livros",
+        "start": 1.68,
+        "end": 2.02
+      },
+      {
+        "word": "na",
+        "start": 2.02,
+        "end": 2.16
+      },
+      {
+        "word": "segunda",
+        "start": 2.16,
+        "end": 2.4
+      },
+      {
+        "word": "-feira.",
+        "start": 2.4,
+        "end": 2.94
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 3123,
+      "peak_dbfs": -5.87,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-roupa-clothes",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "A roupa limpa já está no varal.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "1c18d0699573c8741ae5b211a2dda1e880e7983345e6251aa0d95e3b982f6453",
+    "path": "media/daily/2026-12-28/google-1c18d0699573c8741ae5b211/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "A",
+        "start": 0.0,
+        "end": 0.58
+      },
+      {
+        "word": "roupa",
+        "start": 0.58,
+        "end": 0.96
+      },
+      {
+        "word": "limpa",
+        "start": 0.96,
+        "end": 1.32
+      },
+      {
+        "word": "já",
+        "start": 1.32,
+        "end": 1.5
+      },
+      {
+        "word": "está",
+        "start": 1.5,
+        "end": 1.78
+      },
+      {
+        "word": "no",
+        "start": 1.78,
+        "end": 1.96
+      },
+      {
+        "word": "varal.",
+        "start": 1.96,
+        "end": 2.38
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2528,
+      "peak_dbfs": -5.41,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-fotografo",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O fotógrafo pediu que a turma se aproximasse da janela.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "934dc41e145e9f0639ed25d33b0822dba6025641f75213e50b65f13af819bcd0",
+    "path": "media/daily/2026-12-28/google-934dc41e145e9f0639ed25d3/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.16
+      },
+      {
+        "word": "fotógrafo",
+        "start": 0.16,
+        "end": 0.82
+      },
+      {
+        "word": "pediu",
+        "start": 0.82,
+        "end": 1.12
+      },
+      {
+        "word": "que",
+        "start": 1.12,
+        "end": 1.26
+      },
+      {
+        "word": "a",
+        "start": 1.26,
+        "end": 1.34
+      },
+      {
+        "word": "turma",
+        "start": 1.34,
+        "end": 1.62
+      },
+      {
+        "word": "se",
+        "start": 1.62,
+        "end": 1.78
+      },
+      {
+        "word": "aproximasse",
+        "start": 1.78,
+        "end": 2.44
+      },
+      {
+        "word": "da",
+        "start": 2.44,
+        "end": 2.6
+      },
+      {
+        "word": "janela.",
+        "start": 2.6,
+        "end": 3.08
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 3256,
+      "peak_dbfs": -3.41,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-fotografo",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "fotógrafo",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "6f3dd7e00a9dd4801ae6ac035ac345951a69ee3766289c2649d24f55ea579eb3",
+    "path": "media/daily/2026-12-28/google-6f3dd7e00a9dd4801ae6ac03/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 918,
+      "peak_dbfs": -6.17,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-carro-car",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O carro azul está na garagem.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "42613b8d9fcb30ba9d93a9b0f213333368cac275566404c394a8fc445a464854",
+    "path": "media/daily/2026-12-28/google-42613b8d9fcb30ba9d93a9b0/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.24
+      },
+      {
+        "word": "carro",
+        "start": 0.24,
+        "end": 0.48
+      },
+      {
+        "word": "azul",
+        "start": 0.48,
+        "end": 0.82
+      },
+      {
+        "word": "está",
+        "start": 0.82,
+        "end": 1.08
+      },
+      {
+        "word": "na",
+        "start": 1.08,
+        "end": 1.18
+      },
+      {
+        "word": "garagem.",
+        "start": 1.18,
+        "end": 1.68
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1965,
+      "peak_dbfs": -5.03,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-casa-home",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Minha casa tem uma varanda pequena.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "b3393b939a5b2afaf989bda47c4d20f83e54ec4140363d64cb0c38e5a873c061",
+    "path": "media/daily/2026-12-28/google-b3393b939a5b2afaf989bda4/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Minha",
+        "start": 0.0,
+        "end": 0.4
+      },
+      {
+        "word": "casa",
+        "start": 0.4,
+        "end": 0.84
+      },
+      {
+        "word": "tem",
+        "start": 0.84,
+        "end": 1.08
+      },
+      {
+        "word": "uma",
+        "start": 1.08,
+        "end": 1.3
+      },
+      {
+        "word": "varanda",
+        "start": 1.3,
+        "end": 1.78
+      },
+      {
+        "word": "pequena.",
+        "start": 1.78,
+        "end": 2.42
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2603,
+      "peak_dbfs": -4.18,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-casa-home",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "casa",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "dd2d292ce47ebb9bfcc0d89141edd316a362cda66154690d507121447f911b45",
+    "path": "media/daily/2026-12-28/google-dd2d292ce47ebb9bfcc0d891/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1267,
+      "peak_dbfs": -3.97,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-pe-foot",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Meu pé ficou molhado na grama.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "51bdfe6ca4e60ddfe6b997416d7046fadcdd770ccaf0afc547b3c22e671a65cb",
+    "path": "media/daily/2026-12-28/google-51bdfe6ca4e60ddfe6b99741/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Meu",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "word": "pé",
+        "start": 0.22,
+        "end": 0.44
+      },
+      {
+        "word": "ficou",
+        "start": 0.44,
+        "end": 0.7
+      },
+      {
+        "word": "molhado",
+        "start": 0.7,
+        "end": 1.14
+      },
+      {
+        "word": "na",
+        "start": 1.14,
+        "end": 1.26
+      },
+      {
+        "word": "grama.",
+        "start": 1.26,
+        "end": 1.66
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1847,
+      "peak_dbfs": -5.81,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-ano",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Passei um ano juntando dinheiro para fazer o curso.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "fc643f7cc2540148dd0ef06c2577a1414e60dd70ec24f40083203744f575b79d",
+    "path": "media/daily/2026-12-28/google-fc643f7cc2540148dd0ef06c/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "passei",
+        "start": 0.0,
+        "end": 0.68
+      },
+      {
+        "word": "um",
+        "start": 0.68,
+        "end": 0.8
+      },
+      {
+        "word": "ano",
+        "start": 0.8,
+        "end": 1.04
+      },
+      {
+        "word": "juntando",
+        "start": 1.04,
+        "end": 1.5
+      },
+      {
+        "word": "dinheiro",
+        "start": 1.5,
+        "end": 1.88
+      },
+      {
+        "word": "para",
+        "start": 1.88,
+        "end": 2.2
+      },
+      {
+        "word": "fazer",
+        "start": 2.2,
+        "end": 2.52
+      },
+      {
+        "word": "o",
+        "start": 2.52,
+        "end": 2.66
+      },
+      {
+        "word": "curso.",
+        "start": 2.66,
+        "end": 3.04
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 3272,
+      "peak_dbfs": -3.46,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-praia",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Deixei a mochila no carro antes de caminhar pela praia.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "8bbd89d186c12322b9b4f881df763dbdda2b777b7fea5f2e9a8a9a8e99418a98",
+    "path": "media/daily/2026-12-28/google-8bbd89d186c12322b9b4f881/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "deixei",
+        "start": 0.0,
+        "end": 0.5
+      },
+      {
+        "word": "a",
+        "start": 0.5,
+        "end": 0.58
+      },
+      {
+        "word": "mochila",
+        "start": 0.58,
+        "end": 0.92
+      },
+      {
+        "word": "no",
+        "start": 0.92,
+        "end": 1.06
+      },
+      {
+        "word": "carro",
+        "start": 1.06,
+        "end": 1.44
+      },
+      {
+        "word": "antes",
+        "start": 1.44,
+        "end": 1.88
+      },
+      {
+        "word": "de",
+        "start": 1.88,
+        "end": 2.06
+      },
+      {
+        "word": "caminhar",
+        "start": 2.06,
+        "end": 2.46
+      },
+      {
+        "word": "pela",
+        "start": 2.46,
+        "end": 2.64
+      },
+      {
+        "word": "praia.",
+        "start": 2.64,
+        "end": 3.08
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 3242,
+      "peak_dbfs": -4.82,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-praia",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "praia",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "092b8c599eb0b75fd57651c616626ae83b9883cae137f910f457b1a2943b0094",
+    "path": "media/daily/2026-12-28/google-092b8c599eb0b75fd57651c6/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 576,
+      "peak_dbfs": -7.09,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-camisa-shirt",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Pendurei a camisa branca atrás da porta.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "781dfe3082f37b36ef653cae88d5afb8219bc7305b84cfe1b9339de12c17041a",
+    "path": "media/daily/2026-12-28/google-781dfe3082f37b36ef653cae/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Pendurei",
+        "start": 0.0,
+        "end": 0.64
+      },
+      {
+        "word": "a",
+        "start": 0.64,
+        "end": 0.72
+      },
+      {
+        "word": "camisa",
+        "start": 0.72,
+        "end": 1.08
+      },
+      {
+        "word": "branca",
+        "start": 1.08,
+        "end": 1.54
+      },
+      {
+        "word": "atrás",
+        "start": 1.54,
+        "end": 1.72
+      },
+      {
+        "word": "da",
+        "start": 1.72,
+        "end": 1.92
+      },
+      {
+        "word": "porta.",
+        "start": 1.92,
+        "end": 2.26
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2559,
+      "peak_dbfs": -7.35,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-camisa-shirt",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "camisa",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "02638da0524e8f5d18ae7bf8ccc9db66eaa8cb5aa21009bc7d628c50e8a8a557",
+    "path": "media/daily/2026-12-28/google-02638da0524e8f5d18ae7bf8/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 849,
+      "peak_dbfs": -7.36,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-peixe-fish",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Um peixe pequeno nadou perto das pedras.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "0e540180a08809e7731134ada2c9041988052828c2e8cfd2e265eaa5f6cb8f1d",
+    "path": "media/daily/2026-12-28/google-0e540180a08809e7731134ad/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Um",
+        "start": 0.0,
+        "end": 0.18
+      },
+      {
+        "word": "peixe",
+        "start": 0.18,
+        "end": 0.46
+      },
+      {
+        "word": "pequeno",
+        "start": 0.46,
+        "end": 0.92
+      },
+      {
+        "word": "nadou",
+        "start": 0.92,
+        "end": 1.22
+      },
+      {
+        "word": "perto",
+        "start": 1.22,
+        "end": 1.46
+      },
+      {
+        "word": "das",
+        "start": 1.46,
+        "end": 1.76
+      },
+      {
+        "word": "pedras.",
+        "start": 1.76,
+        "end": 2.22
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2485,
+      "peak_dbfs": -6.04,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-peixe-fish",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "peixe",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "1c1d4066d5a660f59b05a842f118c6faefa66ca0b6a33cc5ec33143babd507fd",
+    "path": "media/daily/2026-12-28/google-1c1d4066d5a660f59b05a842/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 672,
+      "peak_dbfs": -7.32,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-bola-ball",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "bola",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "ed422a124a5205038f2877e7a4b61b07c00b50e80c62101d4269bd2e91b9c506",
+    "path": "media/daily/2026-12-28/google-ed422a124a5205038f2877e7/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 834,
+      "peak_dbfs": -8.31,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-dedo-finger",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "A tinta manchou a ponta do meu dedo.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "04a08dd3c83aa16654eba93ff28fb1a9d7f8efe61903cc000b57c62511ddc8f3",
+    "path": "media/daily/2026-12-28/google-04a08dd3c83aa16654eba93f/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "A",
+        "start": 0.0,
+        "end": 0.38
+      },
+      {
+        "word": "tinta",
+        "start": 0.38,
+        "end": 0.7
+      },
+      {
+        "word": "manchou",
+        "start": 0.7,
+        "end": 1.1
+      },
+      {
+        "word": "a",
+        "start": 1.1,
+        "end": 1.2
+      },
+      {
+        "word": "ponta",
+        "start": 1.2,
+        "end": 1.56
+      },
+      {
+        "word": "do",
+        "start": 1.56,
+        "end": 1.64
+      },
+      {
+        "word": "meu",
+        "start": 1.64,
+        "end": 1.76
+      },
+      {
+        "word": "dedo.",
+        "start": 1.76,
+        "end": 2.16
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2298,
+      "peak_dbfs": -5.68,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-dedo-finger",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "dedo",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "3877d66e0edea437127ea0b5010594fbc0f8cb36e4ece16e53ced1562f14bf1a",
+    "path": "media/daily/2026-12-28/google-3877d66e0edea437127ea0b5/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 456,
+      "peak_dbfs": -8.35,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-padaria-bakery",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Passei na padaria para comprar pão.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "83a5ed516a96fa4fa0f7b6fa0383ea81b248e7ea999c79b7a4ddd566e3a7b7eb",
+    "path": "media/daily/2026-12-28/google-83a5ed516a96fa4fa0f7b6fa/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "passei",
+        "start": 0.0,
+        "end": 0.7
+      },
+      {
+        "word": "na",
+        "start": 0.7,
+        "end": 0.8
+      },
+      {
+        "word": "padaria",
+        "start": 0.8,
+        "end": 1.26
+      },
+      {
+        "word": "para",
+        "start": 1.26,
+        "end": 1.5
+      },
+      {
+        "word": "comprar",
+        "start": 1.5,
+        "end": 1.8
+      },
+      {
+        "word": "pão.",
+        "start": 1.8,
+        "end": 2.2
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2354,
+      "peak_dbfs": -3.67,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-padaria-bakery",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "padaria",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "26c351bb7773bf46cf68dbc7c2db7bc349132e525ce8fa0e2a0e8fd5d156430d",
+    "path": "media/daily/2026-12-28/google-26c351bb7773bf46cf68dbc7/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 856,
+      "peak_dbfs": -6.41,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-expr-dar-um-jeito",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Vou dar um jeito nessa torneira antes do fim de semana.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "7091831523a60aa63e7e4ee6e49cb95ccd9324687a63d6e331b02dcdd3564fab",
+    "path": "media/daily/2026-12-28/google-7091831523a60aa63e7e4ee6/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "Vou",
+        "start": 0.0,
+        "end": 0.32
+      },
+      {
+        "word": "dar",
+        "start": 0.32,
+        "end": 0.48
+      },
+      {
+        "word": "um",
+        "start": 0.48,
+        "end": 0.6
+      },
+      {
+        "word": "jeito",
+        "start": 0.6,
+        "end": 0.82
+      },
+      {
+        "word": "nessa",
+        "start": 0.82,
+        "end": 1.08
+      },
+      {
+        "word": "torneira",
+        "start": 1.08,
+        "end": 1.66
+      },
+      {
+        "word": "antes",
+        "start": 1.66,
+        "end": 2.1
+      },
+      {
+        "word": "do",
+        "start": 2.1,
+        "end": 2.28
+      },
+      {
+        "word": "fim",
+        "start": 2.28,
+        "end": 2.48
+      },
+      {
+        "word": "de",
+        "start": 2.48,
+        "end": 2.6
+      },
+      {
+        "word": "semana.",
+        "start": 2.6,
+        "end": 3.0
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 3258,
+      "peak_dbfs": -5.7,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-expr-dar-um-jeito",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "dar um jeito",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "d7e907fd1c337e403dd5f34465d294182def804849b9fd74423a464d01ec9488",
+    "path": "media/daily/2026-12-28/google-d7e907fd1c337e403dd5f344/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1141,
+      "peak_dbfs": -4.12,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-banana-fruit",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Levei uma banana madura para o lanche.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "1a9455500a1cbe3d0fa3502addad23f3a03f790771d177d5b6aa2d9c3d9e598a",
+    "path": "media/daily/2026-12-28/google-1a9455500a1cbe3d0fa3502a/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Levei",
+        "start": 0.0,
+        "end": 0.46
+      },
+      {
+        "word": "uma",
+        "start": 0.46,
+        "end": 0.58
+      },
+      {
+        "word": "banana",
+        "start": 0.58,
+        "end": 0.92
+      },
+      {
+        "word": "madura",
+        "start": 0.92,
+        "end": 1.4
+      },
+      {
+        "word": "para",
+        "start": 1.4,
+        "end": 1.58
+      },
+      {
+        "word": "o",
+        "start": 1.58,
+        "end": 1.72
+      },
+      {
+        "word": "lanche.",
+        "start": 1.72,
+        "end": 2.06
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2333,
+      "peak_dbfs": -4.74,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-banana-fruit",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "banana",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "578ee8d4b387355416bf513ed43db4fb688961cc8eda1a0a9816c7df21713139",
+    "path": "media/daily/2026-12-28/google-578ee8d4b387355416bf513e/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 866,
+      "peak_dbfs": -5.38,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-caminhao-truck",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O caminhão de entregas parou no pátio.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "7d3244300e1e3a68c978590e315313171a97a8ef27c0a7fa0f1b2ab443c03157",
+    "path": "media/daily/2026-12-28/google-7d3244300e1e3a68c978590e/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.36
+      },
+      {
+        "word": "caminhão",
+        "start": 0.36,
+        "end": 0.84
+      },
+      {
+        "word": "de",
+        "start": 0.84,
+        "end": 0.98
+      },
+      {
+        "word": "entregas",
+        "start": 0.98,
+        "end": 1.62
+      },
+      {
+        "word": "parou",
+        "start": 1.62,
+        "end": 1.98
+      },
+      {
+        "word": "no",
+        "start": 1.98,
+        "end": 2.14
+      },
+      {
+        "word": "pátio.",
+        "start": 2.14,
+        "end": 2.74
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2935,
+      "peak_dbfs": -5.39,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-caminhao-truck",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "caminhão",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "1543ef4a281223a2b4805cc123636815744637469f7a559ffaf45a6076a3d39f",
+    "path": "media/daily/2026-12-28/google-1543ef4a281223a2b4805cc1/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 802,
+      "peak_dbfs": -6.58,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-hospital",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O hospital abriu uma nova ala.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "b253d04b8123ce5d557b73c0be07b6d4cb0cb21315d335e4df5212bd5a0206e9",
+    "path": "media/daily/2026-12-28/google-b253d04b8123ce5d557b73c0/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.34
+      },
+      {
+        "word": "hospital",
+        "start": 0.34,
+        "end": 0.7
+      },
+      {
+        "word": "abriu",
+        "start": 0.7,
+        "end": 1.12
+      },
+      {
+        "word": "uma",
+        "start": 1.12,
+        "end": 1.26
+      },
+      {
+        "word": "nova",
+        "start": 1.26,
+        "end": 1.56
+      },
+      {
+        "word": "ala.",
+        "start": 1.56,
+        "end": 2.02
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2219,
+      "peak_dbfs": -6.64,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-hospital",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "hospital",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "8b07da781c5cbb0e5ff81345255bca2d4dce2a0569320f86b6233dbbb0cc0255",
+    "path": "media/daily/2026-12-28/google-8b07da781c5cbb0e5ff81345/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1378,
+      "peak_dbfs": -3.84,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-onibus-bus",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O ônibus parou em frente ao parque.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "d44759228f683392b02ac55b31f7f637c1e84c85fcc0786b28b710e88cbc02f7",
+    "path": "media/daily/2026-12-28/google-d44759228f683392b02ac55b/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.28
+      },
+      {
+        "word": "ônibus",
+        "start": 0.28,
+        "end": 0.68
+      },
+      {
+        "word": "parou",
+        "start": 0.68,
+        "end": 1.0
+      },
+      {
+        "word": "em",
+        "start": 1.0,
+        "end": 1.12
+      },
+      {
+        "word": "frente",
+        "start": 1.12,
+        "end": 1.34
+      },
+      {
+        "word": "ao",
+        "start": 1.34,
+        "end": 1.5
+      },
+      {
+        "word": "parque.",
+        "start": 1.5,
+        "end": 1.96
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2152,
+      "peak_dbfs": -4.4,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-presente-gift",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O presente ficou escondido no armário.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "cc477f1a8d2933d5aff931c6ee4a9f30adaa3061b03ea1c188ae51a0f78964f2",
+    "path": "media/daily/2026-12-28/google-cc477f1a8d2933d5aff931c6/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.16
+      },
+      {
+        "word": "presente",
+        "start": 0.16,
+        "end": 0.56
+      },
+      {
+        "word": "ficou",
+        "start": 0.56,
+        "end": 1.02
+      },
+      {
+        "word": "escondido",
+        "start": 1.02,
+        "end": 1.66
+      },
+      {
+        "word": "no",
+        "start": 1.66,
+        "end": 1.8
+      },
+      {
+        "word": "armário.",
+        "start": 1.8,
+        "end": 2.28
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2443,
+      "peak_dbfs": -4.94,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-presente-gift",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "presente",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "32ae171e1a2b85df5c41631f1ca013f03cc3cb15f34eb90e85728140106eee12",
+    "path": "media/daily/2026-12-28/google-32ae171e1a2b85df5c41631f/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 840,
+      "peak_dbfs": -6.8,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-relogio-watch",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O relógio ficou sobre a mesa da cozinha.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "27e3ff0d1253ce5ee13686deb74b8414f4c914bff47c0fcffa6c0d1fb2a594c3",
+    "path": "media/daily/2026-12-28/google-27e3ff0d1253ce5ee13686de/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.58
+      },
+      {
+        "word": "relógio",
+        "start": 0.58,
+        "end": 1.08
+      },
+      {
+        "word": "ficou",
+        "start": 1.08,
+        "end": 1.24
+      },
+      {
+        "word": "sobre",
+        "start": 1.24,
+        "end": 1.56
+      },
+      {
+        "word": "a",
+        "start": 1.56,
+        "end": 1.68
+      },
+      {
+        "word": "mesa",
+        "start": 1.68,
+        "end": 1.86
+      },
+      {
+        "word": "da",
+        "start": 1.86,
+        "end": 2.1
+      },
+      {
+        "word": "cozinha.",
+        "start": 2.1,
+        "end": 2.6
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2759,
+      "peak_dbfs": -6.13,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-aviao-aircraft",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O avião passou acima das nuvens.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "0fb4894a63b79ca1f01e5d8db2ef3b06a19f9914c59c447142a49a6cc823380a",
+    "path": "media/daily/2026-12-28/google-0fb4894a63b79ca1f01e5d8d/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.2
+      },
+      {
+        "word": "avião",
+        "start": 0.2,
+        "end": 0.6
+      },
+      {
+        "word": "passou",
+        "start": 0.6,
+        "end": 0.94
+      },
+      {
+        "word": "acima",
+        "start": 0.94,
+        "end": 1.36
+      },
+      {
+        "word": "das",
+        "start": 1.36,
+        "end": 1.54
+      },
+      {
+        "word": "nuvens.",
+        "start": 1.54,
+        "end": 2.0
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2335,
+      "peak_dbfs": -5.13,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-aviao-aircraft",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "avião",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "e1e7cd126edb74cc661dfc17cdd46165161e05eb7c7415707f249d961e5a834b",
+    "path": "media/daily/2026-12-28/google-e1e7cd126edb74cc661dfc17/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 822,
+      "peak_dbfs": -8.18,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-braco-arm",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Estiquei o braço para alcançar a caixa.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "7cc52df8765a78192d053412c2df4622595e23bf5a8e1cb25faa6a3d476f142e",
+    "path": "media/daily/2026-12-28/google-7cc52df8765a78192d053412/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Estiquei",
+        "start": 0.0,
+        "end": 0.64
+      },
+      {
+        "word": "o",
+        "start": 0.64,
+        "end": 0.72
+      },
+      {
+        "word": "braço",
+        "start": 0.72,
+        "end": 1.14
+      },
+      {
+        "word": "para",
+        "start": 1.14,
+        "end": 1.32
+      },
+      {
+        "word": "alcançar",
+        "start": 1.32,
+        "end": 1.86
+      },
+      {
+        "word": "a",
+        "start": 1.86,
+        "end": 2.0
+      },
+      {
+        "word": "caixa.",
+        "start": 2.0,
+        "end": 2.46
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2714,
+      "peak_dbfs": -4.44,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-braco-arm",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "braço",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "1a41a9b5b6dde632192c1001aceb58bb2dba78b756193ae4c30231022696de77",
+    "path": "media/daily/2026-12-28/google-1a41a9b5b6dde632192c1001/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 744,
+      "peak_dbfs": -6.75,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-valeu",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "valeu",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "c41292c85468caf3cbfff6b3956dd8eb1d3ee25a5ec8ed1d0ea86a48dfef0aea",
+    "path": "media/daily/2026-12-28/google-c41292c85468caf3cbfff6b3/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 619,
+      "peak_dbfs": -5.76,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-expr-de-olho",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "A porteira está de olho no portão enquanto eu busco as chaves.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "a9b9fe1ccb95b48acd6e616e4229203d06e2f2b7dc232d297d6d55e6c361b2bc",
+    "path": "media/daily/2026-12-28/google-a9b9fe1ccb95b48acd6e616e/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "A",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "word": "porteira",
+        "start": 0.22,
+        "end": 0.74
+      },
+      {
+        "word": "está",
+        "start": 0.74,
+        "end": 0.94
+      },
+      {
+        "word": "de",
+        "start": 0.94,
+        "end": 1.12
+      },
+      {
+        "word": "olho",
+        "start": 1.12,
+        "end": 1.28
+      },
+      {
+        "word": "no",
+        "start": 1.28,
+        "end": 1.44
+      },
+      {
+        "word": "portão",
+        "start": 1.44,
+        "end": 1.94
+      },
+      {
+        "word": "enquanto",
+        "start": 1.94,
+        "end": 2.3
+      },
+      {
+        "word": "eu",
+        "start": 2.3,
+        "end": 2.54
+      },
+      {
+        "word": "busco",
+        "start": 2.54,
+        "end": 2.96
+      },
+      {
+        "word": "as",
+        "start": 2.96,
+        "end": 3.1
+      },
+      {
+        "word": "chaves.",
+        "start": 3.1,
+        "end": 3.48
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 3802,
+      "peak_dbfs": -6.33,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-escola-school",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "A escola fica perto da praça.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "16aa25024e6228cdd246d7a26f10fb72ff41315f23ceee2f74d8b4af4e8a4393",
+    "path": "media/daily/2026-12-28/google-16aa25024e6228cdd246d7a2/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "A",
+        "start": 0.0,
+        "end": 0.18
+      },
+      {
+        "word": "escola",
+        "start": 0.18,
+        "end": 0.54
+      },
+      {
+        "word": "fica",
+        "start": 0.54,
+        "end": 0.86
+      },
+      {
+        "word": "perto",
+        "start": 0.86,
+        "end": 1.16
+      },
+      {
+        "word": "da",
+        "start": 1.16,
+        "end": 1.38
+      },
+      {
+        "word": "praça.",
+        "start": 1.38,
+        "end": 1.88
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2099,
+      "peak_dbfs": -4.42,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-escola-school",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "escola",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "509d1c62f3351d5251385ac5aae9b2895e49ce73f5cfad345e7af93474ae54ca",
+    "path": "media/daily/2026-12-28/google-509d1c62f3351d5251385ac5/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 933,
+      "peak_dbfs": -7.17,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-rua-street",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "A rua ficou tranquila depois da chuva.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "7d2c712db29ae1af043ece97ea3ee0e36d21a8403ddf8a93e060094410c23080",
+    "path": "media/daily/2026-12-28/google-7d2c712db29ae1af043ece97/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "A",
+        "start": 0.0,
+        "end": 0.18
+      },
+      {
+        "word": "rua",
+        "start": 0.18,
+        "end": 0.4
+      },
+      {
+        "word": "ficou",
+        "start": 0.4,
+        "end": 0.68
+      },
+      {
+        "word": "tranquila",
+        "start": 0.68,
+        "end": 1.34
+      },
+      {
+        "word": "depois",
+        "start": 1.34,
+        "end": 1.58
+      },
+      {
+        "word": "da",
+        "start": 1.58,
+        "end": 1.84
+      },
+      {
+        "word": "chuva.",
+        "start": 1.84,
+        "end": 2.28
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2491,
+      "peak_dbfs": -6.37,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-expr-e-ai",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "E aí, Marina? Gostou da aula de cerâmica?",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "b34738c140cdc17322a16208ddffdc6fd4825c8497466510508a6392a6aaf706",
+    "path": "media/daily/2026-12-28/google-b34738c140cdc17322a16208/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "E",
+        "start": 0.0,
+        "end": 0.2
+      },
+      {
+        "word": "aí,",
+        "start": 0.2,
+        "end": 0.38
+      },
+      {
+        "word": "Marina?",
+        "start": 0.48,
+        "end": 0.72
+      },
+      {
+        "word": "Gostou",
+        "start": 1.2,
+        "end": 1.58
+      },
+      {
+        "word": "da",
+        "start": 1.58,
+        "end": 1.78
+      },
+      {
+        "word": "aula",
+        "start": 1.78,
+        "end": 2.0
+      },
+      {
+        "word": "de",
+        "start": 2.0,
+        "end": 2.2
+      },
+      {
+        "word": "cerâmica?",
+        "start": 2.2,
+        "end": 2.8
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 3026,
+      "peak_dbfs": -6.91,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-expr-e-ai",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "e aí",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "d06509341102e9d53bc738fe6fc1bc31b2d01770287669e843ca14d068c09166",
+    "path": "media/daily/2026-12-28/google-d06509341102e9d53bc738fe/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 759,
+      "peak_dbfs": -6.75,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-expr-ir-embora",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Prefiro ir embora antes que comece a chover forte.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "bec125d06eca0950aed6db00c73e79c094010ccee33bc6a5f36d441cdda894f3",
+    "path": "media/daily/2026-12-28/google-bec125d06eca0950aed6db00/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "Prefiro",
+        "start": 0.0,
+        "end": 0.48
+      },
+      {
+        "word": "ir",
+        "start": 0.48,
+        "end": 0.58
+      },
+      {
+        "word": "embora",
+        "start": 0.58,
+        "end": 0.86
+      },
+      {
+        "word": "antes",
+        "start": 0.86,
+        "end": 1.26
+      },
+      {
+        "word": "que",
+        "start": 1.26,
+        "end": 1.44
+      },
+      {
+        "word": "comece",
+        "start": 1.44,
+        "end": 1.88
+      },
+      {
+        "word": "a",
+        "start": 1.88,
+        "end": 1.98
+      },
+      {
+        "word": "chover",
+        "start": 1.98,
+        "end": 2.2
+      },
+      {
+        "word": "forte.",
+        "start": 2.2,
+        "end": 2.64
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2909,
+      "peak_dbfs": -5.92,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-expr-ir-embora",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "ir embora",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "54fd1ea360cb0337ba5ddb6c47e8b16680248f28028391fdec226f1d6746c3a0",
+    "path": "media/daily/2026-12-28/google-54fd1ea360cb0337ba5ddb6c/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1024,
+      "peak_dbfs": -6.51,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-expr-meu-irmao-address",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Meu irmão, que surpresa boa!",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "18554ecc87eb3c371cf7e9ef6499e3c4b3b2d7a6c947d2e4a712ce03b26b36fc",
+    "path": "media/daily/2026-12-28/google-18554ecc87eb3c371cf7e9ef/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Meu",
+        "start": 0.0,
+        "end": 0.52
+      },
+      {
+        "word": "irmão,",
+        "start": 0.52,
+        "end": 1.0
+      },
+      {
+        "word": "que",
+        "start": 1.28,
+        "end": 1.36
+      },
+      {
+        "word": "surpresa",
+        "start": 1.36,
+        "end": 1.86
+      },
+      {
+        "word": "boa.",
+        "start": 1.86,
+        "end": 2.22
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2503,
+      "peak_dbfs": -6.68,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-expr-por-causa-de",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "O voo foi adiado por causa de uma tempestade perto do aeroporto.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "742ce1a5f223d77e7b318147ee45f85a0e5f17c64116f17fe497c8f73e98c6d2",
+    "path": "media/daily/2026-12-28/google-742ce1a5f223d77e7b318147/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "O",
+        "start": 0.0,
+        "end": 0.34
+      },
+      {
+        "word": "voo",
+        "start": 0.34,
+        "end": 0.64
+      },
+      {
+        "word": "foi",
+        "start": 0.64,
+        "end": 0.88
+      },
+      {
+        "word": "adiado",
+        "start": 0.88,
+        "end": 1.38
+      },
+      {
+        "word": "por",
+        "start": 1.38,
+        "end": 1.54
+      },
+      {
+        "word": "causa",
+        "start": 1.54,
+        "end": 1.74
+      },
+      {
+        "word": "de",
+        "start": 1.74,
+        "end": 1.92
+      },
+      {
+        "word": "uma",
+        "start": 1.92,
+        "end": 2.04
+      },
+      {
+        "word": "tempestade",
+        "start": 2.04,
+        "end": 2.72
+      },
+      {
+        "word": "perto",
+        "start": 2.72,
+        "end": 2.96
+      },
+      {
+        "word": "do",
+        "start": 2.96,
+        "end": 3.26
+      },
+      {
+        "word": "aeroporto.",
+        "start": 3.26,
+        "end": 3.94
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 4185,
+      "peak_dbfs": -4.29,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-expr-por-causa-de",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "por causa de",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "4ab55c389592ea5164e75b892fb8d7a0dfbe3e149ebce6ff6205969a66f7d9b1",
+    "path": "media/daily/2026-12-28/google-4ab55c389592ea5164e75b89/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 970,
+      "peak_dbfs": -6.98,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-expr-ter-que",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Para entrar no museu, você tem que guardar a mochila.",
+    "speaker": "pt-BR-Chirp3-HD-Charon",
+    "role": "alternate",
+    "sha256": "22de93094084d640e22f4a16eac74c6aad8d5699fa22160283e80f3c661874b0",
+    "path": "media/daily/2026-12-28/google-22de93094084d640e22f4a16/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "Para",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "word": "entrar",
+        "start": 0.22,
+        "end": 0.52
+      },
+      {
+        "word": "no",
+        "start": 0.52,
+        "end": 0.7
+      },
+      {
+        "word": "museu",
+        "start": 0.7,
+        "end": 1.06
+      },
+      {
+        "word": "você",
+        "start": 1.06,
+        "end": 1.32
+      },
+      {
+        "word": "tem",
+        "start": 1.32,
+        "end": 1.52
+      },
+      {
+        "word": "que",
+        "start": 1.52,
+        "end": 1.64
+      },
+      {
+        "word": "guardar",
+        "start": 1.64,
+        "end": 2.04
+      },
+      {
+        "word": "a",
+        "start": 2.04,
+        "end": 2.14
+      },
+      {
+        "word": "mochila.",
+        "start": 2.14,
+        "end": 2.62
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2800,
+      "peak_dbfs": -5.06,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-pra",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "para",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "1515088bc194735fd4afccecb6a9b700928b710ba7ee3ac466fbd353850e1658",
+    "path": "media/daily/2026-12-28/google-1515088bc194735fd4afccec/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 534,
+      "peak_dbfs": -8.95,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-fazer-do",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "fazer",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "d24130730419e474bf91b2b723ff8dc918d212e4874beba272b03e575affa4f7",
+    "path": "media/daily/2026-12-28/google-d24130730419e474bf91b2b7/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 760,
+      "peak_dbfs": -8.74,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-bem-well",
+    "locale": "pt-PT",
+    "kind": "word",
+    "text": "bem",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "alternate",
+    "sha256": "9d0456c5207ce7aa491de183704686a433408840f618775e03575f2e74c9c00e",
+    "path": "media/daily/2026-12-28/google-9d0456c5207ce7aa491de183/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 568,
+      "peak_dbfs": -6.31,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-esse",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Você pode me emprestar esse lápis?",
+    "speaker": "pt-BR-Chirp3-HD-Aoede",
+    "role": "alternate",
+    "sha256": "a553d4873687fb0e56a03c2f99048ddc6d6d4c7d149f9adf0c2a53edf1f2b73e",
+    "path": "media/daily/2026-12-28/google-a553d4873687fb0e56a03c2f/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Você",
+        "start": 0.0,
+        "end": 0.56
+      },
+      {
+        "word": "pode",
+        "start": 0.56,
+        "end": 0.88
+      },
+      {
+        "word": "me",
+        "start": 0.88,
+        "end": 1.0
+      },
+      {
+        "word": "emprestar",
+        "start": 1.0,
+        "end": 1.38
+      },
+      {
+        "word": "esse",
+        "start": 1.38,
+        "end": 1.62
+      },
+      {
+        "word": "lápis?",
+        "start": 1.62,
+        "end": 2.12
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2438,
+      "peak_dbfs": -5.74,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-cara-person",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "cara",
+    "speaker": "pt-BR-Chirp3-HD-Aoede",
+    "role": "alternate",
+    "sha256": "6933fd795d1b0bb43cffa4e14b7ff785bf263f65e68d0fdde582330b309476b8",
+    "path": "media/daily/2026-12-28/google-6933fd795d1b0bb43cffa4e1/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 835,
+      "peak_dbfs": -6.42,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-meu",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Meu caderno ficou na mesa.",
+    "speaker": "pt-BR-Chirp3-HD-Aoede",
+    "role": "alternate",
+    "sha256": "391617a364bc8e9631d7db2590601cae48d5db2096e30cef1c9269c5344711ad",
+    "path": "media/daily/2026-12-28/google-391617a364bc8e9631d7db25/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Meu",
+        "start": 0.0,
+        "end": 0.38
+      },
+      {
+        "word": "caderno",
+        "start": 0.38,
+        "end": 0.94
+      },
+      {
+        "word": "ficou",
+        "start": 0.94,
+        "end": 1.1
+      },
+      {
+        "word": "na",
+        "start": 1.1,
+        "end": 1.3
+      },
+      {
+        "word": "mesa.",
+        "start": 1.3,
+        "end": 1.68
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1957,
+      "peak_dbfs": -7.74,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-meu",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "meu",
+    "speaker": "pt-BR-Chirp3-HD-Aoede",
+    "role": "alternate",
+    "sha256": "ed20e38cdc4ded201d53f0a89ba6fb9c342fcb87b8db072eeef74fc93b6e3f20",
+    "path": "media/daily/2026-12-28/google-ed20e38cdc4ded201d53f0a8/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 456,
+      "peak_dbfs": -11.44,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-meu-address",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "meu",
+    "speaker": "pt-BR-Chirp3-HD-Aoede",
+    "role": "alternate",
+    "sha256": "ed20e38cdc4ded201d53f0a89ba6fb9c342fcb87b8db072eeef74fc93b6e3f20",
+    "path": "media/daily/2026-12-28/google-ed20e38cdc4ded201d53f0a8/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 456,
+      "peak_dbfs": -11.44,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-aqui",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Pode deixar seu casaco aqui, perto da estante.",
+    "speaker": "pt-BR-Chirp3-HD-Aoede",
+    "role": "alternate",
+    "sha256": "ea1820314bf5829aa9d18bea9b54027237e4b68b59778fee71c7a00f8db4283c",
+    "path": "media/daily/2026-12-28/google-ea1820314bf5829aa9d18bea/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "Pode",
+        "start": 0.0,
+        "end": 0.5
+      },
+      {
+        "word": "deixar",
+        "start": 0.5,
+        "end": 0.84
+      },
+      {
+        "word": "seu",
+        "start": 0.84,
+        "end": 1.1
+      },
+      {
+        "word": "casaco",
+        "start": 1.1,
+        "end": 1.58
+      },
+      {
+        "word": "aqui?",
+        "start": 1.58,
+        "end": 1.86
+      },
+      {
+        "word": "Perto",
+        "start": 2.34,
+        "end": 2.66
+      },
+      {
+        "word": "da",
+        "start": 2.66,
+        "end": 2.82
+      },
+      {
+        "word": "estante.",
+        "start": 2.82,
+        "end": 3.36
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 3652,
+      "peak_dbfs": -4.6,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-mas",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "mas",
+    "speaker": "pt-BR-Chirp3-HD-Aoede",
+    "role": "alternate",
+    "sha256": "478cd9101bcb91587cc5bc4a2f17f76578d897ebd5823bbc30d3ef1fd184b104",
+    "path": "media/daily/2026-12-28/google-478cd9101bcb91587cc5bc4a/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 696,
+      "peak_dbfs": -6.09,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-ser-focus",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "ser",
+    "speaker": "pt-BR-Chirp3-HD-Aoede",
+    "role": "alternate",
+    "sha256": "4873a85b390b20a8c2e976357eab27e458de01aafe5db455d05d3386b1023544",
+    "path": "media/daily/2026-12-28/google-4873a85b390b20a8c2e97635/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 504,
+      "peak_dbfs": -9.98,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-de-verb-complement",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Eu gosto de cozinhar.",
+    "speaker": "pt-BR-Chirp3-HD-Aoede",
+    "role": "alternate",
+    "sha256": "168be58264a8d6df0785036b95f47d66eeec961d384abe7e20a4e6ffad1187e1",
+    "path": "media/daily/2026-12-28/google-168be58264a8d6df0785036b/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Eu",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "word": "gosto",
+        "start": 0.22,
+        "end": 0.64
+      },
+      {
+        "word": "de",
+        "start": 0.64,
+        "end": 0.8
+      },
+      {
+        "word": "cozinhar.",
+        "start": 0.8,
+        "end": 1.48
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1652,
+      "peak_dbfs": -7.57,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-esse-pronoun",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Esse é o que eu quero.",
+    "speaker": "pt-BR-Chirp3-HD-Aoede",
+    "role": "alternate",
+    "sha256": "8a0274f153f2f10d031a7804692cefe423800589fa318f1e20f2ee8c6cc2511d",
+    "path": "media/daily/2026-12-28/google-8a0274f153f2f10d031a7804/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Esse",
+        "start": 0.46,
+        "end": 0.62
+      },
+      {
+        "word": "é",
+        "start": 0.62,
+        "end": 0.7
+      },
+      {
+        "word": "o",
+        "start": 0.7,
+        "end": 0.76
+      },
+      {
+        "word": "que",
+        "start": 0.76,
+        "end": 0.84
+      },
+      {
+        "word": "eu",
+        "start": 0.84,
+        "end": 0.92
+      },
+      {
+        "word": "quero.",
+        "start": 0.92,
+        "end": 1.22
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1368,
+      "peak_dbfs": -7.65,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-teu",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Onde está teu casaco?",
+    "speaker": "pt-BR-Chirp3-HD-Aoede",
+    "role": "alternate",
+    "sha256": "c9aab27968c60b681ee0e218bf31acebdbdea40b5747ccf6d4f6502f1be2bc68",
+    "path": "media/daily/2026-12-28/google-c9aab27968c60b681ee0e218/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "Onde",
+        "start": 0.0,
+        "end": 0.68
+      },
+      {
+        "word": "está",
+        "start": 0.68,
+        "end": 0.9
+      },
+      {
+        "word": "teu",
+        "start": 0.9,
+        "end": 1.1
+      },
+      {
+        "word": "casaco?",
+        "start": 1.1,
+        "end": 1.66
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1844,
+      "peak_dbfs": -6.32,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-dinheiro",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Guardei o dinheiro da passagem no bolso da frente.",
+    "speaker": "pt-BR-Chirp3-HD-Aoede",
+    "role": "alternate",
+    "sha256": "686d14b861cd401129c670ca52df31ce35a1317de6fe0a2e901f7857a6f5d031",
+    "path": "media/daily/2026-12-28/google-686d14b861cd401129c670ca/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "Guardei",
+        "start": 0.0,
+        "end": 0.7
+      },
+      {
+        "word": "o",
+        "start": 0.7,
+        "end": 0.84
+      },
+      {
+        "word": "dinheiro",
+        "start": 0.84,
+        "end": 1.16
+      },
+      {
+        "word": "da",
+        "start": 1.16,
+        "end": 1.4
+      },
+      {
+        "word": "passagem",
+        "start": 1.4,
+        "end": 2.04
+      },
+      {
+        "word": "no",
+        "start": 2.04,
+        "end": 2.14
+      },
+      {
+        "word": "bolso",
+        "start": 2.14,
+        "end": 2.48
+      },
+      {
+        "word": "da",
+        "start": 2.48,
+        "end": 2.62
+      },
+      {
+        "word": "frente.",
+        "start": 2.62,
+        "end": 3.08
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 3216,
+      "peak_dbfs": -5.42,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-dinheiro",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "dinheiro",
+    "speaker": "pt-BR-Chirp3-HD-Aoede",
+    "role": "alternate",
+    "sha256": "9f69fe0a54c1b2de22b6a875c4e464d30c76ca36cf7a704d0432f75aac3a16af",
+    "path": "media/daily/2026-12-28/google-9f69fe0a54c1b2de22b6a875/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 992,
+      "peak_dbfs": -10.6,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-policia",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Depois do concerto, a polícia orientou o trânsito.",
+    "speaker": "pt-BR-Chirp3-HD-Aoede",
+    "role": "alternate",
+    "sha256": "fec79d0a630502247469330e7de645040b4d2c86b0d4086367a8cc8fac667767",
+    "path": "media/daily/2026-12-28/google-fec79d0a630502247469330e/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "Depois",
+        "start": 0.0,
+        "end": 0.56
+      },
+      {
+        "word": "do",
+        "start": 0.56,
+        "end": 0.78
+      },
+      {
+        "word": "concerto,",
+        "start": 0.78,
+        "end": 1.48
+      },
+      {
+        "word": "a",
+        "start": 1.68,
+        "end": 1.78
+      },
+      {
+        "word": "polícia",
+        "start": 1.78,
+        "end": 2.16
+      },
+      {
+        "word": "orientou",
+        "start": 2.16,
+        "end": 2.68
+      },
+      {
+        "word": "o",
+        "start": 2.68,
+        "end": 2.82
+      },
+      {
+        "word": "trânsito.",
+        "start": 2.82,
+        "end": 3.36
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 3626,
+      "peak_dbfs": -5.47,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-policia",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "polícia",
+    "speaker": "pt-BR-Chirp3-HD-Aoede",
+    "role": "alternate",
+    "sha256": "082b5ef9d52bf6e482b023220e28a0cf6b4c4aa7b81920658e78775aa8616b2b",
+    "path": "media/daily/2026-12-28/google-082b5ef9d52bf6e482b02322/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 818,
+      "peak_dbfs": -9.08,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-nunca",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Meu avô nunca aprendeu a andar de bicicleta.",
+    "speaker": "pt-BR-Chirp3-HD-Aoede",
+    "role": "alternate",
+    "sha256": "4fd7a0ce294785d4d65444b6bf03d2b4fdeb0c9572050641ecc54903b85e0ea1",
+    "path": "media/daily/2026-12-28/google-4fd7a0ce294785d4d65444b6/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "Meu",
+        "start": 0.0,
+        "end": 0.32
+      },
+      {
+        "word": "avô",
+        "start": 0.32,
+        "end": 0.62
+      },
+      {
+        "word": "nunca",
+        "start": 0.62,
+        "end": 0.82
+      },
+      {
+        "word": "aprendeu",
+        "start": 0.82,
+        "end": 1.34
+      },
+      {
+        "word": "a",
+        "start": 1.34,
+        "end": 1.42
+      },
+      {
+        "word": "andar",
+        "start": 1.42,
+        "end": 1.64
+      },
+      {
+        "word": "de",
+        "start": 1.64,
+        "end": 1.84
+      },
+      {
+        "word": "bicicleta.",
+        "start": 1.84,
+        "end": 2.48
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2697,
+      "peak_dbfs": -6.08,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-bola-ball",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "A bola rolou até o portão.",
+    "speaker": "pt-BR-Chirp3-HD-Aoede",
+    "role": "alternate",
+    "sha256": "e520a001e992ac3a9f001616ba240d424724e80f13fb81e019e671264a2ffd96",
+    "path": "media/daily/2026-12-28/google-e520a001e992ac3a9f001616/audio.mp3",
+    "revision": 2,
+    "timings": [
+      {
+        "word": "A",
+        "start": 0.0,
+        "end": 0.5
+      },
+      {
+        "word": "bola",
+        "start": 0.5,
+        "end": 0.78
+      },
+      {
+        "word": "rolou",
+        "start": 0.78,
+        "end": 1.18
+      },
+      {
+        "word": "até",
+        "start": 1.18,
+        "end": 1.46
+      },
+      {
+        "word": "o",
+        "start": 1.46,
+        "end": 1.62
+      },
+      {
+        "word": "portão.",
+        "start": 1.62,
+        "end": 2.1
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2301,
+      "peak_dbfs": -4.92,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-agua-water",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Coloquei água fresca na jarra.",
+    "speaker": "pt-BR-Chirp3-HD-Aoede",
+    "role": "alternate",
+    "sha256": "bdb2503330f6e39c60757a3b28339907284a3a973c39aa5bbe98d60e403d670b",
+    "path": "media/daily/2026-12-28/google-bdb2503330f6e39c60757a3b/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "Coloquei",
+        "start": 0.0,
+        "end": 0.74
+      },
+      {
+        "word": "água",
+        "start": 0.74,
+        "end": 1.02
+      },
+      {
+        "word": "fresca",
+        "start": 1.02,
+        "end": 1.52
+      },
+      {
+        "word": "na",
+        "start": 1.52,
+        "end": 1.62
+      },
+      {
+        "word": "jarra.",
+        "start": 1.62,
+        "end": 2.1
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2225,
+      "peak_dbfs": -6.65,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-onibus-bus",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "ônibus",
+    "speaker": "pt-BR-Chirp3-HD-Aoede",
+    "role": "alternate",
+    "sha256": "f0f981cf016e5efde973791921394b9b169ba9bc587bfb6ec164a80446530197",
+    "path": "media/daily/2026-12-28/google-f0f981cf016e5efde9737919/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 744,
+      "peak_dbfs": -9.25,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-voltar",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "voltar",
+    "speaker": "pt-BR-Chirp3-HD-Aoede",
+    "role": "alternate",
+    "sha256": "b8da8afd1541f471d8a55f944f609262fad63de8dc80526b3a52e14307529d08",
+    "path": "media/daily/2026-12-28/google-b8da8afd1541f471d8a55f94/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 973,
+      "peak_dbfs": -7.92,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-porta-door",
+    "locale": "pt-BR",
+    "kind": "example",
+    "text": "Deixei a porta da cozinha aberta.",
+    "speaker": "pt-BR-Chirp3-HD-Aoede",
+    "role": "alternate",
+    "sha256": "146c35c930dfea71a258beea4b4c25b85bfa6ec37908fe99d818ec882e4dbbf4",
+    "path": "media/daily/2026-12-28/google-146c35c930dfea71a258beea/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "deixei",
+        "start": 0.0,
+        "end": 0.68
+      },
+      {
+        "word": "a",
+        "start": 0.68,
+        "end": 0.8
+      },
+      {
+        "word": "porta",
+        "start": 0.8,
+        "end": 1.08
+      },
+      {
+        "word": "da",
+        "start": 1.08,
+        "end": 1.26
+      },
+      {
+        "word": "cozinha",
+        "start": 1.26,
+        "end": 1.68
+      },
+      {
+        "word": "aberta.",
+        "start": 1.68,
+        "end": 2.1
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2404,
+      "peak_dbfs": -6.0,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-porta-door",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "porta",
+    "speaker": "pt-BR-Chirp3-HD-Aoede",
+    "role": "alternate",
+    "sha256": "1bc4f875b9f93cf41fac86f4d36e6147964ef57213b5c6ec7810a5e36b9205e7",
+    "path": "media/daily/2026-12-28/google-1bc4f875b9f93cf41fac86f4/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 648,
+      "peak_dbfs": -9.1,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
   }
 ]

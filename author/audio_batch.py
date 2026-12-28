@@ -21,13 +21,25 @@ def align(model_path, path, ffmpeg):
     verify_local_model(model_path)
     model = WhisperModel(str(model_path), device="cpu", compute_type="int8", cpu_threads=4, local_files_only=True)
     jobs = json.loads(path.read_text())
-    for item in jobs:
+    for index,item in enumerate(jobs):
+        if item.get("exact") is True: continue
         pcm = subprocess.check_output([ffmpeg,"-loglevel","error","-i",item["file"],"-ac","1","-ar","16000","-f","f32le","-"])
-        segments, _ = model.transcribe(np.frombuffer(pcm,dtype="<f4"), language="pt", word_timestamps=True, condition_on_previous_text=False, beam_size=5)
-        tokens = [w for s in segments for w in s.words or []]
-        matches = words(" ".join(w.word for w in tokens)) == words(item["text"])
+        samples=np.frombuffer(pcm,dtype="<f4")
+        receipt=item.get("receipt")
+        isolated=item.get("kind")=="word" or (isinstance(receipt,dict) and receipt.get("role")=="word_audio")
+        if isolated:
+            # Citation words need no alignment. Modest silence helps the decoder
+            # retain brief syllables, without giving it the target text.
+            samples=np.pad(samples,(3200,3200))
+        segments, _ = model.transcribe(samples, language="pt", word_timestamps=not isolated, condition_on_previous_text=False, beam_size=5)
+        decoded=list(segments)
+        tokens = [w for s in decoded for w in s.words or []]
+        recognised=" ".join(s.text.strip() for s in decoded) if isolated else " ".join(w.word for w in tokens)
+        matches = words(recognised) == words(item["text"])
         spans = [{"word": w.word.strip(), "start": round(w.start, 3), "end": round(w.end, 3)} for w in tokens]
-        item.update(exact=matches, timings=spans if matches and len(spans)==len(words(item["text"])) and all(w["end"]>w["start"] for w in spans) else [])
+        item.update(exact=matches, recognised=recognised, timings=spans if matches and len(spans)==len(words(item["text"])) and all(w["end"]>w["start"] for w in spans) else [])
+        if (index+1)%25==0: save_receipt(path,jobs)
+
     save_receipt(path, jobs)
 
 
