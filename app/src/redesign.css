@@ -340,3 +340,32 @@ body:has(.word-sheet[open]) {overflow:hidden}
   .sample-link span{display:flex;align-items:center;justify-content:space-between;gap:6px}
   .sample-link small{color:var(--muted);margin:0}
 }
+
+/* Study volume, relative to each day's goal. */
+.activity-history { --study-dot:light-dark(#006456,#10ac91);font-variant-numeric:tabular-nums;min-width:0 }
+.monthly-study {width:100%;max-width:570px;margin:auto;min-width:0}
+.period-nav,.daily-result,.measure-picker {display:flex;align-items:center;justify-content:space-between;gap:6px}
+.period-nav {text-align:center;margin:0 0 16px}
+.period-nav h3 {margin:0;font-size:1.12rem}
+.period-nav span {color:var(--action);font-size:.85rem}
+.monthly-study .activity-calendar {container-type:inline-size;padding:clamp(10px,3vw,26px)}
+.monthly-study .activity-days {gap:0;margin-inline:1%}
+.activity-history .activity-day,.activity-mini-days>span {position:relative;display:grid;place-items:center;padding:0}
+.activity-history .activity-day {height:max(44px,12.6cqw);font-weight:500}
+.activity-history .activity-day[aria-pressed=true] {background:transparent;box-shadow:none}
+.activity-day[aria-pressed=true] span {font-weight:800;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.activity-day span {position:relative;z-index:1}
+.activity-day .strong-dot {color:white}
+.activity-day .peak-dot {color:light-dark(white,#042321)}
+.activity-day i,.activity-mini-days i {position:absolute;aspect-ratio:1;border-radius:50%;pointer-events:none}
+.monthly-study .activity-days small {margin:12px 0 18px}
+.measure-picker {justify-content:center;flex-wrap:wrap;gap:2px}
+.measure-picker button {background:none;border:0;border-radius:24px;padding:0 clamp(6px,2.4cqw,16px);min-height:44px;font-size:.81rem;font-weight:600;color:var(--muted)}
+.measure-picker button[aria-pressed=true] {background:var(--soft-neutral);color:var(--action);box-shadow:inset 0 0 0 1px var(--action)}
+.monthly-study .activity-day-detail {padding:0;border:0}
+.daily-result {background:var(--soft-neutral);padding:15px;border-radius:16px;flex-wrap:wrap;font-size:.88rem}
+.daily-result div:last-child {text-align:right;margin-left:auto}
+.daily-result b {font:400 1.7rem/1.1 var(--display-type);color:var(--action)}
+.daily-result small {display:block;margin-top:4px;color:var(--muted);font-size:.78rem}
+.activity-calendar .activity-summary {text-align:center;margin:15px 0 0;font-size:.77rem}
+.monthly-study .activity-days small:first-of-type { grid-column:1 }

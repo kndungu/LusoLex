@@ -19,12 +19,20 @@ try {
   await page.getByRole('link', { name: 'Today', exact: true }).click();
   await page.getByRole('heading', { name: '29 answers to go' }).waitFor();
   await page.getByRole('link', { name: 'Full history' }).click();
+  assert.equal(await page.getByRole('button',{name:'Month',exact:true}).getAttribute('aria-pressed'),'true');
+  for (const name of ['New words','Sentences','Answers']) {
+    await page.getByRole('group',{name:'Study measure'}).getByRole('button',{name}).click();
+    assert.ok((await page.locator('.daily-result').innerText()).toLowerCase().includes(name.toLowerCase()));
+  }
   await page.getByRole('button', { name: 'Lifetime', exact: true }).click();
   await page.getByRole('heading', { name: '2 answers', exact: true }).waitFor();
   await page.getByRole('button', { name: 'View calendar' }).last().click();
   await page.getByRole('button', { name: new RegExp(`June ${past.getUTCFullYear()}, 1 answer`) }).click();
   const day = page.getByRole('button', { name: new RegExp(`15 June ${past.getUTCFullYear()}, 1 of 30 answers`) });
   await day.click();
+  const weekdayRows = await page.locator(".activity-days > small").evaluateAll(labels => labels.map(label => label.getBoundingClientRect().top));
+  assert.equal(weekdayRows.length,7);
+  assert.equal(new Set(weekdayRows).size,1);
   await page.getByText('1 word practised', { exact: true }).click();
   await page.getByText('janela', { exact: true }).waitFor();
   for (const width of [320, 390, 1024, 1440]) {

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { StudySnapshot } from './db';
 import { dayKey } from './study';
-import { activityHistory, calendarDate, dayMs, dayTime, nextDate, type ActivityHistory } from './activity';
+import { activityHistory, calendarDate, dayMs, dayTime, nextDate, calendarHistory, bubbleSizes, type Measure } from './activity';
 
 const fmt = new Intl.NumberFormat('en');
 const dateFormatter = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-GB', { ...options, timeZone: 'UTC' });
@@ -11,7 +11,9 @@ const monthLabel = dateFormatter({ month: 'long', year: 'numeric' });
 const shortMonth = dateFormatter({ month: 'short' });
 const weekday = dateFormatter({ weekday: 'short' });
 const monthStart = (year: number, month: number) => calendarDate(Date.UTC(year, month));
-const answerLabel = (n: number) => `${fmt.format(n)} ${n === 1 ? 'answer' : 'answers'}`;
+type ActivityHistory = ReturnType<typeof calendarHistory>;
+const measures: Measure[] = ['Answers','New words','Sentences'];
+const quantity = (n: number, measure: Measure) => fmt.format(n) + ' ' + measure.toLowerCase().replace(/s$/, n === 1 ? '' : 's');
 
 type View = 'month' | 'year' | 'lifetime';
 
@@ -27,18 +29,6 @@ function Ring({ count, goal, children, small = false }: { count: number; goal: n
   </span>;
 }
 
-function DailyRing({ history, date }: { history: ActivityHistory; date: string }) {
-  const count = history.count(date), goal = history.goal(date);
-  const today = history.today === date;
-  return <section className="activity-hero" aria-label={`${fullDate.format(dayTime(date))}, ${count} of ${goal} answers`}>
-    <div className="activity-hero-copy"><span className="hero-kicker">{today ? 'Today’s activity' : fullDate.format(dayTime(date))}</span>
-      <h2>{count >= goal ? 'Daily goal met' : today ? `${fmt.format(goal - count)} answers to go` : count ? 'Practice recorded' : 'Rest day'}</h2>
-      <p>{today ? 'Every completed answer moves your ring forward.' : `${answerLabel(count)} across your library.`}</p>
-    </div>
-    <Ring count={count} goal={goal}><strong>{fmt.format(count)}</strong><small>of {fmt.format(goal)} answers</small></Ring>
-  </section>;
-}
-
 export function TodayActivity({ snapshot, now }: { snapshot: StudySnapshot; now: Date }) {
   const history = useMemo(() => activityHistory(snapshot.reviews, snapshot.config, now), [snapshot.reviews, snapshot.config, now]);
   const dates = Array.from({ length: 7 }, (_, i) => calendarDate(dayTime(history.today) - (6 - i) * dayMs));
@@ -47,7 +37,7 @@ export function TodayActivity({ snapshot, now }: { snapshot: StudySnapshot; now:
     <div className="activity-heading"><h2>Last seven days</h2><a href="#progress" className="activity-link">Full history <ArrowRight size={15}/></a></div>
     <div className="week-days">{dates.map(date => {
       const count = history.count(date);
-      const label = fullDate.format(dayTime(date)) + ', ' + answerLabel(count);
+      const label = fullDate.format(dayTime(date)) + ', ' + quantity(count,'Answers');
       return <div key={date} aria-label={label} title={label} aria-current={date === history.today ? 'date' : undefined}>
         <Ring count={count} goal={history.goal(date)}>{count || '·'}</Ring>
         <small>{weekday.format(dayTime(date))}</small>
@@ -63,23 +53,32 @@ function MonthDays({ history, year, month, mini, selected, onSelect }: {
   const start = Date.UTC(year, month), end = Date.UTC(year, month + 1);
   const offset = (new Date(start).getUTCDay() + 6) % 7;
   const dates = Array.from({ length: (end - start) / dayMs }, (_, i) => calendarDate(start + i * dayMs));
-  return <div className={mini ? 'activity-mini-days' : 'activity-days'}>{!mini && ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(day => <small key={day}>{day}</small>)}
-    {Array.from({ length: offset }, (_, i) => <span key={`space-${i}`} />)}
+  const ratios = dates.map(date => history.count(date) / (history.goal(date) || (history.measure === 'New words' ? 10 : 3)));
+  const sizes = bubbleSizes(ratios, offset);
+  return <div className={mini ? 'activity-mini-days' : 'activity-days'}>
+    {Array.from({ length: offset }, (_, i) => <span key={i} />)}
     {dates.map((date, index) => {
       const available = date >= history.first && date <= history.today;
       const count = history.count(date), goal = history.goal(date);
-      if (mini) return <span key={date}>{available && <Ring count={count} goal={goal} small />}</span>;
+      const intensity = Math.min(100, 24 + 76 * Math.sqrt(ratios[index] / 6.5));
+      const dot = count > 0 && <i aria-hidden="true" style={{width: sizes[index]+'%', backgroundColor:
+        'color-mix(in srgb, var(--study-dot) '+intensity+'%, var(--paper))'}}/>;
+      if (mini) return <span key={date}>{dot}</span>;
+      const label = goal ? count+' of '+goal+' '+history.measure.toLowerCase() : quantity(count,history.measure);
       return <button type="button" className="activity-day" key={date} disabled={!available} aria-pressed={selected === date}
-        aria-label={`${fullDate.format(dayTime(date))}, ${available ? `${count} of ${goal} answers${count >= goal ? ', goal met' : ''}` : 'Outside study history'}`}
+        aria-label={fullDate.format(dayTime(date))+', '+(available ? label : 'Outside study history')}
         aria-current={date === history.today ? 'date' : undefined} onClick={() => onSelect?.(date)}>
-        {available ? <Ring count={count} goal={goal}>{index + 1}</Ring> : <span className="activity-no-date">{index + 1}</span>}
+        {dot}<span className={intensity >= 74 ? 'peak-dot' : intensity >= 63 ? 'strong-dot' : ''}>{index+1}</span>
       </button>;
-    })}</div>;
+    })}
+    {!mini && ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(day => <small key={day}>{day}</small>)}
+  </div>;
 }
 
 function Totals({ history, start, end }: { history: ActivityHistory; start: string; end: string }) {
-  const { answers, active, completed } = history.totals(start, end);
-  return <p className="activity-summary muted">{answerLabel(answers)} · {fmt.format(active)} active days · {fmt.format(completed)} goals met</p>;
+  const { total, active, completed, above } = history.totals(start, end);
+  return <p className="activity-summary muted">{quantity(total,history.measure)} · {active} active {active === 1 ? 'day' : 'days'}
+    {!!history.goal(start) && <> · {completed} goals met · {above} above goal</>}</p>;
 }
 
 function DayWords({ history, date, snapshot }: { history: ActivityHistory; date: string; snapshot: StudySnapshot }) {
@@ -88,18 +87,27 @@ function DayWords({ history, date, snapshot }: { history: ActivityHistory; date:
   const words = new Map<string, number>();
   for (const review of reviews) words.set(review.entryId, (words.get(review.entryId) ?? 0) + 1);
   const known = [...words].flatMap(([id, count]) => entries.has(id) ? [{ entry: entries.get(id)!, count }] : []);
+  const n = history.count(date), goal = history.goal(date);
   return <div className="activity-day-detail" aria-live="polite">
-    <div className="activity-heading"><strong>{fullDate.format(dayTime(date))}</strong><span>{answerLabel(reviews.length)} · {snapshot.introductions.filter(item => dayKey(new Date(item.introducedAt), snapshot.config.timezone) === date).length} new words</span></div>
-    {words.size > 0 ? <details key={date}><summary>{fmt.format(words.size)} {words.size === 1 ? 'word' : 'words'} practised <ChevronRight size={16} /></summary>
-      <ul>{known.map(({ entry, count }) => <li key={entry.id}><span><b lang="pt">{entry.lemma}</b> <small>{entry.gloss}</small></span><small>{answerLabel(count)}</small></li>)}</ul>
+    <div className="daily-result"><div><strong>{fullDate.format(dayTime(date))}</strong>
+      <small>{goal ? fmt.format(n)+' of '+quantity(goal,history.measure) : quantity(n,history.measure)}</small></div>
+      {goal > 0 ? <div><b>{n > goal ? '+'+fmt.format(n-goal) : n === goal ? 'Goal met' : (goal-n)+(date === history.today ? ' to go' : ' short')}</b>
+        <small>{Math.round(n/goal*100)}% of {history.measure === 'Answers' ? 'daily' : 'current'} goal</small></div> : <small>Goal off</small>}</div>
+    {history.measure === 'Answers' && words.size > 0 && <details key={date}><summary>{fmt.format(words.size)} {words.size === 1 ? 'word' : 'words'} practised <ChevronRight size={16} /></summary>
+      <ul>{known.map(({ entry, count }) => <li key={entry.id}><span><b lang="pt">{entry.lemma}</b> <small>{entry.gloss}</small></span><small>{quantity(count,'Answers')}</small></li>)}</ul>
       {known.length < words.size && <p className="muted small">{words.size - known.length} more in collections that aren’t downloaded.</p>}
-    </details> : <p className="muted small">No answers recorded.</p>}
+    </details>}
   </div>;
 }
 
 export function ActivityCalendar({ snapshot, now }: { snapshot: StudySnapshot; now: Date }) {
-  const history = useMemo(() => activityHistory(snapshot.reviews, snapshot.config, now), [snapshot.reviews, snapshot.config, now]);
-  const [view, setView] = useState<View>('lifetime');
+  const [measure,setMeasure] = useState<Measure>('Answers');
+  const history = useMemo(() => calendarHistory(snapshot.reviews,snapshot.introductions,snapshot.config,now,measure),
+    [snapshot.reviews,snapshot.introductions,snapshot.config,now,measure]);
+  const answerLabel = (n: number) => quantity(n,measure);
+  const picker = <div className="measure-picker" role="group" aria-label="Study measure">{measures.map(m =>
+    <button type="button" key={m} aria-pressed={measure === m} onClick={() => setMeasure(m)}>{m}</button>)}</div>;
+  const [view, setView] = useState<View>('month');
   const [selection, setSelection] = useState(history.today);
   const selected = Math.min(dayTime(history.today), Math.max(dayTime(history.first), dayTime(selection)));
   const date = calendarDate(selected), year = new Date(selected).getUTCFullYear(), month = new Date(selected).getUTCMonth();
@@ -110,36 +118,39 @@ export function ActivityCalendar({ snapshot, now }: { snapshot: StudySnapshot; n
   }
   function selectYear(value: number) { setSelection(monthStart(value, 0)); setView('year'); }
   function selectMonth(value: number) { setSelection(monthStart(year, value)); setView('month'); }
+  const lifetime = history.totals(history.first,nextDate(history.today)).total;
   const years = Array.from({ length: Number(history.today.slice(0, 4)) - Number(history.first.slice(0, 4)) + 1 }, (_, i) => Number(history.today.slice(0, 4)) - i);
-  const yearly = years.map(y => ({ year: y, months: Array.from({ length: 12 }, (_, m) => history.totals(monthStart(y, m), monthStart(y, m + 1)).answers) }));
+  const yearly = years.map(y => ({ year: y, months: Array.from({ length: 12 }, (_, m) => history.totals(monthStart(y, m), monthStart(y, m + 1)).total) }));
   const max = Math.max(1, ...yearly.flatMap(item => item.months));
   return <section className="activity-history" aria-labelledby="activity-title">
     <div className="activity-heading activity-tabs-row"><h2 id="activity-title">Study activity</h2>
       <div className="activity-tabs" role="group" aria-label="Activity period">{(['month', 'year', 'lifetime'] as const).map(period => <button key={period}
         type="button" aria-pressed={period === view} onClick={() => setView(period)}>{period[0].toUpperCase() + period.slice(1)}</button>)}</div>
     </div>
-    {view !== 'lifetime' && <div className={view === 'month' ? 'activity-month-layout' : ''}>
-      {view === 'month' && <DailyRing history={history} date={date} />}
+    {view !== 'month' && picker}
+    {view !== 'lifetime' && <div className={view === 'month' ? 'monthly-study' : ''}>
       <div className="panel section-panel activity-calendar">
-        <div className="activity-heading"><h3>{view === 'year' ? year : monthLabel.format(selected)}</h3><div className="activity-arrows">
+        <div className="period-nav">
           <button type="button" className="button subtle compact" disabled={start <= history.first} aria-label="Previous period" onClick={() => shift(-1)}><ChevronLeft size={20} /></button>
+          <div><h3>{view === 'year' ? year : monthLabel.format(selected)}</h3>
+          <span>{answerLabel(history.totals(start,end).total)}</span></div>
           <button type="button" className="button subtle compact" disabled={end > history.today} aria-label="Next period" onClick={() => shift(1)}><ChevronRight size={20} /></button>
-        </div></div><Totals history={history} start={start} end={end} />
+        </div>
         {view === 'month' ? <><MonthDays history={history} year={year} month={month} selected={date} onSelect={setSelection} />
-          <DayWords history={history} date={date} snapshot={snapshot} /></> : <div className="activity-months">{Array.from({ length: 12 }, (_, m) => {
-          const a = monthStart(year, m), b = monthStart(year, m + 1), total = history.totals(a, b).answers;
+          {picker}<DayWords history={history} date={date} snapshot={snapshot} /></> : <div className="activity-months">{Array.from({ length: 12 }, (_, m) => {
+          const a = monthStart(year, m), b = monthStart(year, m + 1), total = history.totals(a, b).total;
           return <button type="button" key={m} className="activity-mini-month" disabled={a > history.today || b <= history.first} onClick={() => selectMonth(m)}
             aria-label={`${monthLabel.format(dayTime(a))}, ${answerLabel(total)}`}><span className="activity-heading"><b>{shortMonth.format(dayTime(a))}</b><small>{fmt.format(total)}</small></span>
             <MonthDays history={history} year={year} month={m} mini /></button>;
         })}</div>}
-        <div className="activity-legend">{[[0, 'Rest day'], [18, 'In progress'], [30, 'Goal met']].map(([n, label]) => <span key={label}><Ring count={Number(n)} goal={30} small />{label}</span>)}</div>
+        <Totals history={history} start={start} end={end} />
       </div>
     </div>}
     {view === 'lifetime' && <div className="panel section-panel activity-lifetime">
-      <h3 className="activity-lifetime-total">{answerLabel(history.totals(history.first, nextDate(history.today)).answers)}</h3>
-      <p className="muted small">{history.days.size ? `Since ${dateFormatter({ dateStyle: 'medium' }).format(dayTime(history.first))}` : 'Your study history starts with your first answer.'}</p>
-      {history.days.size > 0 && <Totals history={history} start={history.first} end={nextDate(history.today)} />}
-      {history.days.size > 0 && yearly.map(({ year: y, months }) => <section key={y} className="activity-year">
+      <h3 className="activity-lifetime-total">{answerLabel(history.totals(history.first, nextDate(history.today)).total)}</h3>
+      <p className="muted small">{lifetime ? `Since ${dateFormatter({ dateStyle: 'medium' }).format(dayTime(history.first))}` : 'Your study history starts with your first answer.'}</p>
+      {lifetime > 0 && <Totals history={history} start={history.first} end={nextDate(history.today)} />}
+      {lifetime > 0 && yearly.map(({ year: y, months }) => <section key={y} className="activity-year">
         <div className="activity-heading"><h3>{y}</h3><button type="button" className="button subtle compact" onClick={() => selectYear(y)}>View calendar <ArrowRight size={15} /></button></div>
         {yearly.length > 1 && <Totals history={history} start={monthStart(y, 0)} end={monthStart(y + 1, 0)} />}
         <div className="activity-year-bars">{months.map((count, m) => {

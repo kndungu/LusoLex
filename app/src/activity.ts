@@ -63,3 +63,53 @@ export type DailyGoalProgress = { date: string; count: number; goal: number };
 export function reachedDailyGoal(before: DailyGoalProgress, after: DailyGoalProgress) {
   return before.date === after.date && before.goal === after.goal && before.count < before.goal && after.count >= after.goal;
 }
+
+export type Measure = 'Answers' | 'New words' | 'Sentences';
+
+export function calendarHistory(reviews: readonly Review[], introductions: readonly {introducedAt: string}[],
+  settings: Settings, now: Date, measure: Measure) {
+  const base = activityHistory(reviews, settings, now);
+  const counts = new Map<string, number>();
+  let first = base.first;
+  function add(at: string, source: Measure) {
+    const date = dayKey(new Date(at), settings.timezone);
+    if (date > base.today) return;
+    if (date < first) first = date;
+    if (source === measure) counts.set(date, (counts.get(date) ?? 0) + 1);
+  }
+  for (const item of introductions) add(item.introducedAt, 'New words');
+  for (const at of Object.values(settings.sentenceCompletions ?? {})) add(at, 'Sentences');
+  if (measure === 'Answers') for (const [date, records] of base.days) counts.set(date, records.length);
+  const goal = (date: string) => measure === 'Answers' ? base.goal(date) :
+    measure === 'New words' ? settings.dailyNew : settings.dailySentences ?? defaultSentenceGoal;
+  function totals(start: string, end: string) {
+    let total = 0, active = 0, completed = 0, above = 0;
+    for (const [day, value] of counts) {
+      if (day < start || day >= end) continue;
+      total += value;
+      active++;
+      const target = goal(day);
+      if (target && value >= target) completed++;
+      if (target && value > target) above++;
+    }
+    return { total, active, completed, above };
+  }
+  return { ...base, first, measure, goal, count: (day: string) => counts.get(day) ?? 0, totals };
+}
+
+// Diameters in percent of a calendar column. Leave room between adjacent peaks.
+export function bubbleSizes(ratios: number[], offset: number) {
+  const sizes = ratios.map(r => r > 0 ? Math.min(121, Math.sqrt(841 + 2050 * r)) : 0);
+  for (let i = 0; i < sizes.length; i++) {
+    for (const j of [i + 1, i + 7]) {
+      if (j >= sizes.length || (j === i + 1 && (i + offset) % 7 === 6)) continue;
+      const excess = sizes[i] + sizes[j] - (j === i + 1 ? 196 : 176);
+      if (excess > 0) {
+        const scale = 1 - excess / (sizes[i] + sizes[j]);
+        sizes[i] *= scale;
+        sizes[j] *= scale;
+      }
+    }
+  }
+  return sizes;
+}
