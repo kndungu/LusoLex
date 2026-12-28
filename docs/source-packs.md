@@ -47,6 +47,6 @@ For the private release regression test, point `LUSOLEX_SPORTING_FIXTURE` to the
 
 ## Listen to a song
 
-Build with `VITE_LUSOLEX_LISTEN=true` to enable Listen. In Library open a song pack and choose **Play song**. Use **Find on YouTube**, select a result or paste a video link. The player keeps the selected recording and its lyric timing in your private account. The two catalogued Sporting recordings are selected after their metadata passes the regional availability check. A new search with uncertain identity offers a choice.
+Listen is enabled in source-pack builds. Set `VITE_LUSOLEX_LISTEN=false` to temporarily disable it. In Library open a song pack and choose **Play song**. Use **Find on YouTube**, select a result or paste a video link. The player keeps the selected recording and its lyric timing in your private account. The two catalogued Sporting recordings are selected after their metadata passes the regional availability check. A new search with uncertain identity offers a choice.
 
 Add your own lyrics if the song pack has teaching examples only. Import TXT, LRC, SRT or WebVTT for that recording. For untimed lyrics, choose **Sync lines**, play the video and mark each line's start. Save timings to follow the recording, loop lines or hide them with Listen first. Tap a mapped word to inspect its meaning or add it to Deep Dive. Playback needs an internet connection.

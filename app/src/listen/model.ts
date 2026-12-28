@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { importSource, isCuratedSource, type SourceMap } from '../source-pack';
 import type { Pack } from '../pack';
 
-export const listenEnabled = import.meta.env.VITE_LUSOLEX_LISTEN === 'true';
+export const listenEnabled = import.meta.env.VITE_LUSOLEX_LISTEN === 'true' || (import.meta.env.VITE_LUSOLEX_LISTEN !== 'false' && import.meta.env.VITE_LUSOLEX_SOURCE_PACKS === 'true');
 export const videoSchema = z.string().regex(/^[A-Za-z0-9_-]{11}$/);
 const millis = z.number().int().min(0).max(86_400_000);
 export const cueSchema = z.object({ line: z.number().int().nonnegative(), startMs: millis, endMs: millis.optional() });

@@ -3,6 +3,8 @@ import { ArrowLeft, Bookmark, Clock, Repeat, Search, Video } from 'lucide-react'
 import type { Session } from '@supabase/supabase-js';
 import type { Pack } from '../pack';
 import { startTuition } from '../db';
+import { AudioButton } from '../media';
+import { recalledMeanings } from '../study';
 import { useStudyDatabase } from '../study-database-context';
 import { isCuratedSource, type SourceMap } from '../source-pack';
 import { activeCue, lyricImport, lyricsFromSource, parseVideoId, trackSchema, type Candidate, type Companion, type Track } from './model';
@@ -43,8 +45,9 @@ export function ListenPlayer({account,pack,onBack,initialQuery}:{account:Session
     }
     void database.sourceMaps.get(pack.key).then(value=>{if(!controller.signal.aborted)setMap(value);});
     void refresh();
-    window.addEventListener('online',refresh);
-    return()=>{alive.current=false;controller.abort();window.removeEventListener('online',refresh);};
+    function foreground(){if(!document.hidden&&!running.current)void refresh();}
+    window.addEventListener('online',refresh);document.addEventListener('visibilitychange',foreground);
+    return()=>{alive.current=false;controller.abort();window.removeEventListener('online',refresh);document.removeEventListener('visibilitychange',foreground);};
   },[database,account.user.id,pack.key,reload]);
   async function run(action:()=>Promise<void>){
     if(running.current)return;
@@ -143,6 +146,13 @@ function TrackView({track,map,pack,busy,saveTrack}:{track:Track;map?:SourceMap;p
   const [selected,setSelected]=useState(0);
   const [word,setWord]=useState<{id:string;term:string;gloss:string}>();
   const [wordSaved,setWordSaved]=useState(false);
+  const [wordStatus,setWordStatus]=useState('');
+  const wordEntry=pack.entries.find(entry=>entry.id===word?.id);
+  useEffect(()=>{
+    let live=true;
+    if(word)void Promise.all([database.introductions.get(word.id),database.progress.where('entryId').equals(word.id).toArray()]).then(([introduced,states])=>{if(live)setWordStatus(recalledMeanings(states,new Date()).has(word.id)?'Recalled':introduced?'In study':'New word');});
+    return()=>{live=false;};
+  },[word?.id,database]);
   const cue=activeCue(track,position,duration);
   const cueRef=useRef(cue);
   const lastCue=useRef<number | undefined>(undefined);
@@ -195,7 +205,7 @@ function TrackView({track,map,pack,busy,saveTrack}:{track:Track;map?:SourceMap;p
     const mark=track.cues.find(item=>item.line===line);
     if(!mark||!ready)return;
     const time=Math.max(0,Math.min(duration||Infinity,mark.startMs+track.offsetMs));
-    player.current?.seekTo(time/1000,true);setPosition(time);setRevealed(false);
+    cueRef.current=mark;player.current?.seekTo(time/1000,true);setPosition(time);setRevealed(false);
   }
   function mark(){
     const timestamp=Math.round((player.current?.getCurrentTime()??0)*1000-track.offsetMs);
@@ -207,8 +217,19 @@ function TrackView({track,map,pack,busy,saveTrack}:{track:Track;map?:SourceMap;p
     const exact=Boolean(map && map.document.segments[index]?.text===line&&!isCuratedSource(map.document));
     const anchors=exact?map!.cards.flatMap(card=>card.anchors.filter(a=>a.segment===index).map(a=>({...a,id:card.sense.id}))):[];
     const fallback=exact?[]:pack.entries.flatMap(entry=>{
-      const terms=[entry.lemma,...(entry.forms??[])].filter((term):term is string=>typeof term==='string'&&term.length>0);
-      return terms.flatMap(term=>{const start=line.toLocaleLowerCase().indexOf(term.toLocaleLowerCase());return start>=0&&!/\p{L}/u.test(line[start-1]??'')&&!/\p{L}/u.test(line[start+term.length]??'')?[{start,end:start+term.length,id:entry.id}]:[];});
+      const terms=[...new Set([entry.lemma,...entry.forms])].filter(term=>term.length);
+      return terms.flatMap(term=>{
+        const normalized=term.toLocaleLowerCase();
+        if(pack.entries.some(other=>other.id!==entry.id&&[other.lemma,...other.forms].some(form=>form.toLocaleLowerCase()===normalized)))return [];
+        const lower=line.toLocaleLowerCase();
+        const matches=[];
+        let start=lower.indexOf(normalized);
+        while(start>=0){
+          if(!/\p{L}/u.test(line[start-1]??'')&&!/\p{L}/u.test(line[start+term.length]??''))matches.push({start,end:start+term.length,id:entry.id});
+          start=lower.indexOf(normalized,start+term.length);
+        }
+        return matches;
+      });
     });
     let cursor=0;
     const nodes=[];
@@ -216,7 +237,7 @@ function TrackView({track,map,pack,busy,saveTrack}:{track:Track;map?:SourceMap;p
       if(anchor.start<cursor||anchor.end>line.length)continue;
       const entry=pack.entries.find(e=>e.id===anchor.id);if(!entry)continue;
       nodes.push(line.slice(cursor,anchor.start));
-      nodes.push(<button key={anchor.start} className="lyric-word" onClick={()=>{player.current?.pauseVideo();setWord({id:entry.id,term:line.slice(anchor.start,anchor.end),gloss:entry.gloss});setWordSaved(false);}}>{line.slice(anchor.start,anchor.end)}</button>);
+      nodes.push(<button key={anchor.start} className="lyric-word" onClick={()=>{player.current?.pauseVideo();setWord({id:entry.id,term:line.slice(anchor.start,anchor.end),gloss:entry.gloss});setWordSaved(false);setWordStatus('');}}>{line.slice(anchor.start,anchor.end)}</button>);
       cursor=anchor.end;
     }
     nodes.push(line.slice(cursor));return nodes;
@@ -229,7 +250,7 @@ function TrackView({track,map,pack,busy,saveTrack}:{track:Track;map?:SourceMap;p
       <div className="listen-tools">
         {rates.length>1&&<label>Speed <select aria-label="Playback speed" value={rate} onChange={e=>player.current?.setPlaybackRate(Number(e.target.value))}>{rates.map(value=><option key={value} value={value}>{value}×</option>)}</select></label>}
         <button className="button secondary compact" disabled={!cue} aria-pressed={loop} onClick={()=>setLoop(!loop)}><Repeat size={16}/> Loop line</button>
-        <button className="button secondary compact" disabled={!cue} onClick={()=>cue&&seek(cue.line)}>Replay line</button>
+        <button className="button secondary compact" disabled={!cue} onClick={()=>cue&&seek(cue.line)}>Replay line</button>{blind&&<button className="button secondary compact" disabled={!ready||!track.cues.some(mark=>mark.line>(cue?.line??-1))} onClick={()=>{const next=track.cues.find(mark=>mark.line>(cue?.line??-1));if(next){seek(next.line);cueRef.current=next;player.current?.playVideo();}}}>Next line</button>}
       </div>
     </div>
     <section className="listen-lyrics panel">
@@ -248,7 +269,7 @@ function TrackView({track,map,pack,busy,saveTrack}:{track:Track;map?:SourceMap;p
         <div className="listen-tools"><button className="button secondary compact" disabled={busy} onClick={()=>saveTrack({...track,offsetMs:Math.max(-60000,track.offsetMs-250)})}>All lines −0.25s</button><button className="button secondary compact" disabled={busy} onClick={()=>saveTrack({...track,offsetMs:Math.min(60000,track.offsetMs+250)})}>All lines +0.25s</button></div>
       </div>}
       {!track.lines.length?<p className="muted">Play the recording, or add your own lyrics to follow along.</p>:!track.cues.length?<p className="muted small">Lyrics are ready to read. Sync lines to follow the recording.</p>:null}
-      {word&&<aside className="listen-word"><strong>{word.term}</strong><p>{word.gloss}</p><button className="button secondary compact" disabled={wordSaved} onClick={()=>void startTuition(word.id,'meaning',database).then(()=>setWordSaved(true)).catch(e=>setProblem(errorMessage(e)))}><Bookmark size={16}/>{wordSaved?'Added to Deep Dive':'Add to Deep Dive'}</button><button className="button subtle compact" onClick={()=>setWord(undefined)}>Close</button></aside>}
+      {word&&<aside className="listen-word"><strong>{word.term}</strong>{wordEntry&&wordEntry.lemma!==word.term&&<p className="muted small">{wordEntry.lemma}</p>}<p>{word.gloss}</p>{wordStatus&&<small>{wordStatus}</small>}{wordEntry&&<AudioButton key={wordEntry.id} sense={wordEntry.id} locale={wordEntry.locale} kind="word" id={wordEntry.media.word_audio} text={wordEntry.lemma} label="Pronunciation" onPlayback={()=>player.current?.pauseVideo()}/>}<button className="button secondary compact" disabled={wordSaved} onClick={()=>void startTuition(word.id,'meaning',database).then(()=>setWordSaved(true)).catch(e=>setProblem(errorMessage(e)))}><Bookmark size={16}/>{wordSaved?'Added to Deep Dive':'Add to Deep Dive'}</button><button className="button subtle compact" onClick={()=>setWord(undefined)}>Close</button></aside>}
       {!follow&&<button className="button secondary compact" onClick={()=>{setFollow(true);currentLine.current?.scrollIntoView({block:'nearest'});}}>Back to current line</button>}
       <div className="listen-lines" onWheel={()=>setFollow(false)} onTouchMove={()=>setFollow(false)}>
         {blind&&!revealed?<div className="listen-line current"><h2>What did you hear?</h2><button className="button primary" onClick={()=>{player.current?.pauseVideo();setRevealed(true);}}>Reveal line</button></div>:track.lines.map((line,index)=>blind&&cue?.line!==index?null:<div key={index} ref={cue?.line===index?currentLine:undefined} className={'listen-line'+(cue?.line===index?' current':'')} aria-current={cue?.line===index?'true':undefined}>

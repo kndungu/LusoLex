@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Listen client, migration, and discovery service implemented; local tests pass. Production deployment verification pending.",
+  "last_completed_unit": "Listen deployed with Supabase discovery and private companion tables. Local tests and live RLS checks passed.",
   "next_action": "Continue Google-first daily audio production. Targeted review of the remaining 89 legacy-only items before promotion. Start with python3 -m author.google_audio --replace-legacy.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
@@ -235,5 +235,13 @@
     "app/tests/listen-browser.mjs"
   ],
   "updated_at": "2026-12-28T09:39:16.835444+00:00",
-  "status": "running"
+  "status": "running",
+  "listen_followup": {
+    "pending": [
+      "Authenticated production discovery and physical iPad/Android playback verification",
+      "Vitória recording selection and private matching lyrics",
+      "Pilot recording timing correction"
+    ],
+    "test_command": "cd app && ./node_modules/.bin/vitest run"
+  }
 }
