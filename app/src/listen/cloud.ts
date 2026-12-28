@@ -56,6 +56,68 @@ export async function saveCompanion(account: Session, database: StudyDatabase, r
   });
   await database.listenCompanions.put({ ...companion, pending: true });
   if (!navigator.onLine) return companion;
+  const result = await sendCompanion(account, companion);
+  return database.transaction('rw', database.listenCompanions, async () => {
+    const latest = await database.listenCompanions.get(companion.collectionId);
+    if (
+      latest &&
+      (latest.revision > result.revision || (latest.pending && latest.mutationId !== companion.mutationId))
+    )
+      return latest;
+    await database.listenCompanions.put(result);
+    return result;
+  });
+}
+
+// Stage every tap locally. Only one request runs at a time, and intervening
+// taps collapse into a single snapshot based on the acknowledged revision.
+export function trackWriter(account: Session, database: StudyDatabase, initial: Companion) {
+  let base = initial;
+  let latest: Companion | undefined;
+  let staging = Promise.resolve();
+  const owned = new Set<string>();
+  function stage(track: Companion['tracks'][number]) {
+    const mutationId = crypto.randomUUID();
+    owned.add(mutationId);
+    latest = companionSchema.parse({
+      ...base,
+      mutationId,
+      tracks: base.tracks.map((t) => (t.videoId === track.videoId ? track : t)),
+    });
+    const snapshot = latest;
+    staging = staging.then(async () => {
+      await database.listenCompanions.put({ ...snapshot, revision: base.revision, pending: true });
+    });
+  }
+  async function flush() {
+    while (latest) {
+      const current = latest;
+      latest = undefined;
+      await staging;
+      if (latest) continue;
+      const snapshot = { ...current, revision: base.revision };
+      if (!navigator.onLine) return { ...snapshot, pending: true };
+      const response = await sendCompanion(account, snapshot);
+      base = response;
+      await database.transaction('rw', database.listenCompanions, async () => {
+        const local = await database.listenCompanions.get(base.collectionId);
+        if (!local?.mutationId || !owned.has(local.mutationId)) return;
+        await database.listenCompanions.put(
+          local.mutationId === current.mutationId ? base : { ...local, revision: base.revision },
+        );
+      });
+    }
+    return base;
+  }
+  function resume() {
+    if (!base.mutationId) throw new Error('Missing local save identifier.');
+    owned.add(base.mutationId);
+    latest = base;
+  }
+  return { stage, flush, resume };
+}
+
+async function sendCompanion(account: Session, companion: Companion) {
   const response = await request('/rest/v1/rpc/save_lusolex_listen', account, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -68,14 +130,5 @@ export async function saveCompanion(account: Session, database: StudyDatabase, r
   });
   const result = companionSchema.parse(await response.json());
   if (result.collectionId !== companion.collectionId) throw new Error('Wrong listening collection.');
-  return database.transaction('rw', database.listenCompanions, async () => {
-    const latest = await database.listenCompanions.get(companion.collectionId);
-    if (
-      latest &&
-      (latest.revision > result.revision || (latest.pending && latest.mutationId !== companion.mutationId))
-    )
-      return latest;
-    await database.listenCompanions.put(result);
-    return result;
-  });
+  return result;
 }

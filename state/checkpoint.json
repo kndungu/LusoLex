@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Full-screen Listen, private English and responsive app redesign verified locally.",
+  "last_completed_unit": "Private per-recording lyric sync workspace with draft resume and playback preview.",
   "next_action": "Continue Google-first daily audio production. Targeted review of the remaining 89 legacy-only items before promotion. Start with python3 -m author.google_audio --replace-legacy.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
@@ -244,12 +244,10 @@
     ],
     "test_command": "cd app && ./node_modules/.bin/vitest run",
     "quality_checks": [
-      "96 Vitest checks and tsc",
-      "Pages build",
-      "real local audio and on-device translation in Chrome",
-      "fixture song creation, English, YouTube, timing and local audio reload",
-      "browser study, offline, sentence, progress, activity, Deep Dive and celebration suites",
-      "responsive routes at 320, 390, 768 and 1280 pixels"
+      "tsc and 97 Vitest tests",
+      "Pages production build",
+      "Two isolated Chrome profiles with simulated cloud and YouTube, draft resume and publish, layouts 320–1024px",
+      "Spoken sample playback, study and offline browser suites"
     ],
     "next_command": "cd app && ./node_modules/.bin/vitest run"
   }

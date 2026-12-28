@@ -15,6 +15,7 @@ import type { Cue, Track } from './model';
 const clock = (ms: number) =>
   Math.floor(ms / 60000) + ':' + String(Math.floor(ms / 1000) % 60).padStart(2, '0');
 export function Transport({
+  syncing,
   player,
   playing,
   ready,
@@ -36,6 +37,7 @@ export function Transport({
   held,
   loading,
 }: {
+  syncing?: boolean;
   player: RefObject<Player | undefined>;
   playing: boolean;
   ready: boolean;
@@ -106,13 +108,19 @@ export function Transport({
         >
           {rate}×
         </button>
-        <button
-          aria-label="Previous line"
-          disabled={unavailable || !prev}
-          onClick={() => prev && seek(prev.line)}
-        >
-          <SkipBack fill="currentColor" />
-        </button>
+        {syncing ? (
+          <button disabled={!ready} onClick={() => jump(Math.max(0, time - 3000))}>
+            −3s
+          </button>
+        ) : (
+          <button
+            aria-label="Previous line"
+            disabled={unavailable || !prev}
+            onClick={() => prev && seek(prev.line)}
+          >
+            <SkipBack fill="currentColor" />
+          </button>
+        )}
         <button
           className="play-disc"
           aria-label={playing ? 'Pause' : 'Play'}
@@ -128,21 +136,34 @@ export function Transport({
         >
           {playing ? <Pause fill="currentColor" /> : <Play fill="currentColor" />}
         </button>
-        <button
-          aria-label="Next line"
-          disabled={unavailable || !next}
-          onClick={() => next && seek(next.line)}
-        >
-          <SkipForward fill="currentColor" />
-        </button>
-        <button
-          aria-label="Loop line"
-          aria-pressed={loop}
-          disabled={unavailable || (!current && !loop)}
-          onClick={toggleLoop}
-        >
-          <Repeat1 />
-        </button>
+        {syncing ? (
+          <>
+            <button disabled={!ready} onClick={() => jump(Math.min(duration, time + 3000))}>
+              +3s
+            </button>
+            <button disabled={!ready} aria-label="Beginning" onClick={() => jump(0)}>
+              <RotateCcw size={18} />
+            </button>
+          </>
+        ) : (
+          <>
+            <button
+              aria-label="Next line"
+              disabled={unavailable || !next}
+              onClick={() => next && seek(next.line)}
+            >
+              <SkipForward fill="currentColor" />
+            </button>
+            <button
+              aria-label="Loop line"
+              aria-pressed={loop}
+              disabled={unavailable || (!current && !loop)}
+              onClick={toggleLoop}
+            >
+              <Repeat1 />
+            </button>
+          </>
+        )}
       </div>
       <div className="player-options">
         <button

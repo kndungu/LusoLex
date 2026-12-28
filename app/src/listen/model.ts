@@ -13,6 +13,11 @@ export const cueSchema = z.object({
   endMs: millis.optional(),
   wordStarts: z.array(millis).max(4000).optional(),
 });
+const timingSchema = z.object({
+  cues: z.array(cueSchema).max(3000),
+  offsetMs: z.number().int().min(-60000).max(60000),
+});
+export type TimingDraft = NonNullable<Track['timingDraft']>;
 export const trackSchema = z
   .object({
     localHash: z
@@ -22,21 +27,24 @@ export const trackSchema = z
     english: z.array(z.string().min(1).max(4000)).max(3000).optional(),
     videoId: videoSchema,
     lines: z.array(z.string().min(1).max(4000)).max(3000),
-    cues: z.array(cueSchema).max(3000),
-    offsetMs: z.number().int().min(-60000).max(60000),
+    ...timingSchema.shape,
+    timingDraft: timingSchema.extend({ selected: z.number().int().nonnegative() }).optional(),
   })
   .superRefine((track, ctx) => {
     if (track.english && track.english.length !== track.lines.length)
       ctx.addIssue({ code: 'custom', message: 'English lines do not match' });
-    track.cues.forEach((cue, i) => {
-      if (
-        cue.line >= track.lines.length ||
-        (cue.endMs !== undefined && cue.endMs <= cue.startMs) ||
-        (i > 0 && (cue.startMs <= track.cues[i - 1].startMs || (track.cues[i - 1].endMs ?? 0) > cue.startMs))
-      ) {
-        ctx.addIssue({ code: 'custom', message: 'Invalid or overlapping lyric cue', path: ['cues', i] });
-      }
-    });
+    if (track.timingDraft && track.timingDraft.selected >= track.lines.length)
+      ctx.addIssue({ code: 'custom', message: 'Invalid selected lyric' });
+    for (const { cues } of [track, ...(track.timingDraft ? [track.timingDraft] : [])])
+      cues.forEach((cue, i) => {
+        if (
+          cue.line >= track.lines.length ||
+          (cue.endMs !== undefined && cue.endMs <= cue.startMs) ||
+          (i > 0 && (cue.startMs <= cues[i - 1].startMs || (cues[i - 1].endMs ?? 0) > cue.startMs))
+        ) {
+          ctx.addIssue({ code: 'custom', message: 'Invalid or overlapping lyric cue', path: ['cues', i] });
+        }
+      });
   });
 export const companionSchema = z
   .object({
@@ -202,6 +210,7 @@ export function activeCue(track: Track, positionMs: number, durationMs: number):
 // Corrections keep the occurrence-based timeline. A replacement needs explicit consent.
 export function editLyrics(track: Track, text: string, reset = false): Track {
   const imported = lyricImport(text);
+  track = { ...track, timingDraft: undefined };
   if (!imported.lines.length) throw new Error('Add at least one line before saving.');
   if (
     track.english &&

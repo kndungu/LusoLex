@@ -64,86 +64,88 @@ const browser = await chromium.launch({
   args: ['--disable-background-networking'],
 });
 try {
-  const context = await browser.newContext({
-    viewport: { width: 390, height: 844 },
-    serviceWorkers: 'block',
-  });
-  await context.addInitScript(({ key, value }) => localStorage.setItem(key, JSON.stringify(value)), {
-    key: 'sb-' + new URL(endpoint).hostname.split('.')[0] + '-auth-token',
-    value: token,
-  });
-  await context.route(endpoint + '/**', async (route) => {
-    const { pathname, searchParams } = new URL(route.request().url());
-    const json = (data) => route.fulfill({ json: data });
-    if (pathname.endsWith('/sync_lusolex_v2'))
-      return json({
-        changes:
-          route.request().postDataJSON().after_sequence === 0
-            ? [{ sequence: 1, kind: 'selection', key: 'collection', value: collection_id }]
-            : [],
-        sessions: [],
-      });
-    if (pathname.endsWith('/save_lusolex_source_pack')) {
-      const data = route.request().postDataJSON();
-      const pack_key = data.pack_id + '@1.0.0';
-      created = {
-        row: {
-          ...row,
-          title: data.pack_title,
-          locale: data.pack_locale,
-          source_id: data.source_key,
-          pack_key,
-          collection_id: data.pack_id,
-          entry_count: data.card_selection.length,
-        },
-        source: data.document,
-        definition: data.card_selection,
-      };
-      companion = undefined;
-      return json(pack_key);
-    }
-    if (
-      created &&
-      pathname.endsWith('/study_source_releases') &&
-      searchParams.get('pack_key') === 'eq.' + created.row.pack_key
-    )
-      return json(
-        searchParams.get('select') === 'definition' ? [{ definition: created.definition }] : [created.row],
-      );
-    if (
-      created &&
-      pathname.endsWith('/study_source_documents') &&
-      searchParams.get('source_id') === 'eq.' + created.row.source_id
-    )
-      return json([{ source: created.source }]);
-    if (pathname.endsWith('/study_source_releases'))
-      return json(searchParams.get('pack_key') ? [{ definition: cards }] : [row]);
-    if (pathname.endsWith('/study_source_documents')) return json([{ source: document }]);
-    if (pathname.endsWith('/study_listen_companions')) return json(companion ? [{ companion }] : []);
-    if (pathname.endsWith('/save_lusolex_listen')) {
-      const { data, base_revision } = route.request().postDataJSON();
-      companion = { ...data, revision: base_revision + 1 };
-      return json(companion);
-    }
-    if (pathname.endsWith('/youtube-discovery'))
-      return json([
-        {
-          videoId: 'abcdefghijk',
-          title: 'Original test song',
-          channel: 'Fixture artist',
-          channelId: 'fixture',
-          eligible: true,
-        },
-      ]);
-    if (pathname.endsWith('/user')) return json(user);
-    if (pathname.endsWith('/token')) return json(token);
-    return json([]);
-  });
-  // This fake implements the documented player boundary. It loads no remote media.
-  await context.route('https://www.youtube.com/iframe_api', (route) =>
-    route.fulfill({
-      contentType: 'application/javascript',
-      body: `
+  async function device() {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      serviceWorkers: 'block',
+    });
+    await context.addInitScript(({ key, value }) => localStorage.setItem(key, JSON.stringify(value)), {
+      key: 'sb-' + new URL(endpoint).hostname.split('.')[0] + '-auth-token',
+      value: token,
+    });
+    await context.route(endpoint + '/**', async (route) => {
+      const { pathname, searchParams } = new URL(route.request().url());
+      const json = (data) => route.fulfill({ json: data });
+      if (pathname.endsWith('/sync_lusolex_v2'))
+        return json({
+          changes:
+            route.request().postDataJSON().after_sequence === 0
+              ? [{ sequence: 1, kind: 'selection', key: 'collection', value: collection_id }]
+              : [],
+          sessions: [],
+        });
+      if (pathname.endsWith('/save_lusolex_source_pack')) {
+        const data = route.request().postDataJSON();
+        const pack_key = data.pack_id + '@1.0.0';
+        created = {
+          row: {
+            ...row,
+            title: data.pack_title,
+            locale: data.pack_locale,
+            source_id: data.source_key,
+            pack_key,
+            collection_id: data.pack_id,
+            entry_count: data.card_selection.length,
+          },
+          source: data.document,
+          definition: data.card_selection,
+        };
+        companion = undefined;
+        return json(pack_key);
+      }
+      if (
+        created &&
+        pathname.endsWith('/study_source_releases') &&
+        searchParams.get('pack_key') === 'eq.' + created.row.pack_key
+      )
+        return json(
+          searchParams.get('select') === 'definition' ? [{ definition: created.definition }] : [created.row],
+        );
+      if (
+        created &&
+        pathname.endsWith('/study_source_documents') &&
+        searchParams.get('source_id') === 'eq.' + created.row.source_id
+      )
+        return json([{ source: created.source }]);
+      if (pathname.endsWith('/study_source_releases'))
+        return json(searchParams.get('pack_key') ? [{ definition: cards }] : [row]);
+      if (pathname.endsWith('/study_source_documents')) return json([{ source: document }]);
+      if (pathname.endsWith('/study_listen_companions')) return json(companion ? [{ companion }] : []);
+      if (pathname.endsWith('/save_lusolex_listen')) {
+        const { data, base_revision } = route.request().postDataJSON();
+        assert.equal(base_revision, companion?.revision ?? 0);
+        companion = { ...data, revision: base_revision + 1 };
+        return json(companion);
+      }
+      if (pathname.endsWith('/youtube-discovery'))
+        return json([
+          {
+            videoId: 'abcdefghijk',
+            title: 'Original test song',
+            channel: 'Fixture artist',
+            channelId: 'fixture',
+            eligible: true,
+          },
+        ]);
+      if (pathname.endsWith('/user')) return json(user);
+      if (pathname.endsWith('/token')) return json(token);
+      return json([]);
+    });
+    // This fake implements the documented player boundary. It loads no remote media.
+    await context.route('https://www.youtube.com/iframe_api', (route) =>
+      route.fulfill({
+        contentType: 'application/javascript',
+        body: `
     window.YT={Player:class {
       constructor(element,options){this.events=options.events;this.time=0;this.rate=1;this.interval=undefined;const b=document.createElement('button');b.textContent='Fixture play';element.append(b);b.onclick=()=>this.playVideo();this.element=element;setTimeout(()=>this.events.onReady({target:this}),10);}
       getCurrentTime(){return this.time} getDuration(){return 30} getAvailablePlaybackRates(){return [0.75,1]} getPlaybackRate(){return this.rate}
@@ -154,20 +156,23 @@ try {
       destroy(){clearInterval(this.interval);this.element.remove();}
     }};window.onYouTubeIframeAPIReady();
   `,
-    }),
-  );
-  await context.addInitScript(() =>
-    Object.defineProperty(window, 'Translator', {
-      configurable: true,
-      value: {
-        availability: async () => 'available',
-        create: async () => ({
-          translate: async (text) => (text.includes('rua') ? 'The street wakes up.' : 'The day begins.'),
-          destroy() {},
-        }),
-      },
-    }),
-  );
+      }),
+    );
+    await context.addInitScript(() =>
+      Object.defineProperty(window, 'Translator', {
+        configurable: true,
+        value: {
+          availability: async () => 'available',
+          create: async () => ({
+            translate: async (text) => (text.includes('rua') ? 'The street wakes up.' : 'The day begins.'),
+            destroy() {},
+          }),
+        },
+      }),
+    );
+    return context;
+  }
+  const context = await device();
   const page = await context.newPage();
   page.setDefaultTimeout(10000);
   const errors = [];
@@ -199,6 +204,37 @@ try {
   await page.getByRole('button', { name: 'Fix timing' }).click();
   await page.getByRole('button', { name: 'Clear mark' }).click();
   await page.getByText('1 / 2 timed').waitFor();
+  await page.getByText('Draft saved', { exact: true }).waitFor();
+  assert.equal(companion.tracks[0].cues.length, 2);
+  assert.equal(companion.tracks[0].timingDraft.cues.length, 1);
+  const second = await device();
+  const tablet = await second.newPage();
+  tablet.setDefaultTimeout(10000);
+  await tablet.setViewportSize({ width: 1024, height: 768 });
+  await tablet.goto(url + '#library');
+  await tablet.getByRole('button', { name: 'Play song' }).click();
+  await tablet.getByRole('button', { name: 'Resume sync' }).click();
+  await tablet.getByText('1 / 2 timed').waitFor();
+  await tablet.getByRole('button', { name: 'Preview', exact: true }).click();
+  await tablet.locator('.checking .listen-lines').waitFor();
+  await tablet.getByRole('button', { name: 'Sync', exact: true }).click();
+  await tablet.getByRole('button', { name: 'Back to Listen' }).click();
+  await second.close();
+  for (const width of [320, 390, 768, 1024]) {
+    await page.setViewportSize({ width, height: 844 });
+    assert.ok(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      'sync width ' + width,
+    );
+    if (process.env.LISTEN_SCREEN)
+      await page.screenshot({ path: process.env.LISTEN_SCREEN + 'sync-' + width + '.png', fullPage: true });
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: 'Beginning' }).click();
+  await page.keyboard.press('Space');
+  await page.getByText('2 / 2 timed').waitFor();
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await page.getByText('1 / 2 timed').waitFor();
   await page.getByRole('button', { name: 'Undo', exact: true }).click();
   await page.getByText('2 / 2 timed').waitFor();
   await page.getByRole('button', { name: 'All lines +0.25s' }).click();
@@ -206,6 +242,7 @@ try {
   await page.getByRole('button', { name: 'Fix timing' }).waitFor();
   await page.locator('.listen-tools button:enabled').filter({ hasText: 'Fix timing' }).waitFor();
   assert.equal(companion.tracks[0].offsetMs, 250);
+  assert.equal(companion.tracks[0].timingDraft, undefined);
   assert.equal(companion.tracks[0].lines[0], 'A rua acorda!');
   await page.reload();
   await page.getByRole('button', { name: 'Fixture play' }).waitFor();

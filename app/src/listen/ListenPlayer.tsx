@@ -22,6 +22,9 @@ import {
 import { discoverRecording, readCompanion, saveCompanion } from './cloud';
 import { loadYoutube, type Player } from './youtube';
 import { recommendedRecording, recordingQuery } from './catalog';
+import { SyncWorkspace } from './SyncWorkspace';
+import { trackWriter } from './cloud';
+import type { TimingDraft } from './model';
 import { Transport } from './Transport';
 import { translateLines } from './english';
 import { storeAudio } from './local';
@@ -85,10 +88,11 @@ export function ListenPlayer({
         setPending(!!cached.pending);
       }
       try {
-        const remote =
-          cached?.pending && navigator.onLine
-            ? await saveCompanion(account, database, cached)
-            : await readCompanion(account, database, pack.id, controller.signal);
+        if (cached?.pending) {
+          setLoaded(true);
+          return;
+        }
+        const remote = await readCompanion(account, database, pack.id, controller.signal);
         if (
           !controller.signal.aborted &&
           attempt === generation &&
@@ -217,17 +221,45 @@ export function ListenPlayer({
       setResults(undefined);
     });
   }
-  function saveTrack(next: Track) {
+  const writer = useRef<ReturnType<typeof trackWriter> | undefined>(undefined);
+  function saveTrack(next?: Track) {
     if (!companion) return;
-    void run(() =>
-      persist({
-        ...companion,
-        tracks: companion.tracks.map((item) =>
-          item.videoId === next.videoId ? trackSchema.parse(next) : item,
-        ),
-      }),
-    );
+    if (writer.current) {
+      if (next) writer.current.stage(next);
+      return;
+    }
+    const batch = trackWriter(account, database, companion);
+    if (next) batch.stage(next);
+    else batch.resume();
+    writer.current = batch;
+    void run(async () => {
+      try {
+        const result = await batch.flush();
+        if (alive.current) {
+          setCompanion(result);
+          setPending('pending' in result && !!result.pending);
+        }
+      } catch (e) {
+        const cached = await database.listenCompanions.get(pack.id);
+        if (alive.current && cached) {
+          setCompanion(cached);
+          setPending(!!cached.pending);
+        }
+        throw e;
+      } finally {
+        writer.current = undefined;
+      }
+    });
   }
+  useEffect(() => {
+    if (!pending || busy || error) return;
+    function retry() {
+      if (navigator.onLine && companion && !running.current) saveTrack();
+    }
+    retry();
+    window.addEventListener('online', retry);
+    return () => window.removeEventListener('online', retry);
+  }, [pending, busy, error, companion]);
   return (
     <section
       className={
@@ -251,7 +283,10 @@ export function ListenPlayer({
       {error && (
         <div className="message error" role="alert">
           {error}{' '}
-          <button className="button subtle compact" onClick={() => setReload((value) => value + 1)}>
+          <button
+            className="button subtle compact"
+            onClick={() => (pending ? setError('') : setReload((value) => value + 1))}
+          >
             Retry sync
           </button>
           {pending && (
@@ -262,6 +297,7 @@ export function ListenPlayer({
                   if (!window.confirm('Discard local listening edits and load the saved cloud version?'))
                     return;
                   await database.listenCompanions.delete(pack.id);
+                  setCompanion(undefined);
                   setPending(false);
                   setReload((value) => value + 1);
                 })
@@ -446,6 +482,7 @@ export function ListenPlayer({
             track={track}
             map={map}
             pack={pack}
+            pending={pending}
             busy={busy}
             editingTrack={editingTrack}
             saveTrack={saveTrack}
@@ -484,8 +521,10 @@ function TrackView({
   pack,
   busy,
   saveTrack,
+  pending = false,
   editingTrack,
 }: {
+  pending?: boolean;
   editingTrack?: { current: boolean };
   track: Track;
   map?: SourceMap;
@@ -547,8 +586,9 @@ function TrackView({
   }, [track.localHash, database]);
   const [editorError, setEditorError] = useState('');
   const [reset, setReset] = useState(false);
-  const [offset, setOffset] = useState(track.offsetMs);
-  const [undo, setUndo] = useState<{ cues: Track['cues']; line: number }[]>([]);
+  const [preview, setPreview] = useState(false);
+  const [session, setSession] = useState<TimingDraft>();
+  const timing = !!session;
   const mount = useRef<HTMLDivElement>(null);
   const player = useRef<Player | undefined>(undefined);
   const currentLine = useRef<HTMLDivElement>(null);
@@ -566,15 +606,12 @@ function TrackView({
   const [follow, setFollow] = useState(true);
   const [textEdit, setTextEdit] = useState(false);
   const [lyrics, setLyrics] = useState(track.lines.join('\n'));
-  const [timing, setTiming] = useState(false);
   useEffect(() => {
     if (editingTrack) editingTrack.current = timing || textEdit || !!translating;
     return () => {
       if (editingTrack) editingTrack.current = false;
     };
   }, [editingTrack, timing, textEdit, translating]);
-  const [draft, setDraft] = useState(track.cues);
-  const [selected, setSelected] = useState(0);
   const [word, setWord] = useState<{ id: string; term: string; gloss: string; line: number }>();
   const [wordStatus, setWordStatus] = useState('');
   const wordEntry = pack?.entries.find((entry) => entry.id === word?.id);
@@ -598,10 +635,7 @@ function TrackView({
       live = false;
     };
   }, [word?.id, database]);
-  const timeline = useMemo(
-    () => (timing ? { ...track, cues: draft, offsetMs: offset } : track),
-    [timing, track, draft, offset],
-  );
+  const timeline = useMemo(() => (session ? { ...track, ...session } : track), [session, track]);
   const cue = activeCue(timeline, position, duration);
   const timedLines = useMemo(() => new Set(timeline.cues.map((c) => c.line)), [timeline.cues]);
   const [held, setHeld] = useState<number>();
@@ -794,10 +828,6 @@ function TrackView({
         (box.clientHeight - node.offsetHeight) / 2;
   }
   useEffect(() => {
-    if (!timing) {
-      setDraft(track.cues);
-      setOffset(track.offsetMs);
-    }
     if (!textEdit) setLyrics(track.lines.join('\n'));
   }, [track, timing, textEdit]);
   function seek(line: number) {
@@ -813,33 +843,12 @@ function TrackView({
     setRevealed(false);
     player.current?.playVideo();
   }
-  function changeMarks(cues: Track['cues']) {
-    setUndo((history) => [...history.slice(-49), { cues: draft, line: selected }]);
-    setDraft([...cues].sort((a, b) => a.startMs - b.startMs));
-    setEditorError('');
-  }
-  function mark() {
-    const timestamp = Math.round((player.current?.getCurrentTime() ?? 0) * 1000 - offset);
-    if (timestamp < 0 || selected >= track.lines.length) {
-      setEditorError('Wait until the recording reaches the selected offset.');
-      return;
-    }
-    if (draft.some((c) => c.line !== selected && c.startMs === timestamp)) {
-      setEditorError('Another line already starts here. Play or seek to a new position.');
-      return;
-    }
-    const next = [...draft.filter((c) => c.line !== selected), { line: selected, startMs: timestamp }].sort(
-      (a, b) => a.startMs - b.startMs,
-    );
-    changeMarks(next);
-    setSelected(Math.min(track.lines.length - 1, selected + 1));
-  }
   const entries = pack?.entries ?? vocabulary;
   const indexByTerm = useMemo(() => termIndex(entries), [entries]);
   const byId = useMemo(() => new Map(entries.map((entry) => [entry.id, entry] as const)), [entries]);
   const wordTimes = useMemo(
-    () => new Map(track.cues.map((c) => [c.line, demo ? sampleStarts[c.line] : c.wordStarts])),
-    [track.cues, demo],
+    () => new Map(timeline.cues.map((c) => [c.line, demo ? sampleStarts[c.line] : c.wordStarts])),
+    [timeline.cues, demo],
   );
   const rendered = useMemo(
     () =>
@@ -902,7 +911,39 @@ function TrackView({
     [track.lines, map, byId, indexByTerm, wordTimes],
   );
   return (
-    <div className="listen-layout">
+    <div className={'listen-layout' + (session ? ' syncing' + (preview ? ' checking' : ' marking') : '')}>
+      {session && (
+        <SyncWorkspace
+          title={pack?.title ?? ''}
+          track={track}
+          value={session}
+          preview={preview}
+          setPreview={(v) => {
+            setPreview(v);
+            setFollow(true);
+            setWord(undefined);
+            if (v) requestAnimationFrame(scrollToLine);
+          }}
+          now={() => (player.current?.getCurrentTime() ?? 0) * 1000}
+          duration={duration}
+          seek={seek}
+          save={(next) => {
+            setSession(next);
+            saveTrack({ ...track, timingDraft: next });
+          }}
+          close={(publish) => {
+            if (publish)
+              saveTrack({ ...track, cues: session.cues, offsetMs: session.offsetMs, timingDraft: undefined });
+            setSession(undefined);
+            setPreview(false);
+            setWord(undefined);
+            setFollow(true);
+          }}
+          busy={busy}
+          pending={pending}
+          ready={ready}
+        />
+      )}
       <div className="listen-video-column">
         {demo || track.localHash ? (
           <div className="listen-sample">
@@ -961,353 +1002,232 @@ function TrackView({
           </div>
         )}
       </div>
-      <section className="listen-lyrics">
-        {translating && (
-          <div role="status">
-            {translating}{' '}
-            <button className="button secondary compact" onClick={() => translation.current?.abort()}>
-              Cancel
-            </button>
-          </div>
-        )}
-        {!demo && (
-          <div className="listen-tools">
-            <button
-              className="button subtle compact"
-              disabled={timing || busy || !!translating}
-              onClick={() => {
-                player.current?.pauseVideo();
-                setTextEdit(!textEdit);
-                setReset(false);
-                setEditorError('');
-                setBlind(false);
-                setHeld(undefined);
-              }}
-            >
-              {' '}
-              {textEdit ? 'Cancel' : track.lines.length ? 'Edit lyrics' : 'Add lyrics'}
-            </button>
-            {track.lines.length > 0 && (
+      {(!timing || preview) && (
+        <section className="listen-lyrics">
+          {translating && (
+            <div role="status">
+              {translating}{' '}
+              <button className="button secondary compact" onClick={() => translation.current?.abort()}>
+                Cancel
+              </button>
+            </div>
+          )}
+          {!demo && !timing && (
+            <div className="listen-tools">
               <button
-                disabled={!ready || textEdit || busy || !!translating}
                 className="button subtle compact"
+                disabled={timing || busy || !!translating}
                 onClick={() => {
-                  setTiming(!timing);
-                  setUndo([]);
+                  player.current?.pauseVideo();
+                  setTextEdit(!textEdit);
+                  setReset(false);
                   setEditorError('');
                   setBlind(false);
                   setHeld(undefined);
-                  setLoop(false);
-                  const missing = track.lines.findIndex((_, i) => !track.cues.some((c) => c.line === i));
-                  setSelected(Math.max(0, missing));
-                  setDraft(track.cues);
                 }}
               >
-                <Clock size={16} /> {timing ? 'Cancel' : track.cues.length ? 'Fix timing' : 'Sync lines'}
+                {' '}
+                {textEdit ? 'Cancel' : track.lines.length ? 'Edit lyrics' : 'Add lyrics'}
               </button>
-            )}
-          </div>
-        )}
-        {editorError && (
-          <p className="message error" role="alert">
-            {editorError}
-          </p>
-        )}
-        {textEdit && (
-          <form
-            className="listen-editor"
-            onSubmit={(event) => {
-              event.preventDefault();
-              try {
-                const next = editLyrics(track, lyrics, reset);
-                if (!next.english) setEnglish(false);
-                saveTrack(next);
-                setTextEdit(false);
-              } catch (e) {
-                setEditorError(errorMessage(e));
-              }
-            }}
-          >
-            <label className="input-label">
-              Your lyrics or timed LRC, SRT or WebVTT
-              <textarea rows={8} value={lyrics} onChange={(event) => setLyrics(event.target.value)} />
-            </label>
-            <input
-              aria-label="Import lyrics file"
-              type="file"
-              accept=".txt,.lrc,.srt,.vtt"
-              onChange={(event) => {
-                const file = event.target.files?.[0];
-                if (!file) return;
-                if (file.size > 100000) {
-                  setEditorError('Choose a file under 100 KB.');
-                  return;
-                }
-                void file
-                  .text()
-                  .then((text) => {
-                    setLyrics(text);
+              {track.lines.length > 0 && (
+                <button
+                  disabled={!ready || textEdit || busy || !!translating}
+                  className="button subtle compact"
+                  onClick={() => {
+                    setWord(undefined);
+                    window.scrollTo(0, 0);
                     setEditorError('');
-                  })
-                  .catch(() => setEditorError('Unable to read this file.'));
-              }}
-            />
-            {!!track.cues.length && (
-              <label>
-                <input type="checkbox" checked={reset} onChange={(e) => setReset(e.target.checked)} /> Reset
-                timing for plain text
-              </label>
-            )}
-            <p className="muted small">
-              Enhanced LRC supports word highlighting. For new lyrics, tap English after saving to translate
-              on this device.
-            </p>
-            <button className="button primary" disabled={busy}>
-              Save lyrics
-            </button>
-          </form>
-        )}
-        {timing && (
-          <div
-            className="listen-editor"
-            onKeyDown={(event) => {
-              if (event.code === 'Space' && event.target === event.currentTarget) {
-                event.preventDefault();
-                mark();
-              }
-            }}
-            tabIndex={0}
-          >
-            <label className="input-label">
-              Line to synchronize
-              <select value={selected} onChange={(e) => setSelected(Number(e.target.value))}>
-                {track.lines.map((line, index) => (
-                  <option key={index} value={index}>
-                    {index + 1}. {line}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <p>{track.lines[selected]}</p>
-            <p className="muted small">
-              {draft.length} / {track.lines.length} timed
-            </p>
-            <div className="listen-tools">
-              <button className="button primary compact" onClick={mark}>
-                Line starts now
-              </button>
-              <button
-                className="button secondary compact"
-                onClick={() => changeMarks(draft.filter((c) => c.line !== selected))}
-              >
-                Clear mark
-              </button>
-              <button
-                className="button secondary compact"
-                onClick={() => setSelected(Math.max(0, selected - 1))}
-              >
-                Previous
-              </button>
-            </div>
-            <div className="listen-tools">
-              <button
-                className="button secondary compact"
-                onClick={() =>
-                  changeMarks(
-                    draft.map((c) =>
-                      c.line === selected ? { ...c, startMs: Math.max(0, c.startMs - 250) } : c,
-                    ),
-                  )
-                }
-              >
-                −0.25s
-              </button>
-              <button
-                className="button secondary compact"
-                onClick={() =>
-                  changeMarks(
-                    draft.map((c) => (c.line === selected ? { ...c, startMs: c.startMs + 250 } : c)),
-                  )
-                }
-              >
-                +0.25s
-              </button>
-              <button
-                className="button primary compact"
-                disabled={busy}
-                onClick={() => {
-                  try {
-                    saveTrack(
-                      trackSchema.parse({
-                        ...track,
-                        offsetMs: offset,
-                        cues: [...draft].sort((a, b) => a.startMs - b.startMs),
-                      }),
+                    setBlind(false);
+                    setHeld(undefined);
+                    setLoop(false);
+                    const missing = track.lines.findIndex((_, i) => !track.cues.some((c) => c.line === i));
+                    setSession(
+                      track.timingDraft ?? {
+                        selected: Math.max(0, missing),
+                        cues: track.cues,
+                        offsetMs: track.offsetMs,
+                      },
                     );
-                    setTiming(false);
-                    setEditorError('');
-                  } catch (e) {
-                    setEditorError(errorMessage(e));
-                  }
-                }}
-              >
-                Save timing
-              </button>
-            </div>
-            <div className="listen-tools">
-              <button
-                className="button secondary compact"
-                disabled={!undo.length}
-                onClick={() => {
-                  const last = undo.at(-1)!;
-                  setDraft(last.cues);
-                  setSelected(last.line);
-                  setUndo(undo.slice(0, -1));
-                  setEditorError('');
-                }}
-              >
-                Undo
-              </button>
-              <button
-                className="button secondary compact"
-                disabled={selected >= track.lines.length - 1}
-                onClick={() => setSelected(selected + 1)}
-              >
-                Skip line
-              </button>
-              <button
-                className="button secondary compact"
-                disabled={!draft.some((c) => c.line === selected)}
-                onClick={() => seek(selected)}
-              >
-                Preview line
-              </button>
-            </div>
-            <p className="small">All lines · {(offset / 1000).toFixed(2)}s</p>
-            <div className="listen-tools">
-              <button
-                className="button secondary compact"
-                disabled={busy}
-                onClick={() => setOffset(Math.max(-60000, offset - 250))}
-              >
-                All lines −0.25s
-              </button>
-              <button
-                className="button secondary compact"
-                disabled={busy}
-                onClick={() => setOffset(Math.min(60000, offset + 250))}
-              >
-                All lines +0.25s
-              </button>
-            </div>
-          </div>
-        )}
-        {!track.lines.length ? (
-          <p className="muted">Play the recording, or add your own lyrics to follow along.</p>
-        ) : !track.cues.length ? (
-          <p className="muted small">Lyrics are ready to read. Sync lines to follow the recording.</p>
-        ) : null}
-        {word && (
-          <aside className="listen-word">
-            <strong>{word.term}</strong>
-            {wordEntry && wordEntry.lemma !== word.term && <p className="muted small">{wordEntry.lemma}</p>}
-            <p>{word.gloss}</p>
-            {wordStatus && <small>{wordStatus}</small>}
-            {wordEntry && (
-              <AudioButton
-                key={wordEntry.id}
-                sense={wordEntry.id}
-                locale={wordEntry.locale}
-                kind="word"
-                id={wordEntry.media.word_audio}
-                text={wordEntry.lemma}
-                label="Pronunciation"
-                onPlayback={() => player.current?.pauseVideo()}
-              />
-            )}
-            {ready && timedLines.has(word.line) && (
-              <button className="button secondary compact" onClick={() => seek(word.line)}>
-                Hear in context
-              </button>
-            )}
-            <button className="button subtle compact" onClick={() => setWord(undefined)}>
-              Close
-            </button>
-          </aside>
-        )}
-        {!follow && (
-          <button
-            className="button secondary compact"
-            onClick={() => {
-              setFollow(true);
-              scrollToLine();
-            }}
-          >
-            Back to current line
-          </button>
-        )}
-        {!!track.lines.length && (
-          <div className="listen-progress">
-            <span>
-              {current
-                ? 'Line ' + (current.line + 1) + ' of ' + track.lines.length
-                : track.lines.length + ' lines'}
-            </span>
-            <progress
-              aria-label="Line position"
-              value={current ? current.line + 1 : 0}
-              max={track.lines.length}
-            />
-          </div>
-        )}
-        <div className="listen-lines" onWheel={() => setFollow(false)} onTouchMove={() => setFollow(false)}>
-          {blind && (!revealed || !current) ? (
-            <div className="listen-line current">
-              <h2>{current ? 'What did you hear?' : 'Play a timed line to begin'}</h2>
-              <button
-                disabled={!current}
-                className="button primary"
-                onClick={() => {
-                  player.current?.pauseVideo();
-                  setRevealed(true);
-                }}
-              >
-                Reveal line
-              </button>
-            </div>
-          ) : (
-            track.lines.map((_, index) =>
-              blind && current?.line !== index ? null : (
-                <div
-                  data-line={index}
-                  key={index}
-                  ref={current?.line === index ? currentLine : undefined}
-                  className={'listen-line' + (current?.line === index ? ' current' : '')}
-                  aria-current={current?.line === index ? 'true' : undefined}
+                  }}
                 >
-                  <button
-                    aria-label={'Replay line ' + (index + 1)}
-                    disabled={!timedLines.has(index) || !ready}
-                    className="lyric-seek"
-                    onClick={() => seek(index)}
-                  >
-                    <Play size={14} fill="currentColor" />
-                  </button>
-                  <span lang={pack?.locale ?? 'pt-BR'}>
-                    {rendered[index]}
-                    {english && track.english && (!track.cues.length || current?.line === index) && (
-                      <small className="lyric-english" lang="en">
-                        {track.english[index]}
-                      </small>
-                    )}
-                  </span>
-                </div>
-              ),
-            )
+                  <Clock size={16} />{' '}
+                  {track.timingDraft ? 'Resume sync' : track.cues.length ? 'Fix timing' : 'Sync lines'}
+                </button>
+              )}
+            </div>
           )}
-        </div>
-      </section>
+          {editorError && (
+            <p className="message error" role="alert">
+              {editorError}
+            </p>
+          )}
+          {textEdit && (
+            <form
+              className="listen-editor"
+              onSubmit={(event) => {
+                event.preventDefault();
+                try {
+                  if (
+                    track.timingDraft &&
+                    !window.confirm('Replace lyrics and discard the unfinished timing draft?')
+                  )
+                    return;
+                  const next = editLyrics(track, lyrics, reset);
+                  if (!next.english) setEnglish(false);
+                  saveTrack(next);
+                  setTextEdit(false);
+                } catch (e) {
+                  setEditorError(errorMessage(e));
+                }
+              }}
+            >
+              <label className="input-label">
+                Your lyrics or timed LRC, SRT or WebVTT
+                <textarea rows={8} value={lyrics} onChange={(event) => setLyrics(event.target.value)} />
+              </label>
+              <input
+                aria-label="Import lyrics file"
+                type="file"
+                accept=".txt,.lrc,.srt,.vtt"
+                onChange={(event) => {
+                  const file = event.target.files?.[0];
+                  if (!file) return;
+                  if (file.size > 100000) {
+                    setEditorError('Choose a file under 100 KB.');
+                    return;
+                  }
+                  void file
+                    .text()
+                    .then((text) => {
+                      setLyrics(text);
+                      setEditorError('');
+                    })
+                    .catch(() => setEditorError('Unable to read this file.'));
+                }}
+              />
+              {!!track.cues.length && (
+                <label>
+                  <input type="checkbox" checked={reset} onChange={(e) => setReset(e.target.checked)} /> Reset
+                  timing for plain text
+                </label>
+              )}
+              <p className="muted small">
+                Enhanced LRC supports word highlighting. For new lyrics, tap English after saving to translate
+                on this device.
+              </p>
+              <button className="button primary" disabled={busy}>
+                Save lyrics
+              </button>
+            </form>
+          )}
+          {!track.lines.length ? (
+            <p className="muted">Play the recording, or add your own lyrics to follow along.</p>
+          ) : !timeline.cues.length ? (
+            <p className="muted small">Lyrics are ready to read. Sync lines to follow the recording.</p>
+          ) : null}
+          {word && (
+            <aside className="listen-word">
+              <strong>{word.term}</strong>
+              {wordEntry && wordEntry.lemma !== word.term && <p className="muted small">{wordEntry.lemma}</p>}
+              <p>{word.gloss}</p>
+              {wordStatus && <small>{wordStatus}</small>}
+              {wordEntry && (
+                <AudioButton
+                  key={wordEntry.id}
+                  sense={wordEntry.id}
+                  locale={wordEntry.locale}
+                  kind="word"
+                  id={wordEntry.media.word_audio}
+                  text={wordEntry.lemma}
+                  label="Pronunciation"
+                  onPlayback={() => player.current?.pauseVideo()}
+                />
+              )}
+              {ready && timedLines.has(word.line) && (
+                <button className="button secondary compact" onClick={() => seek(word.line)}>
+                  Hear in context
+                </button>
+              )}
+              <button className="button subtle compact" onClick={() => setWord(undefined)}>
+                Close
+              </button>
+            </aside>
+          )}
+          {!follow && (
+            <button
+              className="button secondary compact"
+              onClick={() => {
+                setFollow(true);
+                scrollToLine();
+              }}
+            >
+              Back to current line
+            </button>
+          )}
+          {!!track.lines.length && (
+            <div className="listen-progress">
+              <span>
+                {current
+                  ? 'Line ' + (current.line + 1) + ' of ' + track.lines.length
+                  : track.lines.length + ' lines'}
+              </span>
+              <progress
+                aria-label="Line position"
+                value={current ? current.line + 1 : 0}
+                max={track.lines.length}
+              />
+            </div>
+          )}
+          <div className="listen-lines" onWheel={() => setFollow(false)} onTouchMove={() => setFollow(false)}>
+            {blind && (!revealed || !current) ? (
+              <div className="listen-line current">
+                <h2>{current ? 'What did you hear?' : 'Play a timed line to begin'}</h2>
+                <button
+                  disabled={!current}
+                  className="button primary"
+                  onClick={() => {
+                    player.current?.pauseVideo();
+                    setRevealed(true);
+                  }}
+                >
+                  Reveal line
+                </button>
+              </div>
+            ) : (
+              track.lines.map((_, index) =>
+                blind && current?.line !== index ? null : (
+                  <div
+                    data-line={index}
+                    key={index}
+                    ref={current?.line === index ? currentLine : undefined}
+                    className={'listen-line' + (current?.line === index ? ' current' : '')}
+                    aria-current={current?.line === index ? 'true' : undefined}
+                  >
+                    <button
+                      aria-label={'Replay line ' + (index + 1)}
+                      disabled={!timedLines.has(index) || !ready}
+                      className="lyric-seek"
+                      onClick={() => seek(index)}
+                    >
+                      <Play size={14} fill="currentColor" />
+                    </button>
+                    <span lang={pack?.locale ?? 'pt-BR'}>
+                      {rendered[index]}
+                      {english && track.english && (!timeline.cues.length || current?.line === index) && (
+                        <small className="lyric-english" lang="en">
+                          {track.english[index]}
+                        </small>
+                      )}
+                    </span>
+                  </div>
+                ),
+              )
+            )}
+          </div>
+        </section>
+      )}
       <Transport
+        syncing={timing}
         player={player}
         playing={playing}
         ready={ready}

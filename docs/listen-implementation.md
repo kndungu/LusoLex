@@ -183,3 +183,13 @@ Song creation accepts pasted lyrics or LRC. The first recording can use the supp
 The optional English step is enabled by default for songs and recording imports. It deduplicates identical lines, restores occurrence order and uses an installed browser translator or the pinned [OPUS Marian model](https://huggingface.co/Xenova/opus-mt-ROMANCE-en/tree/f60feaabe8bb435a5871e7702b25f53a01e770f8). Allow about 115 MB for first-use model weights plus runtime assets. Skip or cancel to continue without translation. English can be generated later in Listen. Lines over 500 characters need splitting. Machine translations may miss idioms. Changing lyrics invalidates the track translation and removes word timing from changed lines.
 
 The existing private companion JSON stores translations and timings. Schema 6 adds an account-local IndexedDB table for attached audio, addressed by the file digest. No audio bytes or file paths are included in cloud requests. To restore a local track on another device or after clearing storage, choose Recording options, Change recording, then select the identical audio file.
+
+## Sync lyrics
+
+Open a song in Listen and choose **Sync lines**, **Fix timing** or **Resume sync**. Play the recording and tap **Line starts now** or press Space at each line. You can also pause and scrub to mark a precise position. Select a row to correct it, preview its start, clear its mark or nudge it by 250 ms. Use the all-lines controls to correct a constant delay. Skip leaves a gap for later. Undo is local to this editing session.
+
+**Preview** follows the working timeline. The back arrow leaves it as a draft. **Save timing** applies the marked lines to Listen and clears the draft, even if some lines are still unmarked. Replacing lyrics prompts before removing a draft.
+
+Each recording keeps its own optional `timingDraft` with cues, offset and selected row inside the account's private pack companion. Wait for **Draft saved** before switching devices. Reopen Listen on the other signed-in device, then choose **Resume sync**. Local files must be attached separately. Playback position, speed and undo history are session controls.
+
+Offline changes queue in IndexedDB. Reopen the pack online to retry if the editor was closed. Saves use the companion revision to reject conflicting writes. Finish on one device before editing on another. Loading the cloud version discards local changes. No additional database migration is required.
