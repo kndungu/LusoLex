@@ -3,6 +3,7 @@ import { createEmptyCard, Rating, type Grade } from 'ts-fsrs';
 import type { Asset, Pack } from './pack';
 import type { ProductionPriority } from './study-buffer';
 import { enrichSharedPack } from './shared-cards';
+import type { Companion } from './listen/model';
 import type { SourceMap } from './source-pack';
 import { isTuitionMarker, manualStart, manualRemove, tuitionCases, tuitionPrompt, tuitionTransition, tuitionGuidedPrompt, type TuitionStage } from './tuition';
 import { activityGoalKey, activatePendingGoal, sentenceCompletionKey, sentenceReviewKey } from './activity';
@@ -34,6 +35,7 @@ export class StudyDatabase extends Dexie {
   outbox!: EntityTable<PendingOperation, 'order'>;
   cloudState!: EntityTable<CloudState, 'key'>;
   lexiconPacks!: EntityTable<Pack, 'key'>;
+  listenCompanions!: EntityTable<Companion & { pending?: boolean }, 'collectionId'>;
   sourceMaps!: EntityTable<SourceMap & { packKey: string }, 'packKey'>;
 
   constructor(name = 'lusolex', readonly account?: string) {
@@ -50,6 +52,7 @@ export class StudyDatabase extends Dexie {
     });
     this.version(2).stores({ outbox: '++order', cloudState: 'key' });
     this.version(3).stores({ lexiconPacks: 'key', sourceMaps: 'packKey' });
+    this.version(5).stores({ listenCompanions: 'collectionId' });
     this.version(4).stores({ sessions: 'id, &sessionId' }).upgrade(async (transaction) => {
       const sessions = transaction.table<Session, string>('sessions');
       const legacy = await sessions.get('active');

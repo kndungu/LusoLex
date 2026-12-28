@@ -1,3 +1,5 @@
+import { ListenPlayer } from './listen/ListenPlayer';
+import { listenEnabled, songPack } from './listen/model';
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { liveQuery } from 'dexie';
 import type { Session as AuthSession } from '@supabase/supabase-js';
@@ -47,7 +49,7 @@ const pages = [
   { id: 'progress', label: 'Progress', icon: ChartNoAxesCombined },
   { id: 'settings', label: 'Settings', icon: Settings2 },
 ] as const;
-type Page = typeof pages[number]['id'] | 'study' | 'tuition';
+type Page = typeof pages[number]['id'] | 'study' | 'tuition' | 'listen';
 type Perform = (action: () => Promise<void>) => void;
 const number = new Intl.NumberFormat('en');
 const dateLabel = new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric' });
@@ -63,6 +65,8 @@ function currentRoute(): { page: Page; studyCollection?: string } {
   const value = location.hash.slice(1);
   const study = /^study(?:\/([A-Za-z0-9][A-Za-z0-9_.-]{0,99}))?$/.exec(value);
   if (study) return { page: 'study', studyCollection: study[1] };
+  const listen = /^listen\/([A-Za-z0-9][A-Za-z0-9_.-]{0,99})$/.exec(value);
+  if (listen) return { page: 'listen', studyCollection: listen[1] };
   if (value === 'tuition') return { page: 'tuition' };
   return { page: pages.find(({ id }) => id === value)?.id ?? 'today' };
 }
@@ -174,7 +178,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
   }, [database]);
 
   function go(destination: Page, target?: string) {
-    location.hash = destination === 'study' && target ? `study/${target}` : destination;
+    location.hash = (destination === 'study' || destination === 'listen') && target ? `${destination}/${target}` : destination;
     setRoute(currentRoute());
   }
 
@@ -213,6 +217,14 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
   useEffect(() => {
     if (buffer && account && cloud.hydrated) void publishProductionPriority(database, buffer).catch(() => { /* The next snapshot retries; syncing uses the existing outbox. */ });
   }, [database, account, cloud.hydrated, buffer]);
+  const [listenQuery, setListenQuery] = useState<string>();
+  const [songCollections, setSongCollections] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    let live=true;
+    if(snapshot && listenEnabled) void Promise.all(snapshot.packs.filter(item=>item.kind==='source').map(async item=>songPack(item,await database.sourceMaps.get(item.key))?item.id:undefined)).then(ids=>{if(live)setSongCollections(new Set(ids.filter((id):id is string=>Boolean(id))));});
+    return()=>{live=false;};
+  },[snapshot,database]);
+  const listenPack = snapshot?.packs.find(item=>item.id===studyCollection);
   const libraryPack = snapshot?.packs.find((candidate) => candidate.id === browsing) ?? focus;
   const session = snapshot?.sessions.find(({ id }) => id === (studyCollection ?? (selectionUnavailable ? selected : pack?.id)))
     ?? (!studyCollection ? snapshot?.sessions.find(({ id }) => id === mixedReviewId) : undefined);
@@ -413,7 +425,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
     </div></header>
     <ListeningProvider snapshot={snapshot ?? undefined} voices={voices}><main className="workspace" id="main-content" ref={workspace} tabIndex={-1}>
       <div className="page">
-        {page !== 'study' && page !== 'tuition' && <header className={page === 'today' ? 'page-heading today-heading' : 'page-heading'}>
+        {page !== 'study' && page !== 'tuition' && page !== 'listen' && <header className={page === 'today' ? 'page-heading today-heading' : 'page-heading'}>
           <h1>{title}</h1>
           {page === 'library' && account && cloudSourceAuthoring && !creatingSource &&
             <button type="button" className="button primary compact" disabled={!online || busy} onClick={() => setCreatingSource(true)}>Create a pack</button>}
@@ -429,17 +441,21 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
           onClick={() => { setNotice(''); setStudyOffer(undefined); }}><X size={17} /></button></div>}
         {studyOffer && page === 'library' && <SourceStudyOffer pack={studyOffer} snapshot={snapshot}
           busy={busy} onStudy={() => { learn('learn', studyOffer); setStudyOffer(undefined); }} />}
+        {snapshot && page === 'today' && account && focus && listenEnabled && songCollections.has(focus.id) && <button className="button secondary compact" onClick={()=>{setListenQuery(undefined);go('listen',focus.id);}}>Continue listening · {focus.title}</button>}
+        {page === 'listen' && listenEnabled && account && listenPack && <ListenPlayer key={listenPack.id} account={account} pack={listenPack} initialQuery={listenQuery} onBack={()=>{setBrowsing(listenPack.id);setListenQuery(undefined);go('library');}}/>}
+        {page === 'listen' && (!listenEnabled || !account || !listenPack) && <p className="muted">Open a downloaded song pack in Library to listen.</p>}
         {snapshot && page === 'today' && <Today vocabulary={vocabulary!} pack={focus} snapshot={snapshot} now={now}
           busy={busy} audio={practiceAudio} saved={saved} onPractice={() => {if (!recommend(() => go('practice'))) go('practice');}} onTuition={() => openTuition()} onStart={startDaily} onAlternative={continueElsewhere} onLibrary={() => go('library')} />}
         {snapshot && page === 'practice' && <SentencePractice savedIds={saved.map(item=>item.entry.id)} onSave={(entryId,locale)=>perform(()=>startTuition(entryId,locale==='pt-PT'?'listening-meaning-pt-PT':'listening-meaning',database,new Date()))} snapshot={snapshot} now={now} onSentenceComplete={(id,result) => celebrateReview(() => recordSentenceCompletion(id, database, new Date(), result))} />}
         {snapshot && page === 'tuition' && !visibleTuition && <Blank icon={<Check size={24} />} title="Deep Dives are caught up"><a href="#today">Back to Today</a></Blank>}
         {snapshot && pack && page === 'library' && <>
           {account && cloudSourceAuthoring && creatingSource && <SourceCreator account={account} busy={busy} perform={perform} onClose={() => setCreatingSource(false)}
-              onSaved={async (created) => {
+              onSaved={async (created, listenSearch) => {
                 await selectCloudCollection(database, created.id);
                 setBrowsing(created.id);
                 setCreatingSource(false);
-                offerSourceStudy(created, `${created.title} was saved to your account.`);
+                if (listenEnabled && listenSearch) { setListenQuery(listenSearch);go('listen',created.id); }
+                else offerSourceStudy(created, `${created.title} was saved to your account.`);
               }} />}
           <div className="library-layout">
           <aside className="shelf">
@@ -451,6 +467,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
           {buffer && snapshot.packs.some(pack => pack.kind !== 'practice') && <details className="quiet-tools"><summary>Study buffer</summary><BufferPanel buffer={buffer} hasFocus={Boolean(focus && focus.kind !== 'practice')} /></details>}
           </aside>
           <div className="dictionary-pane">
+          {account && libraryPack && listenEnabled && songCollections.has(libraryPack.id) && <button className="button primary" onClick={()=>{setListenQuery(undefined);go('listen',libraryPack.id);}}>Play song</button>}
           {libraryPack?.kind === 'source' && <SourceExplorer key={'source:' + libraryPack.key} pack={libraryPack}
             refresh={account && cloudSourceAuthoring ? { run: () => refreshSource(libraryPack), disabled: busy || !online } : undefined}/>}
           {libraryPack && <Library key={libraryPack.key} pack={libraryPack} snapshot={snapshot} voices={voices} />}

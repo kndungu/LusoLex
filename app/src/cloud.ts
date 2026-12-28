@@ -27,7 +27,7 @@ export async function signIn(email: string, password: string) {
   throw new Error('Sign-in is unavailable. Check your connection and try again.');
 }
 
-async function request(path: string, session: AuthSession, options: RequestInit = {}) {
+export async function request(path: string, session: AuthSession, options: RequestInit = {}) {
   const headers = new Headers(options.headers);
   headers.set('apikey', publishableKey!);
   const signal = options.signal ? AbortSignal.any([options.signal, AbortSignal.timeout(20000)]) : AbortSignal.timeout(20000);
@@ -180,7 +180,7 @@ async function installSourceRelease(database: StudyDatabase, session: AuthSessio
   const pack = await materializeSourcePack(row, source, cards,
     (key, id) => (isCoreRelease(key) ? portugueseCore : shards.get(key)?.entries)?.find((entry) => entry.id === id));
   signal?.throwIfAborted();
-  await database.transaction('rw', [database.packs, database.assets, database.collections, database.sourceMaps], async () => {
+  await database.transaction('rw', [database.packs, database.assets, database.collections, database.sourceMaps, database.settings, database.outbox, database.cloudState], async () => {
     await installPack(pack, [], database);
     await database.sourceMaps.put({ packKey: pack.key, document: source, cards });
   });

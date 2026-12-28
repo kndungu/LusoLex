@@ -1,3 +1,4 @@
+import { listenEnabled } from './listen/model';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { BookOpenText, FilePlus2 } from 'lucide-react';
 import type { Session } from '@supabase/supabase-js';
@@ -25,10 +26,12 @@ function locationLabel(location: SourceDocument['segments'][number]['location'])
 
 export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
   account: Session; busy: boolean; perform: (action: () => Promise<void>) => void;
-  onClose: () => void; onSaved: (pack: Pack) => Promise<void>;
+  onClose: () => void; onSaved: (pack: Pack, listenSearch?: string) => Promise<void>;
 }) {
   const database = useStudyDatabase();
   const [title, setTitle] = useState('');
+  const [artist,setArtist]=useState('');
+  const [findRecording,setFindRecording]=useState(true);
   const [locale, setLocale] = useState<Locale>('pt-BR');
   const [type, setType] = useState<SourceType>('song');
   const [input, setInput] = useState('');
@@ -74,7 +77,7 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
       || document.segments[0].text.replace(/\s+/g, ' ').trim().slice(0, 70);
     collectionId.current ??= 'source-' + await hashSource(crypto.randomUUID());
     await onSaved(await saveSourcePack(database, account, (title.trim() || defaultTitle || sourceLabels[type]).slice(0, 200),
-      locale, document, cards, collectionId.current));
+      locale, document, cards, collectionId.current), listenEnabled && type==='song' && findRecording && title.trim() ? [title.trim(),artist.trim()].filter(Boolean).join(' ').slice(0,200):undefined);
   }
 
   function analyze(event: FormEvent<HTMLFormElement>) {
@@ -151,6 +154,7 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
           </select>
         </label>
       </div>
+      {listenEnabled && type==='song' && <><label className="input-label">Artist or club (optional)<input maxLength={100} value={artist} onChange={event=>setArtist(event.target.value)}/></label><label><input type="checkbox" checked={findRecording} onChange={event=>setFindRecording(event.target.checked)}/> Find on YouTube after importing</label>{findRecording&&<p className="muted small">Enter a song title to search YouTube. The song title and artist will be sent to YouTube.</p>}</>}
       {!isFileSource(type) && <label className="input-label">Portuguese source text
         <textarea required rows={7} maxLength={SOURCE_MAX_BYTES} value={input} onChange={(event) => setInput(event.target.value)}
           placeholder={type === 'subtitles' ? 'Paste SRT or WebVTT subtitles' : 'Paste the lyrics, poem, or passage'} />

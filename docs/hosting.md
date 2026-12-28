@@ -40,3 +40,7 @@ node tools/cloud-pack.mjs --pack /path/to/verified-pack.json --learner AUTH_USER
 ```
 
 Apply the pack catalog metadata migration before registering releases. Upload the verified file to the printed object path in the private `lusolex-packs` bucket. Run the generated SQL in the project SQL editor. It checks that the uploaded object exists, lists the pack for the entitled learner, and publishes the latest version in one transaction. Keep a version available while a learner might still resume its sessions. The source inputs, master images, and review receipts stay in private authoring storage. Pack publication requires clearance for this specific hosting scope. A manually imported pack stays on the importing device until it has an authorized cloud release.
+
+### YouTube discovery
+
+Apply the Listen migration, deploy `youtube-discovery` with the Supabase CLI or Edge Functions dashboard, and configure the server-side secret `YOUTUBE_DATA_API_KEY` in the project. Build Pages with `VITE_LUSOLEX_LISTEN=true` and `VITE_LUSOLEX_SOURCE_PACKS=true`. The discovery endpoint authenticates the account, reserves a daily request allowance, and returns transient public metadata. The YouTube API key is held by Supabase. A link can be pasted without search. See [the Listen handoff](listen-implementation.md) for deployment checks.

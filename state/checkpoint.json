@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Google-first audio selection and legacy replacement: 311 additional validated Google releases, 764 of 853 recorded teaching items covered.",
+  "last_completed_unit": "Listen client, migration, and discovery service implemented; local tests pass. Production deployment verification pending.",
   "next_action": "Continue Google-first daily audio production. Targeted review of the remaining 89 legacy-only items before promotion. Start with python3 -m author.google_audio --replace-legacy.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
@@ -229,7 +229,10 @@
     "reports/google-pronunciations.json",
     "app/tests/google-audio-browser.mjs",
     "media/audio-production.json",
-    "author/recheck_priority_audio.py"
+    "author/recheck_priority_audio.py",
+    "docs/listen-implementation.md",
+    "app/src/listen/listen.test.ts",
+    "app/tests/listen-browser.mjs"
   ],
   "updated_at": "2026-12-28T09:39:16.835444+00:00",
   "status": "running"

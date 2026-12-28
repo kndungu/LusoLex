@@ -1,0 +1,4 @@
+project_id = "qkmdteuabdijywmhsljg"
+
+[functions.youtube-discovery]
+verify_jwt = true

@@ -1,3 +1,4 @@
+import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { Session } from '@supabase/supabase-js';
 
@@ -44,4 +45,24 @@ it('does not retry a rejected request using a different learner’s credentials'
   await expect(listCloudPacks(session('old-token'), new AbortController().signal, 'fixture@1.0.0')).rejects.toThrow('HTTP 401');
   expect(auth.refreshSession).not.toHaveBeenCalled();
   expect(fetch).toHaveBeenCalledTimes(1);
+});
+
+it('installs a fresh private source and its map atomically using the full nested transaction', async () => {
+  const { StudyDatabase, initialize } = await import('./db');
+  const { importSource, hashSource } = await import('./source-pack');
+  const document = importSource('song','A rua acorda.');
+  const id = 'source-'+'a'.repeat(64);
+  const row = {collection_id:id,pack_key:id+'@1.0.0',source_id:await hashSource(document),title:'Original test song',locale:'pt-PT' as const,entry_count:1,current_release:true};
+  const cards=[{sense:{kind:'draft',id:'draft-'+'b'.repeat(64),word:'rua',meaning:'street'},anchors:[{segment:0,start:2,end:5}]}];
+  vi.stubGlobal('fetch', vi.fn(async (url:URL) => url.pathname.endsWith('study_source_releases') ? Response.json([{definition:cards}]) : Response.json([{source:document}])));
+  const database = new StudyDatabase(crypto.randomUUID(),'learner');
+  try {
+    await initialize(database);
+    const { installCloudPack }=await import('./cloud');
+    const pack=await installCloudPack(database,session('test'),row);
+    expect(pack.id).toBe(id);
+    expect((await database.sourceMaps.get(pack.key))?.document).toEqual(document);
+    expect((await database.collections.get(id))?.packKey).toBe(pack.key);
+    await expect(installCloudPack(database,session('test'),row)).resolves.toMatchObject({id});
+  } finally {await database.delete();}
 });
