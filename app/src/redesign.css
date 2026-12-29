@@ -422,7 +422,9 @@ body:has(.word-sheet[open]) {overflow:hidden}
   .topbar-inner .brand span {display:none}
 }
 
-.exercise-heading {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px}
 .dialect-flag {display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;background:var(--soft-neutral);color:var(--ink);font-size:.77rem;line-height:1.4;font-weight:650;letter-spacing:normal;text-transform:none}
 .dialect-emoji {font-size:1.15rem;line-height:1.2}
-.study-card-listening .dialect-flag,.tuition-hero .dialect-flag {background:#ffffff1a;color:#f3fff9}
+.response-dialect {display:flex;flex-direction:column;justify-content:center;align-items:center;flex-shrink:0;gap:2px;min-width:49px;min-height:44px;background:color-mix(in srgb,var(--cue-ink) 12%,var(--paper));color:var(--cue-ink);padding:3px 7px;border-radius:7px;font-size:.62rem;font-weight:750;line-height:1.1}
+.response-dialect .dialect-emoji {font-size:1.5rem}
+.dialect-choice-legend,.sentence-answer-label {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dialect-choice-legend {margin-bottom:8px;font-size:.86rem;font-weight:650}

@@ -139,7 +139,7 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
     <progress max={session.prompts.length} value={cursor} aria-label="Session progress" />
     <article data-mode={mode} className={`panel session-panel study-card study-card-${variant}`}>
       <div className="study-stage">
-      <div className="exercise-heading"><ExerciseCue mode={mode}/><DialectFlag entry={entry} prompt={prompt}/></div>
+      <ExerciseCue mode={mode}/>
       {!listening && !expectedDialect(entry, prompt) && <small className="exercise-locale">{prompt.locale}</small>}
       <h1 ref={promptHeading} tabIndex={-1} className={intro ? 'study-term' : undefined}
         lang={intro ? prompt.locale : undefined}>{title}</h1>
@@ -182,14 +182,14 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
       </div>
       {!intro && !feedback && !self && <form onSubmit={submit} className="answer-form">
         {prompt.choices ? <fieldset className={prompt.imageChoices ? 'choices image-choices' : 'choices'} disabled={busy || !audioReady}>
-          <legend className="sr-only">Choose an answer</legend>
+          <legend className={expectedDialect(entry, prompt) ? "dialect-choice-legend" : "sr-only"}>Choose an answer <DialectFlag entry={entry} prompt={prompt}/></legend>
           {prompt.choices.filter(choice => choice !== eliminated).map((choice) => <label className={answer === choice ? 'selected-choice' : ''} key={choice}>
             <input type="radio" name="answer" value={choice} checked={answer === choice} onChange={(event) => {
               updateDraft(event.target.value);
             }} />
             {prompt.imageChoices ? <AssetImage id={prompt.imageChoices.find(({ label }) => label === choice)!.image} label={choice} /> : choice}
           </label>)}
-        </fieldset> : <AnswerField prompt={prompt} value={answer} guard={guard} disabled={busy || !audioReady} onChange={updateDraft}/>}
+        </fieldset> : <AnswerField entry={entry} prompt={prompt} value={answer} guard={guard} disabled={busy || !audioReady} onChange={updateDraft}/>}
         {assistance}
         <button type="submit" className="button primary study-check" disabled={!answer.trim() || busy || !audioReady}>Check answer</button>
       </form>}
@@ -197,8 +197,8 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
         <p>{pronunciation ? 'Listen, say it aloud, and compare your rhythm and sounds.'
           : sentenceListening ? 'Listen to the complete sentence and think of its meaning before revealing it.'
           : 'Say or write a complete sentence using this word. Then compare with an original example.'}</p>
-        {pronunciation && <LocalRecording />}
-        {prompt.skill === 'sentence-production' && <label className="input-label">Your sentence (optional)
+        {pronunciation && <><DialectFlag entry={entry} prompt={prompt}/><LocalRecording /></>}
+        {prompt.skill === 'sentence-production' && <label className="input-label"><span className="sentence-answer-label">Your sentence (optional) <DialectFlag entry={entry} prompt={prompt}/></span>
           <textarea value={answer} maxLength={500} rows={3} lang={prompt.locale} onChange={(event) => {
             updateDraft(event.target.value);
           }} />

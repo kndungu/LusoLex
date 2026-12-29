@@ -85,21 +85,26 @@ export function useLanguageRetry(prompt: Prompt, entry?: Entry) {
   return { input, retry, direction, intercept, clear: () => setRetry(undefined) };
 }
 
-export function AnswerField({ prompt, value, disabled, onChange, guard }: {
+export function AnswerField({ entry, prompt, value, disabled, onChange, guard }: {
+  entry?: Entry;
   prompt: Prompt; value: string; disabled: boolean; onChange: (value: string) => void;
   guard: ReturnType<typeof useLanguageRetry>;
 }) {
   const english = isEnglishAnswer(prompt.skill);
   const language = english ? 'English' : 'Portuguese';
-  const dialect = prompt.locale === 'pt-BR' ? 'Brazilian Portuguese' : 'European Portuguese';
-  const label = english ? 'English meaning' : isListeningSkill(prompt.skill) ? 'Portuguese spelling' : isProduction(prompt.skill) ? dialect + ' answer' : 'Portuguese answer';
+  const expected = expectedDialect(entry, prompt);
+  const dialect = (expected ?? prompt.locale) === 'pt-BR' ? 'Brazilian Portuguese' : 'European Portuguese';
+  const label = english ? 'English meaning' : isListeningSkill(prompt.skill) ? expected ? dialect + ' spelling' : 'Portuguese spelling' : isProduction(prompt.skill) || expected ? dialect + ' answer' : 'Portuguese answer';
   return <div className="response-field">
     {guard.direction && <p className="muted">{guard.direction}</p>}
     <label className="input-label"><span><span className="sr-only">Your answer · </span>{label}</span>
       <span className="response-box">
-        <b aria-hidden="true">{english ? 'EN' : 'PT'}</b>
+        {expected ? <span className="response-dialect" aria-hidden="true">
+          <span className="dialect-emoji">{expected === 'pt-PT' ? '🇵🇹' : '🇧🇷'}</span>
+          <span>{expected === 'pt-PT' ? 'PT-PT' : 'PT-BR'}</span>
+        </span> : <b aria-hidden="true">{english ? 'EN' : 'PT'}</b>}
         <input ref={guard.input} required value={value} type="text" maxLength={500}
-          placeholder={'Type in ' + language} lang={english ? 'en' : prompt.locale}
+          placeholder={'Type in ' + language} lang={english ? 'en' : expected ?? prompt.locale}
           autoComplete="off" autoCapitalize="none" spellCheck={false} disabled={disabled}
           onChange={event => { guard.clear(); onChange(event.target.value); }}/>
       </span>
