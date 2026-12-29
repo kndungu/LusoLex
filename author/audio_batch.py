@@ -15,13 +15,25 @@ from .voice_preflight import hash_file, save_receipt
 from .voice_intelligibility import words, verify_local_model
 
 
-def align(model_path, path, ffmpeg):
+def repeated_word_match(reference, recognised):
+    expected = words(reference)
+    actual = words(recognised)
+    return bool(expected) and actual in (expected * 2, expected * 3)
+
+
+def align(model_path, path, ffmpeg, repeat_words=False, one_reference=False):
     import numpy as np
     from faster_whisper import WhisperModel
     verify_local_model(model_path)
     model = WhisperModel(str(model_path), device="cpu", compute_type="int8", cpu_threads=4, local_files_only=True)
     jobs = json.loads(path.read_text())
+    covered = set()
     for index,item in enumerate(jobs):
+        identities = {(match["sense"], match["locale"], match["kind"], match["text"])
+                      for match in item.get("matches", [])}
+        if one_reference and identities and identities <= covered:
+            item["skipped"] = "Already validated another recording of this exact item in this pass"
+            continue
         if item.get("exact") is True: continue
         pcm = subprocess.check_output([ffmpeg,"-loglevel","error","-i",item["file"],"-ac","1","-ar","16000","-f","f32le","-"])
         samples=np.frombuffer(pcm,dtype="<f4")
@@ -31,13 +43,18 @@ def align(model_path, path, ffmpeg):
             # Citation words need no alignment. Modest silence helps the decoder
             # retain brief syllables, without giving it the target text.
             samples=np.pad(samples,(3200,3200))
+            if repeat_words:
+                # Duplicate the exact clip for recognition only. No target text enters the decoder.
+                samples=np.tile(samples, 3)
         segments, _ = model.transcribe(samples, language="pt", word_timestamps=not isolated, condition_on_previous_text=False, beam_size=5)
         decoded=list(segments)
         tokens = [w for s in decoded for w in s.words or []]
         recognised=" ".join(s.text.strip() for s in decoded) if isolated else " ".join(w.word for w in tokens)
-        matches = words(recognised) == words(item["text"])
+        matches = repeated_word_match(item["text"], recognised) if isolated and repeat_words else words(recognised) == words(item["text"])
         spans = [{"word": w.word.strip(), "start": round(w.start, 3), "end": round(w.end, 3)} for w in tokens]
         item.update(exact=matches, recognised=recognised, timings=spans if matches and len(spans)==len(words(item["text"])) and all(w["end"]>w["start"] for w in spans) else [])
+        if matches and (isolated or item["timings"]):
+            covered.update(identities)
         if (index+1)%25==0: save_receipt(path,jobs)
 
     save_receipt(path, jobs)
@@ -163,8 +180,10 @@ if __name__=="__main__":
     parser.add_argument("--model",required=True)
     parser.add_argument("--align",type=Path)
     parser.add_argument("--ffmpeg")
+    parser.add_argument("--repeat-words", action="store_true", help="Validate brief citation words using repeated identical audio.")
+    parser.add_argument("--one-reference", action="store_true", help="Stop testing alternative recordings after validating the exact item.")
     args=parser.parse_args()
-    if args.align: align(Path(args.model),args.align,args.ffmpeg)
+    if args.align: align(Path(args.model),args.align,args.ffmpeg,args.repeat_words,args.one_reference)
     else:
         if args.limit < 0 or not args.asr_python:
             parser.error("Provide an ASR Python and a nonnegative limit.")

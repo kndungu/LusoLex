@@ -78,14 +78,24 @@ def replacement_targets(collections, catalog, priority, freq):
     return targets, covered
 
 
-def replacement_jobs(collections, catalog, folder, priority, freq):
+def rate_suffix(rate):
+    return f"-rate-{round(rate * 100):03d}"
+
+
+def replacement_jobs(collections, catalog, folder, priority, freq, recovery_voices=False, wave_recovery_rate=None):
     targets, covered = replacement_targets(collections, catalog, priority, freq)
     jobs = {}
     for key, (rank, size, frequency) in targets.items():
         sense, locale, kind, text = key
         voices = ("pt-BR-Chirp3-HD-Charon", "pt-BR-Chirp3-HD-Aoede") if locale == "pt-BR" else ("pt-PT-Wavenet-E", "pt-PT-Wavenet-F")
+        if recovery_voices and locale == "pt-BR":
+            # Use additional voices from the same premium family for failed words.
+            voices += ("pt-BR-Chirp3-HD-Kore", "pt-BR-Chirp3-HD-Puck", "pt-BR-Chirp3-HD-Fenrir")
         def eligible(voice):
             digest = sha256(json.dumps((text, voice), ensure_ascii=False).encode()).hexdigest()
+            if wave_recovery_rate is not None and locale == "pt-PT":
+                path = folder / (digest + rate_suffix(wave_recovery_rate) + ".json")
+                return not path.exists() or json.loads(path.read_text()).get("status") == "candidate" or rate_limit_retry_ready(path)
             path = folder / (digest + ".json")
             if not path.exists(): return True
             receipt = json.loads(path.read_text())
@@ -177,7 +187,7 @@ def run(args):
                     if key not in jobs:
                         jobs[key]=(priority.get((entry["id"],entry["locale"]),(3,0)),role!="primary",text not in (entry["example"]["sentence"],entry["lemma"]),len(collection),-freq.get(entry["id"],0),key,row)
     if args.replace_legacy:
-        jobs, legacy_missing, google_covered = replacement_jobs(collections, catalog, folder, priority, freq)
+        jobs, legacy_missing, google_covered = replacement_jobs(collections, catalog, folder, priority, freq, args.recovery_voices, args.wave_recovery_rate)
     queue=sorted(value for key,value in jobs.items() if key not in existing)
     ledger=folder/"usage.json"
     usage=json.loads(ledger.read_text()) if ledger.exists() else {}
@@ -187,7 +197,7 @@ def run(args):
         status.update(legacyMissing=legacy_missing, uniqueRequests=len(distinct), estimatedCharacters=sum(len(text.encode("utf-8")) for text, _ in distinct))
     if not args.apply:
         if args.refresh_report and not (args.first_third or args.core_only or args.locale or args.replace_legacy):
-            failed=len([p for p in folder.glob("*.json") if len(p.stem) in (64,69) and json.loads(p.read_text()).get("status")=="failed-validation"])
+            failed=len([p for p in folder.glob("*.json") if (len(p.stem) in (64,69) or re.fullmatch(r"[a-f0-9]{64}-rate-[0-9]{3}", p.stem)) and json.loads(p.read_text()).get("status")=="failed-validation"])
             _, legacy_missing, google_covered = replacement_jobs(collections, catalog, folder, priority, freq)
             save_receipt(Path("media/audio-production.json"),{**status,"accepted":0,"failed":failed,"googleCovered":google_covered,"recordedItems":google_covered+legacy_missing,"legacyRemaining":legacy_missing})
         print(json.dumps(status)); return
@@ -214,7 +224,12 @@ def run(args):
         receipt_path=folder/(digest+".json")
         target=folder/(digest+".mp3")
         speaking_rate=None
-        if receipt_path.exists() and json.loads(receipt_path.read_text()).get("status")=="failed-validation":
+        if args.wave_recovery_rate is not None and row["locale"] == "pt-PT":
+            speaking_rate = args.wave_recovery_rate
+            suffix = rate_suffix(speaking_rate)
+            receipt_path = folder / (digest + suffix + ".json")
+            target = folder / (digest + suffix + ".mp3")
+        elif receipt_path.exists() and json.loads(receipt_path.read_text()).get("status")=="failed-validation":
             if "Wavenet" not in row["speaker"]: return []
             speaking_rate=0.9
             receipt_path=folder/(digest+"-slow.json")
@@ -278,7 +293,7 @@ def run(args):
     report=folder/(day+"-"+datetime.now().strftime("%H%M%S%f")+"-alignment.json")
     save_receipt(report,pending)
     if pending:
-        subprocess.run([config["asr_python"],"-m","author.audio_batch","--align",str(report),"--model",config["asr_model"],"--ffmpeg",ffmpeg],check=True)
+        subprocess.run([config["asr_python"],"-m","author.audio_batch","--align",str(report),"--model",str(args.asr_model or config["asr_model"]),"--ffmpeg",ffmpeg],check=True)
     evidence_path=Path("reports/google-pronunciations.json")
     evidence=json.loads(evidence_path.read_text()) if evidence_path.exists() else []
     accepted=0
@@ -305,7 +320,7 @@ def run(args):
     save_receipt(public,catalog)
     status.update(released=sum(key in existing for key in jobs),remaining=sum(key not in existing for key in jobs),monthlyCharacters=usage.get(month,0),accepted=accepted)
     save_receipt(folder/"coverage.json",status)
-    failed=len([p for p in folder.glob("*.json") if len(p.stem) in (64,69) and json.loads(p.read_text()).get("status")=="failed-validation"])
+    failed=len([p for p in folder.glob("*.json") if (len(p.stem) in (64,69) or re.fullmatch(r"[a-f0-9]{64}-rate-[0-9]{3}", p.stem)) and json.loads(p.read_text()).get("status")=="failed-validation"])
     if args.first_third or args.core_only or args.locale or args.replace_legacy:
         save_receipt(folder/"focused-coverage.json",{**status,"failed":failed})
     else:
@@ -325,8 +340,12 @@ if __name__=="__main__":
     parser.add_argument("--apply",action="store_true")
     parser.add_argument("--refresh-report",action="store_true")
     parser.add_argument("--replace-legacy",action="store_true",help="Replace already-recorded original teaching content with one Google reference per missing sense, locale and text.")
+    parser.add_argument("--recovery-voices", action="store_true", help="Try additional premium Brazilian voices on legacy items.")
+    parser.add_argument("--wave-recovery-rate", type=float, choices=[0.85, 0.95, 1.05], help="Try a separate European WaveNet delivery rate on legacy items.")
+    parser.add_argument("--asr-model", type=Path, help="Override the locally pinned recognition model for this batch.")
     parser.add_argument("--retry",action="store_true",help="Retry failed WaveNet recipes at 0.9 speed once.")
     args=parser.parse_args()
+    if (args.recovery_voices or args.wave_recovery_rate) and not args.replace_legacy: parser.error("Voice and rate recovery require --replace-legacy")
     if args.limit<0 or not 1<=args.workers<=8: parser.error("Use a nonnegative limit and one to eight workers")
     with Path("private/media-production/.audio-only.lock").open("a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)

@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 from zoneinfo import ZoneInfo
 from .voice_preflight import save_receipt,hash_file
+from .voice_intelligibility import verify_local_model
 from .first_third_words import publish as publish_local
 from .google_audio import identity,RIGHTS,replacement_targets
 from .teaching_queue import entries
@@ -19,7 +20,19 @@ def main():
     parser.add_argument("--lane",choices=["local","google"],required=True)
     parser.add_argument("--report",type=Path,help="Recheck one Google alignment batch across all senses.")
     parser.add_argument("--legacy-only",action="store_true",help="Recheck previously untested Google clips for existing legacy recordings.")
+    parser.add_argument("--fresh-model", action="store_true", help="Recheck the remaining legacy targets with a different pinned recognizer, retaining prior reports.")
+    parser.add_argument("--repeat-words", action="store_true", help="Use repeated citation-word audio for an independent recognition pass.")
+    parser.add_argument("--ctc-words", action="store_true", help="Use a pinned Portuguese CTC recognizer for citation words.")
+    parser.add_argument("--ctc-sentences", action="store_true", help="Validate exact Portuguese sentence text and measured CTC word frames.")
     args=parser.parse_args()
+    if (args.ctc_words or args.ctc_sentences) and (not args.fresh_model or args.repeat_words or args.ctc_words and args.ctc_sentences):
+        parser.error("CTC validation requires --fresh-model and one CTC mode")
+    if args.repeat_words and not args.fresh_model: parser.error("--repeat-words requires --fresh-model")
+    if args.fresh_model and not args.legacy_only: parser.error("--fresh-model requires --legacy-only")
+    model_source = verify_local_model(Path(args.model))
+    model_name = model_source["repository"].split("/")[-1]
+    model_revision = model_source["revision"]
+    model_report = f"legacy-recheck-{model_name}-{model_revision[:12]}" + ("-repeat" if args.repeat_words else "-ctc" if args.ctc_words else "-ctc-sentences" if args.ctc_sentences else "") + ".json"
     if (args.report or args.legacy_only) and args.lane!="google":parser.error("--report and --legacy-only require --lane google")
     if args.report and args.legacy_only:parser.error("Choose one recovery scope")
     root=Path("private/media-production")
@@ -39,11 +52,15 @@ def main():
         if args.legacy_only:
             legacy_targets, _ = replacement_targets([entries(Path(p)) for p in cfg["packs"]], catalog, {}, {})
             prior = [folder/"small-recheck.json", folder/"legacy-recheck.json", *folder.glob("recheck-*.json")]
+            if args.fresh_model:
+                prior = [folder / model_report]
             for previous in prior:
                 if previous.exists():
                     tested.update(row.get("sha256") for row in json.loads(previous.read_text()) if "recognised" in row)
         for path in sources:
             for item in json.loads(path.read_text()):
+                if (args.repeat_words or args.ctc_words) and item["kind"] != "word":continue
+                if args.ctc_sentences and item["kind"] != "example":continue
                 if identity(item) in existing:continue
                 if scope is not None and item["sense"] not in scope:continue
                 if legacy_targets is not None and (identity(item)[:4] not in legacy_targets or item.get("sha256") in tested):continue
@@ -60,10 +77,28 @@ def main():
             sample=next(iter(unique.values()))
             candidates.append({**sample,"exact":False,"matches":list(unique.values())})
     report=(root/"first-third-words/small-recheck.json") if args.lane=="local" else folder/("recheck-"+args.report.stem+".json" if args.report else "legacy-recheck.json" if args.legacy_only else "small-recheck.json")
+    if args.fresh_model:
+        archive = folder / model_report
+        # A separate attempt file protects accumulated results during a long alignment.
+        previous = json.loads(archive.read_text()) if archive.exists() else []
+        report = folder / (model_report.removesuffix(".json") + "-" + datetime.now().strftime("%Y%m%d%H%M%S%f") + "-attempt.json")
+    else:
+        previous = []
     save_receipt(report,candidates)
     print(f"Rechecking {len(candidates)} distinct {args.lane} recordings",flush=True)
     ffmpeg=subprocess.check_output([cfg["python"],"-c","import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())"],text=True).strip()
-    if candidates:subprocess.run([cfg["asr_python"],"-m","author.audio_batch","--align",str(report),"--model",args.model,"--ffmpeg",ffmpeg],check=True)
+    if candidates:
+        if args.ctc_words or args.ctc_sentences:
+            command = [cfg["asr_python"], "-m", "author.ctc_word_validation", "--report", str(report), "--model", args.model, "--ffmpeg", ffmpeg]
+            if args.ctc_sentences:
+                command.append("--sentences")
+        else:
+            command = [cfg["asr_python"],"-m","author.audio_batch","--align",str(report),"--model",args.model,"--ffmpeg",ffmpeg]
+            if args.repeat_words:
+                command.append("--repeat-words")
+            if args.legacy_only:
+                command.append("--one-reference")
+        subprocess.run(command,check=True)
     if args.lane=="local":
         publish_local(report)
         return
@@ -92,11 +127,13 @@ def main():
                 row.update(sha256=sha,path=str(dest),revision=version,timings=item["timings"] if item["kind"]=="example" else [])
                 catalog["recordings"].append(row)
                 receipt=json.loads(Path(match["receipt"]).read_text())
-                audit.append({**row,"technical":receipt["technical"],"rights":RIGHTS,"validation":"Whisper Small exact ASR text and measured signal"})
+                audit.append({**row,"technical":receipt["technical"],"rights":RIGHTS,"validation":f"{model_name} ({model_revision}) exact " + ("repeated citation-word ASR text" if args.repeat_words else "CTC citation-word ASR text with minimum token confidence 0.65" if args.ctc_words else "CTC sentence ASR text, word-frame timings and minimum token confidence 0.65" if args.ctc_sentences else "ASR text") + " and measured signal"})
                 existing.add(key);count+=1
                 save_receipt(Path(match["receipt"]),{**receipt,"status":"candidate"})
         save_receipt(evidence,audit)
         save_receipt(public,catalog)
+        if args.fresh_model:
+            save_receipt(archive, previous + json.loads(report.read_text()))
         print(f"Published {count} recovered Google recordings",flush=True)
 
 

@@ -1,13 +1,13 @@
 {
   "date": "2026-12-29",
   "planned": 1574,
-  "released": 654,
-  "remaining": 920,
-  "monthlyCharacters": 25232,
+  "released": 728,
+  "remaining": 846,
+  "monthlyCharacters": 26097,
   "monthlyLimit": 100000,
   "accepted": 0,
-  "failed": 433,
-  "googleCovered": 768,
+  "failed": 422,
+  "googleCovered": 848,
   "recordedItems": 864,
-  "legacyRemaining": 96
+  "legacyRemaining": 16
 }
