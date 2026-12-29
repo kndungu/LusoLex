@@ -97,3 +97,34 @@ it('limits hinted recall to Hard and clears help on the next prompt', async () =
     expect(state.reviews[0].rating).toBe(Rating.Hard);
   } finally { await db.delete(); }
 });
+
+it('keeps a comparison-originated Deep Dive focused on the original expression and scores its native skill', async () => {
+  const db = new StudyDatabase(crypto.randomUUID());
+  try {
+    await initialize(db);
+    const now = new Date();
+    await startTuition('demo-xicara', 'production', db, now);
+    const current = async () => tuitionCases(await readStudy(db), now)[0]!;
+    const step = async (stage: Parameters<typeof recordTuition>[2], answer = '') => {
+      const item = await current();
+      expect(await recordTuition(item.key, item.previous, stage, answer, false, db, now)).toBe(true);
+    };
+    const item = await current();
+    expect(item.skill).toBe('production'); // Retain the identity of the synchronized lesson.
+    const { tuitionPrompt } = await import('./tuition');
+    const { makePrompt } = await import('./study');
+    expect(makePrompt(item.entry, 'production', item.pack).answers).toContain('chávena');
+    for (const stage of ['guide', 'first', 'day', 'week', 'month'] as const) {
+      expect(tuitionPrompt({ ...item, stage }).answers).toContain('xícara');
+      expect(tuitionPrompt({ ...item, stage }).answers).not.toContain('chávena');
+    }
+    await step('diagnose');
+    await step('explain');
+    await step('guided-choice', 'xícara');
+    await step('guided', tuitionGuidedPrompt(await current()).answers[0]);
+    await step('first', 'xícara');
+    expect((await current()).stage).toBe('interlude');
+    const recall = (await readStudy(db)).reviews.find(review => review.tuition === 'first');
+    expect(recall).toMatchObject({ skill: 'production-native', result: 'correct' });
+  } finally { await db.delete(); }
+});

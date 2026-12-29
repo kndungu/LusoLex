@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { BookOpen, ImageIcon, Keyboard, Languages, Mic, PencilLine, SquareDashed, Blocks } from 'lucide-react';
 import { alternativeFeedback, productionClue } from './card-hints';
 import type { Entry } from './pack';
-import { gradeAnswer, isEnglishAnswer, isListeningMeaning, isListeningSkill, isPronunciation, isSelfAssessment, meaningAnswers, type Prompt } from './study';
+import { gradeAnswer, isEnglishAnswer, isListeningMeaning, isListeningSkill, isPronunciation, isProduction, isSelfAssessment, meaningAnswers, type Prompt } from './study';
 
 const modes = {
   intro: { icon: BookOpen, label: 'New word' },
@@ -64,7 +64,8 @@ export function AnswerField({ prompt, value, disabled, onChange, guard }: {
 }) {
   const english = isEnglishAnswer(prompt.skill);
   const language = english ? 'English' : 'Portuguese';
-  const label = english ? 'English meaning' : isListeningSkill(prompt.skill) ? 'Portuguese spelling' : 'Portuguese answer';
+  const dialect = prompt.locale === 'pt-BR' ? 'Brazilian Portuguese' : 'European Portuguese';
+  const label = english ? 'English meaning' : isListeningSkill(prompt.skill) ? 'Portuguese spelling' : isProduction(prompt.skill) ? dialect + ' answer' : 'Portuguese answer';
   return <div className="response-field">
     {guard.direction && <p className="muted">{guard.direction}</p>}
     <label className="input-label"><span><span className="sr-only">Your answer · </span>{label}</span>

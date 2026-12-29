@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Automatic timing on lyric taps during playback, verified after reload without confirmation.",
+  "last_completed_unit": "Deep Dive now targets the dictionary expression, including lessons started from regional comparisons. Production answers identify the requested dialect. 100 Vitest tests, TypeScript and Pages build passed.",
   "next_action": "Continue Google-first daily audio production. Targeted review of the remaining 89 legacy-only items before promotion. Start with python3 -m author.google_audio --replace-legacy.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",

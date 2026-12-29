@@ -94,8 +94,11 @@ export function tuitionCases(snapshot: StudySnapshot, now: Date, practiceAudio =
 export function needsTuition(item: TuitionCase) { return !['waiting-day','waiting-week','waiting-month','established','review-again','flagged'].includes(item.stage); }
 export function tuitionPrompt(item: TuitionCase): Prompt {
   const { entry, pack, stage } = item;
-  const alternate = item.skill === 'meaning' ? 'production-native' : 'meaning';
-  const skill = stage === 'second' && availableSkills(entry, false).includes(alternate) ? alternate : item.skill;
+  // A dialect comparison belongs to regular practice. Keep the lesson rooted in
+  // the dictionary entry, including lessons originally opened from a comparison.
+  const targetSkill = item.skill === 'production' ? 'production-native' : item.skill;
+  const alternate = targetSkill === 'meaning' ? 'production-native' : 'meaning';
+  const skill = stage === 'second' && availableSkills(entry, false).includes(alternate) ? alternate : targetSkill;
   const variant = (stage === 'second' || stage === 'interlude' || stage === 'guide-context' ? 1 : stage === 'day' ? 2 : stage === 'week' ? 3 : stage === 'month' ? 4 : 0) + item.retries;
   const prompt = makePrompt(entry, skill, pack, { contextVariant: variant, repetition: variant });
   const examples = [entry.example, ...additionalExamples(entry)].filter((value): value is NonNullable<Entry['example']> => Boolean(value));

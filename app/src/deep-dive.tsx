@@ -74,7 +74,7 @@ export function DeepDive({ item, snapshot, voices, busy, pending, onPause, onSte
       <ol className="tuition-steps">{lessonSteps.map((label, index) => <li key={label} className={index + 1 === step && !followup ? 'current' : index + 1 < step || followup ? 'done' : ''} aria-current={index + 1 === step && !followup ? 'step' : undefined}><span /><small>{label}</small></li>)}</ol>
     </section>}
     <article data-mode={mode} className="panel tuition-card">
-      <div className="tuition-hero"><div className="hero-kicker">{mode ? <ExerciseCue mode={mode}/> : <><BookOpen size={16} /> {skillLabels[skill]}</>}</div><h1>{title}</h1>
+      <div className="tuition-hero"><div className="hero-kicker">{mode ? <ExerciseCue mode={mode}/> : <><BookOpen size={16} /> {skillLabels[skill === 'production' ? 'production-native' : skill]}</>}</div><h1>{title}</h1>
         <p>{complete ? 'Your regular practice has been saved.' : stage === 'diagnose' ? 'Choose a connection to remember this word.' : stage === 'explain' ? 'Connect the word to something meaningful.' : guided ? 'Use the clue, then try the answer.' : 'Retrieve the answer independently.'}</p>
       </div>
       <div className="tuition-content">{sentenceCandidate && <button className="button secondary" onClick={() => setBuild(true)}>Build this example by ear</button>}
