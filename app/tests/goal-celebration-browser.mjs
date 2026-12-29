@@ -5,6 +5,7 @@ try {
   for (const reducedMotion of ['no-preference','reduce']) {
     const context = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion});
     const page = await context.newPage();
+    page.setDefaultTimeout(7500);
     const errors = []; page.on('pageerror', e => errors.push(e.message));
     await page.goto(process.env.LUSOLEX_PREVIEW_URL || 'http://127.0.0.1:4174/');
     await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
@@ -21,7 +22,8 @@ try {
     await page.getByRole('button',{name:'Merge backup'}).click();
     await page.getByRole('link',{name:'Today',exact:true}).click();
     await page.getByRole('button',{name:'Review a round'}).click();
-    await page.getByRole('button',{name:'Reveal answer'}).click();
+    await page.getByRole('textbox',{name:/Your answer/}).fill('practice');
+    await page.getByRole('button',{name:'Check answer'}).click();
     await page.getByRole('button',{name:'Continue',exact:true}).click();
     const message = page.getByText('Daily goal achieved!',{exact:true});
     await message.waitFor();
@@ -34,9 +36,11 @@ try {
     await combined.waitFor();
     assert.equal(await combined.locator('[data-complete=true]').count(),reducedMotion==='reduce'?3:2);
     await combined.getByRole('button',{name:'Keep going'}).click();
-    await page.getByRole('button',{name:'Reveal answer'}).click();
+    await page.getByRole('textbox',{name:/Your answer/}).fill('practice');
+    await page.getByRole('button',{name:'Check answer'}).click();
     await page.getByRole('button',{name:/^(Continue|Finish session)$/}).click();
     assert.equal(await message.count(),0);
+    await page.goto(new URL('#today',page.url()).href);
     await page.reload();
     await page.getByRole('link',{name:'Today',exact:true}).click();
     await page.getByRole('heading',{name:'Daily goal met',exact:true}).waitFor();
