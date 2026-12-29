@@ -30,6 +30,33 @@ export function ExerciseCue({ mode }: { mode: keyof typeof modes }) {
   return <span className="exercise-cue"><Icon size={23} aria-hidden="true"/>{label}</span>;
 }
 
+// A flag indicates a lexical form the learner is expected to produce.
+export function expectedDialect(entry: Entry | undefined, prompt: Prompt) {
+  if (!entry?.comparison || prompt.skill === 'introduce' || isEnglishAnswer(prompt.skill)) return;
+  const primary = [entry.lemma, ...entry.accepted];
+  const european = [entry.comparison.lemma, ...entry.comparison.accepted];
+  if (gradeAnswer(entry.lemma, european) === 'correct' &&
+      gradeAnswer(entry.comparison.lemma, primary) === 'correct') return;
+  if (prompt.skill === 'production') {
+    return gradeAnswer(entry.lemma, prompt.answers) === 'correct' ? undefined : 'pt-PT';
+  }
+  if (prompt.skill === 'sentence-production' || isPronunciation(prompt.skill)) return entry.locale;
+  const hasPrimary = prompt.answers.some(answer => gradeAnswer(answer, primary) === 'correct');
+  const hasEuropean = prompt.answers.some(answer => gradeAnswer(answer, european) === 'correct');
+  if (hasPrimary === hasEuropean) return;
+  return hasEuropean ? 'pt-PT' : entry.locale;
+}
+
+export function DialectFlag({ entry, prompt }: { entry?: Entry; prompt: Prompt }) {
+  const dialect = expectedDialect(entry, prompt);
+  if (!dialect) return null;
+  const portugal = dialect === 'pt-PT';
+  return <span className="dialect-flag">
+    <span aria-hidden="true" className="dialect-emoji">{portugal ? '🇵🇹' : '🇧🇷'}</span>
+    <span>{portugal ? 'European Portuguese' : 'Brazilian Portuguese'}</span>
+  </span>;
+}
+
 // Only intercept a recognized response to the opposite listening exercise.
 // Preserve the normal grader's accepted alternatives and accent feedback.
 export function needsLanguageRetry(prompt: Prompt, entry: Entry, answer: string) {

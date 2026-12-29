@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { exerciseMode, needsLanguageRetry } from './exercise-cue';
+import { exerciseMode, expectedDialect, needsLanguageRetry } from './exercise-cue';
 import { practice } from './practice';
 import { makePrompt } from './study';
 
@@ -19,3 +19,17 @@ for (const suffix of ['', '-pt-PT'] as const) {
     expect(needsLanguageRetry({ ...meaning, reference: 'vamos', cue: 'Nós vamos sair.' }, entry, 'vamos')).toBe(true);
   });
 }
+
+it('labels the required lexical variant, even when both use the same English meaning', () => {
+  const bus = practice.entries.find(entry => entry.id === 'demo-onibus')!;
+  expect(expectedDialect(bus, makePrompt(bus, 'production-native', practice))).toBe('pt-BR');
+  expect(expectedDialect(bus, makePrompt(bus, 'production', practice))).toBe('pt-PT');
+  expect(expectedDialect(bus, makePrompt(bus, 'context', practice))).toBe('pt-BR');
+  expect(expectedDialect(bus, makePrompt(bus, 'listening', practice))).toBe('pt-BR');
+  expect(expectedDialect(bus, makePrompt(bus, 'meaning', practice))).toBeUndefined();
+  expect(expectedDialect(entry, makePrompt(entry, 'production-native', practice))).toBeUndefined();
+  const shared = {...bus, comparison: {...bus.comparison!, lemma: bus.lemma, accepted: [bus.lemma]}};
+  expect(expectedDialect(shared, makePrompt(shared, 'production-native', practice))).toBeUndefined();
+  const either = {...makePrompt(bus, 'production-native', practice), answers: [bus.lemma, 'autocarro']};
+  expect(expectedDialect(bus, either)).toBeUndefined();
+});

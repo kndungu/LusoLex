@@ -1,4 +1,4 @@
-import { AnswerField, ExerciseCue, exerciseMode, useLanguageRetry } from './exercise-cue';
+import { AnswerField, DialectFlag, expectedDialect, ExerciseCue, exerciseMode, useLanguageRetry } from './exercise-cue';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Check, ChevronLeft, Mic, X, Lightbulb, Focus, Clock, Eye, StepForward } from 'lucide-react';
 import { Rating, type Grade } from 'ts-fsrs';
@@ -139,8 +139,8 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
     <progress max={session.prompts.length} value={cursor} aria-label="Session progress" />
     <article data-mode={mode} className={`panel session-panel study-card study-card-${variant}`}>
       <div className="study-stage">
-      <ExerciseCue mode={mode}/>
-      {!listening && <small className="exercise-locale">{prompt.locale}</small>}
+      <div className="exercise-heading"><ExerciseCue mode={mode}/><DialectFlag entry={entry} prompt={prompt}/></div>
+      {!listening && !expectedDialect(entry, prompt) && <small className="exercise-locale">{prompt.locale}</small>}
       <h1 ref={promptHeading} tabIndex={-1} className={intro ? 'study-term' : undefined}
         lang={intro ? prompt.locale : undefined}>{title}</h1>
       {intro && entry && <div className="study-introduction">
