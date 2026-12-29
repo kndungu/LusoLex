@@ -65,7 +65,8 @@ it('makes a standalone cleared pronunciation accessible before the remaining car
 
 it('supplements a source word with an original example without overriding an existing example or locale', async () => {
   const {default: examples} = await import('../../media/original-examples.json', {with:{type:'json'}});
-  const [key, teaching] = Object.entries(examples.entries)[0];
+  const {default: cards} = await import('../../media/shared-complete-cards.json', {with:{type:'json'}});
+  const [key, teaching] = Object.entries(examples.entries).find(([key]) => !(key in cards.entries))!;
   const id = key.split(':')[0];
   const entry: Entry = {...practice.entries[0],id,lemma:teaching.lemma,locale:'pt-BR',example:undefined,pronunciation:undefined,media:{}};
   const pack: Pack = {...source,kind:'source',locale:'pt-BR',entries:[entry]};
@@ -79,4 +80,15 @@ it('supplements a source word with an original example without overriding an exi
   expect(enrichSharedPack({...pack,locale:'pt-PT'}).entries[0].example).toBeUndefined();
   const existing = practice.entries[0].example!;
   expect(enrichSharedPack({...pack,entries:[{...entry,example:existing}]}).entries[0].example).toEqual(existing);
+});
+
+
+it('retains the installed example when a completed shared card has a different sentence', () => {
+  const entry: Entry = {...practice.entries[0],id:'cdd-br-rapaz-address',lemma:'rapaz',locale:'pt-BR',
+    example:{sentence:'O rapaz chegou cedo.',translation:'The young man arrived early.',answer:'rapaz'},media:{}};
+  const pack: Pack = {...source, entries:[entry]};
+  const hydrated = enrichSharedPack(pack).entries[0];
+  expect(hydrated.example).toEqual(entry.example);
+  expect(hydrated.media.example_audio).toBeUndefined();
+  expect(hydrated.media.word_audio).toBeDefined();
 });

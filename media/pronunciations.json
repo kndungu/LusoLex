@@ -33383,6 +33383,80 @@
           "end": 3.1
         }
       ]
+    },
+    {
+      "sense": "cdd-br-agora-now",
+      "locale": "pt-BR",
+      "kind": "word",
+      "text": "agora",
+      "speaker": "pt-BR-Chirp3-HD-Charon",
+      "role": "primary",
+      "sha256": "3bf55211c591fbc4d3414bd21c4cf634f6e89cd9b202361392eb0d5339ae22e1",
+      "path": "media/daily/2026-12-29/google-3bf55211c591fbc4d3414bd2/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "cdd-br-mim",
+      "locale": "pt-BR",
+      "kind": "example",
+      "text": "Este presente é para mim.",
+      "speaker": "pt-BR-Chirp3-HD-Charon",
+      "role": "primary",
+      "sha256": "bf09828942f2dbc1983cafe2f1e26b640072f22a34a4a7db1991c33bd2e29aaa",
+      "path": "media/daily/2026-12-29/google-bf09828942f2dbc1983cafe2/audio.mp3",
+      "revision": 1,
+      "timings": [
+        {
+          "word": "Este",
+          "start": 0.0,
+          "end": 0.3
+        },
+        {
+          "word": "presente",
+          "start": 0.3,
+          "end": 0.72
+        },
+        {
+          "word": "é",
+          "start": 0.72,
+          "end": 0.96
+        },
+        {
+          "word": "para",
+          "start": 0.96,
+          "end": 1.14
+        },
+        {
+          "word": "mim.",
+          "start": 1.14,
+          "end": 1.32
+        }
+      ]
+    },
+    {
+      "sense": "cdd-br-sair-leave",
+      "locale": "pt-BR",
+      "kind": "word",
+      "text": "sair",
+      "speaker": "pt-BR-Chirp3-HD-Aoede",
+      "role": "alternate",
+      "sha256": "9fe5449d1bad05508aba69d22fa1581e56ff9fd04004774edcb39d74da59e5b3",
+      "path": "media/daily/2026-12-29/google-9fe5449d1bad05508aba69d2/audio.mp3",
+      "revision": 1,
+      "timings": []
+    },
+    {
+      "sense": "cdd-br-me-indirect",
+      "locale": "pt-BR",
+      "kind": "word",
+      "text": "me",
+      "speaker": "pt-BR-Chirp3-HD-Aoede",
+      "role": "alternate",
+      "sha256": "fad967b412f987200b6a1b3b09de58bdf8f451b9f4332e01c1c6fc5a3bd54bfc",
+      "path": "media/daily/2026-12-29/google-fad967b412f987200b6a1b3b/audio.mp3",
+      "revision": 1,
+      "timings": []
     }
   ]
 }

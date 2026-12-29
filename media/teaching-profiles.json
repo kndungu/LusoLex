@@ -3249,6 +3249,506 @@
           ]
         }
       ]
+    },
+    "cdd-br-indefinite": {
+      "definition": "Introduz um nome masculino singular sem especificar qual.",
+      "grammar": "Masculine indefinite article; feminine uma.",
+      "situation": "Imagine choosing any one item from a shelf.",
+      "combinations": [
+        "um livro"
+      ],
+      "hints": [
+        "Use one before an unspecified masculine noun; o identifies a particular one.",
+        "Recall the expression using the situation: Imagine choosing any one item from a shelf."
+      ],
+      "semanticClue": "Imagine choosing any one item from a shelf.",
+      "examples": [
+        {
+          "sentence": "Comprei um caderno.",
+          "translation": "I bought a notebook.",
+          "answer": "um"
+        },
+        {
+          "sentence": "Vi um pássaro no jardim.",
+          "translation": "I saw a bird in the garden.",
+          "answer": "um"
+        }
+      ]
+    },
+    "cdd-br-la-urge": {
+      "definition": "Partícula que reforça um convite ou incentivo.",
+      "grammar": "In urging expressions such as vamos lá or vá lá, it strengthens the invitation.",
+      "situation": "Encourage someone to start a task.",
+      "combinations": [
+        "vamos lá"
+      ],
+      "hints": [
+        "Listen for the stressed vowel after the verb of encouragement.",
+        "Recall the expression using the situation: Encourage someone to start a task."
+      ],
+      "semanticClue": "Encourage someone to start a task.",
+      "examples": [
+        {
+          "sentence": "Vamos lá organizar a mesa.",
+          "translation": "Come on, let's organize the table.",
+          "answer": "lá"
+        },
+        {
+          "sentence": "Vá lá, tente outra vez.",
+          "translation": "Come on, try again.",
+          "answer": "lá"
+        }
+      ]
+    },
+    "cdd-br-muito-quantity": {
+      "definition": "Quantidade grande de algo.",
+      "grammar": "Agrees when quantifying a noun; invariable as an intensifier.",
+      "situation": "Picture an overflowing supply of something.",
+      "combinations": [
+        "muito trabalho"
+      ],
+      "hints": [
+        "Before a noun, match its gender and number; before an adjective, keep the same form.",
+        "Recall the expression using the situation: Picture an overflowing supply of something."
+      ],
+      "semanticClue": "Picture an overflowing supply of something.",
+      "examples": [
+        {
+          "sentence": "Há muito trabalho hoje.",
+          "translation": "There is a lot of work today.",
+          "answer": "muito"
+        },
+        {
+          "sentence": "Ainda temos muito tempo.",
+          "translation": "We still have plenty of time.",
+          "answer": "muito"
+        }
+      ]
+    },
+    "cdd-br-nosso-independent": {
+      "definition": "Aquilo que pertence a nós.",
+      "grammar": "Independent possessive can replace a previously mentioned masculine noun.",
+      "situation": "Imagine two people identifying their shared object.",
+      "combinations": [
+        "o nosso"
+      ],
+      "hints": [
+        "Include the speaker in the group that owns the object.",
+        "Recall the expression using the situation: Imagine two people identifying their shared object."
+      ],
+      "semanticClue": "Imagine two people identifying their shared object.",
+      "examples": [
+        {
+          "sentence": "O nosso ficou na garagem.",
+          "translation": "Ours stayed in the garage.",
+          "answer": "nosso"
+        },
+        {
+          "sentence": "Este casaco é nosso.",
+          "translation": "This coat is ours.",
+          "answer": "nosso"
+        }
+      ]
+    },
+    "cdd-br-ou": {
+      "definition": "Liga duas alternativas.",
+      "grammar": "Invariable coordinating conjunction.",
+      "situation": "Imagine a choice between two drinks.",
+      "combinations": [
+        "chá ou café"
+      ],
+      "hints": [
+        "Use it between alternatives; e adds another item.",
+        "Recall the expression using the situation: Imagine a choice between two drinks."
+      ],
+      "semanticClue": "Imagine a choice between two drinks.",
+      "examples": [
+        {
+          "sentence": "Queres chá ou café?",
+          "translation": "Do you want tea or coffee?",
+          "answer": "ou"
+        },
+        {
+          "sentence": "Podemos ir hoje ou amanhã.",
+          "translation": "We can go today or tomorrow.",
+          "answer": "ou"
+        }
+      ]
+    },
+    "cdd-br-rapaziada-group": {
+      "definition": "Grupo de rapazes ou de amigos, em linguagem informal.",
+      "grammar": "Collective feminine noun, typically informal.",
+      "situation": "Picture a familiar group of friends meeting up.",
+      "combinations": [
+        "a rapaziada"
+      ],
+      "hints": [
+        "Although it names several people, the collective noun takes singular agreement.",
+        "Recall the expression using the situation: Picture a familiar group of friends meeting up."
+      ],
+      "semanticClue": "Picture a familiar group of friends meeting up.",
+      "examples": [
+        {
+          "sentence": "A rapaziada chegou cedo.",
+          "translation": "The lads arrived early.",
+          "answer": "rapaziada"
+        },
+        {
+          "sentence": "A rapaziada reuniu-se no café.",
+          "translation": "The lads met at the café.",
+          "answer": "rapaziada"
+        }
+      ]
+    },
+    "cdd-br-se-conditional": {
+      "definition": "Introduz uma condição.",
+      "grammar": "Conditional conjunction; distinct from the reflexive pronoun.",
+      "situation": "Imagine a plan depending on the weather.",
+      "combinations": [
+        "se chover"
+      ],
+      "hints": [
+        "Think of the condition before its possible consequence.",
+        "Recall the expression using the situation: Imagine a plan depending on the weather."
+      ],
+      "semanticClue": "Imagine a plan depending on the weather.",
+      "examples": [
+        {
+          "sentence": "Se chover, levo um guarda-chuva.",
+          "translation": "If it rains, I'll take an umbrella.",
+          "answer": "Se"
+        },
+        {
+          "sentence": "Se tiveres tempo, telefona-me.",
+          "translation": "If you have time, call me.",
+          "answer": "Se"
+        }
+      ]
+    },
+    "cdd-br-tail-fe-2d04120a8a": {
+      "definition": "Confiança ou crença profunda.",
+      "grammar": "Feminine noun, often used without article after ter.",
+      "situation": "Imagine trusting that something good can happen.",
+      "combinations": [
+        "ter fé"
+      ],
+      "hints": [
+        "Remember the stressed open vowel marked by the acute accent.",
+        "Recall the expression using the situation: Imagine trusting that something good can happen."
+      ],
+      "semanticClue": "Imagine trusting that something good can happen.",
+      "examples": [
+        {
+          "sentence": "Tenho fé no futuro.",
+          "translation": "I have faith in the future.",
+          "answer": "fé"
+        },
+        {
+          "sentence": "A fé deu-lhe coragem.",
+          "translation": "Faith gave him courage.",
+          "answer": "fé"
+        }
+      ]
+    },
+    "pt-contraction-aos": {
+      "definition": "Contração da preposição a com o artigo os.",
+      "grammar": "Masculine plural contraction of a and os.",
+      "situation": "Imagine giving something to a group of boys.",
+      "combinations": [
+        "aos alunos"
+      ],
+      "hints": [
+        "Split the contraction mentally into the preposition and plural article.",
+        "Recall the expression using the situation: Imagine giving something to a group of boys."
+      ],
+      "semanticClue": "Imagine giving something to a group of boys.",
+      "examples": [
+        {
+          "sentence": "Entreguei as chaves aos vizinhos.",
+          "translation": "I gave the keys to the neighbours.",
+          "answer": "aos"
+        },
+        {
+          "sentence": "A professora falou aos alunos.",
+          "translation": "The teacher spoke to the pupils.",
+          "answer": "aos"
+        }
+      ]
+    },
+    "pt-contraction-no": {
+      "definition": "Contração da preposição em com o artigo o.",
+      "grammar": "Masculine singular location contraction.",
+      "situation": "Locate an object inside a particular room.",
+      "combinations": [
+        "no quarto"
+      ],
+      "hints": [
+        "Combine the location preposition with the definite article.",
+        "Recall the expression using the situation: Locate an object inside a particular room."
+      ],
+      "semanticClue": "Locate an object inside a particular room.",
+      "examples": [
+        {
+          "sentence": "O livro está no quarto.",
+          "translation": "The book is in the bedroom.",
+          "answer": "no"
+        },
+        {
+          "sentence": "Encontrei-a no mercado.",
+          "translation": "I met her at the market.",
+          "answer": "no"
+        }
+      ]
+    },
+    "pt-core-aprender": {
+      "definition": "Adquirir conhecimento ou uma habilidade.",
+      "grammar": "Regular -er verb; aprendo, aprendes, aprende.",
+      "situation": "Think of a beginner gaining a new skill.",
+      "combinations": [
+        "aprender a nadar"
+      ],
+      "hints": [
+        "Use the infinitive after querer; aprender a introduces another verb.",
+        "Recall the expression using the situation: Think of a beginner gaining a new skill."
+      ],
+      "semanticClue": "Think of a beginner gaining a new skill.",
+      "examples": [
+        {
+          "sentence": "Quero aprender a nadar.",
+          "translation": "I want to learn to swim.",
+          "answer": "aprender"
+        },
+        {
+          "sentence": "Vamos aprender uma receita nova.",
+          "translation": "We are going to learn a new recipe.",
+          "answer": "aprender"
+        }
+      ]
+    },
+    "pt-lhes-indirect": {
+      "definition": "Pronome que representa destinatários no plural.",
+      "grammar": "Third-person plural indirect object pronoun.",
+      "situation": "Imagine sending a letter to several people.",
+      "combinations": [
+        "dar-lhes notícias"
+      ],
+      "hints": [
+        "Equivalent to a eles or a elas as indirect object.",
+        "Recall the expression using the situation: Imagine sending a letter to several people."
+      ],
+      "semanticClue": "Imagine sending a letter to several people.",
+      "examples": [
+        {
+          "sentence": "Vou dar-lhes as notícias.",
+          "translation": "I will give them the news.",
+          "answer": "dar-lhes"
+        },
+        {
+          "sentence": "Não lhes contei o segredo.",
+          "translation": "I did not tell them the secret.",
+          "answer": "lhes"
+        }
+      ]
+    },
+    "pt-marcha-song": {
+      "definition": "Música com ritmo marcado, própria para marchar.",
+      "grammar": "Feminine noun, plural marchas.",
+      "situation": "Picture a brass band playing a marching tune.",
+      "combinations": [
+        "uma marcha militar"
+      ],
+      "hints": [
+        "The musical sense names the tune, while marchar describes movement.",
+        "Recall the expression using the situation: Picture a brass band playing a marching tune."
+      ],
+      "semanticClue": "Picture a brass band playing a marching tune.",
+      "examples": [
+        {
+          "sentence": "A banda tocou uma marcha.",
+          "translation": "The band played a march.",
+          "answer": "marcha"
+        },
+        {
+          "sentence": "A marcha tinha um ritmo forte.",
+          "translation": "The march had a strong rhythm.",
+          "answer": "marcha"
+        }
+      ]
+    },
+    "pt-object-lo": {
+      "definition": "Forma do pronome de objeto direto masculino singular após certos verbos.",
+      "grammar": "After an infinitive ending in r, drop the r and add -lo; accent placement follows spelling rules.",
+      "situation": "Replace a masculine object with a pronoun after an infinitive.",
+      "combinations": [
+        "vê-lo"
+      ],
+      "hints": [
+        "For example, ver plus o becomes vê-lo.",
+        "Recall the expression using the situation: Replace a masculine object with a pronoun after an infinitive."
+      ],
+      "semanticClue": "Replace a masculine object with a pronoun after an infinitive.",
+      "examples": [
+        {
+          "sentence": "Quero vê-lo amanhã.",
+          "translation": "I want to see him tomorrow.",
+          "answer": "vê-lo"
+        },
+        {
+          "sentence": "Preciso encontrá-lo hoje.",
+          "translation": "I need to find him today.",
+          "answer": "encontrá-lo"
+        }
+      ]
+    },
+    "pt-preposition-a-infinitive": {
+      "definition": "Preposição que liga certos verbos a outro verbo no infinitivo.",
+      "grammar": "Occurs with constructions such as começar a and aprender a.",
+      "situation": "Think of beginning an action.",
+      "combinations": [
+        "começar a ler"
+      ],
+      "hints": [
+        "The following verb remains in the infinitive.",
+        "Recall the expression using the situation: Think of beginning an action."
+      ],
+      "semanticClue": "Think of beginning an action.",
+      "examples": [
+        {
+          "sentence": "Começou a chover.",
+          "translation": "It started to rain.",
+          "answer": "a"
+        },
+        {
+          "sentence": "Aprendi a conduzir.",
+          "translation": "I learned to drive.",
+          "answer": "a"
+        }
+      ]
+    },
+    "pt-quer-ou-correlative": {
+      "definition": "Introduz uma alternativa numa construção correlativa.",
+      "grammar": "Quer ... ou presents alternatives, often regardless of which holds.",
+      "situation": "Imagine doing something in either type of weather.",
+      "combinations": [
+        "quer chova ou faça sol"
+      ],
+      "hints": [
+        "Pair the first alternative with ou; the verb can be subjunctive.",
+        "Recall the expression using the situation: Imagine doing something in either type of weather."
+      ],
+      "semanticClue": "Imagine doing something in either type of weather.",
+      "examples": [
+        {
+          "sentence": "Quer chova ou faça sol, vamos sair.",
+          "translation": "Whether it rains or shines, we will go out.",
+          "answer": "Quer"
+        },
+        {
+          "sentence": "Quer gostes ou não, é verdade.",
+          "translation": "Whether you like it or not, it's true.",
+          "answer": "Quer"
+        }
+      ]
+    },
+    "pt-signo-symbol": {
+      "definition": "Sinal que representa algo.",
+      "grammar": "Masculine noun, plural signos; also astrological sign.",
+      "situation": "Imagine a symbol representing an idea.",
+      "combinations": [
+        "um signo gráfico"
+      ],
+      "hints": [
+        "In semiotics a sign represents something beyond itself.",
+        "Recall the expression using the situation: Imagine a symbol representing an idea."
+      ],
+      "semanticClue": "Imagine a symbol representing an idea.",
+      "examples": [
+        {
+          "sentence": "O signo representa uma ideia.",
+          "translation": "The sign represents an idea.",
+          "answer": "signo"
+        },
+        {
+          "sentence": "Cada signo tem um significado.",
+          "translation": "Each sign has a meaning.",
+          "answer": "signo"
+        }
+      ]
+    },
+    "pt-sob-under": {
+      "definition": "Indica posição inferior ou sujeição a algo.",
+      "grammar": "Invariable preposition, often formal.",
+      "situation": "Imagine a document lying beneath a pile of books.",
+      "combinations": [
+        "sob pressão"
+      ],
+      "hints": [
+        "Compare sob (under) and sobre (over or about).",
+        "Recall the expression using the situation: Imagine a document lying beneath a pile of books."
+      ],
+      "semanticClue": "Imagine a document lying beneath a pile of books.",
+      "examples": [
+        {
+          "sentence": "O papel ficou sob os livros.",
+          "translation": "The paper stayed under the books.",
+          "answer": "sob"
+        },
+        {
+          "sentence": "Trabalhou sob pressão.",
+          "translation": "He worked under pressure.",
+          "answer": "sob"
+        }
+      ]
+    },
+    "pt-sportinguista-supporter": {
+      "definition": "Pessoa que apoia o Sporting Clube de Portugal.",
+      "grammar": "Noun and adjective with the same singular form for both genders.",
+      "situation": "Picture a fan supporting Sporting.",
+      "combinations": [
+        "um sportinguista"
+      ],
+      "hints": [
+        "The suffix -ista identifies someone associated with a group or belief.",
+        "Recall the expression using the situation: Picture a fan supporting Sporting."
+      ],
+      "semanticClue": "Picture a fan supporting Sporting.",
+      "examples": [
+        {
+          "sentence": "O meu vizinho é sportinguista.",
+          "translation": "My neighbour is a Sporting supporter.",
+          "answer": "sportinguista"
+        },
+        {
+          "sentence": "Uma sportinguista assistiu ao jogo.",
+          "translation": "A Sporting supporter watched the match.",
+          "answer": "sportinguista"
+        }
+      ]
+    },
+    "pt-vitoria-win": {
+      "definition": "Resultado de vencer uma competição ou desafio.",
+      "grammar": "Feminine noun, plural vitórias.",
+      "situation": "Picture a team celebrating a win.",
+      "combinations": [
+        "uma vitória importante"
+      ],
+      "hints": [
+        "Compare vitória (victory) with vencer (to win).",
+        "Recall the expression using the situation: Picture a team celebrating a win."
+      ],
+      "semanticClue": "Picture a team celebrating a win.",
+      "examples": [
+        {
+          "sentence": "A equipa celebrou a vitória.",
+          "translation": "The team celebrated the victory.",
+          "answer": "vitória"
+        },
+        {
+          "sentence": "Foi uma vitória importante.",
+          "translation": "It was an important victory.",
+          "answer": "vitória"
+        }
+      ]
     }
   }
 }

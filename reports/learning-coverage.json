@@ -4,48 +4,50 @@
     {
       "title": "Cidade de Deus (full-film preview)",
       "total": 1815,
-      "ready": 107,
+      "ready": 122,
       "counts": {
-        "meaning": 107,
-        "listening": 107,
+        "meaning": 122,
+        "listening": 122,
         "listening-pt-PT": 0,
-        "context": 107,
+        "context": 122,
         "production": 13,
-        "listening-meaning": 107,
+        "listening-meaning": 122,
         "listening-meaning-pt-PT": 0,
-        "production-native": 68,
-        "sentence-listening": 107,
+        "production-native": 76,
+        "sentence-listening": 122,
         "sentence-listening-pt-PT": 0,
-        "pronunciation": 107,
+        "pronunciation": 122,
         "pronunciation-pt-PT": 0,
-        "sentence-production": 68
+        "sentence-production": 76
       },
-      "fullyEnriched": 15,
-      "scaffolding": 61,
-      "illustrated": 45,
-      "extraContexts": 19,
+      "fullyEnriched": 0,
+      "scaffolding": 63,
+      "illustrated": 50,
+      "extraContexts": 23,
       "formats": {
         "picture": 29,
         "picture-recognition": 29,
-        "definition": 35,
-        "situation": 6,
+        "definition": 37,
+        "situation": 8,
         "spelling": 27,
-        "grammar": 16,
-        "collocation": 8,
-        "shadowing": 107
+        "grammar": 19,
+        "collocation": 9,
+        "shadowing": 122
       },
       "enhancementCounts": {
-        "three-original-examples": 92,
-        "three-distractors": 69,
-        "grammar": 92,
-        "combinations": 92,
-        "mistake-guidance": 92,
-        "varied-memory-strategies": 92,
-        "teaching-explanation": 83,
-        "portuguese-definition": 29,
-        "situational-recall": 58
+        "semantic-clue": 118,
+        "pronunciation-clue": 122,
+        "three-original-examples": 103,
+        "three-distractors": 82,
+        "grammar": 101,
+        "combinations": 103,
+        "mistake-guidance": 102,
+        "varied-memory-strategies": 102,
+        "teaching-explanation": 96,
+        "portuguese-definition": 35,
+        "situational-recall": 64
       },
-      "pendingRequiredEnrichment": 1708
+      "pendingRequiredEnrichment": 1693
     },
     {
       "title": "Vitória Anthem",
@@ -66,7 +68,7 @@
         "pronunciation-pt-PT": 38,
         "sentence-production": 28
       },
-      "fullyEnriched": 38,
+      "fullyEnriched": 2,
       "scaffolding": 38,
       "illustrated": 14,
       "extraContexts": 38,
@@ -80,7 +82,10 @@
         "collocation": 18,
         "shadowing": 38
       },
-      "enhancementCounts": {},
+      "enhancementCounts": {
+        "semantic-clue": 36,
+        "pronunciation-clue": 36
+      },
       "pendingRequiredEnrichment": 0
     },
     {
@@ -102,7 +107,7 @@
         "pronunciation-pt-PT": 30,
         "sentence-production": 17
       },
-      "fullyEnriched": 30,
+      "fullyEnriched": 5,
       "scaffolding": 30,
       "illustrated": 9,
       "extraContexts": 30,
@@ -116,7 +121,10 @@
         "collocation": 17,
         "shadowing": 30
       },
-      "enhancementCounts": {},
+      "enhancementCounts": {
+        "semantic-clue": 25,
+        "pronunciation-clue": 25
+      },
       "pendingRequiredEnrichment": 0
     },
     {
@@ -138,30 +146,32 @@
         "pronunciation-pt-PT": 58,
         "sentence-production": 32
       },
-      "fullyEnriched": 27,
+      "fullyEnriched": 2,
       "scaffolding": 37,
       "illustrated": 21,
-      "extraContexts": 38,
+      "extraContexts": 55,
       "formats": {
         "picture": 3,
         "picture-recognition": 3,
-        "definition": 19,
-        "situation": 16,
+        "definition": 24,
+        "situation": 22,
         "spelling": 10,
-        "grammar": 14,
-        "collocation": 12,
+        "grammar": 15,
+        "collocation": 24,
         "shadowing": 58
       },
       "enhancementCounts": {
-        "three-original-examples": 27,
+        "semantic-clue": 33,
+        "pronunciation-clue": 54,
+        "three-original-examples": 9,
         "three-distractors": 22,
-        "grammar": 30,
-        "combinations": 31,
-        "mistake-guidance": 29,
-        "varied-memory-strategies": 29,
         "teaching-explanation": 22,
-        "portuguese-definition": 12,
-        "situational-recall": 15
+        "combinations": 11,
+        "mistake-guidance": 9,
+        "varied-memory-strategies": 9,
+        "portuguese-definition": 7,
+        "situational-recall": 9,
+        "grammar": 9
       },
       "pendingRequiredEnrichment": 0
     }

@@ -2258,6 +2258,501 @@
         "path": "media/daily/2026-12-26/cdd-expr-meu-irmao-address-br-example/audio.mp3"
       },
       "contextReason": "Familiar vocative, used even outside family relationships."
+    },
+    "cdd-br-agora-now:pt-BR": {
+      "entry": {
+        "id": "cdd-br-agora-now",
+        "lemma": "agora",
+        "gloss": "now; at this point",
+        "pos": "adverb",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Quero começar agora.",
+          "translation": "I want to start now.",
+          "answer": "agora"
+        },
+        "pronunciation": {
+          "ipa": "/aˈɡɔɾɐ/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+          "status": "verified"
+        },
+        "accepted": [
+          "agora"
+        ]
+      },
+      "word": {
+        "sha256": "93801d3fa9a7851ae8c7923002e2110555d5389177b5058dc0e83a6ea74cfadf",
+        "path": "media/daily/2026-12-29/cdd-br-agora-now-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "4df278ca81d3948cfc54a0d1a7519468a146639f8ba2cbd0f69167851f3e5ef3",
+        "path": "media/daily/2026-12-29/cdd-br-agora-now-br-example/audio.mp3"
+      },
+      "contextReason": "Refers to the immediate present."
+    },
+    "cdd-br-aquele-det:pt-BR": {
+      "entry": {
+        "id": "cdd-br-aquele-det",
+        "lemma": "aquele",
+        "gloss": "that; those (before a noun)",
+        "pos": "determiner",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Aquele prédio é muito alto.",
+          "translation": "That building is very tall.",
+          "answer": "Aquele"
+        },
+        "pronunciation": {
+          "ipa": "/aˈkeli/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+          "status": "verified"
+        },
+        "accepted": [
+          "aquele"
+        ]
+      },
+      "word": {
+        "sha256": "29f9495206c983d3d1d467cb1ce5631392f1471e6bb0d0081ba7533ffb582301",
+        "path": "media/daily/2026-12-29/cdd-br-aquele-det-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "552d98d3c31fe3d02a1d2dd061aa2428edf54ea86189d0d6be00b365086addc8",
+        "path": "media/daily/2026-12-29/cdd-br-aquele-det-br-example/audio.mp3"
+      },
+      "image": {
+        "sha256": "cb5b45c37e21ab9542c9042d92bd36eead5cf89328fcb03f4b36f9f5bd34ef28",
+        "path": "media/daily/2026-12-29/cdd-br-aquele-det-image/runtime.webp"
+      }
+    },
+    "cdd-br-dar-transfer:pt-BR": {
+      "entry": {
+        "id": "cdd-br-dar-transfer",
+        "lemma": "dar",
+        "gloss": "to give; to hand over; to provide",
+        "pos": "verb",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Ela vai dar um presente à amiga.",
+          "translation": "She is going to give a gift to her friend.",
+          "answer": "dar"
+        },
+        "pronunciation": {
+          "ipa": "/daʁ/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+          "status": "verified"
+        },
+        "accepted": [
+          "dar"
+        ]
+      },
+      "word": {
+        "sha256": "f8084715f2b337518a57a1022d3f24f3fab934153fcb525a0de115e58ef169e8",
+        "path": "media/daily/2026-12-29/cdd-br-dar-transfer-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "60330c2e53c7c55be3ebd4c6c9d90fb8dbd7a5c42880b80fca9a0556064eaedd",
+        "path": "media/daily/2026-12-29/cdd-br-dar-transfer-br-example/audio.mp3"
+      },
+      "image": {
+        "sha256": "0bb43d09fb09151df96308e9211cc5f62d8f2cd5ac21bed3c515df28a96989b2",
+        "path": "media/daily/2026-12-29/cdd-br-dar-transfer-image/runtime.webp"
+      }
+    },
+    "cdd-br-e-follow-up:pt-BR": {
+      "entry": {
+        "id": "cdd-br-e-follow-up",
+        "lemma": "e",
+        "gloss": "and what about…?; and…?",
+        "pos": "conjunction",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "E o seu irmão?",
+          "translation": "And what about your brother?",
+          "answer": "E"
+        },
+        "pronunciation": {
+          "ipa": "/i/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+          "status": "verified"
+        },
+        "accepted": [
+          "e"
+        ]
+      },
+      "word": {
+        "sha256": "85ae2d413030ec513951c6ac336a9b74aa9989c4d845824dabf76ceb2c4bdb02",
+        "path": "media/daily/2026-12-29/cdd-br-e-follow-up-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "6e1234fc82030e7e75f6dce0c06a413d9bbb62bfc75897c79d2cb03d95268d3f",
+        "path": "media/daily/2026-12-29/cdd-br-e-follow-up-br-example/audio.mp3"
+      },
+      "contextReason": "A follow-up question requesting information about another person."
+    },
+    "cdd-br-ficar-remain:pt-BR": {
+      "entry": {
+        "id": "cdd-br-ficar-remain",
+        "lemma": "ficar",
+        "gloss": "to stay; to remain",
+        "pos": "verb",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Vou ficar em casa hoje.",
+          "translation": "I will stay home today.",
+          "answer": "ficar"
+        },
+        "pronunciation": {
+          "ipa": "/fiˈkaʁ/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+          "status": "verified"
+        },
+        "accepted": [
+          "ficar"
+        ]
+      },
+      "word": {
+        "sha256": "4eb12eed2acd213c8b475c2472ae3eb5559f7b52e384dde7bcc8ef5977471354",
+        "path": "media/daily/2026-12-29/cdd-br-ficar-remain-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "a4601079036058e3e3241f9cd126d9bfe798d4fa03e7ca10293596c96b818aad",
+        "path": "media/daily/2026-12-29/cdd-br-ficar-remain-br-example/audio.mp3"
+      },
+      "contextReason": "Contrasts leaving with remaining at home."
+    },
+    "cdd-br-me-indirect:pt-BR": {
+      "entry": {
+        "id": "cdd-br-me-indirect",
+        "lemma": "me",
+        "gloss": "to me; for me",
+        "pos": "pronoun",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Ela me contou uma novidade.",
+          "translation": "She told me some news.",
+          "answer": "me"
+        },
+        "pronunciation": {
+          "ipa": "/mi/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+          "status": "verified"
+        },
+        "accepted": [
+          "me"
+        ]
+      },
+      "word": {
+        "sha256": "87e38741a250fbc5d750a54ae1f6f3de883e4a8bbe0e548559f713ae3561b114",
+        "path": "media/daily/2026-12-29/cdd-br-me-indirect-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "a855111b26a3c2e29b720a1584d8856358076536baf6680f3f4ab41f18fae38f",
+        "path": "media/daily/2026-12-29/cdd-br-me-indirect-br-example/audio.mp3"
+      },
+      "contextReason": "Indirect object pronoun, recipient of information."
+    },
+    "cdd-br-mim:pt-BR": {
+      "entry": {
+        "id": "cdd-br-mim",
+        "lemma": "mim",
+        "gloss": "me (after a preposition)",
+        "pos": "pronoun",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Este presente é para mim.",
+          "translation": "This gift is for me.",
+          "answer": "mim"
+        },
+        "pronunciation": {
+          "ipa": "/mĩ/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+          "status": "verified"
+        },
+        "accepted": [
+          "mim"
+        ]
+      },
+      "word": {
+        "sha256": "2413b30dbd11d9607a1c6e65496d70cf5c3faf06b180ec89a6d51dc8d9be68db",
+        "path": "media/daily/2026-12-29/cdd-br-mim-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "c05859dff54daf01b0aaed46aceb2884752677e6d2a3b8c33026512c671fd34b",
+        "path": "media/daily/2026-12-29/cdd-br-mim-br-example/audio.mp3"
+      },
+      "contextReason": "After the preposition para, first-person singular pronoun."
+    },
+    "cdd-br-moleque-address:pt-BR": {
+      "entry": {
+        "id": "cdd-br-moleque-address",
+        "lemma": "moleque",
+        "gloss": "kid (informal or belittling address)",
+        "pos": "noun",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Moleque, venha ver isso!",
+          "translation": "Kid, come and see this!",
+          "answer": "Moleque"
+        },
+        "pronunciation": {
+          "ipa": "/moˈlɛki/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+          "status": "verified"
+        },
+        "accepted": [
+          "moleque"
+        ]
+      },
+      "word": {
+        "sha256": "8ace788178bd71505f26ec76c84436932260ddc786f5a8bf43c3120ae7593e39",
+        "path": "media/daily/2026-12-29/cdd-br-moleque-address-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "1268a2ee2e15f9c1a1e96cc6280a41bbf89395b63e65caf8e25a5f6bb698fedc",
+        "path": "media/daily/2026-12-29/cdd-br-moleque-address-br-example/audio.mp3"
+      },
+      "contextReason": "Familiar or belittling form of address, depends on tone and relationship."
+    },
+    "cdd-br-nada:pt-BR": {
+      "entry": {
+        "id": "cdd-br-nada",
+        "lemma": "nada",
+        "gloss": "nothing; anything in negative clauses",
+        "pos": "pronoun",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Não encontrei nada na gaveta.",
+          "translation": "I found nothing in the drawer.",
+          "answer": "nada"
+        },
+        "pronunciation": {
+          "ipa": "/ˈnadɐ/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+          "status": "verified"
+        },
+        "accepted": [
+          "nada"
+        ]
+      },
+      "word": {
+        "sha256": "a985b0bf3ddeb6b4f172738e0b7f53d2d902d8fb40bb682522066bfc19d8ac27",
+        "path": "media/daily/2026-12-29/cdd-br-nada-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "385d279bc4e6463c60c85d887ac39139fde14143f93e0b2f63aa2722773f6398",
+        "path": "media/daily/2026-12-29/cdd-br-nada-br-example/audio.mp3"
+      },
+      "image": {
+        "sha256": "ae4dd95934cce51b6b72537f39b9e65d6bc42e1f79a10fe857a20dfb63bbf97e",
+        "path": "media/daily/2026-12-29/cdd-br-nada-image/runtime.webp"
+      }
+    },
+    "cdd-br-quem:pt-BR": {
+      "entry": {
+        "id": "cdd-br-quem",
+        "lemma": "quem",
+        "gloss": "who; whoever",
+        "pos": "pronoun",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Quem deixou a luz acesa?",
+          "translation": "Who left the light on?",
+          "answer": "Quem"
+        },
+        "pronunciation": {
+          "ipa": "/kẽj̃/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+          "status": "verified"
+        },
+        "accepted": [
+          "quem"
+        ]
+      },
+      "word": {
+        "sha256": "90876abdf582916ea7d4bcd152b07f072cdf935310cb1b16367170c36501deda",
+        "path": "media/daily/2026-12-29/cdd-br-quem-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "c6bc8b2d0f0595bfc64c2a5bc5b5dc84dfee467c9a0276c0df1a9456d77f4d7f",
+        "path": "media/daily/2026-12-29/cdd-br-quem-br-example/audio.mp3"
+      },
+      "contextReason": "Interrogative pronoun asking for the identity of a person."
+    },
+    "cdd-br-rapaz-address:pt-BR": {
+      "entry": {
+        "id": "cdd-br-rapaz-address",
+        "lemma": "rapaz",
+        "gloss": "man; mate; guy (as address)",
+        "pos": "noun",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Rapaz, você chegou cedo!",
+          "translation": "Man, you arrived early!",
+          "answer": "Rapaz"
+        },
+        "pronunciation": {
+          "ipa": "/xaˈpas/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+          "status": "verified"
+        },
+        "accepted": [
+          "rapaz"
+        ]
+      },
+      "word": {
+        "sha256": "0b7ac6a6ee822b2b7f1411742c3999f88bfcb9d404026b878f1ae6797b1371b9",
+        "path": "media/daily/2026-12-29/cdd-br-rapaz-address-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "35afe9837253cb41a373d3c42fb8ff9be110c2f00c7420edcf7d4799786a4d5a",
+        "path": "media/daily/2026-12-29/cdd-br-rapaz-address-br-example/audio.mp3"
+      },
+      "contextReason": "Informal vocative addressing a familiar person."
+    },
+    "cdd-br-saber-know:pt-BR": {
+      "entry": {
+        "id": "cdd-br-saber-know",
+        "lemma": "saber",
+        "gloss": "to know; to be aware",
+        "pos": "verb",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Quero saber a resposta.",
+          "translation": "I want to know the answer.",
+          "answer": "saber"
+        },
+        "pronunciation": {
+          "ipa": "/saˈbeʁ/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+          "status": "verified"
+        },
+        "accepted": [
+          "saber"
+        ]
+      },
+      "word": {
+        "sha256": "5e27c9b987d5d9ff1008ca4089b4527a33a8dfa949ed1a231b3f3f7b99ee744f",
+        "path": "media/daily/2026-12-29/cdd-br-saber-know-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "f6e14738d39c0e54f8ee9316585f98a121b1deb62fc6b387df5520ee21a89fbf",
+        "path": "media/daily/2026-12-29/cdd-br-saber-know-br-example/audio.mp3"
+      },
+      "contextReason": "Saber refers to knowing facts or information."
+    },
+    "cdd-br-sair-leave:pt-BR": {
+      "entry": {
+        "id": "cdd-br-sair-leave",
+        "lemma": "sair",
+        "gloss": "to leave; to go out",
+        "pos": "verb",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Preciso sair antes das oito.",
+          "translation": "I need to leave before eight.",
+          "answer": "sair"
+        },
+        "pronunciation": {
+          "ipa": "/saˈiʁ/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+          "status": "verified"
+        },
+        "accepted": [
+          "sair"
+        ]
+      },
+      "word": {
+        "sha256": "6298504370e2e725925858d8b6eabc27ce8c8d7b42f7b937e030d6d15fdf330d",
+        "path": "media/daily/2026-12-29/cdd-br-sair-leave-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "122a1b5cb36b7deabb13d7d5abd1618dec935ab20a79a5ef348a0b8c573837c9",
+        "path": "media/daily/2026-12-29/cdd-br-sair-leave-br-example/audio.mp3"
+      },
+      "image": {
+        "sha256": "45209692f43c0eef97c6828a76a59581248d7acabc17d2f81e2ecfdbc15a983f",
+        "path": "media/daily/2026-12-29/cdd-br-sair-leave-image/runtime.webp"
+      }
+    },
+    "cdd-br-se-conditional:pt-BR": {
+      "entry": {
+        "id": "cdd-br-se-conditional",
+        "lemma": "se",
+        "gloss": "if",
+        "pos": "conjunction",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Se chover, eu fico em casa.",
+          "translation": "If it rains, I will stay home.",
+          "answer": "Se"
+        },
+        "pronunciation": {
+          "ipa": "/si/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+          "status": "verified"
+        },
+        "accepted": [
+          "se"
+        ]
+      },
+      "word": {
+        "sha256": "b9ccab5d4c6e99091300a8a791f25a4e84411d28ab5c1b8ad090849aabd793e5",
+        "path": "media/daily/2026-12-29/cdd-br-se-conditional-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "7d7ebec918729e212a4202caf9b55c27bf4fa214db80301f71fcae569b053dae",
+        "path": "media/daily/2026-12-29/cdd-br-se-conditional-br-example/audio.mp3"
+      },
+      "contextReason": "Conditional conjunction introduces a possible event."
+    },
+    "cdd-br-ter-existential:pt-BR": {
+      "entry": {
+        "id": "cdd-br-ter-existential",
+        "lemma": "ter",
+        "gloss": "there is; there are",
+        "pos": "verb",
+        "locale": "pt-BR",
+        "example": {
+          "sentence": "Tem um gato na varanda.",
+          "translation": "There is a cat on the balcony.",
+          "answer": "Tem"
+        },
+        "pronunciation": {
+          "ipa": "/teʁ/",
+          "convention": "phonemic",
+          "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+          "status": "verified"
+        },
+        "accepted": [
+          "ter"
+        ]
+      },
+      "word": {
+        "sha256": "b61b35dd7468250e9c934506b04d9cb13c740aea09a9356cc2b004f927581986",
+        "path": "media/daily/2026-12-29/cdd-br-ter-existential-br-word/audio.mp3"
+      },
+      "example": {
+        "sha256": "0c2bf5daa941761d18545e2e71c9f19eae7bf689717f62026ac78dc386611e91",
+        "path": "media/daily/2026-12-29/cdd-br-ter-existential-br-example/audio.mp3"
+      },
+      "image": {
+        "sha256": "252f388306ead3330c9b6569ac70e64f4be83f4c921eca5b83ebef9bd9dff778",
+        "path": "media/daily/2026-12-29/cdd-br-ter-existential-image/runtime.webp"
+      }
     }
   }
 }

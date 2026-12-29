@@ -34,8 +34,11 @@ export function enrichSharedEntry(entry: Entry, locale: Locale): Entry {
     if (!entry.media.image && card.image) return { ...entry, media: { ...entry.media, image: `shared-visual:${card.image.sha256}` } };
     return entry;
   }
-  return { ...entry, example: card.entry.example, pronunciation: card.entry.pronunciation,
-    media: { ...entry.media, word_audio: `shared-audio:${card.word.sha256}`, example_audio: `shared-audio:${card.example.sha256}`,
+  const example = entry.example ?? card.entry.example;
+  const matchingExample = example.sentence === card.entry.example.sentence;
+  return { ...entry, example, pronunciation: entry.pronunciation ?? card.entry.pronunciation,
+    media: { ...entry.media, word_audio: entry.media.word_audio ?? `shared-audio:${card.word.sha256}`,
+      example_audio: entry.media.example_audio ?? (matchingExample ? `shared-audio:${card.example.sha256}` : undefined),
       image: entry.media.image ?? (card.image ? `shared-visual:${card.image.sha256}` : undefined), no_image_reason: entry.media.no_image_reason ?? card.contextReason } };
 }
 export function enrichSharedPack(pack: Pack): Pack {
