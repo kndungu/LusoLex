@@ -122,3 +122,13 @@ The release measures 950,252 bytes of initial JavaScript across the entry and it
 Public Listen positions sync per course using a sense ID and timestamp. Guest positions remain local. Tests use two simulated signed-in Chrome profiles, an old O Mundo session and a current course edition. They also cover delayed offline position changes, refresh, scoped device deletion, cross-tab sign-out, offline guest creation, private song playback, all four optional installs, and corrupt content recovery. TypeScript, 109 Vitest checks and 11 Python audio checks passed.
 
 Open checks include real mailbox and redirect verification, live test-account handoff, installed iPad and Android behaviour, private companion transfer with consent, and the remaining audio above. Keep registration closed during the pilot. Song playback time is separate from the public sentence position.
+
+## Optional private pack copy
+
+Batch C shipped as 71baa06 and Pages 2a7262e. Production checks matched the application, all five course payloads, the O Mundo archive descriptor and five new MP3s. Chromium and WebKit at 390 and 820 pixels loaded Foundations, installed Vitória, played an example and showed the expected registration policy.
+
+Settings → LusoLex account → Copy a guest pack is a separate choice from merging study history. After signing in, choose one of your guest-created packs and select Copy to my account. This sends the selected source document, title and card choices to the existing owner-scoped source tables. Local audio files remain on this device. A separate unchecked option includes eligible online links, translations, lines and timing. A pre-existing account Listen setup is preserved. The app checks the preview again before copying and retains guest data. It resolves public dictionary references on another device without uploading the underlying dictionary.
+
+Use `pnpm test:guest` for Chromium and `LUSOLEX_BROWSER=webkit pnpm test:guest` with the matching Playwright browser installed. WebKit offline testing stops the local server. The tests use isolated profiles and synthetic sources. Local audio is stored as bytes with a MIME type. Existing Blob records remain readable. The app writes verified media to Cache Storage using raw bytes to avoid WebKit Blob errors.
+
+The new build precaches 2,453,151 bytes. Initial JavaScript totals 956,853 bytes before compression. The full public dictionary count includes curated entries waiting for audio. Study queues admit only complete entries.

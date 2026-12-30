@@ -123,3 +123,15 @@ test('all public selections coexist and preserve identity independently of audio
     for(const {missing} of pending)expect(missing.every(kind=>kind==='word-audio'||kind==='example-audio')).toBe(true);
   }
 });
+
+import {portableCompanion} from './guest-pack-copy';
+test('the optional Listen copy excludes local tracks, their hashes and device revisions',()=>{
+  const base={collectionId:'source-'+'1'.repeat(64),revision:4,active:'aaaaaaaaaaa'};
+  const track={videoId:base.active,lines:['Example'],cues:[],offsetMs:0,localHash:'a'.repeat(64)};
+  expect(portableCompanion({...base,tracks:[track]})).toBeUndefined();
+  const copy=portableCompanion({...base,tracks:[track,{...track,localHash:undefined,videoId:'bbbbbbbbbbb'}]});
+  expect(copy?.revision).toBe(0);
+  expect(copy?.active).toBeNull();
+  expect(copy?.tracks.map(t=>t.videoId)).toEqual(['bbbbbbbbbbb']);
+  expect(JSON.stringify(copy)).not.toContain('localHash');
+});

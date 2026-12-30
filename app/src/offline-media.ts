@@ -28,23 +28,25 @@ export function verifiedMedia(hash:string, extension:'mp3'|'webp', pin=false) {
   if (!pending.has(key)) pending.set(key,(async()=>{
     const cache = 'caches' in window ? await caches.open(mediaCacheName).catch(()=>undefined) : undefined;
     if(pin && !cache) throw new Error('Offline storage unavailable. Check your browser storage permissions.');
+    const type=extension==='mp3'?'audio/mpeg':'image/webp';
     const saved=await cache?.match(url);
     if(saved){
-      const blob=await saved.blob();
-      if(await digest(await blob.arrayBuffer())===hash) return blob;
+      const bytes=await saved.arrayBuffer().catch(()=>undefined);
+      if(bytes && await digest(bytes)===hash) return new Blob([bytes],{type});
       await cache?.delete(url);
     }
     const response=await fetch(url,{signal:AbortSignal.timeout(15000)});
-    const blob=await response.blob();
-    if(!response.ok || await digest(await blob.arrayBuffer())!==hash){
+    const bytes=await response.arrayBuffer();
+    if(!response.ok || await digest(bytes)!==hash){
       await cache?.delete(url);
       throw new Error('Could not verify a learning resource. Please retry.');
     }
     if(cache) {
-      const write=cache.put(url,new Response(blob,{headers:{'Content-Length':String(blob.size)}}));
+      // Avoid passing a Blob-backed response through WebKit's cache writer.
+      const write=cache.put(url,new Response(bytes,{headers:{'Content-Type':type,'Content-Length':String(bytes.byteLength)}}));
       if(pin) await write; else await write.catch(()=>{});
     }
-    return blob;
+    return new Blob([bytes],{type});
   })().finally(()=>pending.delete(key)));
   return pending.get(key)!;
 }

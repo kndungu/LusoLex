@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {chromium} from 'playwright';
+import {chromium,webkit} from 'playwright';
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 const hits=[];
@@ -26,11 +26,11 @@ const server=createServer(async(req,res)=>{
 await new Promise(r=>server.once('listening',r));
 let browser;
 try{
-  browser=await chromium.launch({executablePath:process.env.LUSOLEX_CHROME, args:['--disable-background-networking']});
+  browser=process.env.LUSOLEX_BROWSER==='webkit'?await webkit.launch():await chromium.launch({executablePath:process.env.LUSOLEX_CHROME, args:['--disable-background-networking']});
   const page=await browser.newPage({viewport:{width:390,height:844}});
   page.setDefaultTimeout(12000);
   const errors=[];
-  page.on('pageerror',e=>errors.push(e.message));
+  page.on('pageerror',e=>errors.push({message:e.message,url:page.url(),stack:e.stack?.slice(0,200)}));
   const url='http://127.0.0.1:'+server.address().port+'/LusoLex/';
   const go=view=>page.goto(url+'#'+view);
   const button=name=>page.getByRole('button',{name});
@@ -98,7 +98,12 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   console.log('PASS mobile storage controls, protected shared files, download and corrupt file repair');
   await go('library');
-  await page.context().setOffline(true);
+  // WebKit's offline emulation can abort navigations before the service
+  // worker sees them. Stop the local origin to test cached reloads directly.
+  if(process.env.LUSOLEX_BROWSER==='webkit'){
+    server.close();
+    server.closeAllConnections();
+  } else await page.context().setOffline(true);
   await page.reload();
   await button(/Cidade de Deus.*Browse vocabulary/).waitFor();
   await go('listen');
@@ -110,8 +115,10 @@ try{
   await go('today');
   await button(/^Learn new words$/).click();
   await page.waitForURL(/#study/);
+  const started=await page.locator('.study-term').innerText();
   await page.reload();
   await page.waitForURL(/#study/);
+  assert.equal(await page.locator('.study-term').innerText(),started);
   await go('library');
   await button('Create a pack').click();
   await page.getByLabel('Pack title (optional)').fill('My local recording');
@@ -122,7 +129,9 @@ try{
   await page.locator('.listen-setup input[type=file]').setInputFiles({
     name:'local.mp3',mimeType:'audio/mpeg',buffer:await readFile('dist/'+media.find(([f])=>f.endsWith('.mp3'))[0])
   });
-  await page.locator('audio[src^="blob:"]').first().waitFor({state:'attached'});
+  await page.locator('audio[src^="blob:"]').first().waitFor({state:'attached'}).catch(async error=>{
+    console.error((await page.locator('body').innerText()).slice(-800),errors);throw error;
+  });
   await page.reload();
   await page.locator('audio[src^="blob:"]').first().waitFor({state:'attached'});
   assert.equal(await button('Find on YouTube').count(),0);

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {chromium} from 'playwright';
+import {chromium,webkit} from 'playwright';
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 const server=createServer(async(req,res)=>{
@@ -13,10 +13,11 @@ const server=createServer(async(req,res)=>{
 }).listen(0,'127.0.0.1');
 await new Promise(r=>server.once('listening',r));
 const url='http://127.0.0.1:'+server.address().port+'/LusoLex/';
-const browser=await chromium.launch({executablePath:process.env.LUSOLEX_CHROME});
+const browser=process.env.LUSOLEX_BROWSER==='webkit'?await webkit.launch():await chromium.launch({executablePath:process.env.LUSOLEX_CHROME});
 const user={id:'11111111-1111-4111-8111-111111111111',aud:'authenticated',role:'authenticated',email:'guest@example.test',created_at:'2026-01-01T00:00:00Z'};
 const token={access_token:'fixture-token',refresh_token:'fixture-refresh',token_type:'bearer',expires_in:3600,user};
 let disabled=true, link, updates=0, exchanges=0, settings=0;
+let copied,release,uploads=0;
 const changes=[], errors=[], sessions=new Map();
 const catalog=JSON.parse(await readFile('dist/courses/catalog.json'));
 const old=JSON.parse(await readFile('dist/courses/public-mundo@1.0.1.json'));
@@ -26,7 +27,7 @@ async function device(){
   const profile=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
   await profile.route('**/*',async route=>{
     const req=route.request(), u=new URL(req.url()), path=u.pathname;
-    if(u.hostname==='127.0.0.1')return route.continue();
+    if(u.protocol==='blob:' || u.hostname==='127.0.0.1')return route.continue();
     if(!u.hostname.endsWith('.supabase.co'))return route.abort();
     const result=json=>route.fulfill({json});
     if(path.endsWith('/settings')){settings++;return result({disable_signup:disabled,external:{email:true}});}
@@ -41,6 +42,16 @@ async function device(){
     }
     if(path.endsWith('/logout'))return route.fulfill({status:204});
     if(path.endsWith('/user')){if(req.method()==='PUT')updates++;return result(user);}
+    if(path.endsWith('/save_lusolex_source_pack')){
+      uploads++;
+      copied=req.postDataJSON();
+      release={collection_id:copied.pack_id,pack_key:copied.pack_id+'@1.0.0',source_id:copied.source_key,
+        title:copied.pack_title,locale:copied.pack_locale,current_release:true,entry_count:copied.card_selection.length};
+      return result(release.pack_key);
+    }
+    if(path.endsWith('/study_source_releases'))
+      return result(!release?[]:u.searchParams.get('select')==='definition'?[{definition:copied.card_selection}]:[release]);
+    if(path.endsWith('/study_source_documents'))return result([{source:copied.document}]);
     if(path.endsWith('/get_lusolex_epoch'))return result(0);
     if(path.endsWith('/sync_lusolex_v2')){
       const {pending,after_sequence}=req.postDataJSON();
@@ -55,7 +66,7 @@ async function device(){
     return result([]);
   });
   const page=await profile.newPage();
-  page.setDefaultTimeout(7000);
+  page.setDefaultTimeout(15000);
   page.on('pageerror',e=>errors.push(e.message));
   return page;
 }
@@ -73,8 +84,15 @@ try{
     ...catalog,courses:catalog.courses.map(c=>c.id===old.id?old:c)
   }}));
   await first.goto(url+'#library');
+  await button(first,'Create a pack').click();
+  await first.getByLabel('Pack title (optional)').fill('Private vocabulary test');
+  await first.getByLabel('Portuguese source text').fill('Água, casa, rua, escola.');
+  await button(first,'Import automatically').click();
+  await first.getByRole('region',{name:'Pack ready'}).getByText(/4 ready to study/).waitFor();
   await button(first,/O Mundo.*Install/).click();
-  await button(first,/O Mundo.*Browse vocabulary/).waitFor();
+  await button(first,/O Mundo.*Browse vocabulary/).waitFor().catch(async error=>{
+    console.error(await first.getByRole('alert').allTextContents(),errors);throw error;
+  });
   assert.equal(settings,0);
   await first.goto(url+'#today');
   await button(first,'Learn new words').click();
@@ -115,6 +133,21 @@ try{
   await first.getByText(/Guest progress merged locally/).waitFor();
   for(let i=0;i<60 && !changes.some(c=>c.value==='public-mundo');i++)await first.waitForTimeout(100);
   assert.ok(changes.some(c=>c.value==='public-mundo'));
+  assert.equal(uploads,0);
+  await first.getByText('Copy a guest pack',{exact:true}).click();
+  const choice=first.getByLabel('Guest pack',{exact:true});
+  await choice.locator('option').nth(1).waitFor({state:'attached'});
+  await choice.selectOption({index:1});
+  assert.equal(uploads,0);
+  await button(first,'Copy to my account').click();
+  await first.getByText(/Copied to your account library/).waitFor();
+  assert.equal(uploads,1);
+  assert.equal(copied.card_selection.length,4);
+  assert.equal(copied.pack_title,'Private vocabulary test');
+  assert.ok(copied.card_selection.every(c=>c.sense.packKey.startsWith('public-')));
+  await button(first,'Copy to my account').click();
+  await first.getByText(/Already in your account library/).waitFor();
+  assert.equal(uploads,1);
   await button(other,'Continue to Settings').click();
   const intro=changes.find(c=>c.kind==='introduction');
   assert.ok(intro);
@@ -129,6 +162,7 @@ try{
   await pinned;
   await other.goto(url+'#library');
   await button(other,/O Mundo.*Browse vocabulary/).waitFor();
+  await button(other,/Private vocabulary test.*Browse vocabulary/).waitFor();
   await other.reload();
   await button(other,/O Mundo.*Browse vocabulary/).waitFor();
   const transferred=await other.evaluate(async ({id,key})=>{
@@ -165,5 +199,5 @@ try{
   await first.getByText(/Email confirmed/).waitFor();
   assert.equal(exchanges,2);
   assert.deepEqual(errors,[]);
-  console.log('PASS gated signup, recovery, PKCE browser binding, guest consent, older session recovery, Listen handoff, second profile installation, reload and sign-out isolation');
+  console.log('PASS explicit private pack transfer and duplicate prevention, gated signup, recovery, PKCE browser binding, guest consent, older session recovery, Listen handoff, second profile installation, reload and sign-out isolation');
 }finally{await browser.close();server.close();}

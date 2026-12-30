@@ -578,7 +578,8 @@ function TrackView({
           setLocalMissing(true);
           return;
         }
-        url = URL.createObjectURL(record.file);
+        const audio = 'file' in record ? record.file : new Blob([record.bytes], {type:record.mime});
+        url = URL.createObjectURL(audio);
         setFileUrl(url);
       })
       .catch(() => setLocalMissing(true));

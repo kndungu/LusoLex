@@ -41,7 +41,7 @@ export class StudyDatabase extends Dexie {
   outbox!: EntityTable<PendingOperation, 'order'>;
   cloudState!: EntityTable<CloudState, 'key'>;
   lexiconPacks!: EntityTable<Pack, 'key'>;
-  listenAudio!: EntityTable<{hash:string;file:Blob},'hash'>;
+  listenAudio!: Dexie.Table<{hash:string;file:Blob} | {hash:string;bytes:ArrayBuffer;mime:string},string>;
   listenCompanions!: EntityTable<Companion & { pending?: boolean }, 'collectionId'>;
   sourceMaps!: EntityTable<SourceMap & { packKey: string }, 'packKey'>;
 

@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import { liveQuery } from 'dexie';
 import type { Session as AuthSession } from '@supabase/supabase-js';
 import { makeBackup, mergeStudyHistory } from './backup';
-import { authStorageKey, hasLocalAccount, cloudAuth, exchangeStudy, installCloudPack, listCloudPacks, type CatalogPack } from './cloud';
+import { GuestPackCopy } from './guest-pack-copy';
+import { cloudSourceAuthoring, authStorageKey, hasLocalAccount, cloudAuth, exchangeStudy, installCloudPack, listCloudPacks, type CatalogPack } from './cloud';
 import { syncStudy } from './cloud-sync';
 import { availableCourses,downloadCourse,downloadPinnedCourse } from './course-library';
 import { starterId } from './public-courses';
@@ -261,16 +262,20 @@ export function CloudAccount({ account, pending, hydrated, syncNow, busy, guestR
   account?: AuthSession; pending:number; hydrated: boolean; syncNow: () => void; busy: boolean;
   guestRevision?: string; error: string; onMigrate: (revision:string) => Promise<void>; perform: (action: () => Promise<void>) => void;
 }) {
+  const [keys,setKeys]=useState<string[]>([]);
   const [previewError,setPreviewError]=useState(false);
   const [preview,setPreview]=useState<{revision:string;words:number;answers:number;sentences:number}>();
   const userId = account?.user.id;
   useEffect(() => {
     setPreview(undefined);
+    setKeys([]);
     setPreviewError(false);
     if (!userId || !hydrated) return;
     let active=true;
     void guestTransfer().then(({backup,source,revision})=>{
-      if(!active || revision===guestRevision) return;
+      if(!active)return;
+      setKeys(source.packs.filter(p=>p.kind==='source').map(p=>p.key));
+      if(revision===guestRevision)return;
       const {reviews,introductions,config,sessions,packs}=source;
       if(reviews.length || introductions.length || sessions.length || backup.reviews.length ||
         packs.some(p=>p.kind!=='practice' && p.kind!=='source' && p.id!==starterId) || JSON.stringify(config)!==JSON.stringify(defaultSettings))
@@ -289,7 +294,7 @@ export function CloudAccount({ account, pending, hydrated, syncNow, busy, guestR
       <p>{account.user.email}</p>
       <p className="muted">{pending ? 'Changes are saved on this browser and waiting to sync.' : hydrated ? 'Progress syncs automatically.' : 'Connecting to your account…'}</p>
       {previewError && <p role="alert">Couldn’t read this browser’s guest history. Reopen Settings to retry.</p>}
-      {canMigrate && <p className="muted">Guest history on this browser includes {canMigrate.words} words, {canMigrate.answers} answers and {canMigrate.sentences} sentences. Only merge if this is your own progress. Duplicate answers are skipped. Existing account preferences take priority. Guest-created packs and recordings stay in this browser.</p>}
+      {canMigrate && <p className="muted">Guest history on this browser includes {canMigrate.words} words, {canMigrate.answers} answers and {canMigrate.sentences} sentences. Only merge if this is your own progress. Duplicate answers are skipped. Existing account preferences take priority. This merge leaves guest-created packs and recordings on this device.</p>}
       <div className="button-group">
         {canMigrate && <button className="button secondary" disabled={busy}
           onClick={() => perform(()=>onMigrate(canMigrate.revision))}>Bring this device’s progress</button>}
@@ -304,6 +309,7 @@ export function CloudAccount({ account, pending, hydrated, syncNow, busy, guestR
           } finally { signingOut = false; }
         })}>Sign out</button>
       </div>
+      {cloudSourceAuthoring && keys.length>0 && <GuestPackCopy account={account} keys={keys} busy={busy} syncNow={syncNow} perform={perform}/>}
       <details><summary>Change password</summary><PasswordForm userId={account.user.id}/></details>
     </> : <LoginForm/>}
   </section>;

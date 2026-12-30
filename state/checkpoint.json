@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Batch C performance and five public courses plus Listen sync and archived editions. 109 Vitest, 11 audio checks and four Chrome suites passed.",
-  "next_action": "Verify deployment and remaining public recordings. Validate real email and installed-device flows before opening registration.",
+  "last_completed_unit": "Opt-in private pack copy, Listen metadata transfer and WebKit offline media fixes. 110 unit checks, guest and simulated account tests in Chromium and WebKit, maintenance and Listen passed.",
+  "next_action": "Verify published build. Next check real mail delivery, test-account sync, installed iPad and Android, remaining seven PT words and example.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
   "blockers": [],
@@ -238,7 +238,7 @@
     "app/tests/account-browser.mjs",
     "app/tools/course-audit.mjs"
   ],
-  "updated_at": "2026-12-30T21:06:24.051876+00:00",
+  "updated_at": "2026-12-30T21:16:10.021397+00:00",
   "status": "running",
   "listen_followup": {
     "pending": [

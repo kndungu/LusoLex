@@ -1,3 +1,4 @@
+import {applyPublicAudio, publicSourceEntries} from './guest-source';
 import { enrichSharedPack } from './shared-cards';
 import type { Session as AuthSession } from '@supabase/supabase-js';
 import { z } from 'zod';
@@ -184,14 +185,17 @@ async function installSourceRelease(database: StudyDatabase, session: AuthSessio
   const [rawSource] = await document.json();
   const cards = sourceCardsSchema.parse(rawCards?.definition);
   const source = sourceDocumentSchema.parse(rawSource?.source);
+  const publicEntries = cards.some(({sense})=>sense.kind==='canonical' && sense.packKey.startsWith('public-'))
+    ? await publicSourceEntries() : undefined;
   const shards = new Map<string, Pack>();
   for (const { sense } of cards) {
-    if (sense.kind === 'canonical' && !isCoreRelease(sense.packKey) && !shards.has(sense.packKey)) {
+    if (sense.kind === 'canonical' && !sense.packKey.startsWith('public-') && !isCoreRelease(sense.packKey) && !shards.has(sense.packKey)) {
       shards.set(sense.packKey, await loadLexiconPack(database, session, sense.packKey, signal));
     }
   }
   const pack = await materializeSourcePack(row, source, cards,
-    (key, id) => (isCoreRelease(key) ? portugueseCore : shards.get(key)?.entries)?.find((entry) => entry.id === id));
+    (key, id) => publicEntries?.get(key+'|'+id)?.entry ?? (isCoreRelease(key) ? portugueseCore : shards.get(key)?.entries)?.find((entry) => entry.id === id));
+  if(publicEntries)applyPublicAudio(pack,cards,publicEntries);
   signal?.throwIfAborted();
   await database.transaction('rw', [database.packs, database.assets, database.collections, database.sourceMaps, database.settings, database.outbox, database.cloudState], async () => {
     await installPack(pack, [], database);
