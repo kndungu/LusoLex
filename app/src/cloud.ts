@@ -1,5 +1,5 @@
 import { enrichSharedPack } from './shared-cards';
-import { createClient, type Session as AuthSession } from '@supabase/supabase-js';
+import type { Session as AuthSession } from '@supabase/supabase-js';
 import { z } from 'zod';
 import { MAX_BUNDLE_BYTES, verifyPackFile } from './pack';
 import { isCoreRelease, portugueseCore, portugueseCoreKey } from './portuguese-core';
@@ -14,11 +14,23 @@ const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string |
 
 export const cloudSourceAuthoring = import.meta.env.VITE_LUSOLEX_SOURCE_PACKS === 'true';
 
-export const cloudAuth = endpoint && publishableKey
-  ? createClient(endpoint, publishableKey, { auth: { detectSessionInUrl: false, flowType: "pkce" } }).auth : undefined;
+export const authStorageKey = endpoint ? 'sb-' + new URL(endpoint).hostname.split('.')[0] + '-auth-token' : '';
+export function hasLocalAccount() {
+  try { return Boolean(authStorageKey && localStorage.getItem(authStorageKey)); }
+  catch { return true; } // Let the provider check when browser storage is restricted.
+}
+async function createAuth() {
+  const {createClient} = await import('@supabase/supabase-js');
+  return createClient(endpoint!,publishableKey!,{auth:{
+    storageKey:authStorageKey,detectSessionInUrl:false,flowType:'pkce',
+  }}).auth;
+}
+let pendingAuth: ReturnType<typeof createAuth> | undefined;
+export const cloudAuth = endpoint && publishableKey ? () =>
+  pendingAuth ??= createAuth().catch(error=>{pendingAuth=undefined;throw error;}) : undefined;
 
 export async function signIn(email: string, password: string) {
-  const { error } = await cloudAuth!.signInWithPassword({ email: email.trim(), password });
+  const { error } = await (await cloudAuth!()).signInWithPassword({ email: email.trim(), password });
   if (!error) return;
   if (error.status === 429) throw new Error('Too many sign-in attempts. Try again shortly.');
   if (error.status === 400 || error.status === 401 || error.status === 403) {
@@ -40,10 +52,10 @@ export async function request(path: string, session: AuthSession, options: Reque
   let response = await send(session.access_token);
   if (response.status === 401 && cloudAuth) {
     // The device may have resumed with an expired token, or another tab may just have refreshed it.
-    const { data } = await cloudAuth.getSession();
+    const { data } = await (await cloudAuth()).getSession();
     let current = data.session;
     if (current?.user.id === session.user.id && current.access_token === session.access_token) {
-      current = (await cloudAuth.refreshSession()).data.session;
+      current = (await (await cloudAuth()).refreshSession()).data.session;
     }
     if (current?.user.id === session.user.id && current.access_token !== session.access_token) {
       signal.throwIfAborted();

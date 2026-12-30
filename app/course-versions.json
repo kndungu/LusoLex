@@ -4,15 +4,19 @@
     "revision": 1
   },
   "public-mundo": {
-    "signature": "e4e5c7675426753a7f25628eea19727e3f8f74aba92c85bb89f1cc423f28103b",
-    "revision": 1
+    "signature": "e3a771df69f59d7aa2f4c4fa7948dcd6f0a3460e8a1ae9814360801dea07ee00",
+    "revision": 2
   },
   "public-marcha": {
-    "signature": "090aa937dda3155ea02c3332c7ff4d8a162549a0031cd73fb1dd6511546d4706",
-    "revision": 1
+    "signature": "98418d16590bb6733147b52e0441c441a20c408c3144bc9f2e73c4abd5a2f998",
+    "revision": 2
   },
   "public-cidade": {
-    "signature": "e0b332adf8fa1d0354841a87b0dfb0d79d222a74d8a27c2e2d4a53a1e3eb5d06",
-    "revision": 1
+    "signature": "d87ad86b19deaa834fccaa8a01a278c185c7143b50bf07ced15a0b0a44431cb7",
+    "revision": 3
+  },
+  "public-vitoria": {
+    "signature": "26220cf58d03757137e3e23fd24563df6a9c907c9ebbb6195b71967998887455",
+    "revision": 2
   }
 }

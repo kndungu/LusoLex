@@ -94,3 +94,31 @@ The test uses temporary Chrome profiles and a simulated Supabase backend. It stu
 ### Remaining release checks
 
 The live project currently allows email sign-in and disables registration. Keep the pilot closed until a sender and both redirect URLs in docs/hosting.md pass a real mailbox test. Confirm the full handoff with two signed-in profiles on a test backend. Verify installed iPad and Android behaviour, especially email links opening outside the installed app. Guest source text and recordings remain local and can travel in a personal backup. The public selections still have the media limits recorded above. The shell still exceeds the 2.5 MB target.
+
+## Batch C and public course continuity · 30 December 2026
+
+This checkpoint supersedes the earlier course counts and startup targets. The Pages build serves five public selections. Each combines canonical sense identities with audio in the collection’s spoken locale. Public course data contains original teaching examples and omits the private source document, timing and frequency information. Guest-created packs use the same expanded local dictionary.
+
+| Public selection | Ready | Scoped |
+| --- | ---: | ---: |
+| Portuguese Foundations | 30 | 30 |
+| O Mundo Sabe Que | 29 | 30 |
+| A Marcha do Sporting | 55 | 58 |
+| Cidade de Deus Essentials | 120 | 120 |
+| Vitória Anthem | 34 | 38 |
+
+The 268 card placements cover 194 distinct senses. Seven words still need validated European Portuguese audio. They are na, ou, avós, -lo, da, em and ó. The last also needs a recorded example. The contraction na appears in two selections. Four new European example recordings passed exact transcription and timing checks. Independent checks recovered the Brazilian word se. Never publish rejected candidates or private recordings.
+
+### Operating the catalogue
+
+Run `pnpm content:audit` from app for the exact missing requirements. From the repository root, `python3 -m author.google_audio --public-courses` scopes the European queue to missing public references. Use the existing approved production environment and budget for generation. A planned item can be blocked by a previous unsuccessful validation. Check the accepted count and rerun the audit before advancing a release.
+
+Fetch origin/gh-pages, then run `pnpm content:prepare` in app. It verifies the current feed and archives superseded published rows under course-archive. Include the archive, course-versions.json and reviewed media in the same commit. Build with the standard Pages command and run `pnpm test:startup` and `pnpm test:guest` with LUSOLEX_CHROME set. Use the full Pages deployment when the bundled dictionary or application changes. For feed-only releases the existing content publisher retains historical versions. The app can fetch a pinned older edition by key, validate its payload and continue active sessions while the Library uses the newer course.
+
+### Performance and continuity
+
+The release measures 950,252 bytes of initial JavaScript across the entry and its module preloads, down from 1,741,188. Local gzip estimates are 396,890 and 469,401 bytes respectively. The service worker precaches 2,449,286 bytes, excluding study media. The starter playback buffer is separate at 3,182,581 bytes in 85 requests. The budget test enforces limits on aggregate startup scripts and precache bytes. The browser test checks that large import workers stay off the startup path.
+
+Public Listen positions sync per course using a sense ID and timestamp. Guest positions remain local. Tests use two simulated signed-in Chrome profiles, an old O Mundo session and a current course edition. They also cover delayed offline position changes, refresh, scoped device deletion, cross-tab sign-out, offline guest creation, private song playback, all four optional installs, and corrupt content recovery. TypeScript, 109 Vitest checks and 11 Python audio checks passed.
+
+Open checks include real mailbox and redirect verification, live test-account handoff, installed iPad and Android behaviour, private companion transfer with consent, and the remaining audio above. Keep registration closed during the pilot. Song playback time is separate from the public sentence position.

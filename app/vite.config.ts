@@ -1,3 +1,4 @@
+import { gzipSync } from 'node:zlib';
 import { readFileSync } from 'node:fs';
 import { contentFiles } from './content.ts';
 import { defineConfig } from 'vite';
@@ -14,8 +15,33 @@ export default defineConfig(({ mode }) => {
   return {
     base,
     worker: { format: 'es' },
+    build: { rolldownOptions: { output: { codeSplitting: { groups: [
+      { name: 'study-data', test: /study-data:/ },
+      { name: 'react-runtime', test: /node_modules\/(react|react-dom|scheduler)\// },
+    ] } } } },
     plugins: [
       react(),
+      {
+        // Keep the canonical JSON readable in Git and available synchronously offline.
+        name: 'compact-study-catalogues',
+        apply: 'build',
+        enforce: 'pre',
+        resolveId(source) {
+          const match = /^\.\.\/\.\.\/media\/(pronunciations|shared-complete-cards|teaching-profiles|original-examples)\.json$/.exec(source);
+          if (match) return '\0study-data:' + match[1];
+          if (source==='./public-pt.json' || source==='./public-br.json') return '\0selection:' + source.slice(2,-5);
+        },
+        load(id) {
+          if (!id.startsWith('\0study-data:') && !id.startsWith('\0selection:')) return;
+          const path = id.startsWith('\0selection:') ? './src/' + id.slice('\0selection:'.length) + '.json'
+            : '../media/' + id.slice('\0study-data:'.length) + '.json';
+          const data = readFileSync(new URL(path, import.meta.url));
+          const encoded = gzipSync(data, {level: 9}).toString('base64');
+          return `import {gunzipSync} from 'fflate';
+            const bytes = Uint8Array.from(atob('${encoded}'), c=>c.charCodeAt(0));
+            export default JSON.parse(new TextDecoder().decode(gunzipSync(bytes)));`;
+        },
+      },
       {
         name: 'shared-vocabulary-visuals',
         async configureServer(server) {
@@ -61,7 +87,7 @@ export default defineConfig(({ mode }) => {
         workbox: {
           globPatterns: ['**/*.{html,js,css,svg,png,ico,webp,woff2,webmanifest}', 'assets/rain-*.mp3'],
           maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
-          globIgnores: ['**/english-worker-*.js','**/pdf-*.js','**/worker.min-*.js','**/source-audio-worker-*.js','shared-media/**','**/maintenance.html','maintenance-sw.js'],
+          globIgnores: ['**/english-worker-*.js','**/pdf-*.js','**/pdf.worker*.js','**/worker.min-*.js','**/source-audio-worker-*.js','shared-media/**','**/maintenance.html','maintenance-sw.js'],
           importScripts: ['maintenance-sw.js'],
           runtimeCaching: [{
             urlPattern: ({url,sameOrigin}) => sameOrigin && url.pathname.includes('/shared-media/') && /\.(webp|mp3)$/.test(url.pathname),

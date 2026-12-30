@@ -19,6 +19,9 @@
     "test:draft-browser": "node tests/draft-browser.mjs",
     "test:advanced-browser": "node tests/advanced-browser.mjs",
     "test:sync-alerts-browser": "node tests/sync-alerts-browser.mjs",
+    "content:audit": "node tools/course-audit.mjs",
+    "test:startup": "node tests/startup-budget.mjs",
+    "test:guest": "node tests/guest-browser.mjs && node tests/account-browser.mjs",
     "content:prepare": "node tools/course-feed.mjs --advance",
     "content:build": "node tools/course-feed.mjs"
   },

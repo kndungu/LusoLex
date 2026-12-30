@@ -1,0 +1,1143 @@
+{
+  "cdd-br-ano": {
+    "accepted": [
+      "ano"
+    ],
+    "example": {
+      "answer": "ano",
+      "sentence": "Passei um ano juntando dinheiro para fazer o curso.",
+      "translation": "I spent a year saving money to take the course."
+    },
+    "forms": [
+      "ano"
+    ],
+    "gloss": "year",
+    "gloss_variants": [
+      "year"
+    ],
+    "id": "cdd-br-ano",
+    "lemma": "ano",
+    "locale": "pt-BR",
+    "pos": "noun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/ano#Portuguese",
+      "ipa": "/ˈɐ̃.nu/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-aqui": {
+    "accepted": [
+      "aqui"
+    ],
+    "example": {
+      "answer": "aqui",
+      "sentence": "Pode deixar seu casaco aqui, perto da estante.",
+      "translation": "You can leave your coat here, near the bookcase."
+    },
+    "forms": [
+      "aqui"
+    ],
+    "gloss": "here",
+    "gloss_variants": [
+      "here"
+    ],
+    "id": "cdd-br-aqui",
+    "lemma": "aqui",
+    "locale": "pt-BR",
+    "pos": "adverb",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/aqui#Portuguese",
+      "ipa": "/aˈki/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-boca-dealing": {
+    "accepted": [
+      "boca"
+    ],
+    "example": {
+      "answer": "boca",
+      "sentence": "Na reportagem, moradores disseram que a antiga boca fechou no mês passado.",
+      "translation": "In the report, residents said the old drug-selling spot closed last month."
+    },
+    "forms": [
+      "boca"
+    ],
+    "gloss": "street-level drug-selling spot",
+    "gloss_variants": [
+      "street-level drug-selling spot"
+    ],
+    "id": "cdd-br-boca-dealing",
+    "lemma": "boca",
+    "locale": "pt-BR",
+    "pos": "noun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/boca#Portuguese",
+      "ipa": "/ˈbo.kɐ/",
+      "status": "verified"
+    },
+    "register": "Slang; receptive priority"
+  },
+  "cdd-br-boca-mouth": {
+    "accepted": [
+      "boca"
+    ],
+    "example": {
+      "answer": "boca",
+      "sentence": "O dentista pediu que eu abrisse a boca mais devagar.",
+      "translation": "The dentist asked me to open my mouth more slowly."
+    },
+    "forms": [
+      "boca"
+    ],
+    "gloss": "mouth",
+    "gloss_variants": [
+      "mouth"
+    ],
+    "id": "cdd-br-boca-mouth",
+    "lemma": "boca",
+    "locale": "pt-BR",
+    "pos": "noun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/boca#Portuguese",
+      "ipa": "/ˈbo.kɐ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-cara-person": {
+    "accepted": [
+      "cara"
+    ],
+    "example": {
+      "answer": "cara",
+      "sentence": "Aquele cara da padaria lembrou do meu nome.",
+      "translation": "That guy at the bakery remembered my name."
+    },
+    "forms": [
+      "cara"
+    ],
+    "gloss": "guy; dude",
+    "gloss_variants": [
+      "dude",
+      "guy"
+    ],
+    "id": "cdd-br-cara-person",
+    "lemma": "cara",
+    "locale": "pt-BR",
+    "pos": "noun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/cara#Portuguese",
+      "ipa": "/ˈka.ɾɐ/",
+      "status": "verified"
+    },
+    "register": "Informal"
+  },
+  "cdd-br-definite": {
+    "accepted": [
+      "o"
+    ],
+    "example": {
+      "answer": "O",
+      "sentence": "O bilhete verde ficou na gaveta do escritório.",
+      "translation": "The green ticket was left in the office drawer."
+    },
+    "forms": [
+      "o"
+    ],
+    "gloss": "the",
+    "gloss_variants": [
+      "the"
+    ],
+    "id": "cdd-br-definite",
+    "lemma": "o",
+    "locale": "pt-BR",
+    "pos": "determiner",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/o#Portuguese",
+      "ipa": "/u/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-dinheiro": {
+    "accepted": [
+      "dinheiro"
+    ],
+    "example": {
+      "answer": "dinheiro",
+      "sentence": "Guardei o dinheiro da passagem no bolso da frente.",
+      "translation": "I put the money for the fare in my front pocket."
+    },
+    "forms": [
+      "dinheiro"
+    ],
+    "gloss": "money",
+    "gloss_variants": [
+      "money"
+    ],
+    "id": "cdd-br-dinheiro",
+    "lemma": "dinheiro",
+    "locale": "pt-BR",
+    "pos": "noun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/dinheiro#Portuguese",
+      "ipa": "/d͡ʒĩˈɲe(j).ɾu/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-ela": {
+    "accepted": [
+      "ela"
+    ],
+    "example": {
+      "answer": "ela",
+      "sentence": "Deixei uma mensagem porque ela não estava no escritório.",
+      "translation": "I left a message because she wasn't at the office."
+    },
+    "forms": [
+      "ela"
+    ],
+    "gloss": "she; her",
+    "gloss_variants": [
+      "her",
+      "she"
+    ],
+    "id": "cdd-br-ela",
+    "lemma": "ela",
+    "locale": "pt-BR",
+    "pos": "pronoun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/ela#Portuguese",
+      "ipa": "/ˈɛ.lɐ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-ele": {
+    "accepted": [
+      "ele"
+    ],
+    "example": {
+      "answer": "ele",
+      "sentence": "Ele separou as chaves antes de fechar a loja.",
+      "translation": "He set the keys aside before closing the shop."
+    },
+    "forms": [
+      "ele"
+    ],
+    "gloss": "he; him",
+    "gloss_variants": [
+      "he",
+      "him"
+    ],
+    "id": "cdd-br-ele",
+    "lemma": "ele",
+    "locale": "pt-BR",
+    "pos": "pronoun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/ele#Portuguese",
+      "ipa": "/ˈɛ.li/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-eles": {
+    "accepted": [
+      "eles"
+    ],
+    "example": {
+      "answer": "eles",
+      "sentence": "Eles chegaram cedo para montar a exposição.",
+      "translation": "They arrived early to set up the exhibition."
+    },
+    "forms": [
+      "eles"
+    ],
+    "gloss": "they; them",
+    "gloss_variants": [
+      "them",
+      "they"
+    ],
+    "id": "cdd-br-eles",
+    "lemma": "eles",
+    "locale": "pt-BR",
+    "pos": "pronoun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/eles#Portuguese",
+      "ipa": "/ˈe.lis/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-eu": {
+    "accepted": [
+      "eu"
+    ],
+    "example": {
+      "answer": "eu",
+      "sentence": "Se chover, eu levo o guarda-chuva azul.",
+      "translation": "If it rains, I'll take the blue umbrella."
+    },
+    "forms": [
+      "eu"
+    ],
+    "gloss": "I",
+    "gloss_variants": [
+      "I"
+    ],
+    "id": "cdd-br-eu",
+    "lemma": "eu",
+    "locale": "pt-BR",
+    "pos": "pronoun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/eu#Portuguese",
+      "ipa": "/ˈew/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-falar": {
+    "accepted": [
+      "falar"
+    ],
+    "example": {
+      "answer": "falar",
+      "sentence": "Preciso falar com a diretora antes da reunião.",
+      "translation": "I need to speak with the principal before the meeting."
+    },
+    "forms": [
+      "falar"
+    ],
+    "gloss": "to talk; to speak",
+    "gloss_variants": [
+      "to speak",
+      "to talk"
+    ],
+    "id": "cdd-br-falar",
+    "lemma": "falar",
+    "locale": "pt-BR",
+    "pos": "verb",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/falar#Portuguese",
+      "ipa": "/faˈla(ʁ)/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-favela": {
+    "accepted": [
+      "favela"
+    ],
+    "example": {
+      "answer": "favela",
+      "sentence": "O projeto nasceu numa favela com uma associação de moradores ativa.",
+      "translation": "The project began in a favela with an active residents' association."
+    },
+    "forms": [
+      "favela"
+    ],
+    "gloss": "favela; a type of urban community in Brazil",
+    "gloss_variants": [
+      "a type of urban community in Brazil",
+      "favela"
+    ],
+    "id": "cdd-br-favela",
+    "lemma": "favela",
+    "locale": "pt-BR",
+    "pos": "noun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/favela#Portuguese",
+      "ipa": "/faˈvɛ.lɐ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-fotografo": {
+    "accepted": [
+      "fotógrafo"
+    ],
+    "example": {
+      "answer": "fotógrafo",
+      "sentence": "O fotógrafo pediu que a turma se aproximasse da janela.",
+      "translation": "The photographer asked the class to move closer to the window."
+    },
+    "forms": [
+      "fotógrafo"
+    ],
+    "gloss": "photographer",
+    "gloss_variants": [
+      "photographer"
+    ],
+    "id": "cdd-br-fotografo",
+    "lemma": "fotógrafo",
+    "locale": "pt-BR",
+    "pos": "noun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/fot%C3%B3grafo#Portuguese",
+      "ipa": "/foˈtɔ.ɡɾa.fu/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-hoje": {
+    "accepted": [
+      "hoje"
+    ],
+    "example": {
+      "answer": "hoje",
+      "sentence": "A biblioteca fecha mais cedo hoje por causa da manutenção.",
+      "translation": "The library closes earlier today because of maintenance."
+    },
+    "forms": [
+      "hoje"
+    ],
+    "gloss": "today",
+    "gloss_variants": [
+      "today"
+    ],
+    "id": "cdd-br-hoje",
+    "lemma": "hoje",
+    "locale": "pt-BR",
+    "pos": "adverb",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/hoje#Portuguese",
+      "ipa": "/ˈo.ʒi/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-indefinite": {
+    "accepted": [
+      "um"
+    ],
+    "example": {
+      "answer": "um",
+      "sentence": "Comprei um caderno de capa azul para a aula de sábado.",
+      "translation": "I bought a blue notebook for Saturday's class."
+    },
+    "forms": [
+      "um"
+    ],
+    "gloss": "a; an",
+    "gloss_variants": [
+      "a",
+      "an"
+    ],
+    "id": "cdd-br-indefinite",
+    "lemma": "um",
+    "locale": "pt-BR",
+    "pos": "determiner",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/um#Portuguese",
+      "ipa": "/ũ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-ir-movement": {
+    "accepted": [
+      "ir"
+    ],
+    "example": {
+      "answer": "ir",
+      "sentence": "Se o ônibus atrasar, prefiro ir a pé até o mercado.",
+      "translation": "If the bus is late, I would rather walk to the market."
+    },
+    "forms": [
+      "ir"
+    ],
+    "gloss": "to go",
+    "gloss_variants": [
+      "to go"
+    ],
+    "id": "cdd-br-ir-movement",
+    "lemma": "ir",
+    "locale": "pt-BR",
+    "pos": "verb",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/ir#Portuguese",
+      "ipa": "/ˈi(ʁ)/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-mane": {
+    "accepted": [
+      "mané"
+    ],
+    "example": {
+      "answer": "mané",
+      "sentence": "Ele chamou o amigo de mané e logo pediu desculpa.",
+      "translation": "He called his friend a fool and quickly apologized."
+    },
+    "forms": [
+      "mané"
+    ],
+    "gloss": "fool; an informal put-down or teasing form of address",
+    "gloss_variants": [
+      "an informal put-down or teasing form of address",
+      "fool"
+    ],
+    "id": "cdd-br-mane",
+    "lemma": "mané",
+    "locale": "pt-BR",
+    "pos": "noun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/man%C3%A9#Portuguese",
+      "ipa": "/maˈnɛ/",
+      "status": "verified"
+    },
+    "register": "Slang; can be insulting"
+  },
+  "cdd-br-nao": {
+    "accepted": [
+      "não"
+    ],
+    "example": {
+      "answer": "não",
+      "sentence": "Eu não salvei a planilha de ontem.",
+      "translation": "I didn't save yesterday's spreadsheet."
+    },
+    "forms": [
+      "não"
+    ],
+    "gloss": "not; no",
+    "gloss_variants": [
+      "no",
+      "not"
+    ],
+    "id": "cdd-br-nao",
+    "lemma": "não",
+    "locale": "pt-BR",
+    "pos": "adverb",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/n%C3%A3o#Portuguese",
+      "ipa": "/ˈnɐ̃w̃/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-ninguem": {
+    "accepted": [
+      "ninguém"
+    ],
+    "example": {
+      "answer": "Ninguém",
+      "sentence": "Ninguém avisou que a reunião mudou de sala.",
+      "translation": "Nobody said the meeting had moved to a different room."
+    },
+    "forms": [
+      "ninguém"
+    ],
+    "gloss": "nobody; no one",
+    "gloss_variants": [
+      "no one",
+      "nobody"
+    ],
+    "id": "cdd-br-ninguem",
+    "lemma": "ninguém",
+    "locale": "pt-BR",
+    "pos": "pronoun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/ningu%C3%A9m#Portuguese",
+      "ipa": "/nĩˈɡẽj̃/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-nos-subject": {
+    "accepted": [
+      "nós"
+    ],
+    "example": {
+      "answer": "Nós",
+      "sentence": "Nós combinamos de devolver os livros na segunda-feira.",
+      "translation": "We agreed to return the books on Monday."
+    },
+    "forms": [
+      "nós"
+    ],
+    "gloss": "we",
+    "gloss_variants": [
+      "we"
+    ],
+    "id": "cdd-br-nos-subject",
+    "lemma": "nós",
+    "locale": "pt-BR",
+    "pos": "pronoun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/n%C3%B3s#Portuguese",
+      "ipa": "/ˈnɔ(j)s/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-nunca": {
+    "accepted": [
+      "nunca"
+    ],
+    "example": {
+      "answer": "nunca",
+      "sentence": "Meu avô nunca aprendeu a andar de bicicleta.",
+      "translation": "My grandfather never learned to ride a bike."
+    },
+    "forms": [
+      "nunca"
+    ],
+    "gloss": "never",
+    "gloss_variants": [
+      "never"
+    ],
+    "id": "cdd-br-nunca",
+    "lemma": "nunca",
+    "locale": "pt-BR",
+    "pos": "adverb",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/nunca#Portuguese",
+      "ipa": "/ˈnũ.kɐ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-policia": {
+    "accepted": [
+      "polícia"
+    ],
+    "example": {
+      "answer": "polícia",
+      "sentence": "Depois do concerto, a polícia orientou o trânsito.",
+      "translation": "After the concert, the police directed traffic."
+    },
+    "forms": [
+      "polícia"
+    ],
+    "gloss": "police (collectively)",
+    "gloss_variants": [
+      "police",
+      "police (collectively)"
+    ],
+    "id": "cdd-br-policia",
+    "lemma": "polícia",
+    "locale": "pt-BR",
+    "pos": "noun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/pol%C3%ADcia#Portuguese",
+      "ipa": "/puˈli.sjɐ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-praia": {
+    "accepted": [
+      "praia"
+    ],
+    "example": {
+      "answer": "praia",
+      "sentence": "Deixei a mochila no carro antes de caminhar pela praia.",
+      "translation": "I left the backpack in the car before walking along the beach."
+    },
+    "forms": [
+      "praia"
+    ],
+    "gloss": "beach",
+    "gloss_variants": [
+      "beach"
+    ],
+    "id": "cdd-br-praia",
+    "lemma": "praia",
+    "locale": "pt-BR",
+    "pos": "noun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/praia#Portuguese",
+      "ipa": "/ˈpɾaj.ɐ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-sem": {
+    "accepted": [
+      "sem"
+    ],
+    "example": {
+      "answer": "sem",
+      "sentence": "Saí de casa sem os óculos e voltei para buscá-los.",
+      "translation": "I left home without my glasses and went back to get them."
+    },
+    "forms": [
+      "sem"
+    ],
+    "gloss": "without",
+    "gloss_variants": [
+      "without"
+    ],
+    "id": "cdd-br-sem",
+    "lemma": "sem",
+    "locale": "pt-BR",
+    "pos": "preposition",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/sem#Portuguese",
+      "ipa": "/ˈsẽj̃/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-sempre": {
+    "accepted": [
+      "sempre"
+    ],
+    "example": {
+      "answer": "sempre",
+      "sentence": "Minha vizinha sempre rega as plantas antes do café.",
+      "translation": "My neighbor always waters her plants before breakfast."
+    },
+    "forms": [
+      "sempre"
+    ],
+    "gloss": "always",
+    "gloss_variants": [
+      "always"
+    ],
+    "id": "cdd-br-sempre",
+    "lemma": "sempre",
+    "locale": "pt-BR",
+    "pos": "adverb",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/sempre#Portuguese",
+      "ipa": "/ˈsẽ.pɾi/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-ser-description": {
+    "accepted": [
+      "é"
+    ],
+    "example": {
+      "answer": "é",
+      "sentence": "Aquela moça é a nova bibliotecária do bairro.",
+      "translation": "That young woman is the neighborhood's new librarian."
+    },
+    "forms": [
+      "é"
+    ],
+    "gloss": "is (to be, for identity or description)",
+    "gloss_variants": [
+      "is",
+      "is (to be, for identity or description)"
+    ],
+    "id": "cdd-br-ser-description",
+    "lemma": "é",
+    "locale": "pt-BR",
+    "pos": "verb",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/%C3%A9#Portuguese",
+      "ipa": "/ˈɛ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-tu": {
+    "accepted": [
+      "tu"
+    ],
+    "example": {
+      "answer": "Tu",
+      "sentence": "Tu já escolheste a cor da bicicleta?",
+      "translation": "Have you picked the color of the bike yet?"
+    },
+    "forms": [
+      "tu"
+    ],
+    "gloss": "you (singular, familiar)",
+    "gloss_variants": [
+      "you",
+      "you (singular, familiar)"
+    ],
+    "id": "cdd-br-tu",
+    "lemma": "tu",
+    "locale": "pt-BR",
+    "pos": "pronoun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/tu#Portuguese",
+      "ipa": "/ˈtu/",
+      "status": "verified"
+    },
+    "register": "Informal"
+  },
+  "cdd-br-valeu": {
+    "accepted": [
+      "valeu"
+    ],
+    "example": {
+      "answer": "Valeu",
+      "sentence": "Valeu por trazer meu caderno de volta, Júlia.",
+      "translation": "Thanks for bringing my notebook back, Júlia."
+    },
+    "forms": [
+      "valeu"
+    ],
+    "gloss": "thanks; okay",
+    "gloss_variants": [
+      "okay",
+      "thanks"
+    ],
+    "id": "cdd-br-valeu",
+    "lemma": "valeu",
+    "locale": "pt-BR",
+    "pos": "interjection",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/valeu#Portuguese",
+      "ipa": "/vaˈlew/",
+      "status": "verified"
+    },
+    "register": "Informal Brazilian Portuguese"
+  },
+  "cdd-br-voce": {
+    "accepted": [
+      "você"
+    ],
+    "example": {
+      "answer": "você",
+      "sentence": "Você prefere receber a encomenda pela manhã?",
+      "translation": "Would you rather receive the delivery in the morning?"
+    },
+    "forms": [
+      "você"
+    ],
+    "gloss": "you (singular)",
+    "gloss_variants": [
+      "you",
+      "you (singular)"
+    ],
+    "id": "cdd-br-voce",
+    "lemma": "você",
+    "locale": "pt-BR",
+    "pos": "pronoun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/voc%C3%AA#Portuguese",
+      "ipa": "/voˈse/",
+      "status": "verified"
+    },
+    "register": "Common in Brazilian Portuguese"
+  },
+  "cdd-br-voces": {
+    "accepted": [
+      "vocês"
+    ],
+    "example": {
+      "answer": "vocês",
+      "sentence": "Se vocês chegarem primeiro, peçam uma mesa perto da janela.",
+      "translation": "If you get there first, ask for a table by the window."
+    },
+    "forms": [
+      "vocês"
+    ],
+    "gloss": "you (plural)",
+    "gloss_variants": [
+      "you",
+      "you (plural)"
+    ],
+    "id": "cdd-br-voces",
+    "lemma": "vocês",
+    "locale": "pt-BR",
+    "pos": "pronoun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/voc%C3%AAs#Portuguese",
+      "ipa": "/voˈse(j)s/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-voltar": {
+    "accepted": [
+      "voltar"
+    ],
+    "example": {
+      "answer": "voltar",
+      "sentence": "Posso voltar depois do almoço para pegar a encomenda.",
+      "translation": "I can come back after lunch to pick up the delivery."
+    },
+    "forms": [
+      "voltar"
+    ],
+    "gloss": "to come back; to return",
+    "gloss_variants": [
+      "to come back",
+      "to return"
+    ],
+    "id": "cdd-br-voltar",
+    "lemma": "voltar",
+    "locale": "pt-BR",
+    "pos": "verb",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/voltar#Portuguese",
+      "ipa": "/vowˈta(ʁ)/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-expr-a-gente": {
+    "accepted": [
+      "a gente"
+    ],
+    "example": {
+      "answer": "A gente",
+      "sentence": "A gente decidiu consertar a bicicleta em vez de comprar outra.",
+      "translation": "We decided to fix the bike instead of buying another one."
+    },
+    "forms": [
+      "a gente"
+    ],
+    "gloss": "we",
+    "gloss_variants": [
+      "we"
+    ],
+    "id": "cdd-expr-a-gente",
+    "lemma": "a gente",
+    "locale": "pt-BR",
+    "pos": "expression",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/a_gente#Portuguese",
+      "ipa": "/a ˈʒẽ.t͡ʃi/",
+      "status": "verified"
+    },
+    "register": "Conversational"
+  },
+  "cdd-expr-dar-um-jeito": {
+    "accepted": [
+      "dar um jeito"
+    ],
+    "example": {
+      "answer": "dar um jeito",
+      "sentence": "Vou dar um jeito nessa torneira antes do fim de semana.",
+      "translation": "I'll sort out this faucet before the weekend."
+    },
+    "forms": [
+      "dar um jeito"
+    ],
+    "gloss": "to sort it out; find a way",
+    "gloss_variants": [
+      "find a way",
+      "to sort it out"
+    ],
+    "id": "cdd-expr-dar-um-jeito",
+    "lemma": "dar um jeito",
+    "locale": "pt-BR",
+    "pos": "expression",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/dar#Portuguese, https://en.wiktionary.org/wiki/um#Portuguese, https://en.wiktionary.org/wiki/jeito#Portuguese",
+      "ipa": "/ˈda(ʁ) ũ ˈʒej.tu/",
+      "status": "verified"
+    },
+    "register": "Conversational"
+  },
+  "cdd-expr-de-olho": {
+    "accepted": [
+      "está de olho"
+    ],
+    "example": {
+      "answer": "está de olho",
+      "sentence": "A porteira está de olho no portão enquanto eu busco as chaves.",
+      "translation": "The doorkeeper is watching the gate while I go get the keys."
+    },
+    "forms": [
+      "está de olho"
+    ],
+    "gloss": "is keeping watch",
+    "gloss_variants": [
+      "is keeping watch"
+    ],
+    "id": "cdd-expr-de-olho",
+    "lemma": "está de olho",
+    "locale": "pt-BR",
+    "pos": "expression",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/est%C3%A1#Portuguese, https://en.wiktionary.org/wiki/de#Portuguese, https://en.wiktionary.org/wiki/olho#Portuguese",
+      "ipa": "/iʃˈta d͡ʒi ˈɔ.ʎu/",
+      "status": "verified"
+    },
+    "register": "Conversational"
+  },
+  "cdd-expr-e-ai": {
+    "accepted": [
+      "e aí"
+    ],
+    "example": {
+      "answer": "E aí",
+      "sentence": "E aí, Marina? Gostou da aula de cerâmica?",
+      "translation": "Hey, Marina! Did you like the pottery class?"
+    },
+    "forms": [
+      "e aí"
+    ],
+    "gloss": "hey; how's it going?",
+    "gloss_variants": [
+      "hey",
+      "how's it going?"
+    ],
+    "id": "cdd-expr-e-ai",
+    "lemma": "e aí",
+    "locale": "pt-BR",
+    "pos": "expression",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/e_a%C3%AD#Portuguese",
+      "ipa": "/i aˈi/",
+      "status": "verified"
+    },
+    "register": "Informal Brazilian Portuguese"
+  },
+  "cdd-expr-ir-embora": {
+    "accepted": [
+      "ir embora"
+    ],
+    "example": {
+      "answer": "ir embora",
+      "sentence": "Prefiro ir embora antes que comece a chover forte.",
+      "translation": "I'd rather leave before it starts raining hard."
+    },
+    "forms": [
+      "ir embora"
+    ],
+    "gloss": "to leave; go away",
+    "gloss_variants": [
+      "go away",
+      "to leave"
+    ],
+    "id": "cdd-expr-ir-embora",
+    "lemma": "ir embora",
+    "locale": "pt-BR",
+    "pos": "expression",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/ir_embora#Portuguese",
+      "ipa": "/ˈi(ɾ) ẽˈbɔ.ɾɐ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-expr-por-causa-de": {
+    "accepted": [
+      "por causa de"
+    ],
+    "example": {
+      "answer": "por causa de",
+      "sentence": "O voo foi adiado por causa de uma tempestade perto do aeroporto.",
+      "translation": "The flight was delayed because of a storm near the airport."
+    },
+    "forms": [
+      "por causa de"
+    ],
+    "gloss": "because of",
+    "gloss_variants": [
+      "because of"
+    ],
+    "id": "cdd-expr-por-causa-de",
+    "lemma": "por causa de",
+    "locale": "pt-BR",
+    "pos": "expression",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/por#Portuguese, https://en.wiktionary.org/wiki/causa#Portuguese, https://en.wiktionary.org/wiki/de#Portuguese",
+      "ipa": "/puʁ ˈkaw.zɐ d͡ʒi/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-expr-ter-que": {
+    "accepted": [
+      "tem que"
+    ],
+    "example": {
+      "answer": "tem que",
+      "sentence": "Para entrar no museu, você tem que guardar a mochila.",
+      "translation": "To go into the museum, you have to put your backpack away."
+    },
+    "forms": [
+      "tem que"
+    ],
+    "gloss": "to have to",
+    "gloss_variants": [
+      "to have to"
+    ],
+    "id": "cdd-expr-ter-que",
+    "lemma": "tem que",
+    "locale": "pt-BR",
+    "pos": "expression",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/tem#Portuguese, https://en.wiktionary.org/wiki/que#Portuguese",
+      "ipa": "/ˈtẽj̃ ki/",
+      "status": "verified"
+    },
+    "register": "Common in Brazilian Portuguese"
+  },
+  "cdd-expr-vambora": {
+    "accepted": [
+      "vam'bora"
+    ],
+    "example": {
+      "answer": "Vam'bora",
+      "sentence": "Vam'bora preparar o café antes que os convidados cheguem.",
+      "translation": "Come on, let's make coffee before the guests arrive."
+    },
+    "forms": [
+      "vam'bora"
+    ],
+    "gloss": "let's go; come on",
+    "gloss_variants": [
+      "come on",
+      "let's go"
+    ],
+    "id": "cdd-expr-vambora",
+    "lemma": "vam'bora",
+    "locale": "pt-BR",
+    "pos": "expression",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "https://en.wiktionary.org/wiki/vambora#Portuguese",
+      "ipa": "/vɐ̃ˈbɔ.ɾɐ/",
+      "status": "verified"
+    },
+    "register": "Colloquial Brazilian spelling"
+  }
+}

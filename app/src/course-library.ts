@@ -30,6 +30,18 @@ export async function downloadCourse(item:CourseRelease,signal?:AbortSignal) {
   return decodeCourse(item,await response.arrayBuffer());
 }
 
+export async function downloadPinnedCourse(key:string,signal:AbortSignal){
+  if(!/^public-[a-z0-9-]{1,72}@\d{1,6}\.\d{1,6}\.\d{1,6}$/.test(key)) throw new Error('Invalid course key');
+  if(key.endsWith('@1.0.0')) return resolveCourse(key.split('@')[0]);
+  const response=await fetch(import.meta.env.BASE_URL+'courses/'+key+'.json',{
+    signal:AbortSignal.any([signal,AbortSignal.timeout(10000)]),
+  });
+  if(!response.ok)throw new Error('This edition is unavailable.');
+  const [item]=feedSchema.parse({schema:1,courses:[await response.json()]}).courses;
+  if(item.id+'@'+item.version!==key)throw new Error('Wrong course edition');
+  return downloadCourse(item,signal);
+}
+
 export function newer(item:CourseRelease,installed:Pack[]){
   return !installed.some(p=>p.id===item.id && compareVersions(p.version,item.version)>=0);
 }

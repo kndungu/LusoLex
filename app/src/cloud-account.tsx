@@ -3,10 +3,10 @@ import { useEffect, useRef, useState } from 'react';
 import { liveQuery } from 'dexie';
 import type { Session as AuthSession } from '@supabase/supabase-js';
 import { makeBackup, mergeStudyHistory } from './backup';
-import { cloudAuth, exchangeStudy, installCloudPack, listCloudPacks, type CatalogPack } from './cloud';
+import { authStorageKey, hasLocalAccount, cloudAuth, exchangeStudy, installCloudPack, listCloudPacks, type CatalogPack } from './cloud';
 import { syncStudy } from './cloud-sync';
-import { availableCourses,downloadCourse } from './course-library';
-import { resolveCourse, starterId } from './public-courses';
+import { availableCourses,downloadCourse,downloadPinnedCourse } from './course-library';
+import { starterId } from './public-courses';
 import { db, installPack, initialize, initialCloudState, queueCloud, readStudy, reconcileDownloadedSessions, selectCloudCollection, updateSettings, type StudyDatabase } from './db';
 import { digest } from './pack';
 import { defaultSettings } from './study';
@@ -14,27 +14,51 @@ import { defaultSettings } from './study';
 let signingOut = false;
 
 export function useCloudSession() {
-  const [session, setSession] = useState<AuthSession | null | undefined>(cloudAuth ? undefined : null);
+  const [session, setSession] = useState<AuthSession | null | undefined>(cloudAuth && hasLocalAccount() ? undefined : null);
   const [error, setError] = useState('');
   useEffect(() => {
     if (!cloudAuth) return;
-    let signedIn = false;
-    const { data } = cloudAuth.onAuthStateChange((event, current) => {
-      if (current) setError('');
-      else if (event === 'SIGNED_OUT' && signedIn && !signingOut)
-        setError('Your session ended. You’re now studying as a guest. Sign in again to resume your account.');
-      signedIn = Boolean(current);
-      setSession(current);
-    });
-    void cloudAuth.getSession().then(({ error }) => {
-      if (error) setError(error.message);
-    });
-    return () => data.subscription.unsubscribe();
+    const load = cloudAuth;
+    let signedIn = false, disposed = false, starting = false;
+    let unsubscribe: (()=>void) | undefined;
+    function connect() {
+      if (disposed || starting || unsubscribe || (!hasLocalAccount() && location.hash!=='#settings')) return;
+      starting = true;
+      void load().then(auth=>{
+        if (disposed) return;
+        const {data} = auth.onAuthStateChange((event,current)=>{
+          if (disposed) return;
+          if (current) setError('');
+          else if (event === 'SIGNED_OUT' && signedIn && !signingOut)
+            setError('Your session ended. You’re now studying as a guest. Sign in again to resume your account.');
+          signedIn = Boolean(current);
+          setSession(current);
+        });
+        unsubscribe=()=>data.subscription.unsubscribe();
+      }).catch(()=>{
+        if (!disposed) {
+          setError('Account access is unavailable. You’re studying as a guest. Reconnect and reopen Settings.');
+          setSession(null);
+        }
+      }).finally(()=>{starting=false;});
+    }
+    const changed=(event:StorageEvent)=>{if(event.key===authStorageKey) connect();};
+    window.addEventListener('hashchange',connect);
+    window.addEventListener('storage',changed);
+    window.addEventListener('online',connect);
+    connect();
+    return ()=>{
+      disposed=true;
+      unsubscribe?.();
+      window.removeEventListener('hashchange',connect);
+      window.removeEventListener('storage',changed);
+      window.removeEventListener('online',connect);
+    };
   }, []);
   return { session, error };
 }
 
-export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
+export function useCloudSync(database: StudyDatabase, session?: AuthSession, feedVersion='') {
   const latest = useRef(session);
   latest.current = session;
   const [syncError, setSyncError] = useState('');
@@ -112,8 +136,8 @@ export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
         for (const packKey of sessionKeys) {
           if (await database.packs.get(packKey)) continue;
           try {
-            if(packKey.startsWith('public-') && packKey.endsWith('@1.0.0')){
-              const fallback=await resolveCourse(packKey.split('@')[0]);
+            if(packKey.startsWith('public-')){
+              const fallback=await downloadPinnedCourse(packKey,abort.signal);
               abort.signal.throwIfAborted();
               await installPack(fallback,[],database);
               continue;
@@ -163,6 +187,11 @@ export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
     };
   }, [database, userId]);
 
+  const previousFeed=useRef(feedVersion);
+  useEffect(()=>{
+    if(previousFeed.current!==feedVersion)run.current();
+    previousFeed.current=feedVersion;
+  },[feedVersion]);
   return { pending, syncError, hydrated, catalog, catalogState, syncNow: () => run.current() };
 }
 
@@ -269,7 +298,7 @@ export function CloudAccount({ account, pending, hydrated, syncNow, busy, guestR
           if (pending && !window.confirm('Some changes are still on this browser. Sign back in here to finish syncing them. Sign out anyway?')) return;
           signingOut = true;
           try {
-            const { error } = await auth.signOut({ scope: 'local' });
+            const { error } = await (await auth()).signOut({ scope: 'local' });
             if (error) throw error;
             location.hash = 'today';
           } finally { signingOut = false; }

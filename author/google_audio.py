@@ -134,6 +134,13 @@ def run(args):
     collections=[]
     for p in args.packs or [Path(p) for p in config["packs"]]:
         collections.append(entries(p))
+    if args.public_courses:
+        # The canonical sense may be Brazilian. The public football selections use PT audio.
+        dictionary=json.loads(Path("app/src/public-pt.json").read_text())
+        additions=json.loads(Path("app/src/course-additions.json").read_text())
+        collections=[[{**dictionary[sense],"locale":"pt-PT"} for sense in ids]
+                     for key,ids in additions.items() if key!="public-cidade"]
+        available={(r["sense"],r["locale"],r["kind"],r["text"]) for r in catalog["recordings"]}
     with Path("reports/cidade-de-deus-reviewed-senses.csv").open() as f:
         freq={r["entry_id"]:int(r["reviewed_occurrences_only"]) for r in csv.DictReader(f)}
     selected=None
@@ -167,7 +174,9 @@ def run(args):
                 if 4<=len(sentence.split())<=9 and re.fullmatch(r"[^\W\d_]+(?: +[^\W\d_]+)*[.!?]",sentence):
                     content.append(("example",sentence))
             for kind,text in content:
-                if not entry.get("media",{}).get("example_audio" if kind=="example" else "word_audio") and (entry["id"],entry["locale"],kind,text) not in primary: continue
+                if args.public_courses:
+                    if (entry["id"],entry["locale"],kind,text) in available: continue
+                elif not entry.get("media",{}).get("example_audio" if kind=="example" else "word_audio") and (entry["id"],entry["locale"],kind,text) not in primary: continue
                 voices=POLICY.get((entry["locale"],kind),[])
                 if args.core_only and entry["locale"]=="pt-BR":
                     voices=sorted(voices,key=lambda v:v[0].endswith("Aoede"))
@@ -336,6 +345,7 @@ if __name__=="__main__":
     parser.add_argument("--workers",type=int,default=4)
     parser.add_argument("--first-third",action="store_true")
     parser.add_argument("--core-only",action="store_true")
+    parser.add_argument("--public-courses",action="store_true",help="Only missing European Portuguese public course references.")
     parser.add_argument("--locale",choices=["pt-BR","pt-PT"])
     parser.add_argument("--apply",action="store_true")
     parser.add_argument("--refresh-report",action="store_true")
@@ -345,6 +355,9 @@ if __name__=="__main__":
     parser.add_argument("--asr-model", type=Path, help="Override the locally pinned recognition model for this batch.")
     parser.add_argument("--retry",action="store_true",help="Retry failed WaveNet recipes at 0.9 speed once.")
     args=parser.parse_args()
+    if args.public_courses:
+        if args.packs or args.replace_legacy or args.first_third or args.locale=="pt-BR": parser.error("Public selection requires its own scope")
+        args.core_only=True
     if (args.recovery_voices or args.wave_recovery_rate) and not args.replace_legacy: parser.error("Voice and rate recovery require --replace-legacy")
     if args.limit<0 or not 1<=args.workers<=8: parser.error("Use a nonnegative limit and one to eight workers")
     with Path("private/media-production/.audio-only.lock").open("a") as lock:

@@ -33,8 +33,8 @@ const isDatabase = (name: string) => name === 'lusolex' || /^lusolex-account-[a-
 const belongsTo = (name: string, id: string) => name === accountDatabaseName(id, 0) || name.startsWith(accountDatabaseName(id, 0) + '-epoch-');
 export async function removeDeviceData(accountId?: string, keepEpoch?: number) {
   const names = (await Dexie.getDatabaseNames()).filter(name => accountId ? belongsTo(name,accountId) && name !== accountDatabaseName(accountId,keepEpoch ?? 0) : isDatabase(name));
-  if (!accountId && cloudAuth && (await cloudAuth.getSession()).data.session) {
-    const { error } = await cloudAuth.signOut({scope:'local'});
+  if (!accountId && cloudAuth && (await (await cloudAuth()).getSession()).data.session) {
+    const { error } = await (await cloudAuth()).signOut({scope:'local'});
     if (error) throw error;
   }
   for (const name of names) await Dexie.delete(name);

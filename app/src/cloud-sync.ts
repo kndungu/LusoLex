@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { activityDateSchema, activityGoalSchema, introductionSchema, mergeStudyHistory, reviewSchema, reviewSnoozeSchema, seedSchema, sentenceReviewSchema, settingsSchema } from './backup';
 import { activityGoalKey, sentenceCompletionKey, sentenceReviewKey } from './activity';
-import { activatePendingActivityGoal, reconcileStudySession, collectionId, initialCloudState, type CloudOperation, type StudyDatabase } from './db';
+import { listeningPrefix, activatePendingActivityGoal, reconcileStudySession, collectionId, initialCloudState, type CloudOperation, type StudyDatabase } from './db';
 import { cardId, defaultSettings, mergeReviewSnoozes, reviewSnoozeKey, mixedReviewId, mixedReviewKey, contextKinds, exerciseFormats, skills, type Settings } from './study';
 
 const keySchema = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/);
@@ -118,6 +118,14 @@ export async function syncStudy(database: StudyDatabase, exchange: Exchange, sig
             break;
           }
           case 'setting':
+            if (key.startsWith(listeningPrefix)) {
+              const collection=key.slice(listeningPrefix.length);
+              const parsed=z.object({sense:keySchema,at:z.iso.datetime()}).safeParse(value);
+              if(parsed.success && /^public-[a-z0-9-]{1,72}$/.test(collection)
+                && (current.listening?.[collection]?.at ?? '') <= parsed.data.at)
+                current.listening={...current.listening,[collection]:parsed.data};
+              break;
+            }
             if (key.startsWith(reviewSnoozeKey)) {
               const id = key.slice(reviewSnoozeKey.length);
               settings.reviewSnoozes = mergeReviewSnoozes(settings.reviewSnoozes, { [id]: reviewSnoozeSchema.parse(value) });

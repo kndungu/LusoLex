@@ -34639,5 +34639,214 @@
     },
     "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
     "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-se-conditional",
+    "locale": "pt-BR",
+    "kind": "word",
+    "text": "se",
+    "speaker": "pt-BR-Chirp3-HD-Fenrir",
+    "role": "primary",
+    "sha256": "dc8ed36ed7ff8d0df4ef1b10762ff8636619822a6b13e7ed4da966ee03b79a6e",
+    "path": "media/daily/2026-12-30/google-dc8ed36ed7ff8d0df4ef1b10/audio.mp3",
+    "revision": 1,
+    "timings": [],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 408,
+      "peak_dbfs": -6.77,
+      "rms_dbfs": -22.45
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "faster-whisper-medium (08e178d48790749d25932bbc082711ddcfdfbc4f) exact repeated citation-word ASR text and measured signal"
+  },
+  {
+    "sense": "pt-contraction-pelo",
+    "locale": "pt-PT",
+    "kind": "example",
+    "text": "Obrigado pelo presente.",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "primary",
+    "sha256": "06fbc81463bf936dfbfba6f4169a4fb95038da64249b2fb960e1f5c6c1260cfb",
+    "path": "media/daily/2026-12-30/google-06fbc81463bf936dfbfba6f4/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "Obrigado",
+        "start": 0.0,
+        "end": 0.54
+      },
+      {
+        "word": "pelo",
+        "start": 0.54,
+        "end": 0.76
+      },
+      {
+        "word": "presente.",
+        "start": 0.76,
+        "end": 1.18
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1406,
+      "peak_dbfs": -7.62,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-se-conditional",
+    "locale": "pt-PT",
+    "kind": "example",
+    "text": "Se tiveres tempo, liga para casa.",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "primary",
+    "sha256": "3191201e2b0c26eef74122bb9986b936709eb5a6dafe0d4a1c1408822761d126",
+    "path": "media/daily/2026-12-30/google-3191201e2b0c26eef74122bb/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "Se",
+        "start": 0.0,
+        "end": 0.18
+      },
+      {
+        "word": "tiveres",
+        "start": 0.18,
+        "end": 0.64
+      },
+      {
+        "word": "tempo,",
+        "start": 0.64,
+        "end": 0.86
+      },
+      {
+        "word": "liga",
+        "start": 1.08,
+        "end": 1.26
+      },
+      {
+        "word": "para",
+        "start": 1.26,
+        "end": 1.46
+      },
+      {
+        "word": "casa.",
+        "start": 1.46,
+        "end": 1.78
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 2009,
+      "peak_dbfs": -5.93,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "cdd-br-ate-limit",
+    "locale": "pt-PT",
+    "kind": "example",
+    "text": "A loja fica aberta até amanhã.",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "primary",
+    "sha256": "710f8d5152b0bada06ef5247072705407ef667231670b77a265271032a4380be",
+    "path": "media/daily/2026-12-30/google-710f8d5152b0bada06ef5247/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "A",
+        "start": 0.0,
+        "end": 0.2
+      },
+      {
+        "word": "loja",
+        "start": 0.2,
+        "end": 0.46
+      },
+      {
+        "word": "fica",
+        "start": 0.46,
+        "end": 0.7
+      },
+      {
+        "word": "aberta",
+        "start": 0.7,
+        "end": 1.04
+      },
+      {
+        "word": "até",
+        "start": 1.04,
+        "end": 1.24
+      },
+      {
+        "word": "amanhã.",
+        "start": 1.24,
+        "end": 1.64
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1816,
+      "peak_dbfs": -8.97,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
+  },
+  {
+    "sense": "pt-nascer-birth",
+    "locale": "pt-PT",
+    "kind": "example",
+    "text": "A minha irmã nasceu em Lisboa.",
+    "speaker": "pt-PT-Wavenet-E",
+    "role": "primary",
+    "sha256": "c5868de48192ed480a7096663a3809543597c133d41d12ac0c59e46b63f9994a",
+    "path": "media/daily/2026-12-30/google-c5868de48192ed480a709666/audio.mp3",
+    "revision": 1,
+    "timings": [
+      {
+        "word": "A",
+        "start": 0.0,
+        "end": 0.18
+      },
+      {
+        "word": "minha",
+        "start": 0.18,
+        "end": 0.32
+      },
+      {
+        "word": "irmã",
+        "start": 0.32,
+        "end": 0.72
+      },
+      {
+        "word": "nasceu",
+        "start": 0.72,
+        "end": 1.04
+      },
+      {
+        "word": "em",
+        "start": 1.04,
+        "end": 1.16
+      },
+      {
+        "word": "Lisboa.",
+        "start": 1.16,
+        "end": 1.68
+      }
+    ],
+    "technical": {
+      "sample_rate_hz": 24000,
+      "duration_ms": 1805,
+      "peak_dbfs": -10.73,
+      "rms_dbfs": -22.44
+    },
+    "rights": "Original instructional text synthesized by Google Cloud Text-to-Speech. Application use under https://cloud.google.com/text-to-speech/docs/basics and Google Cloud terms.",
+    "validation": "Exact ASR text and measured signal"
   }
 ]

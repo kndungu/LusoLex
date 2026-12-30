@@ -99,6 +99,61 @@
     },
     "register": "Neutral"
   },
+  "cdd-br-ate-limit": {
+    "accepted": [
+      "até"
+    ],
+    "example": {
+      "answer": "até",
+      "sentence": "A loja fica aberta até amanhã.",
+      "translation": "The shop stays open until tomorrow."
+    },
+    "forms": [
+      "até"
+    ],
+    "gloss": "until",
+    "gloss_variants": [
+      "up to",
+      "as far as"
+    ],
+    "id": "cdd-br-ate-limit",
+    "lemma": "até",
+    "locale": "pt-BR",
+    "pos": "preposition",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Broad European Portuguese citation form, checked against the pinned Dii text phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/ɐˈtɛ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-atras-position": {
+    "accepted": [
+      "atrás"
+    ],
+    "example": {
+      "answer": "atrás",
+      "sentence": "O jardim fica atrás da escola.",
+      "translation": "The garden is behind the school."
+    },
+    "forms": [
+      "atrás"
+    ],
+    "gloss": "behind",
+    "gloss_variants": [],
+    "id": "cdd-br-atras-position",
+    "lemma": "atrás",
+    "locale": "pt-BR",
+    "pos": "adverb",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Editorial broad European Portuguese citation form checked with the pinned Dii phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/ɐˈtɾaʃ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
   "cdd-br-bem-well": {
     "accepted": [
       "bem"
@@ -351,6 +406,34 @@
     },
     "register": "Neutral"
   },
+  "cdd-br-ficar-remain": {
+    "accepted": [
+      "fiques"
+    ],
+    "example": {
+      "answer": "fiques",
+      "sentence": "Espero que fiques até ao fim.",
+      "translation": "I hope you stay until the end."
+    },
+    "forms": [
+      "fiques"
+    ],
+    "gloss": "you stay",
+    "gloss_variants": [
+      "you remain"
+    ],
+    "id": "cdd-br-ficar-remain",
+    "lemma": "fiques",
+    "locale": "pt-BR",
+    "pos": "verb",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Editorial broad European Portuguese citation form checked with the pinned Dii phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/ˈfikɨʃ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
   "cdd-br-fim-end": {
     "accepted": [
       "fim"
@@ -422,6 +505,32 @@
       "convention": "phonemic",
       "evidence": "Broad European Portuguese citation form, checked against the pinned Dii text phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
       "ipa": "/ũ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-ir-directive": {
+    "accepted": [
+      "vai"
+    ],
+    "example": {
+      "answer": "vai",
+      "sentence": "Vai com cuidado pelo caminho.",
+      "translation": "Go carefully along the path."
+    },
+    "forms": [
+      "vai"
+    ],
+    "gloss": "go!",
+    "gloss_variants": [],
+    "id": "cdd-br-ir-directive",
+    "lemma": "vai",
+    "locale": "pt-BR",
+    "pos": "verb",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Editorial broad European Portuguese citation form checked with the pinned Dii phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/vaj/",
       "status": "verified"
     },
     "register": "Neutral"
@@ -498,6 +607,32 @@
       "convention": "phonemic",
       "evidence": "Broad European Portuguese citation form, checked against the pinned Dii text phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
       "ipa": "/lɨˈvaɾ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-mais-degree": {
+    "accepted": [
+      "mais"
+    ],
+    "example": {
+      "answer": "mais",
+      "sentence": "Fala mais devagar.",
+      "translation": "Speak more slowly."
+    },
+    "forms": [
+      "mais"
+    ],
+    "gloss": "more",
+    "gloss_variants": [],
+    "id": "cdd-br-mais-degree",
+    "lemma": "mais",
+    "locale": "pt-BR",
+    "pos": "adverb",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Editorial broad European Portuguese citation form checked with the pinned Dii phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/majʃ/",
       "status": "verified"
     },
     "register": "Neutral"
@@ -729,6 +864,32 @@
     },
     "register": "Neutral"
   },
+  "cdd-br-ou": {
+    "accepted": [
+      "ou"
+    ],
+    "example": {
+      "answer": "ou",
+      "sentence": "Preferes café ou chá?",
+      "translation": "Would you prefer coffee or tea?"
+    },
+    "forms": [
+      "ou"
+    ],
+    "gloss": "or",
+    "gloss_variants": [],
+    "id": "cdd-br-ou",
+    "lemma": "ou",
+    "locale": "pt-BR",
+    "pos": "conjunction",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Broad European Portuguese citation form, checked against the pinned Dii text phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/o/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
   "cdd-br-ouvir-hear": {
     "accepted": [
       "ouvir"
@@ -907,6 +1068,34 @@
     },
     "register": "Neutral"
   },
+  "cdd-br-se-conditional": {
+    "accepted": [
+      "se"
+    ],
+    "example": {
+      "answer": "Se",
+      "sentence": "Se tiveres tempo, liga para casa.",
+      "translation": "If you have time, call home."
+    },
+    "forms": [
+      "se"
+    ],
+    "gloss": "if",
+    "gloss_variants": [
+      "whether"
+    ],
+    "id": "cdd-br-se-conditional",
+    "lemma": "se",
+    "locale": "pt-BR",
+    "pos": "conjunction",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Broad European Portuguese citation form, checked against the pinned Dii text phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/sɨ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
   "cdd-br-sem": {
     "accepted": [
       "sem"
@@ -983,6 +1172,32 @@
     },
     "register": "Neutral"
   },
+  "cdd-br-tail-alto-ade60c40e3": {
+    "accepted": [
+      "alto"
+    ],
+    "example": {
+      "answer": "alto",
+      "sentence": "O vizinho fala muito alto.",
+      "translation": "The neighbour speaks very loudly."
+    },
+    "forms": [
+      "alto"
+    ],
+    "gloss": "loudly",
+    "gloss_variants": [],
+    "id": "cdd-br-tail-alto-ade60c40e3",
+    "lemma": "alto",
+    "locale": "pt-BR",
+    "pos": "adverb",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Editorial broad European Portuguese citation form checked with the pinned Dii phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/ˈaltu/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
   "cdd-br-tail-fe-2d04120a8a": {
     "accepted": [
       "fé"
@@ -1029,6 +1244,32 @@
       "convention": "phonemic",
       "evidence": "Broad European Portuguese citation form, checked against the pinned Dii text phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
       "ipa": "/tɨ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "cdd-br-ter-possess": {
+    "accepted": [
+      "tens"
+    ],
+    "example": {
+      "answer": "tens",
+      "sentence": "Tens tempo para conversar?",
+      "translation": "Do you have time to talk?"
+    },
+    "forms": [
+      "tens"
+    ],
+    "gloss": "you have",
+    "gloss_variants": [],
+    "id": "cdd-br-ter-possess",
+    "lemma": "tens",
+    "locale": "pt-BR",
+    "pos": "verb",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Editorial broad European Portuguese citation form checked with the pinned Dii phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/tɐ̃j̃ʃ/",
       "status": "verified"
     },
     "register": "Neutral"
@@ -1134,6 +1375,32 @@
     },
     "register": "Neutral"
   },
+  "pt-avos-grandparents": {
+    "accepted": [
+      "avós"
+    ],
+    "example": {
+      "answer": "avós",
+      "sentence": "Os avós vieram visitar-nos.",
+      "translation": "The grandparents came to visit us."
+    },
+    "forms": [
+      "avós"
+    ],
+    "gloss": "grandparents",
+    "gloss_variants": [],
+    "id": "pt-avos-grandparents",
+    "lemma": "avós",
+    "locale": "pt-PT",
+    "pos": "noun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Broad European Portuguese citation form, checked against the pinned Dii text phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/ɐˈvɔʃ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
   "pt-conjunction-e": {
     "accepted": [
       "e"
@@ -1184,6 +1451,34 @@
     },
     "register": "Neutral"
   },
+  "pt-contraction-da": {
+    "accepted": [
+      "da"
+    ],
+    "example": {
+      "answer": "da",
+      "sentence": "O livro da professora ficou aqui.",
+      "translation": "The teacher’s book was left here."
+    },
+    "forms": [
+      "da"
+    ],
+    "gloss": "of the",
+    "gloss_variants": [
+      "from the (feminine)"
+    ],
+    "id": "pt-contraction-da",
+    "lemma": "da",
+    "locale": "pt-PT",
+    "pos": "preposition",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Editorial broad European Portuguese citation form checked with the pinned Dii phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/dɐ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
   "pt-contraction-do": {
     "accepted": [
       "do"
@@ -1209,6 +1504,34 @@
     },
     "register": "Neutral"
   },
+  "pt-contraction-na": {
+    "accepted": [
+      "na"
+    ],
+    "example": {
+      "answer": "na",
+      "sentence": "Está na cozinha.",
+      "translation": "It is in the kitchen."
+    },
+    "forms": [
+      "na"
+    ],
+    "gloss": "in the",
+    "gloss_variants": [
+      "on the (feminine)"
+    ],
+    "id": "pt-contraction-na",
+    "lemma": "na",
+    "locale": "pt-PT",
+    "pos": "preposition",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Broad European Portuguese citation form, checked against the pinned Dii text phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/nɐ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
   "pt-contraction-no": {
     "accepted": [
       "no"
@@ -1230,6 +1553,34 @@
       "convention": "phonemic",
       "evidence": "Broad European Portuguese citation form, checked against the pinned Dii text phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
       "ipa": "/nu/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "pt-contraction-pelo": {
+    "accepted": [
+      "pelo"
+    ],
+    "example": {
+      "answer": "pelo",
+      "sentence": "Obrigado pelo presente.",
+      "translation": "Thank you for the gift."
+    },
+    "forms": [
+      "pelo"
+    ],
+    "gloss": "for the",
+    "gloss_variants": [
+      "through the"
+    ],
+    "id": "pt-contraction-pelo",
+    "lemma": "pelo",
+    "locale": "pt-PT",
+    "pos": "preposition",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Broad European Portuguese citation form, checked against the pinned Dii text phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/ˈpelu/",
       "status": "verified"
     },
     "register": "Neutral"
@@ -1285,6 +1636,32 @@
     },
     "register": "Neutral"
   },
+  "pt-core-branco": {
+    "accepted": [
+      "branca"
+    ],
+    "example": {
+      "answer": "branca",
+      "sentence": "Pus uma toalha branca na mesa.",
+      "translation": "I put a white tablecloth on the table."
+    },
+    "forms": [
+      "branca"
+    ],
+    "gloss": "white",
+    "gloss_variants": [],
+    "id": "pt-core-branco",
+    "lemma": "branca",
+    "locale": "pt-BR",
+    "pos": "adjective",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Editorial broad European Portuguese citation form checked with the pinned Dii phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/ˈbɾɐ̃kɐ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
   "pt-core-cantar": {
     "accepted": [
       "cantar"
@@ -1306,6 +1683,112 @@
       "convention": "phonemic",
       "evidence": "Broad European Portuguese citation form, checked against the pinned Dii text phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
       "ipa": "/kɐ̃ˈtaɾ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "pt-core-cor": {
+    "accepted": [
+      "cor"
+    ],
+    "example": {
+      "answer": "cor",
+      "sentence": "Gostei da cor da parede.",
+      "translation": "I liked the colour of the wall."
+    },
+    "forms": [
+      "cor"
+    ],
+    "gloss": "colour",
+    "gloss_variants": [],
+    "id": "pt-core-cor",
+    "lemma": "cor",
+    "locale": "pt-BR",
+    "pos": "noun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Editorial broad European Portuguese citation form checked with the pinned Dii phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/koɾ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "pt-core-emblema": {
+    "accepted": [
+      "emblema"
+    ],
+    "example": {
+      "answer": "emblema",
+      "sentence": "O casaco tem um emblema bordado.",
+      "translation": "The jacket has an embroidered badge."
+    },
+    "forms": [
+      "emblema"
+    ],
+    "gloss": "emblem",
+    "gloss_variants": [
+      "badge"
+    ],
+    "id": "pt-core-emblema",
+    "lemma": "emblema",
+    "locale": "pt-BR",
+    "pos": "noun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Editorial broad European Portuguese citation form checked with the pinned Dii phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/ẽˈblemɐ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "pt-core-espada": {
+    "accepted": [
+      "espada"
+    ],
+    "example": {
+      "answer": "espada",
+      "sentence": "A espada está exposta no museu.",
+      "translation": "The sword is on display at the museum."
+    },
+    "forms": [
+      "espada"
+    ],
+    "gloss": "sword",
+    "gloss_variants": [],
+    "id": "pt-core-espada",
+    "lemma": "espada",
+    "locale": "pt-BR",
+    "pos": "noun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Editorial broad European Portuguese citation form checked with the pinned Dii phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/ɨʃˈpadɐ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "pt-core-gloria": {
+    "accepted": [
+      "glória"
+    ],
+    "example": {
+      "answer": "glória",
+      "sentence": "A equipa procurava a glória.",
+      "translation": "The team was seeking glory."
+    },
+    "forms": [
+      "glória"
+    ],
+    "gloss": "glory",
+    "gloss_variants": [],
+    "id": "pt-core-gloria",
+    "lemma": "glória",
+    "locale": "pt-BR",
+    "pos": "noun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Editorial broad European Portuguese citation form checked with the pinned Dii phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/ˈɡlɔɾjɐ/",
       "status": "verified"
     },
     "register": "Neutral"
@@ -1332,6 +1815,138 @@
       "convention": "phonemic",
       "evidence": "Broad European Portuguese citation form, checked against the pinned Dii text phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
       "ipa": "/ɡɾiˈtaɾ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "pt-core-inconfundivel": {
+    "accepted": [
+      "inconfundível"
+    ],
+    "example": {
+      "answer": "inconfundível",
+      "sentence": "A sua voz é inconfundível.",
+      "translation": "Her voice is unmistakable."
+    },
+    "forms": [
+      "inconfundível"
+    ],
+    "gloss": "unmistakable",
+    "gloss_variants": [],
+    "id": "pt-core-inconfundivel",
+    "lemma": "inconfundível",
+    "locale": "pt-BR",
+    "pos": "adjective",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Editorial broad European Portuguese citation form checked with the pinned Dii phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/ĩkõfũˈdivɛɫ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "pt-core-preto": {
+    "accepted": [
+      "preta"
+    ],
+    "example": {
+      "answer": "preta",
+      "sentence": "Ela vestiu uma camisola preta.",
+      "translation": "She put on a black jumper."
+    },
+    "forms": [
+      "preta"
+    ],
+    "gloss": "black",
+    "gloss_variants": [],
+    "id": "pt-core-preto",
+    "lemma": "preta",
+    "locale": "pt-BR",
+    "pos": "adjective",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Editorial broad European Portuguese citation form checked with the pinned Dii phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/ˈpɾetɐ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "pt-core-unidade": {
+    "accepted": [
+      "unidade"
+    ],
+    "example": {
+      "answer": "unidade",
+      "sentence": "A unidade do grupo ajudou a resolver o problema.",
+      "translation": "The group’s unity helped solve the problem."
+    },
+    "forms": [
+      "unidade"
+    ],
+    "gloss": "unity",
+    "gloss_variants": [],
+    "id": "pt-core-unidade",
+    "lemma": "unidade",
+    "locale": "pt-BR",
+    "pos": "noun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Editorial broad European Portuguese citation form checked with the pinned Dii phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/uniˈdadɨ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "pt-core-verdade": {
+    "accepted": [
+      "verdade"
+    ],
+    "example": {
+      "answer": "verdade",
+      "sentence": "Ela contou a verdade.",
+      "translation": "She told the truth."
+    },
+    "forms": [
+      "verdade"
+    ],
+    "gloss": "truth",
+    "gloss_variants": [],
+    "id": "pt-core-verdade",
+    "lemma": "verdade",
+    "locale": "pt-BR",
+    "pos": "noun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Editorial broad European Portuguese citation form checked with the pinned Dii phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/vɨɾˈdadɨ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "pt-de-mais": {
+    "accepted": [
+      "de mais"
+    ],
+    "example": {
+      "answer": "de mais",
+      "sentence": "Esta quantidade é de mais para duas pessoas.",
+      "translation": "This amount is too much for two people."
+    },
+    "forms": [
+      "de mais"
+    ],
+    "gloss": "too much",
+    "gloss_variants": [
+      "excessive"
+    ],
+    "id": "pt-de-mais",
+    "lemma": "de mais",
+    "locale": "pt-PT",
+    "pos": "expression",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Editorial broad European Portuguese citation form checked with the pinned Dii phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/dɨ ˈmajʃ/",
       "status": "verified"
     },
     "register": "Neutral"
@@ -1382,6 +1997,62 @@
       "convention": "phonemic",
       "evidence": "Broad European Portuguese citation form, checked against the pinned Dii text phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
       "ipa": "/duˈẽtɨ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "pt-em-frente": {
+    "accepted": [
+      "em frente"
+    ],
+    "example": {
+      "answer": "em frente",
+      "sentence": "Segue em frente até à praça.",
+      "translation": "Go straight ahead until you reach the square."
+    },
+    "forms": [
+      "em frente"
+    ],
+    "gloss": "forward",
+    "gloss_variants": [
+      "straight ahead"
+    ],
+    "id": "pt-em-frente",
+    "lemma": "em frente",
+    "locale": "pt-PT",
+    "pos": "expression",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Editorial broad European Portuguese citation form checked with the pinned Dii phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/ɐ̃j̃ ˈfɾẽtɨ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "pt-interjection-forca": {
+    "accepted": [
+      "força"
+    ],
+    "example": {
+      "answer": "força",
+      "sentence": "Força, ainda podes acabar a corrida.",
+      "translation": "Come on, you can still finish the race."
+    },
+    "forms": [
+      "força"
+    ],
+    "gloss": "come on!",
+    "gloss_variants": [
+      "keep going!"
+    ],
+    "id": "pt-interjection-forca",
+    "lemma": "força",
+    "locale": "pt-PT",
+    "pos": "interjection",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Editorial broad European Portuguese citation form checked with the pinned Dii phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/ˈfoɾsɐ/",
       "status": "verified"
     },
     "register": "Neutral"
@@ -1486,6 +2157,32 @@
     },
     "register": "Neutral"
   },
+  "pt-nascer-birth": {
+    "accepted": [
+      "nascer"
+    ],
+    "example": {
+      "answer": "nasceu",
+      "sentence": "A minha irmã nasceu em Lisboa.",
+      "translation": "My sister was born in Lisbon."
+    },
+    "forms": [
+      "nascer"
+    ],
+    "gloss": "to be born",
+    "gloss_variants": [],
+    "id": "pt-nascer-birth",
+    "lemma": "nascer",
+    "locale": "pt-PT",
+    "pos": "verb",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Broad European Portuguese citation form, checked against the pinned Dii text phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/nɐˈseɾ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
   "pt-neto-grandchild": {
     "accepted": [
       "neto"
@@ -1507,6 +2204,34 @@
       "convention": "phonemic",
       "evidence": "Broad European Portuguese citation form, checked against the pinned Dii text phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
       "ipa": "/ˈnɛtu/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "pt-object-lo": {
+    "accepted": [
+      "-lo"
+    ],
+    "example": {
+      "answer": "lo",
+      "sentence": "Quero levá-lo para casa.",
+      "translation": "I want to take it home."
+    },
+    "forms": [
+      "-lo"
+    ],
+    "gloss": "him",
+    "gloss_variants": [
+      "it (attached object pronoun)"
+    ],
+    "id": "pt-object-lo",
+    "lemma": "-lo",
+    "locale": "pt-PT",
+    "pos": "pronoun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Broad European Portuguese citation form, checked against the pinned Dii text phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/lu/",
       "status": "verified"
     },
     "register": "Neutral"
@@ -1557,6 +2282,35 @@
       "convention": "phonemic",
       "evidence": "Broad European Portuguese citation form, checked against the pinned Dii text phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
       "ipa": "/dɨ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "pt-preposition-em": {
+    "accepted": [
+      "em"
+    ],
+    "example": {
+      "answer": "em",
+      "sentence": "Moro em Lisboa.",
+      "translation": "I live in Lisbon."
+    },
+    "forms": [
+      "em"
+    ],
+    "gloss": "in",
+    "gloss_variants": [
+      "at",
+      "on"
+    ],
+    "id": "pt-preposition-em",
+    "lemma": "em",
+    "locale": "pt-PT",
+    "pos": "preposition",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Editorial broad European Portuguese citation form checked with the pinned Dii phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/ɐ̃j̃/",
       "status": "verified"
     },
     "register": "Neutral"
@@ -1782,6 +2536,60 @@
       "convention": "phonemic",
       "evidence": "Broad European Portuguese citation form, checked against the pinned Dii text phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
       "ipa": "/ˈvivɐ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "pt-vocative-o": {
+    "accepted": [
+      "ó"
+    ],
+    "example": {
+      "answer": "ó",
+      "sentence": "Ó Rita, traz o casaco!",
+      "translation": "Rita, bring your coat!"
+    },
+    "forms": [
+      "ó"
+    ],
+    "gloss": "O",
+    "gloss_variants": [
+      "hey (calling someone)"
+    ],
+    "id": "pt-vocative-o",
+    "lemma": "ó",
+    "locale": "pt-PT",
+    "pos": "interjection",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Editorial broad European Portuguese citation form checked with the pinned Dii phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/ɔ/",
+      "status": "verified"
+    },
+    "register": "Neutral"
+  },
+  "pt-vsc-branquinhos": {
+    "accepted": [
+      "branquinhos"
+    ],
+    "example": {
+      "answer": "branquinhos",
+      "sentence": "Os branquinhos entraram em campo.",
+      "translation": "The boys in white came onto the pitch."
+    },
+    "forms": [
+      "branquinhos"
+    ],
+    "gloss": "the boys in white",
+    "gloss_variants": [],
+    "id": "pt-vsc-branquinhos",
+    "lemma": "branquinhos",
+    "locale": "pt-BR",
+    "pos": "noun",
+    "pronunciation": {
+      "convention": "phonemic",
+      "evidence": "Editorial broad European Portuguese citation form checked with the pinned Dii phonemizer and Cruz-Ferreira, European Portuguese, JIPA 25(2), DOI 10.1017/S0025100300005223.",
+      "ipa": "/bɾɐ̃ˈkiɲuʃ/",
       "status": "verified"
     },
     "register": "Neutral"

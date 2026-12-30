@@ -17,7 +17,11 @@ const browser=await chromium.launch({executablePath:process.env.LUSOLEX_CHROME})
 const user={id:'11111111-1111-4111-8111-111111111111',aud:'authenticated',role:'authenticated',email:'guest@example.test',created_at:'2026-01-01T00:00:00Z'};
 const token={access_token:'fixture-token',refresh_token:'fixture-refresh',token_type:'bearer',expires_in:3600,user};
 let disabled=true, link, updates=0, exchanges=0, settings=0;
-const changes=[], errors=[];
+const changes=[], errors=[], sessions=new Map();
+const catalog=JSON.parse(await readFile('dist/courses/catalog.json'));
+const old=JSON.parse(await readFile('dist/courses/public-mundo@1.0.1.json'));
+const current=catalog.courses.find(c=>c.id===old.id);
+assert.notEqual(current.version,old.version);
 async function device(){
   const profile=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
   await profile.route('**/*',async route=>{
@@ -40,8 +44,13 @@ async function device(){
     if(path.endsWith('/get_lusolex_epoch'))return result(0);
     if(path.endsWith('/sync_lusolex_v2')){
       const {pending,after_sequence}=req.postDataJSON();
-      for(const op of pending)if(op.kind!=='pack-session')changes.push({...op,sequence:changes.length+1});
-      return result({changes:changes.slice(after_sequence),sessions:[]});
+      for(const op of pending){
+        if(op.kind==='pack-session'){
+          if(op.base===(sessions.get(op.key)?.version??null))
+            sessions.set(op.key,{collection:op.key,version:op.id,session:op.value});
+        }else if(!changes.some(c=>c.id===op.id))changes.push({...op,sequence:changes.length+1});
+      }
+      return result({changes:changes.slice(after_sequence),sessions:[...sessions.values()]});
     }
     return result([]);
   });
@@ -60,6 +69,9 @@ async function login(page){
 }
 try{
   const first=await device();
+  await first.route('**/courses/catalog.json',route=>route.fulfill({json:{
+    ...catalog,courses:catalog.courses.map(c=>c.id===old.id?old:c)
+  }}));
   await first.goto(url+'#library');
   await button(first,/O Mundo.*Install/).click();
   await button(first,/O Mundo.*Browse vocabulary/).waitFor();
@@ -106,7 +118,15 @@ try{
   await button(other,'Continue to Settings').click();
   const intro=changes.find(c=>c.kind==='introduction');
   assert.ok(intro);
+  assert.equal(sessions.get(old.id)?.session.packKey,old.id+'@'+old.version);
+  await first.goto(url+'#listen');
+  await first.locator('.course-listen select').selectOption(old.id);
+  await first.locator('.course-listen').getByRole('button',{name:'Next'}).click();
+  for(let i=0;i<60 && !changes.some(c=>c.key==='course-listen:'+old.id);i++)await first.waitForTimeout(100);
+  assert.ok(changes.some(c=>c.key==='course-listen:'+old.id));
+  const pinned=other.waitForResponse(r=>r.url().endsWith(old.sha256+'.json')&&r.ok());
   await login(other);
+  await pinned;
   await other.goto(url+'#library');
   await button(other,/O Mundo.*Browse vocabulary/).waitFor();
   await other.reload();
@@ -118,10 +138,15 @@ try{
     return result;
   },{id:user.id,key:intro.key});
   assert.deepEqual(transferred,intro.value);
+  await other.goto(url+'#listen');
+  await other.locator('.course-listen select').selectOption(old.id);
+  await other.getByText('2 / '+current.count,{exact:true}).waitFor();
   const tab=await first.context().newPage();
   await tab.goto(url+'#settings');
   await button(tab,'Sign out').waitFor({timeout:7000});
   await first.goto(url+'#settings');
+  await first.getByText('Progress syncs automatically.',{exact:true}).waitFor();
+  first.once('dialog',async dialog=>{assert.match(dialog.message(),/Sign out anyway/);await dialog.accept();});
   await button(first,'Sign out').click();
   await first.waitForURL(/#today/);
   await first.goto(url+'#library');
@@ -140,5 +165,5 @@ try{
   await first.getByText(/Email confirmed/).waitFor();
   assert.equal(exchanges,2);
   assert.deepEqual(errors,[]);
-  console.log('PASS gated signup, recovery, PKCE browser binding, guest consent, second profile installation, reload and sign-out isolation');
+  console.log('PASS gated signup, recovery, PKCE browser binding, guest consent, older session recovery, Listen handoff, second profile installation, reload and sign-out isolation');
 }finally{await browser.close();server.close();}

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Release 6 optional email access, guest handoff and session safety. TypeScript, 107 tests, offline Chrome and simulated two-device account suite passed.",
-  "next_action": "Verify Pages release, then check sender and both email redirects with a controlled mailbox before opening registration. Verify installed iPad and Android.",
+  "last_completed_unit": "Batch C performance and five public courses plus Listen sync and archived editions. 109 Vitest, 11 audio checks and four Chrome suites passed.",
+  "next_action": "Verify deployment and remaining public recordings. Validate real email and installed-device flows before opening registration.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
   "blockers": [],
@@ -232,9 +232,13 @@
     "author/recheck_priority_audio.py",
     "docs/listen-implementation.md",
     "app/src/listen/listen.test.ts",
-    "app/tests/listen-browser.mjs"
+    "app/tests/listen-browser.mjs",
+    "docs/guest-rollout.md",
+    "app/tests/startup-budget.mjs",
+    "app/tests/account-browser.mjs",
+    "app/tools/course-audit.mjs"
   ],
-  "updated_at": "2026-12-28T15:28:43.178259+00:00",
+  "updated_at": "2026-12-30T21:06:24.051876+00:00",
   "status": "running",
   "listen_followup": {
     "pending": [

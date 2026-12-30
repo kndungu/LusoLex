@@ -106,3 +106,20 @@ test('storage modes bound new downloads and protect the release used by a suspen
     expect(reservedMedia(active,{},starter.id)).toEqual(new Set(pinned.keys()));
   }finally{await local.delete();}
 });
+
+import { selections,expandSelection } from './course-expansion';
+import { portugueseCore } from './portuguese-core';
+test('all public selections coexist and preserve identity independently of audio locale',async()=>{
+  const canonical = new Map(portugueseCore.map(e=>[e.id,e.locale]));
+  const expected = new Map([['public-mundo',30],['public-marcha',58],['public-vitoria',38],['public-cidade',120],['public-foundations',30]]);
+  for(const {id} of selections) {
+    const {entries,pending}=await expandSelection(id);
+    expect(entries.length+pending.length).toBe(expected.get(id));
+    for(const entry of entries) {
+      expect(missingCardRequirements(entry,{kind:'course'})).toEqual([]);
+      expect(canonical.get(entry.id)??entry.locale,entry.id).toBe(entry.locale);
+      canonical.set(entry.id,entry.locale);
+    }
+    for(const {missing} of pending)expect(missing.every(kind=>kind==='word-audio'||kind==='example-audio')).toBe(true);
+  }
+});

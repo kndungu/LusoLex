@@ -1,14 +1,12 @@
+import { lazy, Suspense } from 'react';
 import {prepareHistory} from './history-index';
-import {StoragePanel} from './storage-panel';
 import { CourseListening } from './course-listening';
-import { ListenPlayer, ListenDemo } from './listen/ListenPlayer';
 import { listenEnabled, songPack } from './listen/model';
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { liveQuery } from 'dexie';
 import type { Session as AuthSession } from '@supabase/supabase-js';
 import { bringLocalProgress, CloudAccount, useCloudSession, useCloudSync } from './cloud-account';
 import { cloudAuth, cloudSourceAuthoring, installCloudPack, loadSharedLexicon, saveSourcePack, type CatalogPack } from './cloud';
-import { SourceCreator, SourceExplorer } from './source-authoring';
 import { isCuratedSource, refreshSourceSelection } from './source-pack';
 import { ListeningProvider } from './listening';
 import { StudyDatabaseContext, useStudyDatabase } from './study-database-context';
@@ -24,8 +22,8 @@ import { activatePack, db, endSession, initialize, installPack, readStudy, recor
 import { makeBackup, previewBackup, restoreBackup, settingsSchema, type Backup } from './backup';
 import { AssetImage, AudioButton, localeVoice, useVoices } from './media';
 import { syncPackCatalog } from './pack-catalog';
-import { useCourseFeed,newer,downloadCourse } from './course-library';
-import { starter, publicCourses } from './public-courses';
+import { availableCourses,useCourseFeed,newer,downloadCourse } from './course-library';
+import { starter } from './public-courses';
 import { verifyPackFile, type Entry, type Pack } from './pack';
 import { GoalCelebration, useGoalCelebration } from './goal-celebration';
 import { UpdateNotice } from './update-notice';
@@ -37,18 +35,25 @@ import { studyBuffer } from './study-buffer';
 import { publishProductionPriority, reconcileDownloadedSessions } from './db';
 import { TodayActivity } from './study-activity';
 import { activatePendingGoal, goalOn, nextDate } from './activity';
-import { DeepDive, TuitionProgress } from './deep-dive';
 import { tuitionCases, inQueue, needsTuition, teachingProfile, tuitionGuidance } from './tuition';
 import { recordTuition, startTuition } from './db';
 import { DailyBars, Lifetime, PackBar } from './progress-bars';
 import { vocabularyProgress } from './progress-summary';
 import type { Vocabulary } from './progress-model';
-import { ProgressPage } from './progress-page';
 import { PackCrest } from './pack-cover';
 import { SessionView } from './session';
 import { dailyPlan, dayKey, globalDailyPlan, imageForEntry, isStudyReady, mixedReviewId, type Skill } from './study';
-import { SentencePractice } from './sentence-practice';
 import { TodayPlanCards } from './today-plan-cards';
+
+const StoragePanel = lazy(() => import('./storage-panel').then(m => ({ default: m.StoragePanel })));
+const ListenPlayer = lazy(() => import('./listen/ListenPlayer').then(m => ({ default: m.ListenPlayer })));
+const ListenDemo = lazy(() => import('./listen/ListenPlayer').then(m => ({ default: m.ListenDemo })));
+const SourceCreator = lazy(() => import('./source-authoring').then(m => ({ default: m.SourceCreator })));
+const SourceExplorer = lazy(() => import('./source-authoring').then(m => ({ default: m.SourceExplorer })));
+const ProgressPage = lazy(() => import('./progress-page').then(m => ({ default: m.ProgressPage })));
+const DeepDive = lazy(() => import('./deep-dive').then(m => ({ default: m.DeepDive })));
+const TuitionProgress = lazy(() => import('./deep-dive').then(m => ({ default: m.TuitionProgress })));
+const SentencePractice = lazy(() => import('./sentence-practice').then(m => ({ default: m.SentencePractice })));
 
 const pages = [
   { id: 'today', label: 'Today', icon: LayoutGrid },
@@ -194,7 +199,7 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
   const [now, setNow] = useState(() => new Date());
   const voices = useVoices();
   const online = useOnline();
-  const cloud = useCloudSync(database, snapshot ? account : undefined);
+  const cloud = useCloudSync(database, snapshot ? account : undefined, courses.map(item=>item.id+item.version).join("|"));
   const [downloading, setDownloading] = useState<string>();
   const [creatingSource, setCreatingSource] = useState(false);
   const [studyOffer, setStudyOffer] = useState<Pack>();
@@ -525,8 +530,9 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
           onClick={() => { setNotice(''); setStudyOffer(undefined); }}><X size={17} /></button></div>}
         {studyOffer && page === 'library' && <SourceStudyOffer pack={studyOffer} snapshot={snapshot}
           busy={busy} onStudy={() => { learn('learn', studyOffer); setStudyOffer(undefined); }} />}
+        <Suspense fallback={<p role="status">Loading…</p>}>
         {page === 'listen' && listenEnabled && !studyCollection && <>
-          {snapshot && <CourseListening packs={snapshot.packs} focus={focus?.id} profile={database.name}/>}
+          {snapshot && <CourseListening positions={snapshot.cloudState?.listening} packs={snapshot.packs} focus={focus?.id} profile={database.name}/>}
           <ListenHome songs={songs} play={playCollection}
           create={!account || cloudSourceAuthoring ? () => {setCreatingSource(true);go('library');} : undefined} /></>}
         {page === 'listen' && listenEnabled && listenPack && <ListenPlayer key={listenPack.id} account={account} pack={listenPack} backLabel={fromListen ? 'Listen' : 'Library'} initialQuery={listenQuery} onBack={()=>{if (!fromListen) setBrowsing(listenPack.id);setListenQuery(undefined);go(fromListen ? 'listen' : 'library');}}/>}
@@ -632,6 +638,7 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
         {snapshot && page === 'study' && !visibleTuition && (!session || !sessionPack || !sessionReady) && !busy && <Blank icon={<BookOpenText size={24} />} title={session ? sessionPack ? 'Saved cards are being checked for completeness' : 'Session download needed' : 'No session in progress for this pack'}>
           <a href="#today">Go to today’s practice</a>
         </Blank>}
+        </Suspense>
       </div>
     </main></ListeningProvider>
   </div>;
@@ -1060,7 +1067,7 @@ function Preferences({ snapshot, busy, perform, notify, select, accountPanel, ma
       {preview && <div className="restore-preview">
         <h3>Backup contents</h3><p>{preview.reviews.length} reviews · {preview.introductions.length} introduced words</p>
         {preview.personal?.length && <p>{preview.personal.length} private packs with source text. Reattach local audio files after restoring.</p>}
-        {preview.releases.some((key) => !snapshot.releases.some((pack) => pack.key === key) && !(!database.account && (publicCourses.some(c=>key.startsWith(c.id+'@')) || preview.personal?.some(row=>key===row.id+'@1.0.0'))))
+        {preview.releases.some((key) => !snapshot.releases.some((pack) => pack.key === key) && !(!database.account && (availableCourses().some(c=>key.startsWith(c.id+'@')) || preview.personal?.some(row=>key===row.id+'@1.0.0'))))
           && <p className="muted">Some collections need to be reinstalled to use the restored progress.</p>}
         <label className="checkbox"><input type="checkbox" checked={restoreSettings}
           onChange={(event) => setRestoreSettings(event.target.checked)} /> Restore practice preferences too</label>

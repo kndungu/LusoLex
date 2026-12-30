@@ -13,7 +13,7 @@ const server=createServer(async(req,res)=>{
     if(file.includes('..'))throw Error();
     let data=await readFile('dist/'+file);
     if(edition && file==='courses/catalog.json'){
-      const changed={...mundo,version:'1.0.2',title:'Updated Mundo'};
+      const changed={...mundo,version:'1.0.'+(Number(mundo.version.split('.')[2])+1),title:'Updated Mundo'};
       data=Buffer.from(JSON.stringify({...catalog,courses:catalog.courses.map(c=>c.id===mundo.id?changed:c)}));
     }
     if(edition==='broken' && file==='courses/'+mundo.sha256+'.json') data=Buffer.from('[]');
@@ -41,6 +41,7 @@ try{
   const media=hits.filter(([file])=>file.startsWith('shared-media/'));
   assert.ok(media.length>0 && media.length<105 && media.every(([file])=>!file.endsWith('.json')));
   console.log('Starter media',media.length,'requests',media.reduce((sum,[,n])=>sum+n,0),'bytes');
+  assert.ok(!hits.some(([f])=>/\.wasm$|\/(pdf[.-]|english-worker-|source-audio-worker-|worker\.min-)/.test(f)));
   await go('practice');
   await button('Play sentence').first().waitFor();
   await go('listen');
@@ -54,7 +55,7 @@ try{
   await button(/O Mundo.*Install/).waitFor();
   assert.equal(await button(/O Mundo.*Browse vocabulary/).count(),0);
   broken=false;
-  for(const name of ['O Mundo','Marcha','Cidade de Deus']){
+  for(const name of ['O Mundo','Marcha','Cidade de Deus','Vitória Anthem']){
     await button(new RegExp(name+'.*Install')).click();
     await button(new RegExp(name+'.*Browse vocabulary')).waitFor();
   }
@@ -127,6 +128,6 @@ try{
   assert.equal(await button('Find on YouTube').count(),0);
   console.log('PASS offline personal pack creation, matching and attached audio after reload');
   assert.deepEqual(errors,[]);
-  console.log('PASS guest practice, playback, retry, three installations, offline reload, Listen resume and study');
+  console.log('PASS guest practice, playback, retry, four installations, offline reload, Listen resume and study');
 } finally {await browser?.close();server.close();}
 

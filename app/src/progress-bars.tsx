@@ -1,3 +1,4 @@
+import additions from './course-additions.json' with { type:'json' };
 import { publicCourses } from './public-courses';
 import { useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
@@ -107,7 +108,7 @@ export function VocabularyPanel({snapshot, vocabulary, account}: {snapshot: Stud
   const count = vocabulary.startedIds.size;
   const next = nextStep(count);
   const installed = snapshot.packs.flatMap(p => p.entries.map(e => e.id));
-  const local = [...publicCourses.flatMap(course=>course.ids), ...portugueseCore.map(e => e.id), ...snapshot.packs.filter(p => p.kind !== 'practice' && p.kind !== 'draft').flatMap(p => p.entries.filter(e=>e.pos!=='Unreviewed').map(e => e.id))];
+  const local = [...Object.values(additions).flat(), ...publicCourses.flatMap(course=>course.ids), ...portugueseCore.map(e => e.id), ...snapshot.packs.filter(p => p.kind !== 'practice' && p.kind !== 'draft').flatMap(p => p.entries.filter(e=>e.pos!=='Unreviewed').map(e => e.id))];
   const stats = breakdown(view === 1 ? installed : dictionary ?? local,vocabulary);
   return <section className="panel section-panel ll-vocabulary">
     <h2>{fmt(count)} meanings studied</h2>

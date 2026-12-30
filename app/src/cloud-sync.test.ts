@@ -347,3 +347,21 @@ it('synchronizes a skipped word and its manual restoration between devices', asy
   expect((await readStudy(laptop)).config.reviewSnoozes?.[word]?.count).toBe(0);
   expect(previewBackup(await makeBackup(laptop)).settings.reviewSnoozes?.[word]?.count).toBe(0);
 });
+
+it('resumes public Listen by sense and keeps the later position after a stale offline upload',async()=>{
+  const {saveListeningPosition}=await import('./db');
+  const [a,b]=await Promise.all([device(),device()]);
+  const exchange=server();
+  await saveListeningPosition(a,'public-mundo','word-six',new Date('2026-12-10T10:05:00Z'));
+  await saveListeningPosition(b,'public-mundo','word-two',now);
+  await syncStudy(a,exchange);
+  await syncStudy(b,exchange);
+  await syncStudy(a,exchange);
+  for(const client of [a,b])expect((await client.cloudState.get('sync'))?.listening?.['public-mundo'].sense).toBe('word-six');
+  await saveListeningPosition(b,'public-mundo','word-one',new Date('2026-12-10T10:06:00Z'));
+  await syncStudy(b,exchange);
+  await syncStudy(a,exchange);
+  expect((await a.cloudState.get('sync'))?.listening?.['public-mundo'].sense).toBe('word-one');
+  await saveListeningPosition(a,'private-song','hidden');
+  expect(await a.outbox.count()).toBe(0);
+});

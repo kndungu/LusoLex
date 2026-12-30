@@ -21,7 +21,9 @@ export type CloudOperation = {
   key: string; value: unknown; base?: string | null;
 };
 export type PendingOperation = CloudOperation & { order?: number };
-type CloudState = { key: 'sync'; cursor: number; sessionVersions?: Record<string, string>; selection: string | null; enrolled?: string[]; enrollmentBackfilled?: boolean; activityGoalsBackfilled?: boolean; productionPrioritySignature?: string; guestRevision?: string; migrated?: boolean };
+export type ListeningPosition = { sense:string; at:string };
+export const listeningPrefix='course-listen:';
+type CloudState = { key: 'sync'; listening?: Record<string,ListeningPosition>; cursor: number; sessionVersions?: Record<string, string>; selection: string | null; enrolled?: string[]; enrollmentBackfilled?: boolean; activityGoalsBackfilled?: boolean; productionPrioritySignature?: string; guestRevision?: string; migrated?: boolean };
 export const initialCloudState: CloudState = { key: 'sync', cursor: 0, selection: null };
 
 export class StudyDatabase extends Dexie {
@@ -585,5 +587,18 @@ export async function startTuition(entryId: string, skill: Skill, database = db,
     const sessionId = crypto.randomUUID();
     await recordReview(database, { id: sessionId + ':0', sessionId, entryId, skill, at: now.toISOString(), answer: remove ? manualRemove : manualStart,
       result: 'correct', rating: Rating.Hard, retention: config.retention, assisted: true, tuition: 'start' });
+  });
+}
+
+
+// Save one stable sense per collection. A later edition may reorder the examples.
+export async function saveListeningPosition(database: StudyDatabase, collection:string, sense:string, now=new Date()){
+  if(!database.account || !/^public-[a-z0-9-]{1,72}$/.test(collection)) return;
+  await database.transaction('rw',database.cloudState,database.outbox,async()=>{
+    const state=await database.cloudState.get('sync') ?? initialCloudState;
+    const position={sense,at:now.toISOString()};
+    if(state.listening?.[collection]?.sense===sense)return;
+    await database.cloudState.put({...state,listening:{...state.listening,[collection]:position}});
+    await queueCloud(database,'setting',listeningPrefix+collection,position);
   });
 }

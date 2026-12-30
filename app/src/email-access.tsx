@@ -39,8 +39,8 @@ export function LoginForm() {
       if (mode === 'signin') return await signIn(email, password);
       if (mode === 'signup' && !open) return;
       const result = mode === 'recover'
-        ? await cloudAuth!.resetPasswordForEmail(email, { redirectTo: emailUrl(mode) })
-        : await cloudAuth!.signUp({ email, password, options: { emailRedirectTo: emailUrl(mode) } });
+        ? await (await cloudAuth!()).resetPasswordForEmail(email, { redirectTo: emailUrl(mode) })
+        : await (await cloudAuth!()).signUp({ email, password, options: { emailRedirectTo: emailUrl(mode) } });
       if (result.error) {
         setError(result.error.status === 429 ? 'Too many requests. Try again later.'
           : 'Unable to send the email. Check your details and try again later.');
@@ -91,9 +91,9 @@ export function PasswordForm({userId}: {userId:string}) {
     if (password !== data.get('repeat')) return setMessage('Passwords do not match.');
     setBusy(true);
     try {
-      const current = await cloudAuth!.getSession();
+      const current = await (await cloudAuth!()).getSession();
       if (current.data.session?.user.id !== userId) return setMessage('Session changed. Sign in again.');
-      const {error} = await cloudAuth!.updateUser({password});
+      const {error} = await (await cloudAuth!()).updateUser({password});
       if (error) return setMessage('Choose a different password or request a fresh reset link.');
       form.reset();
       setMessage('Password updated.');
@@ -119,8 +119,9 @@ export function emailReturn() {
   if (!cloudAuth || (mode !== 'recover' && mode !== 'signup')) return;
   const code = params.get('code');
   history.replaceState(null, '', location.pathname + '#settings');
-  const auth = cloudAuth;
+  const load = cloudAuth;
   return (async () => {
+    const auth = await load();
     if (!code || params.has('error') || (await auth.getSession()).data.session) return;
     const {data, error} = await auth.exchangeCodeForSession(code);
     if (error || !data.session) return;

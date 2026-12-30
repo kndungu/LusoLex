@@ -84,7 +84,7 @@ The automatic importer prepares matched vocabulary for study and keeps unresolve
 
 LusoLex is an installable Progressive Web App (PWA) for phones, tablets and desktops.
 
-- **Try it as a guest.** The built-in Everyday Portuguese collection lets anyone try the study experience.
+- **Start as a guest.** Study Portuguese Foundations, practise sentences and use Listen straight away. Open Library to add Cidade de Deus Essentials, Vitória Anthem or either Sporting selection. Progress stays in this browser until you choose to merge it.
 - **Sign in to your account.** Personal collections, study history, the current learning focus and saved sessions sync through Supabase. Accounts are currently provisioned for the private pilot.
 - **Keep studying offline.** The app caches downloaded packs and their media. Study activity syncs when connectivity returns.
 - **Install it.** On iPhone or iPad, use Safari’s **Share → Add to Home Screen**. On Android and supported desktop browsers, use the browser’s install option.

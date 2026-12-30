@@ -1,0 +1,2998 @@
+{
+  "release": {
+    "id": "public-cidade",
+    "version": "1.0.1",
+    "title": "Cidade de Deus · Essentials",
+    "locale": "pt-BR",
+    "count": 80,
+    "bytes": 80117,
+    "mediaBytes": 6288429,
+    "sha256": "999bfed2212e112e49236b57dee572e71131d4d4293d1a319ce259659796cdf2"
+  },
+  "rows": [
+    {
+      "id": "cdd-br-agua-water",
+      "lemma": "água",
+      "gloss": "water",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Coloquei água fresca na jarra.",
+        "translation": "I put fresh water in the pitcher.",
+        "answer": "água"
+      },
+      "pronunciation": {
+        "ipa": "/ˈaɡwɐ/",
+        "convention": "phonemic",
+        "evidence": "Broad Brazilian citation form checked against the pinned Cadu model’s eSpeak input and the Brazilian Portuguese phoneme reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "água"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "água"
+      ],
+      "teaching": {},
+      "word": "1c70d444f83a2eab67388b9fb3cff8bd1c26820fbf6f311a457030484696c29c",
+      "recording": "bdb2503330f6e39c60757a3b28339907284a3a973c39aa5bbe98d60e403d670b",
+      "image": "4a4f39d38f95d0f3ade183113229f003cd1a41232caa7113d543c538fd0d68b6"
+    },
+    {
+      "id": "cdd-br-ai-intro",
+      "lemma": "aí",
+      "gloss": "well; hey",
+      "pos": "particle",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Aí, deixa eu te contar uma coisa.",
+        "translation": "Hey, let me tell you something.",
+        "answer": "Aí"
+      },
+      "pronunciation": {
+        "ipa": "/aˈi/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "aí"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "aí"
+      ],
+      "teaching": {},
+      "word": "31d3b36a5402002fd663594c18657f2679816c9278c4e7cd9637da5716a8093a",
+      "recording": "2be8b80284fe4560d035498f6ba1e481fb89178f5dc3441544bbffa64d9f9201",
+      "context": "The example demonstrates the informal attention-getter at the beginning of a conversation."
+    },
+    {
+      "id": "cdd-br-ai-place",
+      "lemma": "aí",
+      "gloss": "there, near you",
+      "pos": "adverb",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Deixe o copo aí, perto de você.",
+        "translation": "Leave the glass there, near you.",
+        "answer": "aí"
+      },
+      "pronunciation": {
+        "ipa": "/aˈi/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "aí"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "aí"
+      ],
+      "teaching": {},
+      "word": "31d3b36a5402002fd663594c18657f2679816c9278c4e7cd9637da5716a8093a",
+      "recording": "99608193edf9dcff18d18430d11d9f48d62dfb6c4ffea681f0cf1b6ffed6a1be",
+      "image": "49880b1a0053c871e8824ad6cad02c9c03ec137531c3b80660fa5d2303312fc3"
+    },
+    {
+      "id": "cdd-br-aviao-aircraft",
+      "lemma": "avião",
+      "gloss": "airplane",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "O avião passou acima das nuvens.",
+        "translation": "The airplane flew above the clouds.",
+        "answer": "avião"
+      },
+      "pronunciation": {
+        "ipa": "/aviˈɐ̃w̃/",
+        "convention": "phonemic",
+        "evidence": "Brazilian citation form checked against the Cadu eSpeak input and the Brazilian Portuguese IPA symbol reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "avião"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "avião"
+      ],
+      "teaching": {},
+      "word": "e1e7cd126edb74cc661dfc17cdd46165161e05eb7c7415707f249d961e5a834b",
+      "recording": "0fb4894a63b79ca1f01e5d8db2ef3b06a19f9914c59c447142a49a6cc823380a",
+      "image": "2ad2d23f484d1a89d4972f64ee7c1ddc76b7536ec5cb2fb1785bb6edbddd2aa4"
+    },
+    {
+      "id": "cdd-br-banana-fruit",
+      "lemma": "banana",
+      "gloss": "banana",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Levei uma banana madura para o lanche.",
+        "translation": "I took a ripe banana for my snack.",
+        "answer": "banana"
+      },
+      "pronunciation": {
+        "ipa": "/baˈnɐ̃nɐ/",
+        "convention": "phonemic",
+        "evidence": "Broad Brazilian citation form checked against the pinned Cadu model’s eSpeak input and the Brazilian Portuguese phoneme reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "banana"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "banana"
+      ],
+      "teaching": {},
+      "word": "578ee8d4b387355416bf513ed43db4fb688961cc8eda1a0a9816c7df21713139",
+      "recording": "1a9455500a1cbe3d0fa3502addad23f3a03f790771d177d5b6aa2d9c3d9e598a",
+      "image": "77f60671926a49c307d93bce27a5f4e2ed0c48dd6bdf023c33889f6ae3b40718"
+    },
+    {
+      "id": "cdd-br-bola-ball",
+      "lemma": "bola",
+      "gloss": "ball used in play",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "A bola rolou até o portão.",
+        "translation": "The ball rolled to the gate.",
+        "answer": "bola"
+      },
+      "pronunciation": {
+        "ipa": "/ˈbɔlɐ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian citation form checked against the Cadu eSpeak input and the Brazilian Portuguese IPA symbol reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "bola"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "bola"
+      ],
+      "teaching": {},
+      "word": "ed422a124a5205038f2877e7a4b61b07c00b50e80c62101d4269bd2e91b9c506",
+      "recording": "2026de154850274f2c28757bcbbee843aaa41a884e6412a6534a16da1a2e5594",
+      "image": "7e91969cb7ba2f66fb1dbe7c4c3c56f56a1482d6753e3de7a1b82c194eff7ed3"
+    },
+    {
+      "id": "cdd-br-braco-arm",
+      "lemma": "braço",
+      "gloss": "arm",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Estiquei o braço para alcançar a caixa.",
+        "translation": "I reached out my arm to grab the box.",
+        "answer": "braço"
+      },
+      "pronunciation": {
+        "ipa": "/ˈbɾasu/",
+        "convention": "phonemic",
+        "evidence": "Brazilian citation form checked against the Cadu eSpeak input and the Brazilian Portuguese IPA symbol reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "braço"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "braço"
+      ],
+      "teaching": {},
+      "word": "1a41a9b5b6dde632192c1001aceb58bb2dba78b756193ae4c30231022696de77",
+      "recording": "7cc52df8765a78192d053412c2df4622595e23bf5a8e1cb25faa6a3d476f142e",
+      "image": "955dcb8884215aeb6f4463ee97b72e01fedad34526970a8d8687738eeee09987"
+    },
+    {
+      "id": "cdd-br-caminhao-truck",
+      "lemma": "caminhão",
+      "gloss": "truck",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "O caminhão de entregas parou no pátio.",
+        "translation": "The delivery truck stopped in the courtyard.",
+        "answer": "caminhão"
+      },
+      "pronunciation": {
+        "ipa": "/kamiˈɲɐ̃w̃/",
+        "convention": "phonemic",
+        "evidence": "Broad Brazilian citation form checked against the pinned Cadu model’s eSpeak input and the Brazilian Portuguese phoneme reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "caminhão"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "caminhão"
+      ],
+      "teaching": {},
+      "word": "1543ef4a281223a2b4805cc123636815744637469f7a559ffaf45a6076a3d39f",
+      "recording": "7d3244300e1e3a68c978590e315313171a97a8ef27c0a7fa0f1b2ab443c03157",
+      "image": "5b0389d7f15de19fc3c6dd24cac4a65da9cf871e36c81619a0c660c6dca58012"
+    },
+    {
+      "id": "cdd-br-camisa-shirt",
+      "lemma": "camisa",
+      "gloss": "shirt",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Pendurei a camisa branca atrás da porta.",
+        "translation": "I hung the white shirt behind the door.",
+        "answer": "camisa"
+      },
+      "pronunciation": {
+        "ipa": "/kaˈmizɐ/",
+        "convention": "phonemic",
+        "evidence": "Broad Brazilian citation form checked against the pinned Cadu model’s eSpeak input and the Brazilian Portuguese phoneme reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "camisa"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "camisa"
+      ],
+      "teaching": {},
+      "word": "02638da0524e8f5d18ae7bf8ccc9db66eaa8cb5aa21009bc7d628c50e8a8a557",
+      "recording": "781dfe3082f37b36ef653cae88d5afb8219bc7305b84cfe1b9339de12c17041a",
+      "image": "226fc1d8f499b4f7f04b5fd0851ffd65de9fc2fcb96f14adc1312fc633808da3"
+    },
+    {
+      "id": "cdd-br-carro-car",
+      "lemma": "carro",
+      "gloss": "car",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "O carro azul está na garagem.",
+        "translation": "The blue car is in the garage.",
+        "answer": "carro"
+      },
+      "pronunciation": {
+        "ipa": "/ˈkaʁu/",
+        "convention": "phonemic",
+        "evidence": "Brazilian citation form checked against the Cadu eSpeak input and the Brazilian Portuguese IPA symbol reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "carro"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "carro"
+      ],
+      "teaching": {},
+      "word": "e693f4bc5d493031bfcb0b775ae2711af49c7a0a7c6e547d560bb48564954093",
+      "recording": "42613b8d9fcb30ba9d93a9b0f213333368cac275566404c394a8fc445a464854",
+      "image": "3a43137d073328a6ea90bf913d1cecb8fd941b5abac575c9602189aaf28124f0"
+    },
+    {
+      "id": "cdd-br-casa-home",
+      "lemma": "casa",
+      "gloss": "house or home",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Minha casa tem uma varanda pequena.",
+        "translation": "My house has a small porch.",
+        "answer": "casa"
+      },
+      "pronunciation": {
+        "ipa": "/ˈkazɐ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian citation form checked against the Cadu eSpeak input and the Brazilian Portuguese IPA symbol reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "casa"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "casa"
+      ],
+      "teaching": {},
+      "word": "dd2d292ce47ebb9bfcc0d89141edd316a362cda66154690d507121447f911b45",
+      "recording": "b3393b939a5b2afaf989bda47c4d20f83e54ec4140363d64cb0c38e5a873c061",
+      "image": "9711b76252e51d3ec8981f2ccb525780cef699db5af4eaf39bfaa802e652e871"
+    },
+    {
+      "id": "cdd-br-de-affiliation",
+      "lemma": "de",
+      "gloss": "of; belonging or related to",
+      "pos": "preposition",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "O irmão de Marina toca violão.",
+        "translation": "Marina’s brother plays guitar.",
+        "answer": "de"
+      },
+      "pronunciation": {
+        "ipa": "/dʒi/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "de"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "de"
+      ],
+      "teaching": {},
+      "word": "5d079b403953bab81c5e511376100545c2450bf4cce36b5751e3fe97f19e8f3b",
+      "recording": "067673c614d2a428e4c587688bdbf1e683e71edab2c2844b61c9ac3062519ec7",
+      "context": "The family relationship stated in the sentence demonstrates affiliation."
+    },
+    {
+      "id": "cdd-br-dedo-finger",
+      "lemma": "dedo",
+      "gloss": "finger",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "A tinta manchou a ponta do meu dedo.",
+        "translation": "The paint stained the tip of my finger.",
+        "answer": "dedo"
+      },
+      "pronunciation": {
+        "ipa": "/ˈdedu/",
+        "convention": "phonemic",
+        "evidence": "Broad Brazilian citation form checked against the pinned Cadu model’s eSpeak input and the Brazilian Portuguese phoneme reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "dedo"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "dedo"
+      ],
+      "teaching": {},
+      "word": "3877d66e0edea437127ea0b5010594fbc0f8cb36e4ece16e53ced1562f14bf1a",
+      "recording": "04a08dd3c83aa16654eba93ff28fb1a9d7f8efe61903cc000b57c62511ddc8f3",
+      "image": "baeaa6419fde53fdb2fb975d8699fa89c744684125d52f0638e2801d01063a1b"
+    },
+    {
+      "id": "cdd-br-e-addition",
+      "lemma": "e",
+      "gloss": "and",
+      "pos": "conjunction",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Comprei pão e queijo para o café da manhã.",
+        "translation": "I bought bread and cheese for breakfast.",
+        "answer": "e"
+      },
+      "pronunciation": {
+        "ipa": "/i/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "e"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "e"
+      ],
+      "teaching": {},
+      "word": "79dbb92ccd4dbdaf6bc64fc192e92213fce56131b1b115c5c058528860ec1c9f",
+      "recording": "96fca76aed7db70a28c01675a919ca21a75c6e17fe16c0ca542087add635e69d",
+      "image": "bce1a3b6167d5c54dd82d63c7efb4921c1dd54f5e20efb33c5a6f4e62573a6c9"
+    },
+    {
+      "id": "cdd-br-em-place",
+      "lemma": "em",
+      "gloss": "in; at a place",
+      "pos": "preposition",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "O gato dorme em uma caixa de papelão.",
+        "translation": "The cat is sleeping in a cardboard box.",
+        "answer": "em"
+      },
+      "pronunciation": {
+        "ipa": "/ẽj̃/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "em"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "em"
+      ],
+      "teaching": {},
+      "word": "ed58551ddb1f952cf61f5ba7b9757a7f1b1f425412a93a536698007804733603",
+      "recording": "ca16b2857a8fa2511da4f4fc7e137e9e328d36448f6dd93f798f6afc199f567e",
+      "image": "1a206bd8c8bb99d2c4f41c2c3a0d5531516b665054f0384f40da138835bd1f5e"
+    },
+    {
+      "id": "cdd-br-escola-school",
+      "lemma": "escola",
+      "gloss": "school",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "A escola fica perto da praça.",
+        "translation": "The school is near the square.",
+        "answer": "escola"
+      },
+      "pronunciation": {
+        "ipa": "/isˈkɔlɐ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian citation form checked against the Cadu eSpeak input and the Brazilian Portuguese IPA symbol reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "escola"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "escola"
+      ],
+      "teaching": {},
+      "word": "509d1c62f3351d5251385ac5aae9b2895e49ce73f5cfad345e7af93474ae54ca",
+      "recording": "16aa25024e6228cdd246d7a26f10fb72ff41315f23ceee2f74d8b4af4e8a4393",
+      "image": "2dce1fcf2a555b5308cfe57ded6505e59b861bd33908b5bf9f2bbaddba5ddc07"
+    },
+    {
+      "id": "cdd-br-esse",
+      "lemma": "esse",
+      "gloss": "that; referring to something near the listener or already mentioned",
+      "pos": "determiner",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Você pode me emprestar esse lápis?",
+        "translation": "Can you lend me that pencil?",
+        "answer": "esse"
+      },
+      "pronunciation": {
+        "ipa": "/ˈesi/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "esse"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "esse"
+      ],
+      "teaching": {},
+      "word": "025fa6efb49dec4d30c72590281cf8104dbc5f4801ddb7e396a2c9b2d2c2dd9b",
+      "recording": "4383072c13fdb07cd206bbaa52db20483496963c10524ba25ce37cbb1a1fddeb",
+      "image": "c4a511aeaeaa0644401f4753097a73c0d2f1146ba321014d4dc30546068cd06f"
+    },
+    {
+      "id": "cdd-br-estar-condition",
+      "lemma": "estar",
+      "gloss": "to be in a temporary state",
+      "pos": "verb",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Hoje a sala está fria.",
+        "translation": "The room is cold today.",
+        "answer": "está"
+      },
+      "pronunciation": {
+        "ipa": "/esˈtaɾ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian citation form checked against the Cadu eSpeak input and the Brazilian Portuguese IPA symbol reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "estar"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "estar"
+      ],
+      "teaching": {},
+      "word": "999913723b18c8fad81aa48de695cff6f07fbb259dc3fb67852d4e940b8cbe92",
+      "recording": "44b6627eca7e044f1b15b3f8643a2fcf0c9c2a7072701d7d3b077388ea47c109",
+      "context": "The example shows the room's temporary temperature."
+    },
+    {
+      "id": "cdd-br-estar-progressive",
+      "lemma": "estar",
+      "gloss": "to be (doing something)",
+      "pos": "auxiliary",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "As crianças estão pintando a parede do pátio.",
+        "translation": "The children are painting the courtyard wall.",
+        "answer": "estão"
+      },
+      "pronunciation": {
+        "ipa": "/esˈtaɾ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "estar"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "estar"
+      ],
+      "teaching": {},
+      "word": "999913723b18c8fad81aa48de695cff6f07fbb259dc3fb67852d4e940b8cbe92",
+      "recording": "7b379895991c21ac26755e815925c9bde4d37aa3d1735796cbb84e5e6925ffa9",
+      "image": "da5036a4d53f1510c0d87010704aa7b458fbbfea196e6dbd791333cb51d321e6"
+    },
+    {
+      "id": "cdd-br-fazer-do",
+      "lemma": "fazer",
+      "gloss": "to do or perform",
+      "pos": "verb",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Vou fazer um exercício depois do almoço.",
+        "translation": "I’m going to do an exercise after lunch.",
+        "answer": "fazer"
+      },
+      "pronunciation": {
+        "ipa": "/faˈzeɾ/",
+        "convention": "phonemic",
+        "evidence": "Broad Brazilian citation form checked against the pinned Cadu model’s eSpeak input and the Brazilian Portuguese phoneme reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "fazer"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "fazer"
+      ],
+      "teaching": {
+        "explanation": "To do or carry out an action.",
+        "definition": "Realizar uma ação ou tarefa.",
+        "situation": "You need to carry out a task. Recall the verb.",
+        "distractors": [
+          "to wait",
+          "to sleep",
+          "to lose"
+        ],
+        "grammar": "Irregular verb: faço, faz, fiz.",
+        "hints": [
+          "Fiz is the past form, not fazi."
+        ],
+        "combinations": [
+          "fazer o trabalho"
+        ],
+        "examples": [
+          {
+            "sentence": "Vou fazer o trabalho agora.",
+            "translation": "I will do the work now.",
+            "answer": "fazer"
+          },
+          {
+            "sentence": "Ontem fiz as compras.",
+            "translation": "Yesterday I did the shopping.",
+            "answer": "fiz"
+          }
+        ]
+      },
+      "word": "59c43e88c7964ae2b647308b9ff1b56cd9fca7e8435dcb89c701b1e874a2f261",
+      "recording": "8c558d8f2e22ecdff3ccdd410031aa1349adfceff3266fcea16c94922f4d7a22",
+      "context": "The sentence identifies what the speaker plans to do."
+    },
+    {
+      "id": "cdd-br-foto",
+      "lemma": "foto",
+      "gloss": "photograph",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "A foto do jardim ficou na gaveta.",
+        "translation": "The photo of the garden was left in the drawer.",
+        "answer": "foto"
+      },
+      "pronunciation": {
+        "ipa": "/ˈfɔtu/",
+        "convention": "phonemic",
+        "evidence": "Brazilian citation form checked against the Cadu eSpeak input and the Brazilian Portuguese IPA symbol reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "foto"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "foto"
+      ],
+      "teaching": {},
+      "word": "ca50a620839ba75d2aba5c510516feb4a5ed4c7c0d9792d58dbb954bf0975bee",
+      "recording": "c82e20ddaffb63ac2c2d1735360eb1a1aeff60272d555ea74b7be289a6bb8d85",
+      "image": "7dad0ca851ed7b6758ae1a0b7c9163b635f40f0b3408e316f87c891336f360f8"
+    },
+    {
+      "id": "cdd-br-galinha-bird",
+      "lemma": "galinha",
+      "gloss": "hen",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "A galinha ciscou perto da cerca.",
+        "translation": "The hen scratched the ground near the fence.",
+        "answer": "galinha"
+      },
+      "pronunciation": {
+        "ipa": "/ɡaˈlĩɲɐ/",
+        "convention": "phonemic",
+        "evidence": "Broad Brazilian citation form checked against the pinned Cadu model’s eSpeak input and the Brazilian Portuguese phoneme reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "galinha"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "galinha"
+      ],
+      "teaching": {},
+      "word": "68d9584d0ff12fe35a4a7492f63bea10f772d011f991ecf2cb723fdcac46f445",
+      "recording": "8d2486886a7c5387faebcbb66bbabbe85a2779af91acad18744df55d230ecd1d",
+      "image": "f6b94c722f724faf407219fe861227ffc84df48d8a6964380092f2f3ca1faaa2"
+    },
+    {
+      "id": "cdd-br-hospital",
+      "lemma": "hospital",
+      "gloss": "hospital",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "O hospital abriu uma nova ala.",
+        "translation": "The hospital opened a new wing.",
+        "answer": "hospital"
+      },
+      "pronunciation": {
+        "ipa": "/ospiˈtaw/",
+        "convention": "phonemic",
+        "evidence": "Broad Brazilian citation form checked against the pinned Cadu model’s eSpeak input and the Brazilian Portuguese phoneme reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "hospital"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "hospital"
+      ],
+      "teaching": {},
+      "word": "8b07da781c5cbb0e5ff81345255bca2d4dce2a0569320f86b6233dbbb0cc0255",
+      "recording": "b253d04b8123ce5d557b73c0be07b6d4cb0cb21315d335e4df5212bd5a0206e9",
+      "image": "9732bfb22c8861bc49b6abd7d5a0fb0e47d4facc901ea4ad28accaa785a3e84e"
+    },
+    {
+      "id": "cdd-br-ir-future",
+      "lemma": "ir",
+      "gloss": "to be going to",
+      "pos": "auxiliary",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Nós vamos preparar o café mais tarde.",
+        "translation": "We’re going to make coffee later.",
+        "answer": "vamos"
+      },
+      "pronunciation": {
+        "ipa": "/iɾ/",
+        "convention": "phonemic",
+        "evidence": "Broad Brazilian citation form checked against the pinned Cadu model’s eSpeak input and the Brazilian Portuguese phoneme reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "ir"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "ir"
+      ],
+      "teaching": {
+        "explanation": "Ir followed by an infinitive describes a forthcoming action or intention. In this pattern the form of ir functions as a future auxiliary.",
+        "contextualMeaning": true,
+        "contextualProduction": true,
+        "contextualAnswers": [
+          {
+            "form": "vamos",
+            "cue": "The speaker is describing a future plan or prediction.",
+            "answers": [
+              "we are going to",
+              "we're going to",
+              "going to",
+              "to be going to",
+              "are going to",
+              "we will",
+              "will"
+            ]
+          },
+          {
+            "form": "vou",
+            "cue": "The speaker is describing a future plan or prediction.",
+            "answers": [
+              "I am going to",
+              "I'm going to",
+              "going to",
+              "to be going to",
+              "I will",
+              "will"
+            ]
+          },
+          {
+            "form": "vai",
+            "cue": "The speaker is describing a future plan or prediction.",
+            "answers": [
+              "is going to",
+              "going to",
+              "to be going to",
+              "he is going to",
+              "she is going to",
+              "it is going to",
+              "it's going to",
+              "will"
+            ]
+          }
+        ],
+        "definition": "Construção com o verbo ir e outro infinitivo para indicar uma ação futura.",
+        "situation": "Say what you are going to do later, using ir followed by an infinitive.",
+        "distractors": [
+          "used to",
+          "have to",
+          "want to"
+        ],
+        "grammar": "Vou, vais or vai, vamos, and vão are present-tense forms of ir. When another infinitive follows, they commonly express plans or predictions.",
+        "hints": [
+          "Look at the following infinitive. With a destination, ir usually means to go; with an infinitive, it often means going to do something."
+        ],
+        "combinations": [
+          "vou estudar",
+          "vamos preparar",
+          "vai chover"
+        ],
+        "examples": [
+          {
+            "sentence": "Vou estudar depois do almoço.",
+            "translation": "I am going to study after lunch.",
+            "answer": "Vou"
+          },
+          {
+            "sentence": "Amanhã vai chover.",
+            "translation": "It is going to rain tomorrow.",
+            "answer": "vai"
+          },
+          {
+            "sentence": "Nós vamos visitar a biblioteca amanhã.",
+            "translation": "We are going to visit the library tomorrow.",
+            "answer": "vamos"
+          }
+        ]
+      },
+      "word": "bd668c605d40be53b54e7bdb4b76628ab2d8bb19ab64f1a09601a2434190de3e",
+      "recording": "66306d7ccebe94c310521b738303f72caa298be92bec37efa16a3de0fac8e119",
+      "context": "The auxiliary and following infinitive express a future action."
+    },
+    {
+      "id": "cdd-br-isso",
+      "lemma": "isso",
+      "gloss": "that",
+      "pos": "pronoun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Você pode guardar isso na segunda gaveta?",
+        "translation": "Can you put that in the second drawer?",
+        "answer": "isso"
+      },
+      "pronunciation": {
+        "ipa": "/ˈisu/",
+        "convention": "phonemic",
+        "evidence": "Broad Brazilian citation form checked against the pinned Cadu model’s eSpeak input and the Brazilian Portuguese phoneme reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "isso"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "isso"
+      ],
+      "teaching": {},
+      "word": "672287f603036127ed21baca4ee6c2994ceb012ad84e0ec174bb35ae61521813",
+      "recording": "7726c1e4de8feaf9063052c849e34f52d0153a9994b1d8f8955a5ca2260713cd",
+      "context": "The sentence uses the demonstrative to refer to an object."
+    },
+    {
+      "id": "cdd-br-mao-hand",
+      "lemma": "mão",
+      "gloss": "hand",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Lavei a mão antes de tocar na massa.",
+        "translation": "I washed my hand before touching the dough.",
+        "answer": "mão"
+      },
+      "pronunciation": {
+        "ipa": "/mɐ̃w̃/",
+        "convention": "phonemic",
+        "evidence": "Broad Brazilian citation form checked against the pinned Cadu model’s eSpeak input and the Brazilian Portuguese phoneme reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "mão"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "mão"
+      ],
+      "teaching": {},
+      "word": "bf279a4a6a1f716c1191779954b55248dd3f96dbd1a6b3db1c38198caaece1b8",
+      "recording": "bbf77a56283135a38ede568600ecfd36f50de7203be3ee769d875bb68feb4122",
+      "image": "74abe59244d8f42b02bcc4d0f934b10ddff308dc1495693b777e5811eeb46b12"
+    },
+    {
+      "id": "cdd-br-maquina-camera",
+      "lemma": "máquina",
+      "gloss": "camera",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Ela guardou a máquina fotográfica no armário.",
+        "translation": "She put the camera away in the cupboard.",
+        "answer": "máquina"
+      },
+      "pronunciation": {
+        "ipa": "/ˈmakinɐ/",
+        "convention": "phonemic",
+        "evidence": "Broad Brazilian citation form checked against the pinned Cadu model’s eSpeak input and the Brazilian Portuguese phoneme reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "máquina"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "máquina"
+      ],
+      "teaching": {},
+      "word": "8dddd87da477f3ef8f36e98b6d275cfd0ea7d27feeaf65f3b61b1dbb39240082",
+      "recording": "aeade8b675924c42dc33e1df3842cbf68bc6db0ea25f366c2e5e4c31e45cdec6",
+      "image": "7413fd1ee1c4ebdab83d01fcd563f9177ba6f6a0f56e888d9057d0ca24ef8520"
+    },
+    {
+      "id": "cdd-br-mas",
+      "lemma": "mas",
+      "gloss": "but",
+      "pos": "conjunction",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "O passeio foi curto, mas valeu a pena.",
+        "translation": "The outing was short, but it was worth it.",
+        "answer": "mas"
+      },
+      "pronunciation": {
+        "ipa": "/mas/",
+        "convention": "phonemic",
+        "evidence": "Brazilian citation form checked against the Cadu eSpeak input and the Brazilian Portuguese IPA symbol reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "mas"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "mas"
+      ],
+      "teaching": {},
+      "word": "478cd9101bcb91587cc5bc4a2f17f76578d897ebd5823bbc30d3ef1fd184b104",
+      "recording": "741e416868e649cd4ca3d9466a59b1328b6543cda01f29980bc1bc5f5d329245",
+      "context": "The two clauses demonstrate contrast."
+    },
+    {
+      "id": "cdd-br-meu",
+      "lemma": "meu",
+      "gloss": "my",
+      "pos": "determiner",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Meu caderno ficou na mesa.",
+        "translation": "My notebook was left on the table.",
+        "answer": "Meu"
+      },
+      "pronunciation": {
+        "ipa": "/mew/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "meu"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "meu"
+      ],
+      "teaching": {
+        "explanation": "First-person possessive determiner.",
+        "syllables": "meu",
+        "stress": "meu",
+        "distractors": [
+          "your",
+          "his",
+          "our"
+        ],
+        "grammar": "Agrees with the possessed noun: meu, minha, meus, minhas.",
+        "related": [
+          {
+            "id": "cdd-br-teu",
+            "relationship": "related"
+          }
+        ],
+        "memoryAid": "Connect meu to an object you own, such as a notebook.",
+        "hints": [
+          "Gender follows the object, not the owner."
+        ],
+        "combinations": [
+          "o meu livro"
+        ],
+        "examples": [
+          {
+            "sentence": "O meu telemóvel está na mesa.",
+            "translation": "My mobile phone is on the table.",
+            "answer": "meu"
+          },
+          {
+            "sentence": "Perdi o meu bilhete.",
+            "translation": "I lost my ticket.",
+            "answer": "meu"
+          },
+          {
+            "sentence": "Este é o meu quarto.",
+            "translation": "This is my room.",
+            "answer": "meu"
+          },
+          {
+            "sentence": "O meu livro está aqui.",
+            "translation": "My book is here.",
+            "answer": "meu"
+          },
+          {
+            "sentence": "Perdi a minha chave.",
+            "translation": "I lost my key.",
+            "answer": "minha"
+          }
+        ]
+      },
+      "word": "ed20e38cdc4ded201d53f0a89ba6fb9c342fcb87b8db072eeef74fc93b6e3f20",
+      "recording": "391617a364bc8e9631d7db2590601cae48d5db2096e30cef1c9269c5344711ad",
+      "context": "The example demonstrates the first-person possessive in context."
+    },
+    {
+      "id": "cdd-br-onibus-bus",
+      "lemma": "ônibus",
+      "gloss": "bus",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "O ônibus parou em frente ao parque.",
+        "translation": "The bus stopped in front of the park.",
+        "answer": "ônibus"
+      },
+      "pronunciation": {
+        "ipa": "/ˈonibus/",
+        "convention": "phonemic",
+        "evidence": "Broad Brazilian citation form checked against the pinned Cadu model’s eSpeak input and the Brazilian Portuguese phoneme reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "ônibus"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "ônibus"
+      ],
+      "teaching": {},
+      "word": "f0f981cf016e5efde973791921394b9b169ba9bc587bfb6ec164a80446530197",
+      "recording": "d44759228f683392b02ac55b31f7f637c1e84c85fcc0786b28b710e88cbc02f7",
+      "image": "89b93e6610ee62251150b2569c9ee0e8abf81094cdf6d108b52e652713ab6cd5"
+    },
+    {
+      "id": "cdd-br-padaria-bakery",
+      "lemma": "padaria",
+      "gloss": "bakery",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Passei na padaria para comprar pão.",
+        "translation": "I stopped at the bakery to buy bread.",
+        "answer": "padaria"
+      },
+      "pronunciation": {
+        "ipa": "/padaˈɾiɐ/",
+        "convention": "phonemic",
+        "evidence": "Broad Brazilian citation form checked against the pinned Cadu model’s eSpeak input and the Brazilian Portuguese phoneme reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "padaria"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "padaria"
+      ],
+      "teaching": {},
+      "word": "26c351bb7773bf46cf68dbc7c2db7bc349132e525ce8fa0e2a0e8fd5d156430d",
+      "recording": "83a5ed516a96fa4fa0f7b6fa0383ea81b248e7ea999c79b7a4ddd566e3a7b7eb",
+      "image": "44344117d05705ae20b833b2647e55cc5fd8bb05617f6bc74e864444eb627c78"
+    },
+    {
+      "id": "cdd-br-pe-foot",
+      "lemma": "pé",
+      "gloss": "foot",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Meu pé ficou molhado na grama.",
+        "translation": "My foot got wet in the grass.",
+        "answer": "pé"
+      },
+      "pronunciation": {
+        "ipa": "/pɛ/",
+        "convention": "phonemic",
+        "evidence": "Broad Brazilian citation form checked against the pinned Cadu model’s eSpeak input and the Brazilian Portuguese phoneme reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "pé"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "pé"
+      ],
+      "teaching": {},
+      "word": "7aaf914e010ba91318f0c975a3e02ddb34ac6d904d80b4dc507bd4f573948105",
+      "recording": "51bdfe6ca4e60ddfe6b997416d7046fadcdd770ccaf0afc547b3c22e671a65cb",
+      "image": "a660422e81de854b5ad91d915e753fa35e6b44b1aa4dfe158cbc72cfd183a653"
+    },
+    {
+      "id": "cdd-br-peixe-fish",
+      "lemma": "peixe",
+      "gloss": "fish",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Um peixe pequeno nadou perto das pedras.",
+        "translation": "A small fish swam near the rocks.",
+        "answer": "peixe"
+      },
+      "pronunciation": {
+        "ipa": "/ˈpejʃi/",
+        "convention": "phonemic",
+        "evidence": "Broad Brazilian citation form checked against the pinned Cadu model’s eSpeak input and the Brazilian Portuguese phoneme reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "peixe"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "peixe"
+      ],
+      "teaching": {},
+      "word": "1c1d4066d5a660f59b05a842f118c6faefa66ca0b6a33cc5ec33143babd507fd",
+      "recording": "0e540180a08809e7731134ada2c9041988052828c2e8cfd2e265eaa5f6cb8f1d",
+      "image": "e9a694f50fa2978615e42adcf60fbd90aa291292ad7d7d76c5b028339e35027a"
+    },
+    {
+      "id": "cdd-br-porta-door",
+      "lemma": "porta",
+      "gloss": "door",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Deixei a porta da cozinha aberta.",
+        "translation": "I left the kitchen door open.",
+        "answer": "porta"
+      },
+      "pronunciation": {
+        "ipa": "/ˈpɔɾtɐ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian citation form checked against the Cadu eSpeak input and the Brazilian Portuguese IPA symbol reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "porta"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "porta"
+      ],
+      "teaching": {},
+      "word": "1bc4f875b9f93cf41fac86f4d36e6147964ef57213b5c6ec7810a5e36b9205e7",
+      "recording": "50c93abc51e5c086feee2cc4cc161288a5028299b268ecd71529596af51ac435",
+      "image": "6ea6ab6a6bc5b1ffac4ac31130e13a6d220db5f8dd6b1763bd66c17be0708d87"
+    },
+    {
+      "id": "cdd-br-presente-gift",
+      "lemma": "presente",
+      "gloss": "gift",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "O presente ficou escondido no armário.",
+        "translation": "The gift stayed hidden in the cupboard.",
+        "answer": "presente"
+      },
+      "pronunciation": {
+        "ipa": "/pɾeˈzẽtʃi/",
+        "convention": "phonemic",
+        "evidence": "Broad Brazilian citation form checked against the pinned Cadu model’s eSpeak input and the Brazilian Portuguese phoneme reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "presente"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "presente"
+      ],
+      "teaching": {},
+      "word": "32ae171e1a2b85df5c41631f1ca013f03cc3cb15f34eb90e85728140106eee12",
+      "recording": "cc477f1a8d2933d5aff931c6ee4a9f30adaa3061b03ea1c188ae51a0f78964f2",
+      "image": "4c76f866c390952573a1a9d90cfb8776b684939e9050cc6bdc52d55cd0068e09"
+    },
+    {
+      "id": "cdd-br-que-complement",
+      "lemma": "que",
+      "gloss": "that",
+      "pos": "conjunction",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "A professora explicou que a biblioteca fecharia cedo.",
+        "translation": "The teacher explained that the library would close early.",
+        "answer": "que"
+      },
+      "pronunciation": {
+        "ipa": "/ki/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "que"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "que"
+      ],
+      "teaching": {
+        "explanation": "Introduces a subordinate clause corresponding to English that.",
+        "distractors": [
+          "if",
+          "although",
+          "while"
+        ],
+        "grammar": "Conjunction introduces a complement clause.",
+        "hints": [
+          "English can omit that; Portuguese often retains que."
+        ],
+        "combinations": [
+          "acho que"
+        ],
+        "examples": [
+          {
+            "sentence": "Acho que tens razão.",
+            "translation": "I think that you are right.",
+            "answer": "que"
+          },
+          {
+            "sentence": "Ele disse que vinha cedo.",
+            "translation": "He said that he was coming early.",
+            "answer": "que"
+          }
+        ]
+      },
+      "word": "0f2688f833e516b098deb7dd6099b3dd57ee949aa591dee456365f573196b682",
+      "recording": "5456f6a6f97d339954e99da5c3032f95bccfcc6f0a5ca4088fd557a1644a52a9",
+      "context": "The sentence shows how que introduces the content of what someone said."
+    },
+    {
+      "id": "cdd-br-querer",
+      "lemma": "querer",
+      "gloss": "to want",
+      "pos": "verb",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Eu quero aprender a fazer pão.",
+        "translation": "I want to learn to make bread.",
+        "answer": "quero"
+      },
+      "pronunciation": {
+        "ipa": "/keˈɾeɾ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian citation form checked against the Cadu eSpeak input and the Brazilian Portuguese IPA symbol reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "querer"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "querer"
+      ],
+      "teaching": {},
+      "word": "0f31fa676c0d1c5de39df415d183839fe21416f793b142a000869bc7aeda7a49",
+      "recording": "0d77f5618ef0628a61221e3826c1856d90f18724137d733013697f044847a220",
+      "context": "The following action states what the speaker wants to do."
+    },
+    {
+      "id": "cdd-br-relogio-watch",
+      "lemma": "relógio",
+      "gloss": "watch",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "O relógio ficou sobre a mesa da cozinha.",
+        "translation": "The watch was left on the kitchen table.",
+        "answer": "relógio"
+      },
+      "pronunciation": {
+        "ipa": "/ʁeˈlɔʒju/",
+        "convention": "phonemic",
+        "evidence": "Broad Brazilian citation form checked against the pinned Cadu model’s eSpeak input and the Brazilian Portuguese phoneme reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "relógio"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "relógio"
+      ],
+      "teaching": {},
+      "word": "5569176e9c21c9cf7ef29afa0c5e49b2bd50ea55038a7f54fa9782f8d311046a",
+      "recording": "27e3ff0d1253ce5ee13686deb74b8414f4c914bff47c0fcffa6c0d1fb2a594c3",
+      "image": "4aa754f92a43e660673e042545213e49129a99329543edaa3599900cfaf07f2a"
+    },
+    {
+      "id": "cdd-br-roupa-clothes",
+      "lemma": "roupa",
+      "gloss": "clothing",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "A roupa limpa já está no varal.",
+        "translation": "The clean clothes are already on the line.",
+        "answer": "roupa"
+      },
+      "pronunciation": {
+        "ipa": "/ˈʁowpɐ/",
+        "convention": "phonemic",
+        "evidence": "Broad Brazilian citation form checked against the pinned Cadu model’s eSpeak input and the Brazilian Portuguese phoneme reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "roupa"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "roupa"
+      ],
+      "teaching": {},
+      "word": "bab85a7712bfb28aff73eaf348ec94a6bc874d8e0a7e5b45f4fc1128632bab90",
+      "recording": "1c18d0699573c8741ae5b211a2dda1e880e7983345e6251aa0d95e3b982f6453",
+      "image": "029b115d6170732428381bf41e1eecf69893c44e7e5d9f4dd331ee04a8559bbb"
+    },
+    {
+      "id": "cdd-br-rua-street",
+      "lemma": "rua",
+      "gloss": "street",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "A rua ficou tranquila depois da chuva.",
+        "translation": "The street grew quiet after the rain.",
+        "answer": "rua"
+      },
+      "pronunciation": {
+        "ipa": "/ˈʁuɐ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian citation form checked against the Cadu eSpeak input and the Brazilian Portuguese IPA symbol reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "rua"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "rua"
+      ],
+      "teaching": {},
+      "word": "fad0af9a4594c735a772bdd0bbccc671640f5ade56ec8653c08d7e853dc5bffd",
+      "recording": "7d2c712db29ae1af043ece97ea3ee0e36d21a8403ddf8a93e060094410c23080",
+      "image": "27931399da0c9aa2a4bd15b0383c4b658f3d32d52156c477d477e85e38c0f679"
+    },
+    {
+      "id": "cdd-br-so-only",
+      "lemma": "só",
+      "gloss": "only",
+      "pos": "adverb",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Hoje eu trouxe só uma mochila.",
+        "translation": "Today I only brought one backpack.",
+        "answer": "só"
+      },
+      "pronunciation": {
+        "ipa": "/sɔ/",
+        "convention": "phonemic",
+        "evidence": "Broad Brazilian citation form checked against the pinned Cadu model’s eSpeak input and the Brazilian Portuguese phoneme reference https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/. Dialect variants are possible. This is a text check.",
+        "status": "verified"
+      },
+      "accepted": [
+        "só"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "só"
+      ],
+      "teaching": {},
+      "word": "141337a983a0b7932d1cb62329a91c726aac54f522b357798fd817c2aefe1334",
+      "recording": "5b7c73562a30d0bb7e757fbcce3347922a6cad2de79771f7f6e0417e4320a4a3",
+      "context": "The sentence demonstrates restriction to a single item."
+    },
+    {
+      "id": "cdd-br-ai-softener",
+      "lemma": "aí",
+      "gloss": "appeal or request softener",
+      "pos": "particle",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Espera aí só um minutinho, por favor.",
+        "translation": "Hang on just a minute, please.",
+        "answer": "aí"
+      },
+      "pronunciation": {
+        "ipa": "/aˈi/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "aí"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "aí"
+      ],
+      "teaching": {},
+      "word": "31d3b36a5402002fd663594c18657f2679816c9278c4e7cd9637da5716a8093a",
+      "recording": "292c9f4cad529a711ee5bde5b0e3dab4985b2907561ebed475ae4ac77b9cec20",
+      "context": "The short, informal request illustrates the softening use of aí."
+    },
+    {
+      "id": "cdd-br-de-complement",
+      "lemma": "de",
+      "gloss": "of; to (noun complement)",
+      "pos": "preposition",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "A vontade de rir passou logo.",
+        "translation": "The urge to laugh soon passed.",
+        "answer": "de"
+      },
+      "pronunciation": {
+        "ipa": "/dʒi/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "de"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "de"
+      ],
+      "teaching": {},
+      "word": "5d079b403953bab81c5e511376100545c2450bf4cce36b5751e3fe97f19e8f3b",
+      "recording": "e5de1cd0a8528195bab433a66a0760cf6bc052deeb53d9920db42a771c656e4e",
+      "context": "The example shows de introducing the content of a noun."
+    },
+    {
+      "id": "cdd-br-ir-directive",
+      "lemma": "ir",
+      "gloss": "go ahead; go and; let’s",
+      "pos": "verb",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Vamos montar a mesa antes que escureça.",
+        "translation": "Let’s set up the table before dark.",
+        "answer": "Vamos"
+      },
+      "pronunciation": {
+        "ipa": "/iʁ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "ir"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "ir"
+      ],
+      "teaching": {
+        "explanation": "Forms of ir can act as commands or invitations. Vai or vá tells someone to go. Vamos invites a group including the speaker to act together.",
+        "contextualMeaning": true,
+        "contextualProduction": true,
+        "contextualAnswers": [
+          {
+            "form": "vai",
+            "cue": "The speaker is giving an instruction or encouragement.",
+            "answers": [
+              "go!",
+              "go",
+              "go ahead",
+              "go and"
+            ]
+          },
+          {
+            "form": "vamos",
+            "cue": "The speaker is inviting the group to act together.",
+            "answers": [
+              "let's",
+              "lets",
+              "let us"
+            ]
+          },
+          {
+            "form": "vá",
+            "cue": "The speaker is giving an instruction or encouragement.",
+            "answers": [
+              "go!",
+              "go",
+              "go ahead"
+            ]
+          },
+          {
+            "form": "vão",
+            "cue": "The speaker is giving an instruction or encouragement.",
+            "answers": [
+              "go!",
+              "go",
+              "go ahead"
+            ]
+          }
+        ],
+        "definition": "Forma de ir usada para uma ordem, um incentivo ou um convite coletivo.",
+        "situation": "A friend is encouraging someone to act or inviting a group to do something together.",
+        "distractors": [
+          "stay!",
+          "stop!",
+          "wait!"
+        ],
+        "grammar": "Vai is the affirmative imperative for tu; vá is used with você. Vamos plus an infinitive can invite others to act together.",
+        "memoryAid": "Picture a friend encouraging you to take the first step.",
+        "hints": [
+          "Vai and vá can give instructions. Vamos plus an infinitive can mean let’s; a subject and future context can instead make it mean we are going to."
+        ],
+        "combinations": [
+          "vai em frente",
+          "vamos começar"
+        ],
+        "examples": [
+          {
+            "sentence": "Vai buscar o casaco, por favor.",
+            "translation": "Go and get the coat, please.",
+            "answer": "Vai"
+          },
+          {
+            "sentence": "Vai pela rua principal.",
+            "translation": "Go along the main street.",
+            "answer": "Vai"
+          },
+          {
+            "sentence": "Vai, experimenta a bicicleta.",
+            "translation": "Go on, try the bicycle.",
+            "answer": "Vai"
+          },
+          {
+            "sentence": "Vai buscar a bola.",
+            "translation": "Go and get the ball.",
+            "answer": "Vai"
+          },
+          {
+            "sentence": "Vai com cuidado.",
+            "translation": "Go carefully.",
+            "answer": "Vai"
+          },
+          {
+            "sentence": "Vamos começar antes de escurecer.",
+            "translation": "Let's start before it gets dark.",
+            "answer": "Vamos"
+          }
+        ]
+      },
+      "word": "bd668c605d40be53b54e7bdb4b76628ab2d8bb19ab64f1a09601a2434190de3e",
+      "recording": "8d213ea7e6f049d2a2127b26daeef0ad9bb991f9d49aa2e68063d928d781547d",
+      "context": "The first-person plural imperative shows an invitation to act together."
+    },
+    {
+      "id": "cdd-br-la-place",
+      "lemma": "lá",
+      "gloss": "there",
+      "pos": "adverb",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "O ônibus para lá, do outro lado da praça.",
+        "translation": "The bus stops over there, on the other side of the square.",
+        "answer": "lá"
+      },
+      "pronunciation": {
+        "ipa": "/la/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "lá"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "lá"
+      ],
+      "teaching": {},
+      "word": "0f5ff1c76c2daf8ade598fb1f67d47d043743865f9695a4d1172ea1a55337a1f",
+      "recording": "3139afde48a720213176f907c4fb5c014cbf0c314ba0dd828352f69c315e44a3",
+      "image": "a49f90adae9e1e56f647d761438769d736ea985c37dde3c1449546be463151ad"
+    },
+    {
+      "id": "cdd-br-meu-address",
+      "lemma": "meu",
+      "gloss": "my (in a familiar term of address)",
+      "pos": "determiner",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Calma, meu amigo, ainda dá tempo.",
+        "translation": "Easy, my friend, there’s still time.",
+        "answer": "meu"
+      },
+      "pronunciation": {
+        "ipa": "/mew/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "meu"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "meu"
+      ],
+      "teaching": {},
+      "word": "ed20e38cdc4ded201d53f0a89ba6fb9c342fcb87b8db072eeef74fc93b6e3f20",
+      "recording": "494782a09bc35f8b9664ef5a25da89400558e03fca539a27475ae11f6dc7386e",
+      "context": "The speaker uses meu amigo to address the listener warmly."
+    },
+    {
+      "id": "cdd-br-porra-exclamation",
+      "lemma": "porra",
+      "gloss": "fuck!; damn!",
+      "pos": "interjection",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Porra, esqueci o guarda-chuva de novo!",
+        "translation": "Damn, I forgot the umbrella again!",
+        "answer": "Porra"
+      },
+      "pronunciation": {
+        "ipa": "/ˈpɔʁɐ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "porra"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "porra"
+      ],
+      "teaching": {},
+      "word": "1a8ff4f297d6f33523bb1a05aef6ff221f7f037d79fdc5cd24cb7bf6c05896c8",
+      "recording": "d532cb2be9bb3818089ef31079e6f814ec5e4929c1f49bf779c49ed449bdd4bf",
+      "context": "The example shows a vulgar exclamation of frustration."
+    },
+    {
+      "id": "cdd-br-pra",
+      "lemma": "para",
+      "gloss": "to; in order to",
+      "pos": "preposition",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Abri a janela pra arejar o quarto.",
+        "translation": "I opened the window to air out the room.",
+        "answer": "pra"
+      },
+      "pronunciation": {
+        "ipa": "/ˈpaɾɐ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "para"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "para"
+      ],
+      "teaching": {
+        "explanation": "Preposition indicating destination or purpose; para is the full form.",
+        "distractors": [
+          "from",
+          "with",
+          "without"
+        ],
+        "grammar": "Para introduces destination, recipient or purpose.",
+        "hints": [
+          "Informal Brazilian pra corresponds to para."
+        ],
+        "combinations": [
+          "para casa"
+        ],
+        "examples": [
+          {
+            "sentence": "Vou para casa.",
+            "translation": "I am going home.",
+            "answer": "para"
+          },
+          {
+            "sentence": "Este presente é para ti.",
+            "translation": "This gift is for you.",
+            "answer": "para"
+          }
+        ]
+      },
+      "word": "19234162e93e85bc6ce6476c890d970b202195bf73aa6b72c0644ca1ce3f639e",
+      "recording": "20c63306744bcd3e2b299b701e4d16e4ad576e5dab099663d5aba90c8cb820a9",
+      "image": "8c07b20e8900633771275b7cd87f2ed3b4627dadb047694b3f28ac169e5d67c4"
+    },
+    {
+      "id": "cdd-br-pra-recipient",
+      "lemma": "para",
+      "gloss": "for; to someone",
+      "pos": "preposition",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Separei uma fatia pra você.",
+        "translation": "I set aside a slice for you.",
+        "answer": "pra"
+      },
+      "pronunciation": {
+        "ipa": "/ˈpaɾɐ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "para"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "para"
+      ],
+      "teaching": {},
+      "word": "19234162e93e85bc6ce6476c890d970b202195bf73aa6b72c0644ca1ce3f639e",
+      "recording": "ff0f80597204dffef96bff31946665e3e4b6f2c9dfec6a8b8d785e17a166f6d4",
+      "image": "4f57ce8ed58e0563d1eadcf23503796e831ca53e146f9ffe6d857e771e3fd704"
+    },
+    {
+      "id": "cdd-br-que-focus",
+      "lemma": "que",
+      "gloss": "focus marker, often untranslated",
+      "pos": "particle",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Foi a Lia que achou a chave.",
+        "translation": "It was Lia who found the key.",
+        "answer": "que"
+      },
+      "pronunciation": {
+        "ipa": "/ki/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "que"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "que"
+      ],
+      "teaching": {},
+      "word": "0f2688f833e516b098deb7dd6099b3dd57ee949aa591dee456365f573196b682",
+      "recording": "d44703881be06eed14c0192093fac999dd4df65d79b638f40d24c78b8a965ce5",
+      "context": "The sentence shows que as part of a construction emphasizing who found the key."
+    },
+    {
+      "id": "cdd-br-que-interrogative",
+      "lemma": "que",
+      "gloss": "what",
+      "pos": "pronoun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "O que você colocou na mochila?",
+        "translation": "What did you put in the backpack?",
+        "answer": "que"
+      },
+      "pronunciation": {
+        "ipa": "/ki/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "que"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "que"
+      ],
+      "teaching": {},
+      "word": "0f2688f833e516b098deb7dd6099b3dd57ee949aa591dee456365f573196b682",
+      "recording": "0e54c300eae15c5fbed57eb553cf47ba32ec02ff956c155550b0ebbce489a4e8",
+      "image": "64debd431158530ff56c7a1d6108cc64afc574bc039d5619951f258ade4af71b"
+    },
+    {
+      "id": "cdd-br-com-complement",
+      "lemma": "com",
+      "gloss": "with; about (required by the governing phrase)",
+      "pos": "preposition",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Ele sonha com uma viagem.",
+        "translation": "He dreams of a trip.",
+        "answer": "com"
+      },
+      "pronunciation": {
+        "ipa": "/kõ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "com"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "com"
+      ],
+      "teaching": {
+        "explanation": "Sonhar com introduces the subject of a dream.",
+        "contextualMeaning": true,
+        "contextualProduction": true,
+        "contextualAnswers": [
+          {
+            "form": "com",
+            "cue": "The English equivalent of com in this pattern is often of or about.",
+            "answers": [
+              "of",
+              "about",
+              "with"
+            ]
+          }
+        ]
+      },
+      "word": "ba3707081a724349f4ece52c29dd41395d9a820d73986ebe56d252c936d3e6cb",
+      "recording": "09e5382df4ea2fae3785cc05dbd578403d45dec1a735cd594871a9a0dfd24423",
+      "context": "Sonhar com introduces the subject of a dream."
+    },
+    {
+      "id": "cdd-br-de-source",
+      "lemma": "de",
+      "gloss": "from; out of",
+      "pos": "preposition",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Ela veio de Recife ontem.",
+        "translation": "She came from Recife yesterday.",
+        "answer": "de"
+      },
+      "pronunciation": {
+        "ipa": "/dʒi/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "de"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "de"
+      ],
+      "teaching": {
+        "explanation": "De can indicate the source or starting point of movement.",
+        "contextualMeaning": true,
+        "contextualProduction": true,
+        "contextualAnswers": [
+          {
+            "form": "de",
+            "cue": "The city marks where the traveller came from.",
+            "answers": [
+              "from",
+              "out of"
+            ]
+          }
+        ]
+      },
+      "word": "5d079b403953bab81c5e511376100545c2450bf4cce36b5751e3fe97f19e8f3b",
+      "recording": "4f30588e32aac8790095bfda327508c3da14fdf1f1edef50414ece2db244527e",
+      "image": "9b03a1d5b47919526a01f72c9e0327703d2fdb2ddad9faff2939a099ddb196e1"
+    },
+    {
+      "id": "cdd-br-de-verb-complement",
+      "lemma": "de",
+      "gloss": "of; required link after certain verbs such as gostar",
+      "pos": "preposition",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Eu gosto de cozinhar.",
+        "translation": "I like cooking.",
+        "answer": "de"
+      },
+      "pronunciation": {
+        "ipa": "/dʒi/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "de"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "de"
+      ],
+      "teaching": {
+        "explanation": "Gostar requires de before a noun or an infinitive.",
+        "contextualMeaning": true,
+        "contextualProduction": true,
+        "contextualAnswers": [
+          {
+            "form": "de",
+            "cue": "De links gostar to what is liked and often has no separate English translation.",
+            "answers": [
+              "of",
+              "required preposition",
+              "link after gostar",
+              "no direct translation",
+              "to"
+            ]
+          }
+        ]
+      },
+      "word": "5d079b403953bab81c5e511376100545c2450bf4cce36b5751e3fe97f19e8f3b",
+      "recording": "6f6f4588173f341c4adc3b4917e0e65b8f22b010d3fdcbab4126180ffee91a60",
+      "context": "Gosto requires de before its complement."
+    },
+    {
+      "id": "cdd-br-esse-pronoun",
+      "lemma": "esse",
+      "gloss": "that one; this one (contextual)",
+      "pos": "pronoun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Esse é o que eu quero.",
+        "translation": "That is the one I want.",
+        "answer": "Esse"
+      },
+      "pronunciation": {
+        "ipa": "/ˈesi/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "esse"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "esse"
+      ],
+      "teaching": {},
+      "word": "025fa6efb49dec4d30c72590281cf8104dbc5f4801ddb7e396a2c9b2d2c2dd9b",
+      "recording": "8a0274f153f2f10d031a7804692cefe423800589fa318f1e20f2ee8c6cc2511d",
+      "image": "adcc7990f1f8ee30a177f285c0f43bbe16ab7e2812ec9c5a898c6177413f18d6"
+    },
+    {
+      "id": "cdd-br-irmao-vocative",
+      "lemma": "irmão",
+      "gloss": "brother; man (form of address)",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Valeu pela ajuda, irmão.",
+        "translation": "Thanks for the help, man.",
+        "answer": "irmão"
+      },
+      "pronunciation": {
+        "ipa": "/iʁˈmɐ̃w̃/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "irmão"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "irmão"
+      ],
+      "teaching": {},
+      "word": "8416865db9eba5d4f85b202c8b049a278d84b522380a52871f4bb002e8597dd6",
+      "recording": "4faf713300d8fc01fa5d8ff376ef04b4264b9781e2865f04a3c18ea74290112b",
+      "context": "Informal vocative used to address a friend."
+    },
+    {
+      "id": "cdd-br-matar-kill",
+      "lemma": "matar",
+      "gloss": "to kill",
+      "pos": "verb",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "A doença pode matar o animal.",
+        "translation": "The disease can kill the animal.",
+        "answer": "matar"
+      },
+      "pronunciation": {
+        "ipa": "/maˈtaʁ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "matar"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "matar"
+      ],
+      "teaching": {},
+      "word": "669c3b57697fc437421e1247d0df863abfefcd7365b74f2675d155f4dd8e9e28",
+      "recording": "c7c057dafda5fb31476fb028e7483a647fa95d36cd5fde8bf0842e188add46c6",
+      "context": "The verb describes causing death without depicting violence."
+    },
+    {
+      "id": "cdd-br-o-question",
+      "lemma": "o",
+      "gloss": "what (with que or quê in questions)",
+      "pos": "particle",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "O que você quer comer?",
+        "translation": "What do you want to eat?",
+        "answer": "O"
+      },
+      "pronunciation": {
+        "ipa": "/u/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "o"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "o"
+      ],
+      "teaching": {
+        "explanation": "O que forms a question meaning what.",
+        "contextualMeaning": true,
+        "contextualProduction": true,
+        "contextualAnswers": [
+          {
+            "form": "O",
+            "cue": "The highlighted o is used together with que.",
+            "answers": [
+              "what",
+              "part of what",
+              "question marker"
+            ]
+          }
+        ]
+      },
+      "word": "27d82320560c8f547538b944dca3abac3eda833369b66a190c231a4c02ade323",
+      "recording": "da5dc5eddf2c5f5ec53f23bb1c21422264db6142c562b88074d06e10f250a6b9",
+      "context": "O accompanies que in the interrogative expression."
+    },
+    {
+      "id": "cdd-br-pra-direction",
+      "lemma": "para",
+      "gloss": "toward; out (motion complement)",
+      "pos": "preposition",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "O cachorro correu pra dentro da casa.",
+        "translation": "The dog ran inside the house.",
+        "answer": "pra"
+      },
+      "pronunciation": {
+        "ipa": "/ˈpaɾɐ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "para"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "para"
+      ],
+      "teaching": {
+        "explanation": "Pra is a colloquial contraction of para, used for direction.",
+        "contextualMeaning": true,
+        "contextualProduction": true,
+        "contextualAnswers": [
+          {
+            "form": "pra",
+            "cue": "Pra dentro means into or inside.",
+            "answers": [
+              "to",
+              "towards",
+              "toward",
+              "into",
+              "inside",
+              "in",
+              "to the inside"
+            ]
+          }
+        ]
+      },
+      "word": "19234162e93e85bc6ce6476c890d970b202195bf73aa6b72c0644ca1ce3f639e",
+      "recording": "eba80e48a9924d3387750f72a965413393ddc71b9641360cf0e2f2ce77b2d6ff",
+      "image": "87d8c0d8f79bbaa183c2d896098e5f0521dba294960e239d28b9af7bf4bbb0e8"
+    },
+    {
+      "id": "cdd-br-que-relative",
+      "lemma": "que",
+      "gloss": "who; that; which",
+      "pos": "pronoun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "O livro que você me deu é ótimo.",
+        "translation": "The book that you gave me is great.",
+        "answer": "que"
+      },
+      "pronunciation": {
+        "ipa": "/ki/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "que"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "que"
+      ],
+      "teaching": {
+        "explanation": "Que introduces a relative clause describing a preceding noun.",
+        "contextualMeaning": true,
+        "contextualProduction": true,
+        "contextualAnswers": [
+          {
+            "form": "que",
+            "cue": "Here que links the book to what the speaker says about it.",
+            "answers": [
+              "that",
+              "which",
+              "relative pronoun"
+            ]
+          }
+        ]
+      },
+      "word": "0f2688f833e516b098deb7dd6099b3dd57ee949aa591dee456365f573196b682",
+      "recording": "14cbe731d61075862f09bd9a675c74a67af1127a503e69e1ec788ba1e6545f4e",
+      "context": "Relative pronoun links the book to its description."
+    },
+    {
+      "id": "cdd-br-que-ter",
+      "lemma": "que",
+      "gloss": "to (in have to)",
+      "pos": "conjunction",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Tenho que sair cedo.",
+        "translation": "I have to leave early.",
+        "answer": "que"
+      },
+      "pronunciation": {
+        "ipa": "/ki/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "que"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "que"
+      ],
+      "teaching": {
+        "explanation": "Ter que plus an infinitive expresses obligation.",
+        "contextualMeaning": true,
+        "contextualProduction": true,
+        "contextualAnswers": [
+          {
+            "form": "que",
+            "cue": "Que connects the form of ter to the required action.",
+            "answers": [
+              "have to",
+              "to",
+              "obligation marker",
+              "must"
+            ]
+          }
+        ]
+      },
+      "word": "0f2688f833e516b098deb7dd6099b3dd57ee949aa591dee456365f573196b682",
+      "recording": "56a9ca028390ad5767cd25b852f4d804cf9314da0773875ccfd9ac5e131b15e9",
+      "context": "Que links ter to an infinitive in the obligation construction."
+    },
+    {
+      "id": "cdd-br-ser-focus",
+      "lemma": "ser",
+      "gloss": "focus marker in é que and related constructions",
+      "pos": "verb",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "É aqui que eu trabalho.",
+        "translation": "This is where I work.",
+        "answer": "É"
+      },
+      "pronunciation": {
+        "ipa": "/seʁ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "ser"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "ser"
+      ],
+      "teaching": {
+        "explanation": "The é ... que construction emphasizes one part of a sentence.",
+        "contextualMeaning": true,
+        "contextualProduction": true,
+        "contextualAnswers": [
+          {
+            "form": "É",
+            "cue": "É here introduces the emphasized location; the English translation may use “this is where”.",
+            "answers": [
+              "it is",
+              "this is",
+              "is",
+              "focus marker",
+              "emphasis"
+            ]
+          }
+        ]
+      },
+      "word": "4873a85b390b20a8c2e976357eab27e458de01aafe5db455d05d3386b1023544",
+      "recording": "c9b3f155e14f892ec167052c198e4b65ad761d3b5622bf73e74e7ae2c6f4fb1e",
+      "context": "Cleft construction emphasizes a location."
+    },
+    {
+      "id": "cdd-br-ter-obligation",
+      "lemma": "ter",
+      "gloss": "to have to",
+      "pos": "verb",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Vou ter que estudar à noite.",
+        "translation": "I will have to study at night.",
+        "answer": "ter"
+      },
+      "pronunciation": {
+        "ipa": "/teʁ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "ter"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "ter"
+      ],
+      "teaching": {
+        "explanation": "Ter que plus an infinitive expresses obligation.",
+        "contextualMeaning": true,
+        "contextualProduction": true,
+        "contextualAnswers": [
+          {
+            "form": "ter",
+            "cue": "Notice the infinitive after que.",
+            "answers": [
+              "have to",
+              "to have to",
+              "must"
+            ]
+          }
+        ]
+      },
+      "word": "b892c66475c29f34297b7d28b59e4ad41c2c9f098ea6264c86d1f866fc1ac6c2",
+      "recording": "8a1b5b66f6ecf07f43e3f27b857245d93962d5a41b6ce796c208048ae4715677",
+      "context": "Ter que expresses obligation."
+    },
+    {
+      "id": "cdd-br-ter-possess",
+      "lemma": "ter",
+      "gloss": "to have; to possess",
+      "pos": "verb",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Ela tem três livros.",
+        "translation": "She has three books.",
+        "answer": "tem"
+      },
+      "pronunciation": {
+        "ipa": "/teʁ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "ter"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "ter"
+      ],
+      "teaching": {
+        "explanation": "Ter expresses possession. Forms vary by person: eu tenho, tu tens, ele/ela tem.",
+        "syllables": "ter",
+        "stress": "ter",
+        "contextualMeaning": true,
+        "contextualProduction": true,
+        "contextualAnswers": [
+          {
+            "form": "tem",
+            "answers": [
+              "has",
+              "have",
+              "to have",
+              "possesses"
+            ]
+          },
+          {
+            "form": "tens",
+            "answers": [
+              "you have",
+              "have",
+              "to have"
+            ]
+          },
+          {
+            "form": "ter",
+            "answers": [
+              "to have",
+              "have"
+            ]
+          }
+        ],
+        "definition": "Forma de ter usada com tu para indicar posse.",
+        "situation": "Tell a familiar person that they have the key; recall the tu form of ter.",
+        "distractors": [
+          "you lose",
+          "you give",
+          "you buy"
+        ],
+        "grammar": "Present indicative: tenho, tens, tem, temos, tendes, têm. In Brazil você usually takes tem; in Portugal tu takes tens.",
+        "memoryAid": "Picture something you have in your hands.",
+        "hints": [
+          "Tens is used with tu; tem with você or ele."
+        ],
+        "combinations": [
+          "tens tempo"
+        ],
+        "examples": [
+          {
+            "sentence": "Tens uma caneta?",
+            "translation": "Do you have a pen?",
+            "answer": "Tens"
+          },
+          {
+            "sentence": "Quero ter um jardim.",
+            "translation": "I want to have a garden.",
+            "answer": "ter"
+          },
+          {
+            "sentence": "Tens dois bilhetes na mala.",
+            "translation": "You have two tickets in your bag.",
+            "answer": "Tens"
+          },
+          {
+            "sentence": "Tens a chave contigo?",
+            "translation": "Do you have the key with you?",
+            "answer": "Tens"
+          },
+          {
+            "sentence": "Tens tempo amanhã?",
+            "translation": "Do you have time tomorrow?",
+            "answer": "Tens"
+          }
+        ]
+      },
+      "word": "b892c66475c29f34297b7d28b59e4ad41c2c9f098ea6264c86d1f866fc1ac6c2",
+      "recording": "a6cd7ca0ad02aab701a877e6aa9e8610f8cc047d12f661c0131e5940c9e2e5a9",
+      "image": "daa7ebd93ffd80b8c9af492010e0279875da77ac2e7efe05984e924f32ebf9e7"
+    },
+    {
+      "id": "cdd-br-teu",
+      "lemma": "teu",
+      "gloss": "your (singular, familiar)",
+      "pos": "determiner",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Onde está teu casaco?",
+        "translation": "Where is your coat?",
+        "answer": "teu"
+      },
+      "pronunciation": {
+        "ipa": "/tew/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, using the Nuance symbol guide https://docs.nuance.com/mix/apis/nr-grpc/v1/ref-topics/language-packs/pt-br/ and citation forms. Function words vary in connected speech.",
+        "status": "verified"
+      },
+      "accepted": [
+        "teu"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "teu"
+      ],
+      "teaching": {
+        "explanation": "Familiar second-person possessive determiner.",
+        "syllables": "teu",
+        "stress": "teu",
+        "distractors": [
+          "my",
+          "our",
+          "their"
+        ],
+        "grammar": "Agrees with possessed noun: teu, tua, teus, tuas.",
+        "related": [
+          {
+            "id": "cdd-br-meu",
+            "relationship": "related"
+          }
+        ],
+        "memoryAid": "Picture returning something belonging to a friend.",
+        "hints": [
+          "Teu is possessive; te is an object pronoun."
+        ],
+        "combinations": [
+          "o teu casaco"
+        ],
+        "examples": [
+          {
+            "sentence": "A tua bicicleta está aqui.",
+            "translation": "Your bicycle is here.",
+            "answer": "tua"
+          },
+          {
+            "sentence": "Trouxe o teu livro.",
+            "translation": "I brought your book.",
+            "answer": "teu"
+          },
+          {
+            "sentence": "Onde está a tua chave?",
+            "translation": "Where is your key?",
+            "answer": "tua"
+          },
+          {
+            "sentence": "O teu casaco está aqui.",
+            "translation": "Your coat is here.",
+            "answer": "teu"
+          },
+          {
+            "sentence": "Gosto da tua mochila.",
+            "translation": "I like your backpack.",
+            "answer": "tua"
+          }
+        ]
+      },
+      "word": "7da6c4537e4b62ef9452acdb642798e3d4357f99e83d13803776f731c4798aba",
+      "recording": "db17523348a9836bde5977549e8fb109056996a6851bd70871132bc58a2afaaa",
+      "context": "Possessive determiner agrees with casaco."
+    },
+    {
+      "id": "cdd-br-agora-now",
+      "lemma": "agora",
+      "gloss": "now; at this point",
+      "pos": "adverb",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Quero começar agora.",
+        "translation": "I want to start now.",
+        "answer": "agora"
+      },
+      "pronunciation": {
+        "ipa": "/aˈɡɔɾɐ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+        "status": "verified"
+      },
+      "accepted": [
+        "agora"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "agora"
+      ],
+      "teaching": {},
+      "word": "3bf55211c591fbc4d3414bd21c4cf634f6e89cd9b202361392eb0d5339ae22e1",
+      "recording": "985d55bde2d37d5938109b2407635b9014be0cd18024a8fa128ec7f22845d168",
+      "context": "Refers to the immediate present."
+    },
+    {
+      "id": "cdd-br-aquele-det",
+      "lemma": "aquele",
+      "gloss": "that; those (before a noun)",
+      "pos": "determiner",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Aquele prédio é muito alto.",
+        "translation": "That building is very tall.",
+        "answer": "Aquele"
+      },
+      "pronunciation": {
+        "ipa": "/aˈkeli/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+        "status": "verified"
+      },
+      "accepted": [
+        "aquele"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "aquele"
+      ],
+      "teaching": {},
+      "word": "ded3e739d6a119b8b6998d0afbc6e2545ec6a02bb06565be593a44599751a966",
+      "recording": "9eb324edc7b98dfe5dd1df31ce68ed9612cf34dade2d6bd8be17818129dad53b",
+      "image": "cb5b45c37e21ab9542c9042d92bd36eead5cf89328fcb03f4b36f9f5bd34ef28"
+    },
+    {
+      "id": "cdd-br-dar-transfer",
+      "lemma": "dar",
+      "gloss": "to give; to hand over; to provide",
+      "pos": "verb",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Ela vai dar um presente à amiga.",
+        "translation": "She is going to give a gift to her friend.",
+        "answer": "dar"
+      },
+      "pronunciation": {
+        "ipa": "/daʁ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+        "status": "verified"
+      },
+      "accepted": [
+        "dar"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "dar"
+      ],
+      "teaching": {},
+      "word": "b7840ba57e2a61a1c61b7d085d5ddf2697624d3206e28b2e3a6db5ac97cb17a0",
+      "recording": "b5f6e27c5ab25271f314d93595cf22bc365644fb8b6a90b1c88321b7b2f4fe8a",
+      "image": "0bb43d09fb09151df96308e9211cc5f62d8f2cd5ac21bed3c515df28a96989b2"
+    },
+    {
+      "id": "cdd-br-e-follow-up",
+      "lemma": "e",
+      "gloss": "and what about…?; and…?",
+      "pos": "conjunction",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "E o seu irmão?",
+        "translation": "And what about your brother?",
+        "answer": "E"
+      },
+      "pronunciation": {
+        "ipa": "/i/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+        "status": "verified"
+      },
+      "accepted": [
+        "e"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "e"
+      ],
+      "teaching": {},
+      "word": "79dbb92ccd4dbdaf6bc64fc192e92213fce56131b1b115c5c058528860ec1c9f",
+      "recording": "3b657236f38694b66785141b5762ca77cf63a71185192777d533fdbfc00c0a4b",
+      "context": "A follow-up question requesting information about another person."
+    },
+    {
+      "id": "cdd-br-ficar-remain",
+      "lemma": "ficar",
+      "gloss": "to stay; to remain",
+      "pos": "verb",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Vou ficar em casa hoje.",
+        "translation": "I will stay home today.",
+        "answer": "ficar"
+      },
+      "pronunciation": {
+        "ipa": "/fiˈkaʁ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+        "status": "verified"
+      },
+      "accepted": [
+        "ficar"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "ficar"
+      ],
+      "teaching": {
+        "explanation": "Fiques is the familiar subjunctive of ficar, to stay or remain.",
+        "syllables": "fi-car",
+        "stress": "car",
+        "definition": "Forma do conjuntivo de ficar usada com tu.",
+        "situation": "Complete a wish that someone familiar stays here, in the tu conjunctive form.",
+        "distractors": [
+          "you leave",
+          "you arrive",
+          "you return"
+        ],
+        "grammar": "Present subjunctive: fiques; negative imperative uses the same form.",
+        "memoryAid": "Picture someone staying where they are while other people leave.",
+        "hints": [
+          "Ficas is indicative; fiques is subjunctive."
+        ],
+        "combinations": [
+          "espero que fiques"
+        ],
+        "examples": [
+          {
+            "sentence": "Quero que fiques aqui mais um pouco.",
+            "translation": "I want you to stay here a little longer.",
+            "answer": "fiques"
+          },
+          {
+            "sentence": "Podes ficar em casa.",
+            "translation": "You can stay at home.",
+            "answer": "ficar"
+          },
+          {
+            "sentence": "É melhor que fiques no hotel.",
+            "translation": "It is better for you to stay at the hotel.",
+            "answer": "fiques"
+          },
+          {
+            "sentence": "Espero que fiques aqui.",
+            "translation": "I hope you stay here.",
+            "answer": "fiques"
+          },
+          {
+            "sentence": "É melhor que fiques em casa.",
+            "translation": "It is better that you stay at home.",
+            "answer": "fiques"
+          }
+        ]
+      },
+      "word": "c68aba95a204b02b864f15b875f3cfafff7433e45b820e3d8f718ab8fd1631e6",
+      "recording": "b567410c0c747bec7b6d1542f79ff5e4b14e0cb97970adb7f7f1d5d1c7965b2e",
+      "context": "Contrasts leaving with remaining at home."
+    },
+    {
+      "id": "cdd-br-me-indirect",
+      "lemma": "me",
+      "gloss": "to me; for me",
+      "pos": "pronoun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Ela me contou uma novidade.",
+        "translation": "She told me some news.",
+        "answer": "me"
+      },
+      "pronunciation": {
+        "ipa": "/mi/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+        "status": "verified"
+      },
+      "accepted": [
+        "me"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "me"
+      ],
+      "teaching": {},
+      "word": "fad967b412f987200b6a1b3b09de58bdf8f451b9f4332e01c1c6fc5a3bd54bfc",
+      "recording": "f64703fffacdfe816f588c3f5b5ecd2a4b028bb2e56aa8b3400c606b45ac13dd",
+      "context": "Indirect object pronoun, recipient of information."
+    },
+    {
+      "id": "cdd-br-mim",
+      "lemma": "mim",
+      "gloss": "me (after a preposition)",
+      "pos": "pronoun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Este presente é para mim.",
+        "translation": "This gift is for me.",
+        "answer": "mim"
+      },
+      "pronunciation": {
+        "ipa": "/mĩ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+        "status": "verified"
+      },
+      "accepted": [
+        "mim"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "mim"
+      ],
+      "teaching": {},
+      "word": "1f9d873fef1402c869bfc61a2754983d62c7a8fc2ff25f1431f6f6ba3ebdd3f4",
+      "recording": "bf09828942f2dbc1983cafe2f1e26b640072f22a34a4a7db1991c33bd2e29aaa",
+      "context": "After the preposition para, first-person singular pronoun."
+    },
+    {
+      "id": "cdd-br-moleque-address",
+      "lemma": "moleque",
+      "gloss": "kid (informal or belittling address)",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Moleque, venha ver isso!",
+        "translation": "Kid, come and see this!",
+        "answer": "Moleque"
+      },
+      "pronunciation": {
+        "ipa": "/moˈlɛki/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+        "status": "verified"
+      },
+      "accepted": [
+        "moleque"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "moleque"
+      ],
+      "teaching": {},
+      "word": "0cca258b249c40b16922eeadd1796229288deb48c2b22f6a3b37fccd141c81ec",
+      "recording": "46a5933d0191c387b5fa570571f30f48d879ca5bf88bf870f036acb26896aafc",
+      "context": "Familiar or belittling form of address, depends on tone and relationship."
+    },
+    {
+      "id": "cdd-br-nada",
+      "lemma": "nada",
+      "gloss": "nothing; anything in negative clauses",
+      "pos": "pronoun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Não encontrei nada na gaveta.",
+        "translation": "I found nothing in the drawer.",
+        "answer": "nada"
+      },
+      "pronunciation": {
+        "ipa": "/ˈnadɐ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+        "status": "verified"
+      },
+      "accepted": [
+        "nada"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "nada"
+      ],
+      "teaching": {},
+      "word": "81a40ce16a15b23fa20bec0fcaf1a70534af23db351c78e9192f6ef6ca7b7504",
+      "recording": "413f224efaa6d89db2ffe43c671054094d374dbdc8b08ad39ddda17cf22dd7dc",
+      "image": "ae4dd95934cce51b6b72537f39b9e65d6bc42e1f79a10fe857a20dfb63bbf97e"
+    },
+    {
+      "id": "cdd-br-quem",
+      "lemma": "quem",
+      "gloss": "who; whoever",
+      "pos": "pronoun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Quem deixou a luz acesa?",
+        "translation": "Who left the light on?",
+        "answer": "Quem"
+      },
+      "pronunciation": {
+        "ipa": "/kẽj̃/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+        "status": "verified"
+      },
+      "accepted": [
+        "quem"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "quem"
+      ],
+      "teaching": {},
+      "word": "ba883c17bded69c80c03a0446e1f10d3ffd4a55f9a60175da682ef9b9c457428",
+      "recording": "626feb7326ac626260a22bbfaad22677e3c795d520d87fc16207de860c90de37",
+      "context": "Interrogative pronoun asking for the identity of a person."
+    },
+    {
+      "id": "cdd-br-rapaz-address",
+      "lemma": "rapaz",
+      "gloss": "man; mate; guy (as address)",
+      "pos": "noun",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Rapaz, você chegou cedo!",
+        "translation": "Man, you arrived early!",
+        "answer": "Rapaz"
+      },
+      "pronunciation": {
+        "ipa": "/xaˈpas/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+        "status": "verified"
+      },
+      "accepted": [
+        "rapaz"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "rapaz"
+      ],
+      "teaching": {},
+      "word": "8bfeeed239fb78c8e077a32e2fcf422c0ad4db779e72b870fdf7524daa474945",
+      "recording": "7a7a3f7aed0e7e07286c16e1959e0994602cfefb3a6ab08be4bb43e0c81a5736",
+      "context": "Informal vocative addressing a familiar person."
+    },
+    {
+      "id": "cdd-br-saber-know",
+      "lemma": "saber",
+      "gloss": "to know; to be aware",
+      "pos": "verb",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Quero saber a resposta.",
+        "translation": "I want to know the answer.",
+        "answer": "saber"
+      },
+      "pronunciation": {
+        "ipa": "/saˈbeʁ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+        "status": "verified"
+      },
+      "accepted": [
+        "saber"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "saber"
+      ],
+      "teaching": {
+        "explanation": "To know a fact or know how to do something.",
+        "definition": "Ter conhecimento de um facto ou saber fazer algo.",
+        "situation": "You know the answer to a factual question. Recall the verb.",
+        "distractors": [
+          "to forget",
+          "to doubt",
+          "to guess"
+        ],
+        "grammar": "Irregular verb: sei, sabes, sabe.",
+        "hints": [
+          "Conhecer often means knowing a person or place."
+        ],
+        "combinations": [
+          "saber a resposta"
+        ],
+        "examples": [
+          {
+            "sentence": "Sei a resposta.",
+            "translation": "I know the answer.",
+            "answer": "Sei"
+          },
+          {
+            "sentence": "Quero saber a verdade.",
+            "translation": "I want to know the truth.",
+            "answer": "saber"
+          }
+        ]
+      },
+      "word": "472f9b94c171e2df43f400d2f3475df057dc2912d21df85bc354485acfbbb68c",
+      "recording": "66550c5e888d27193a90dcea22bd651636ab0d115ac37c6cbb87f7bc28e6fc98",
+      "context": "Saber refers to knowing facts or information."
+    },
+    {
+      "id": "cdd-br-sair-leave",
+      "lemma": "sair",
+      "gloss": "to leave; to go out",
+      "pos": "verb",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Preciso sair antes das oito.",
+        "translation": "I need to leave before eight.",
+        "answer": "sair"
+      },
+      "pronunciation": {
+        "ipa": "/saˈiʁ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+        "status": "verified"
+      },
+      "accepted": [
+        "sair"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "sair"
+      ],
+      "teaching": {},
+      "word": "9fe5449d1bad05508aba69d22fa1581e56ff9fd04004774edcb39d74da59e5b3",
+      "recording": "83005cfd067037684169ac8acb457ff74027f2e3f6704a9e7dd9b1aa625f410d",
+      "image": "45209692f43c0eef97c6828a76a59581248d7acabc17d2f81e2ecfdbc15a983f"
+    },
+    {
+      "id": "cdd-br-se-conditional",
+      "lemma": "se",
+      "gloss": "if",
+      "pos": "conjunction",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Se chover, eu fico em casa.",
+        "translation": "If it rains, I will stay home.",
+        "answer": "Se"
+      },
+      "pronunciation": {
+        "ipa": "/si/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+        "status": "verified"
+      },
+      "accepted": [
+        "se"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "se"
+      ],
+      "teaching": {
+        "definition": "Introduz uma condição.",
+        "situation": "Imagine a plan depending on the weather.",
+        "grammar": "Conditional conjunction; distinct from the reflexive pronoun.",
+        "semanticClue": "Imagine a plan depending on the weather.",
+        "hints": [
+          "Think of the condition before its possible consequence.",
+          "Recall the expression using the situation: Imagine a plan depending on the weather."
+        ],
+        "combinations": [
+          "se chover"
+        ],
+        "examples": [
+          {
+            "sentence": "Se chover, levo um guarda-chuva.",
+            "translation": "If it rains, I'll take an umbrella.",
+            "answer": "Se"
+          },
+          {
+            "sentence": "Se tiveres tempo, telefona-me.",
+            "translation": "If you have time, call me.",
+            "answer": "Se"
+          }
+        ]
+      },
+      "word": "b9ccab5d4c6e99091300a8a791f25a4e84411d28ab5c1b8ad090849aabd793e5",
+      "recording": "f2d1f3de1a7703a5a0aa9c44764fc87ce2543a64efae91fa7b7700834b55fef4",
+      "context": "Conditional conjunction introduces a possible event."
+    },
+    {
+      "id": "cdd-br-ter-existential",
+      "lemma": "ter",
+      "gloss": "there is; there are",
+      "pos": "verb",
+      "locale": "pt-BR",
+      "example": {
+        "sentence": "Tem um gato na varanda.",
+        "translation": "There is a cat on the balcony.",
+        "answer": "Tem"
+      },
+      "pronunciation": {
+        "ipa": "/teʁ/",
+        "convention": "phonemic",
+        "evidence": "Brazilian Portuguese IPA text check, checked against the local pt-BR Cadu phonemizer and Brazilian Portuguese citation and connected forms. Regional consonant and unstressed-vowel variants occur.",
+        "status": "verified"
+      },
+      "accepted": [
+        "ter"
+      ],
+      "register": "Neutral",
+      "forms": [
+        "ter"
+      ],
+      "teaching": {},
+      "word": "8e4b2d94b5374be3923b706bc13b8b37c0a9896ef9a48b85aeef8549c778be06",
+      "recording": "e39a3314c0b120945ed78824fdef205a375bdf52d58ead6e4253d5b8e5b8ec6c",
+      "image": "252f388306ead3330c9b6569ac70e64f4be83f4c921eca5b83ebef9bd9dff778"
+    }
+  ]
+}
