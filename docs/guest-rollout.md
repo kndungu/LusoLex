@@ -23,3 +23,17 @@ LUSOLEX_CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" no
 ```
 
 Pending work includes guest-created collections, listening companions, offline download controls, per-day history summaries, repeatable import and account recovery. Physical device verification is still pending. The existing migration remains explicitly triggered and one-time.
+
+## Release 2
+
+Release 1 source e1dab12, Pages 7b4ada4, live JavaScript SHA-256 23f8c34383aea631564995b74edb932d37ae07bb1c2f87dce8fcdab830a55079.
+
+Guests can now use the source creator with automatic matching, exercise recorded senses across dialects, add local recordings or direct YouTube links, and save Listen edits locally. Search remains authenticated. Guest backup v4 optionally contains private source text and companion metadata. Original audio stays separate. Existing v1–3 backups remain readable. Restoring to a guest profile reinstalls recognized public courses. Public courses share a static application catalogue, not a separately fetched remote feed.
+
+Settings now previews guest progress before a merge, refuses stale previews and allows later imports when the guest history changes. Account preferences win on established accounts. First import may bring active public sessions. Later imports do not resurrect sessions. Guest-created packs and recordings remain in the local guest profile. Only the learning history and public references travel to the account. The code does not erase the guest copy. Consent remains explicit on shared devices.
+
+TypeScript, 105 Vitest checks and the expanded guest browser test passed. Chrome tested an offline text import with four matched words and persistence of attached audio after reload. The account merge and backup checks use isolated IndexedDB. No production account reset or signup configuration change. The new shell is 2,842 KiB. Buffer follows daily order and includes active prompts.
+
+### Resume here
+
+Start with git status -sb and git log -3 --oneline, then run the checks above. Next, exercise migration between two isolated real authenticated profiles on a test backend, including reinstallation and reset. Add storage controls, per-day activity summaries, and an independent versioned discovery feed. Verify iPad and Android installs. Review missing public audio before expanding Sporting, Vitória and Cidade. Keep the starter and public selections distinct from the private full editions. Verify signups and recovery before opening registration.

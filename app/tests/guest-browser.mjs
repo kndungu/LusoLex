@@ -64,6 +64,21 @@ try{
   await page.waitForURL(/#study/);
   await page.reload();
   await page.waitForURL(/#study/);
+  await go('library');
+  await button('Create a pack').click();
+  await page.getByLabel('Pack title (optional)').fill('My local recording');
+  await page.getByLabel('Portuguese source text').fill('Água, casa, rua, escola.');
+  await button('Import automatically').click();
+  await page.getByRole('region',{name:'Pack ready'}).getByText(/4 ready to study/).waitFor();
+  await button('Play song').click();
+  await page.locator('.listen-setup input[type=file]').setInputFiles({
+    name:'local.mp3',mimeType:'audio/mpeg',buffer:await readFile('dist/'+media.find(([f])=>f.endsWith('.mp3'))[0])
+  });
+  await page.locator('audio[src^="blob:"]').first().waitFor({state:'attached'});
+  await page.reload();
+  await page.locator('audio[src^="blob:"]').first().waitFor({state:'attached'});
+  assert.equal(await button('Find on YouTube').count(),0);
+  console.log('PASS offline personal pack creation, matching and attached audio after reload');
   assert.deepEqual(errors,[]);
   console.log('PASS guest practice, playback, retry, three installations, offline reload, Listen resume and study');
 } finally {await browser?.close();server.close();}

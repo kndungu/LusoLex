@@ -6,6 +6,7 @@ import { cloudAuth, exchangeStudy, installCloudPack, listCloudPacks, signIn, typ
 import { syncStudy } from './cloud-sync';
 import { publicCourses,resolveCourse,starterId } from './public-courses';
 import { db, installPack, initialize, initialCloudState, queueCloud, readStudy, reconcileDownloadedSessions, selectCloudCollection, updateSettings, type StudyDatabase } from './db';
+import { digest } from './pack';
 import { defaultSettings } from './study';
 
 export function useCloudSession() {
@@ -145,17 +146,31 @@ export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
   return { syncError, hydrated, catalog, catalogState, syncNow: () => run.current() };
 }
 
-export async function bringLocalProgress(database: StudyDatabase, selection?: string | null) {
+async function guestTransfer(){
+  const source=await readStudy(db);
+  const backup=await makeBackup(db,false,source);
+  const revision=await digest(new TextEncoder().encode(JSON.stringify([
+    backup.reviews.map(r=>r.id),backup.introductions,backup.seeds,backup.releases,backup.settings,
+  ])).buffer);
+  return {backup,source,revision};
+}
+
+export async function bringLocalProgress(database: StudyDatabase, selection?: string | null, confirmedRevision?:string) {
   await initialize(db);
-  const [backup, source, assets] = await Promise.all([makeBackup(db), readStudy(db), db.assets.toArray()]);
+  const {backup,source,revision}=await guestTransfer();
+  if(confirmedRevision && revision!==confirmedRevision) throw new Error('Guest progress changed. Reopen Settings to check it before merging.');
+  const assets=source.releases.some(p=>p.kind!=='source' && p.kind!=='practice' && !publicCourses.some(c=>c.id===p.id))
+    ? await db.assets.toArray() : [];
   await database.transaction('rw', [
     database.reviews, database.introductions, database.progress, database.cloudState, database.settings, database.outbox,
     database.sessions, database.packs, database.assets, database.collections,
   ], async () => {
     const current = await database.cloudState.get('sync') ?? initialCloudState;
-    if (current.migrated) return;
+    if (current.guestRevision===revision) return;
     // Transfer the device's existing offline copy without uploading content or changing the guest database.
+    const localOnly=new Set(source.releases.filter(p=>p.kind==='source').map(p=>p.key));
     for (const pack of source.releases) {
+      if(localOnly.has(pack.key)) continue;
       const match = await database.packs.get(pack.key);
       if (match && match.manifestHash !== pack.manifestHash) throw new Error('An existing pack version differs between profiles.');
       if (!match) {
@@ -169,7 +184,7 @@ export async function bringLocalProgress(database: StudyDatabase, selection?: st
     await mergeStudyHistory(database, backup, true);
     const existing = (await database.settings.get('settings'))?.value;
     // Keep established preferences. updateSettings merges sentence events independently.
-    await updateSettings(current.cursor && existing ? {
+    await updateSettings((current.cursor || current.migrated) && existing ? {
       ...existing, sentenceReviews:backup.settings.sentenceReviews,
       sentenceCompletions:backup.settings.sentenceCompletions,
       reviewSnoozes:backup.settings.reviewSnoozes,
@@ -180,36 +195,41 @@ export async function bringLocalProgress(database: StudyDatabase, selection?: st
         await selectCloudCollection(database,item.id);
     }
     if (selection || source.packs.length > 1) {
-      const selected = source.packs.find((pack) => pack.id === selection) ?? source.packs.find((pack) => pack.kind !== 'practice');
+      const selected = source.packs.find(pack => pack.id===selection && !localOnly.has(pack.key)) ?? source.packs.find(pack => pack.kind!=='practice' && !localOnly.has(pack.key));
       if (current.selection || selected) await selectCloudCollection(database, current.selection ?? selected!.id);
     }
-    for (const session of source.sessions) {
+    for (const session of current.migrated ? [] : source.sessions) {
+      if(localOnly.has(session.packKey) || session.prompts.some(prompt=>localOnly.has(prompt.packKey ?? session.packKey))) continue;
       if (await database.sessions.get(session.id)) continue;
       await database.sessions.put(session);
       await queueCloud(database, 'pack-session', session.id, session);
     }
-    await database.cloudState.put({ ...(await database.cloudState.get('sync') ?? current), migrated: true });
+    await database.cloudState.put({ ...(await database.cloudState.get('sync') ?? current), migrated: true, guestRevision:revision });
   });
 }
 
-export function CloudAccount({ account, hydrated, syncNow, busy, migrated, error, onMigrate, perform }: {
+export function CloudAccount({ account, hydrated, syncNow, busy, guestRevision, error, onMigrate, perform }: {
   account?: AuthSession; hydrated: boolean; syncNow: () => void; busy: boolean;
-  migrated: boolean; error: string; onMigrate: () => Promise<void>; perform: (action: () => Promise<void>) => void;
+  guestRevision?: string; error: string; onMigrate: (revision:string) => Promise<void>; perform: (action: () => Promise<void>) => void;
 }) {
-  const [hasLocalProgress, setHasLocalProgress] = useState(false);
+  const [preview,setPreview]=useState<{revision:string;words:number;answers:number;sentences:number}>();
   const userId = account?.user.id;
   useEffect(() => {
-    if (!userId || migrated) return;
-    let active = true;
-    void readStudy(db).then(({ reviews, introductions, config, sessions, packs }) => {
-      if (active) setHasLocalProgress(Boolean(reviews.length || introductions.length || sessions.length
-        || packs.some((pack) => pack.kind !== 'practice' && pack.id!==starterId) || JSON.stringify(config) !== JSON.stringify(defaultSettings)));
-    }).catch(() => { if (active) setHasLocalProgress(false); });
-    return () => { active = false; };
-  }, [migrated, userId]);
+    setPreview(undefined);
+    if (!userId || !hydrated) return;
+    let active=true;
+    void guestTransfer().then(({backup,source,revision})=>{
+      if(!active || revision===guestRevision) return;
+      const {reviews,introductions,config,sessions,packs}=source;
+      if(reviews.length || introductions.length || sessions.length || backup.reviews.length ||
+        packs.some(p=>p.kind!=='practice' && p.kind!=='source' && p.id!==starterId) || JSON.stringify(config)!==JSON.stringify(defaultSettings))
+        setPreview({revision,words:introductions.length,answers:reviews.length,sentences:Object.keys(config.sentenceCompletions??{}).length});
+    }).catch(()=>{if(active)setPreview(undefined);});
+    return ()=>{active=false;};
+  },[guestRevision,userId,hydrated]);
   if (!cloudAuth) return null;
   const auth = cloudAuth;
-  const canMigrate = hydrated && hasLocalProgress && !migrated;
+  const canMigrate = hydrated && preview;
 
   function submitCredentials(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -227,10 +247,10 @@ export function CloudAccount({ account, hydrated, syncNow, busy, migrated, error
     {account ? <>
       <p>{account.user.email}</p>
       <p className="muted">Progress syncs automatically.</p>
-      {canMigrate && <p className="muted">Merge this browser’s learning history and public courses. Existing account preferences take priority. Your local copy stays on this device.</p>}
+      {canMigrate && <p className="muted">Guest history on this browser includes {canMigrate.words} words, {canMigrate.answers} answers and {canMigrate.sentences} sentences. Only merge if this is your own progress. Duplicate answers are skipped. Existing account preferences take priority. Guest-created packs and recordings stay in this browser.</p>}
       <div className="button-group">
         {canMigrate && <button className="button secondary" disabled={busy}
-          onClick={() => perform(onMigrate)}>Bring this device’s progress</button>}
+          onClick={() => perform(()=>onMigrate(canMigrate.revision))}>Bring this device’s progress</button>}
         <button className="button secondary" disabled={busy} onClick={syncNow}>Sync now</button>
         <button className="button subtle" disabled={busy} onClick={() => perform(async () => {
           const { error } = await auth.signOut({ scope: 'local' });

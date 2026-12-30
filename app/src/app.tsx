@@ -278,7 +278,7 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
     return()=>{live=false;};
   },[snapshot,database]);
   const [fromListen,setFromListen] = useState(false);
-  const songs = account && listenEnabled ? (snapshot?.packs ?? []).filter(p => songCollections.has(p.id))
+  const songs = listenEnabled ? (snapshot?.packs ?? []).filter(p => songCollections.has(p.id))
     .sort((a,b) => Number(b.id === focus?.id) - Number(a.id === focus?.id) || a.title.localeCompare(b.title)) : [];
   function playCollection(id: string) {
     setFromListen(page === 'listen');
@@ -489,8 +489,8 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
       <div className="page">
         {page !== 'study' && page !== 'tuition' && (page !== 'listen' || !studyCollection) && <header className={page === 'today' ? 'page-heading today-heading' : 'page-heading'}>
           <h1>{title}</h1>
-          {page === 'library' && account && cloudSourceAuthoring && !creatingSource &&
-            <button type="button" className="button primary compact" disabled={!online || busy} onClick={() => setCreatingSource(true)}>Create a pack</button>}
+          {page === 'library' && (!account || cloudSourceAuthoring) && !creatingSource &&
+            <button type="button" className="button primary compact" disabled={Boolean(account && !online) || busy} onClick={() => setCreatingSource(true)}>Create a pack</button>}
           {page === 'today' && <p className="today-date">{dateLabel.format(now)}</p>}
         </header>}
         {fatal && <><Blank icon={<CircleHelp size={24} />} title="Local storage is unavailable">{fatal}</Blank><MaintenancePanel busy={busy} account={Boolean(account)} resetAvailable={resetAvailable} error={maintenanceError} onAction={maintain}/></>}
@@ -506,23 +506,24 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
         {page === 'listen' && listenEnabled && !studyCollection && <>
           {snapshot && <CourseListening packs={snapshot.packs} focus={focus?.id} profile={database.name}/>}
           <ListenHome songs={songs} play={playCollection}
-          create={account && cloudSourceAuthoring ? () => {setCreatingSource(true);go('library');} : undefined} /></>}
-        {page === 'listen' && listenEnabled && account && listenPack && <ListenPlayer key={listenPack.id} account={account} pack={listenPack} backLabel={fromListen ? 'Listen' : 'Library'} initialQuery={listenQuery} onBack={()=>{if (!fromListen) setBrowsing(listenPack.id);setListenQuery(undefined);go(fromListen ? 'listen' : 'library');}}/>}
+          create={!account || cloudSourceAuthoring ? () => {setCreatingSource(true);go('library');} : undefined} /></>}
+        {page === 'listen' && listenEnabled && listenPack && <ListenPlayer key={listenPack.id} account={account} pack={listenPack} backLabel={fromListen ? 'Listen' : 'Library'} initialQuery={listenQuery} onBack={()=>{if (!fromListen) setBrowsing(listenPack.id);setListenQuery(undefined);go(fromListen ? 'listen' : 'library');}}/>}
         {page === 'listen' && listenEnabled && studyCollection==='demo' && <ListenDemo/>}
-        {page === 'listen' && studyCollection && studyCollection!=='demo' && (!listenEnabled || !account || !listenPack) && <p className="muted">This recording is unavailable. <a href="#library">Browse Library</a></p>}
-        {snapshot && page === 'today' && <Today onListen={account&&focus&&listenEnabled&&songCollections.has(focus.id)?()=>playCollection(focus.id):undefined} vocabulary={vocabulary!} pack={focus} snapshot={snapshot} now={now}
+        {page === 'listen' && studyCollection && studyCollection!=='demo' && (!listenEnabled || !listenPack) && <p className="muted">This recording is unavailable. <a href="#library">Browse Library</a></p>}
+        {snapshot && page === 'today' && <Today onListen={focus&&listenEnabled&&songCollections.has(focus.id)?()=>playCollection(focus.id):undefined} vocabulary={vocabulary!} pack={focus} snapshot={snapshot} now={now}
           busy={busy} audio={practiceAudio} saved={saved} onPractice={() => {if (!recommend(() => go('practice'))) go('practice');}} onTuition={() => openTuition()} onStart={startDaily} onAlternative={continueElsewhere} onLibrary={() => go('library')} />}
         {snapshot && page === 'practice' && <SentencePractice snapshot={snapshot} now={now} onSentenceComplete={(id,result) => celebrateReview(() => recordSentenceCompletion(id, database, new Date(), result))} />}
         {snapshot && page === 'tuition' && !visibleTuition && <Blank icon={<Check size={24} />} title="Deep Dives are caught up"><a href="#today">Back to Today</a></Blank>}
         {snapshot && pack && page === 'library' && <>
-          {account && cloudSourceAuthoring && creatingSource && <SourceCreator account={account} busy={busy} perform={perform} onClose={() => setCreatingSource(false)}
+          {(!account || cloudSourceAuthoring) && creatingSource && <SourceCreator account={account} busy={busy} perform={perform} onClose={() => setCreatingSource(false)}
               onSaved={async (created, listenSearch,warning) => {
                 if(warning)setError(warning);
-                await selectCloudCollection(database, created.id);
+                if(account) await selectCloudCollection(database, created.id);
+                else selectGuestCollection(created.id);
                 setBrowsing(created.id);
                 setCreatingSource(false);
                 if (listenEnabled && listenSearch) { setFromListen(false);setListenQuery(listenSearch);go('listen',created.id); }
-                else offerSourceStudy(created, `${created.title} was saved to your account.`);
+                else offerSourceStudy(created, `${created.title} was saved ${account?'to your account':'on this device'}.`);
               }} />}
           <div className="pack-shelf">
           {listenEnabled && <ListenFeature song={songs.find(p=>p.id===libraryPack?.id) ?? songs[0]} play={playCollection}/>}
@@ -570,11 +571,11 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
           snapshot={snapshot} busy={busy} perform={perform} notify={setNotice}
           select={(id) => account ? selectCloudCollection(database, id) : selectGuestCollection(id)}
           maintenancePanel={<MaintenancePanel busy={busy} account={Boolean(account)} resetAvailable={resetAvailable} error={maintenanceError} onAction={maintain}/>}
-          accountPanel={<CloudAccount {...cloud} account={account} busy={busy} migrated={Boolean(snapshot.cloudState?.migrated)}
-            error={authError} perform={perform} onMigrate={async () => {
-              await bringLocalProgress(database, collection);
+          accountPanel={<CloudAccount {...cloud} account={account} busy={busy} guestRevision={snapshot.cloudState?.guestRevision}
+            error={authError} perform={perform} onMigrate={async revision => {
+              await bringLocalProgress(database, collection,revision);
               cloud.syncNow();
-              setNotice('This device’s progress was added to your account.');
+              setNotice('Guest progress merged locally. Account sync will retry if interrupted.');
             }} />} />}
         {snapshot && ((page === 'tuition' && visibleTuition) || (page === 'study' && sessionReady)) && <DailyBars compact snapshot={snapshot} now={now}/>}
         {page === 'tuition' && roundComplete && <section className="panel section-panel tuition-progress">
@@ -912,6 +913,7 @@ function Preferences({ snapshot, busy, perform, notify, select, accountPanel, ma
     return goalOn(activatePendingGoal(snapshot.config, now), dayKey(now, snapshot.config.timezone));
   });
   const [preview, setPreview] = useState<Backup>();
+  const [includePersonal,setIncludePersonal]=useState(false);
   const [restoreSettings, setRestoreSettings] = useState(false);
   const [confirmEnd, setConfirmEnd] = useState<string>();
   const importRef = useRef<HTMLInputElement>(null);
@@ -1017,9 +1019,15 @@ function Preferences({ snapshot, busy, perform, notify, select, accountPanel, ma
     <details className="panel settings-tools" open={preview ? true : undefined}><summary><DatabaseBackup size={19}/> Backup and restore</summary>
     <section className="section-panel">
       <p className="muted">Save your review history and preferences. Keep collection packs separately for reinstalling media.</p>
+      {!database.account && snapshot.packs.some(p=>p.kind==='source') && <label className="checkbox">
+        <input type="checkbox" checked={includePersonal} onChange={event=>setIncludePersonal(event.target.checked)}/>
+        Include private pack text and listening edits. Keep the original audio files separately.
+      </label>}
       <div className="button-group">
         <button className="button secondary" disabled={busy} onClick={() => perform(async () => {
-          downloadJson(await makeBackup(database), `lusolex-backup-${new Date().toISOString().slice(0, 10)}.json`);
+          const backup=await makeBackup(database,includePersonal);
+          if(new Blob([JSON.stringify(backup)]).size>64*1024*1024) throw new Error('Backup exceeds 64 MB. Export progress separately.');
+          downloadJson(backup, `lusolex-backup-${new Date().toISOString().slice(0, 10)}.json`);
         })}>Export backup</button>
         <button className="button secondary" disabled={busy} onClick={() => backupRef.current?.click()}>Preview restore</button>
       </div>
@@ -1027,7 +1035,8 @@ function Preferences({ snapshot, busy, perform, notify, select, accountPanel, ma
         aria-label="Select a backup" onChange={(event) => { onPreview(event.currentTarget.files?.[0]); event.currentTarget.value = ''; }} />
       {preview && <div className="restore-preview">
         <h3>Backup contents</h3><p>{preview.reviews.length} reviews · {preview.introductions.length} introduced words</p>
-        {preview.releases.some((key) => !snapshot.releases.some((pack) => pack.key === key))
+        {preview.personal?.length && <p>{preview.personal.length} private packs with source text. Reattach local audio files after restoring.</p>}
+        {preview.releases.some((key) => !snapshot.releases.some((pack) => pack.key === key) && !(!database.account && (publicCourses.some(c=>key===c.id+'@1.0.0') || preview.personal?.some(row=>key===row.id+'@1.0.0'))))
           && <p className="muted">Some collections need to be reinstalled to use the restored progress.</p>}
         <label className="checkbox"><input type="checkbox" checked={restoreSettings}
           onChange={(event) => setRestoreSettings(event.target.checked)} /> Restore practice preferences too</label>

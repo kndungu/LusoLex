@@ -5,6 +5,7 @@ import { listenEnabled,lyricImport,trackSchema } from './listen/model';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { BookOpenText, FilePlus2 } from 'lucide-react';
 import type { Session } from '@supabase/supabase-js';
+import { guestLexicon, saveGuestSource } from './guest-source';
 import { loadSharedLexicon, saveSourcePack } from './cloud';
 import { isCuratedSource, automaticSourcePicks, buildSourceSelection, countSourcePicks, hashSource, importSource, pendingSourcePick, sourceCandidates,
   SOURCE_CARD_LIMIT, SOURCE_MAX_BYTES, sourceLabels, type Anchor, type KeyedSourceCandidate, type LexiconSense,
@@ -28,16 +29,16 @@ function locationLabel(location: SourceDocument['segments'][number]['location'])
 }
 
 export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
-  account: Session; busy: boolean; perform: (action: () => Promise<void>) => void;
+  account?: Session; busy: boolean; perform: (action: () => Promise<void>) => void;
   onClose: () => void; onSaved: (pack: Pack, listenSearch?: string,warning?:string) => Promise<void>;
 }) {
   const database = useStudyDatabase();
   const [title, setTitle] = useState('');
   const [artist,setArtist]=useState('');
   const timing=useRef<ReturnType<typeof lyricImport>|undefined>(undefined);
-  const [autoEnglish,setAutoEnglish]=useState(true);
+  const [autoEnglish,setAutoEnglish]=useState(Boolean(account));
   const [translation,setTranslation]=useState<AbortController>();
-  const [findRecording,setFindRecording]=useState(true);
+  const [findRecording,setFindRecording]=useState(Boolean(account));
   useEffect(()=>()=>translation?.abort(),[translation]);
   const [locale, setLocale] = useState<Locale>('pt-BR');
   const [type, setType] = useState<SourceType>('song');
@@ -83,8 +84,10 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
     const defaultTitle = file?.name.replace(/\.[^.]+$/, '')
       || document.segments[0].text.replace(/\s+/g, ' ').trim().slice(0, 70);
     collectionId.current ??= 'source-' + await hashSource(crypto.randomUUID());
-    const created=await saveSourcePack(database, account, (title.trim() || defaultTitle || sourceLabels[type]).slice(0, 200),
-      locale, document, cards, collectionId.current);
+    const name=(title.trim() || defaultTitle || sourceLabels[type]).slice(0,200);
+    const created=account
+      ? await saveSourcePack(database,account,name,locale,document,cards,collectionId.current)
+      : await saveGuestSource(database,name,locale,document,cards,collectionId.current);
     let warning:string|undefined;
     if(listenEnabled && (type==='song'||type==='audio')){
       const lines=document.segments.map(s=>s.text);
@@ -132,7 +135,7 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
           }else document = importSource(type, input);
         }
         setActivity('Matching vocabulary…');
-        const senses = await loadSharedLexicon(database, account);
+        const senses = account ? await loadSharedLexicon(database, account) : await guestLexicon(locale);
         setLexicon(senses);
         const rows = suggest(document, senses);
         const defaults = automaticSourcePicks(rows);
@@ -173,6 +176,7 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
       <h2 id="create-pack-heading"><FilePlus2 size={20} aria-hidden="true" /> Create a pack</h2>
       <button type="button" className="button subtle compact" onClick={onClose} disabled={busy}>Close</button>
     </div>
+    {!account && <p className="muted small">Saved in this browser only. Words with complete cards in the public dictionary are ready to study. Other words stay in your pack for later.</p>}
     {activity && <p className="muted small" role="status">{activity}</p>}
     {translation&&<button type="button" className="button secondary" onClick={()=>translation.abort()}>Skip English for now</button>}
     {!source ? <form className="preferences-form source-form" onSubmit={analyze}>
@@ -195,9 +199,9 @@ export function SourceCreator({ account, busy, perform, onClose, onSaved }: {
         </label>
       </div>
       {listenEnabled && (type==='song'||type==='audio')&&<><label><input type="checkbox" checked={autoEnglish} onChange={event=>setAutoEnglish(event.target.checked)}/> Prepare English translations on this device</label>
-      {autoEnglish&&<p className="small muted">English stays hidden until you ask. The first use may download about 115 MB. Translations sync privately.</p>}
+      {autoEnglish&&<p className="small muted">English stays hidden until you ask. The first use may download about 115 MB. {account?'Translations sync privately.':'Translations stay on this device.'}</p>}
       {type==='audio'&&<p className="small muted">Your recording stays on this device. Choose the same file on other devices to listen.</p>}</>}
-      {listenEnabled && type==='song' && <><label className="input-label">Artist or club (optional)<input maxLength={100} value={artist} onChange={event=>setArtist(event.target.value)}/></label><label><input type="checkbox" checked={findRecording} onChange={event=>setFindRecording(event.target.checked)}/> Find on YouTube after importing</label>{findRecording&&<p className="muted small">Enter a song title to search YouTube. The song title and artist will be sent to YouTube.</p>}</>}
+      {account && listenEnabled && type==='song' && <><label className="input-label">Artist or club (optional)<input maxLength={100} value={artist} onChange={event=>setArtist(event.target.value)}/></label><label><input type="checkbox" checked={findRecording} onChange={event=>setFindRecording(event.target.checked)}/> Find on YouTube after importing</label>{findRecording&&<p className="muted small">Enter a song title to search YouTube. The song title and artist will be sent to YouTube.</p>}</>}
       {!isFileSource(type) && <label className="input-label">Portuguese source text
         <textarea required rows={7} maxLength={SOURCE_MAX_BYTES} value={input} onChange={(event) => setInput(event.target.value)}
           placeholder={type === 'subtitles' ? 'Paste SRT or WebVTT subtitles' : 'Paste the lyrics, poem, or passage'} />

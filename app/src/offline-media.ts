@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { digest, type Pack, type Entry } from './pack';
-import { imageForEntry, isStudyReady, sharedVisualDigest } from './study';
+import { dayKey, imageForEntry, isStudyReady, sharedVisualDigest } from './study';
 import { sharedAudioDigest } from './shared-cards';
 import { pronunciationFor } from './pronunciations';
 import type { StudySnapshot } from './db';
@@ -64,14 +64,22 @@ export function upcomingMedia(snapshot:StudySnapshot,focus:Pack,now:number) {
   const started=new Set(snapshot.introductions.map(r=>r.entryId));
   const due=new Set(snapshot.progress.filter(r=>r.card.due.getTime()<=now+2*86400000).map(r=>r.entryId));
   const files=new Map<string,'mp3'|'webp'>();
-  let allowance=snapshot.config.dailyNew*3;
+  const today=dayKey(new Date(now),snapshot.config.timezone);
+  const learned=snapshot.introductions.filter(row=>dayKey(new Date(row.introducedAt),snapshot.config.timezone)===today).length;
+  const target=snapshot.config.dailyNew;
+  let allowance=2*target+Math.max(0,target-learned);
+  for(const session of snapshot.sessions) {
+    for(const prompt of session.prompts.slice(session.cursor)) due.add(prompt.entryId);
+  }
   const seen=new Set<string>();
   for (const pack of [focus,...snapshot.packs.filter(p=>p.id!==focus.id)]){
     if(pack.kind==='practice') continue;
-    const entries=pack.entries.filter(entry=>{
+    const ranked=pack.kind==='course'?pack.entries:[...pack.entries].sort((a,b)=>
+      (b.frequency??0)-(a.frequency??0)||a.id.localeCompare(b.id));
+    const entries=ranked.filter(entry=>{
       if(!isStudyReady(entry,pack)) return false;
-      if(due.has(entry.id)) return true;
-      if(started.has(entry.id)||seen.has(entry.id)||allowance<=0) return false;
+      if(due.has(entry.id) && started.has(entry.id)) return true;
+      if(started.has(entry.id)||seen.has(entry.id)||allowance<=0) return due.has(entry.id);
       seen.add(entry.id); allowance--; return true;
     });
     for(const [hash,format] of resources(pack,entries)) files.set(hash,format);

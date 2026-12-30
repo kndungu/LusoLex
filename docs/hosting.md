@@ -1,6 +1,6 @@
 # GitHub Pages
 
-The public LusoLex app uses the [GitHub Pages project URL](https://kndungu.github.io/LusoLex/). A visitor can study with the built-in practice collection. Each browser profile stores its own progress on the device. Existing progress can be transferred with **Settings → Export backup** and **Preview restore → Merge backup** on the hosted app.
+The public LusoLex app uses the [GitHub Pages project URL](https://kndungu.github.io/LusoLex/). A visitor can immediately study Portuguese Foundations, install public vocabulary selections, practise sentences and create personal packs. See [guest rollout](guest-rollout.md) for scope and checks. Each browser profile stores its own progress on the device. Existing progress can be transferred with **Settings → Export backup** and **Preview restore → Merge backup** on the hosted app.
 
 ## Publish a build
 
@@ -15,7 +15,7 @@ pnpm test
 VITE_LUSOLEX_SOURCE_PACKS=true pnpm exec vite build --mode pages
 ```
 
-The Pages build uses `/LusoLex/` for the app, collection downloads, and service worker. Publish the contents of `app/dist/` plus an empty `.nojekyll` file to the root of `gh-pages`. In GitHub, the publishing source is **Deploy from a branch → gh-pages → / (root)**. Publish only this artifact. The public catalog is `app/public/pack-catalog.json`. Any listed pack must be cleared for public use and available under `app/public/collection-packs/`. Local pack data and the media workbench are served separately by `serve.py`.
+The Pages build uses `/LusoLex/` for the app, collection downloads, and service worker. Publish the contents of `app/dist/` plus an empty `.nojekyll` file to the root of `gh-pages`. In GitHub, the publishing source is **Deploy from a branch → gh-pages → / (root)**. Publish only this artifact. The public selections are pinned in `app/src/public-courses.ts`. The legacy `pack-catalog.json` auto-installer is reserved for the local root-path pilot. Local pack data and the media workbench are served separately by `serve.py`.
 
 ## Install on iPad
 

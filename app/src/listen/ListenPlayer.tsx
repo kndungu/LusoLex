@@ -53,7 +53,7 @@ export function ListenPlayer({
   backLabel,
   initialQuery,
 }: {
-  account: Session;
+  account?: Session;
   pack: Pack;
   onBack: () => void;
   backLabel: string;
@@ -128,7 +128,7 @@ export function ListenPlayer({
       window.removeEventListener('online', refresh);
       document.removeEventListener('visibilitychange', foreground);
     };
-  }, [database, account.user.id, pack.key, reload]);
+  }, [database, account?.user.id, pack.key, reload]);
   async function run(action: () => Promise<void>) {
     if (running.current) return;
     running.current = true;
@@ -158,10 +158,11 @@ export function ListenPlayer({
     }
     if (alive.current) {
       setCompanion(result);
-      setPending(!navigator.onLine || ('pending' in result && !!result.pending));
+      setPending(Boolean(account && !navigator.onLine) || ('pending' in result && !!result.pending));
     }
   }
   useEffect(() => {
+    if (!account) return;
     const known = recommendedRecording(pack);
     if (
       !loaded ||
@@ -291,7 +292,7 @@ export function ListenPlayer({
           >
             Retry sync
           </button>
-          {pending && (
+          {account && pending && (
             <button
               className="button subtle compact"
               onClick={() =>
@@ -314,7 +315,7 @@ export function ListenPlayer({
       {companion && (!track || editing) && (
         <section className="panel section-panel listen-setup">
           <h2>{track ? 'Change recording' : 'Find a recording'}</h2>
-          <form
+          {account && <form
             onSubmit={(event) => {
               event.preventDefault();
               setResults(undefined);
@@ -344,7 +345,7 @@ export function ListenPlayer({
             <button className="button primary" disabled={busy}>
               <Search size={16} /> Find on YouTube
             </button>
-          </form>
+          </form>}
           {busy && !results && <p role="status">Checking recordings…</p>}
           {results?.length === 0 && (
             <p role="status">No matches found. Try the artist’s name or paste a video link.</p>
@@ -387,7 +388,7 @@ export function ListenPlayer({
             }}
           >
             <label className="input-label">
-              Or paste a YouTube video link
+              {account?'Or paste':'Paste'} a YouTube video link
               <input
                 value={link}
                 required
@@ -424,7 +425,7 @@ export function ListenPlayer({
             />
           </label>
           <p className="small muted">
-            Lyrics and timing sync privately. The audio file stays on this device.
+            {account?'Lyrics and timing sync privately. The audio file stays on this device.':'Text, timing and audio stay in this browser.'}
           </p>
           {companion.tracks.length > 0 && (
             <div className="listen-results">

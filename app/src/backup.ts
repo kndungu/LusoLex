@@ -1,6 +1,11 @@
 import { z } from 'zod';
 import { createEmptyCard } from 'ts-fsrs';
-import { db, queueCloud, readStudy, updateSettings, type StudyDatabase } from './db';
+import { sourceDocumentSchema,sourceCardsSchema } from './source-pack';
+import { companionSchema } from './listen/model';
+import { localeSchema } from './pack';
+import { buildGuestSource } from './guest-source';
+import { publicCourses,resolveCourse } from './public-courses';
+import { db, installPack, queueCloud, readStudy, updateSettings, type StudyDatabase } from './db';
 import { isTuitionMarker, tuitionStages } from './tuition';
 import { cardId, contextKinds, schedule, skills, type Review, type Settings } from './study';
 
@@ -50,7 +55,11 @@ export const introductionSchema = z.object({ entryId: id, introducedAt: instant 
 export const seedSchema = z.object({ entryId: id, skill, due: instant }).strict();
 const backupSchema = z.object({
   format: z.literal('lusolex-backup'),
-  version: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+  version: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
+  personal:z.array(z.object({
+    id:z.string().regex(/^source-[a-f0-9]{64}$/),title:z.string().trim().min(1).max(200),locale:localeSchema,
+    document:sourceDocumentSchema,cards:sourceCardsSchema,companion:companionSchema.optional(),
+  }).refine(row=>!row.companion || row.companion.collectionId===row.id)).max(500).optional(),
   exportedAt: instant,
   settings: settingsSchema,
   releases: z.array(z.string().max(145)).max(5000),
@@ -60,10 +69,19 @@ const backupSchema = z.object({
 }).strict();
 export type Backup = z.infer<typeof backupSchema>;
 
-export async function makeBackup(database = db): Promise<Backup> {
-  const { config, introductions, reviews, tuitionEvents, releases, progress } = await readStudy(database);
+export async function makeBackup(database = db,includePersonal=false,snapshot?:Awaited<ReturnType<typeof readStudy>>): Promise<Backup> {
+  const { config, introductions, reviews, tuitionEvents, releases, progress } = snapshot ?? await readStudy(database);
+  const personal:NonNullable<Backup['personal']>=[];
+  if(includePersonal && !database.account){
+    for(const pack of releases.filter(p=>p.kind==='source')){
+      const map=await database.sourceMaps.get(pack.key);
+      if(!map) throw new Error('Missing local source for '+pack.title);
+      personal.push({id:pack.id,title:pack.title,locale:pack.locale,document:map.document,cards:map.cards,
+        companion:await database.listenCompanions.get(pack.id)});
+    }
+  }
   return {
-    format: 'lusolex-backup', version: 3, exportedAt: new Date().toISOString(),
+    format: 'lusolex-backup', version: personal.length ? 4 : 3, ...(personal.length?{personal}:{}), exportedAt: new Date().toISOString(),
     settings: config, introductions, reviews: [...reviews, ...tuitionEvents.filter(isTuitionMarker)], releases: releases.map((pack) => pack.key),
     seeds: progress.filter(({ card }) => card.reps === 0)
       .map((state) => ({ entryId: state.entryId, skill: state.skill, due: state.card.due.toISOString() })),
@@ -89,8 +107,21 @@ function sameReview(left: Review, right: Review) {
 
 export async function restoreBackup(input: Backup, restoreSettings: boolean, database: StudyDatabase = db) {
   const backup = previewBackup(input);
+  if(database.account && backup.personal?.length) throw new Error('Sign out before restoring a backup containing private device packs.');
+  // Resolve imports before opening the transaction. Hashing awaits Web Crypto.
+  const personal=await Promise.all((backup.personal??[]).map(async row=>({
+    row, pack:await buildGuestSource(row.title,row.locale,row.document,row.cards,row.id),
+  })));
+  const courses=database.account?[]:await Promise.all(publicCourses.filter(c=>backup.releases.includes(c.id+'@1.0.0')).map(c=>resolveCourse(c.id)));
   return database.transaction('rw', [database.reviews, database.introductions, database.progress, database.settings,
-    database.sessions, database.outbox], async () => {
+    database.sessions, database.outbox,database.packs,database.collections,database.sourceMaps,database.listenCompanions,
+    database.assets,database.cloudState], async () => {
+    for(const course of courses) await installPack(course,[],database);
+    for(const {row,pack} of personal){
+      await installPack(pack,[],database);
+      await database.sourceMaps.put({packKey:pack.key,document:row.document,cards:row.cards});
+      if(row.companion && !await database.listenCompanions.get(row.id)) await database.listenCompanions.put(row.companion);
+    }
     if (await database.sessions.get('active')) throw new Error('Finish or end the current session before restoring');
     const count = await mergeStudyHistory(database, backup, true);
     if (restoreSettings) await updateSettings(backup.settings, database);

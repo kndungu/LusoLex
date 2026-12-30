@@ -40,5 +40,46 @@ test('guest buffer is bounded and migration preserves existing account preferenc
     const count=await account.outbox.count();
     await bringLocalProgress(account,mundo.id);
     expect(await account.outbox.count()).toBe(count);
+    const revision=imported.cloudState!.guestRevision;
+    await db.introductions.add({entryId:starter.entries[1].id,introducedAt:new Date().toISOString()});
+    await expect(bringLocalProgress(account,null,revision)).rejects.toThrow('Guest progress changed');
+    await bringLocalProgress(account);
+    expect(await account.introductions.count()).toBe(1);
+    expect((await readStudy(account)).config.dailyNew).toBe(17);
+    const updated=await account.outbox.count();
+    await bringLocalProgress(account);
+    expect(await account.outbox.count()).toBe(updated);
   }finally{await account.delete();await db.delete();}
+});
+
+import { guestLexicon,saveGuestSource } from './guest-source';
+import { automaticSourcePicks,buildSourceSelection,importSource,sourceCandidates } from './source-pack';
+import { makeBackup,restoreBackup } from './backup';
+import { saveCompanion,readCompanion } from './listen/cloud';
+
+test('private text and listening metadata round-trip by opt-in only, never into a cloud profile',async()=>{
+  const local=new StudyDatabase(crypto.randomUUID());
+  const restored=new StudyDatabase(crypto.randomUUID());
+  const account=new StudyDatabase(crypto.randomUUID(),'account');
+  try{
+    await Promise.all([local,restored,account].map(database=>initialize(database)));
+    const document=importSource('song','Água, casa, rua, escola.');
+    const candidates=sourceCandidates(document,await guestLexicon('pt-PT'),'pt-PT');
+    const cards=await buildSourceSelection(document,candidates,automaticSourcePicks(candidates).picks,'pt-PT');
+    const id='source-'+'a'.repeat(64);
+    const pack=await saveGuestSource(local,'Local example','pt-PT',document,cards,id);
+    expect(pack.entries).toHaveLength(4);
+    for(const entry of pack.entries) expect(missingCardRequirements(entry,pack)).toEqual([]);
+    await saveCompanion(undefined,local,{collectionId:id,active:null,revision:0,tracks:[],
+      sourceTiming:{hash:pack.sourceHash!,offsetMs:120,cues:[{line:0,startMs:100}]}});
+    expect(JSON.stringify(await makeBackup(local))).not.toContain('Água, casa');
+    const backup=JSON.parse(JSON.stringify(await makeBackup(local,true)));
+    await expect(restoreBackup(backup,false,account)).rejects.toThrow('Sign out');
+    expect(await account.sourceMaps.count()).toBe(0);
+    await restoreBackup(backup,false,restored);
+    await restoreBackup(backup,false,restored);
+    expect((await restored.sourceMaps.get(pack.key))?.document).toEqual(document);
+    expect((await readCompanion(undefined,restored,id)).sourceTiming?.offsetMs).toBe(120);
+    expect(await restored.outbox.count()).toBe(0);
+  }finally{await Promise.all([local,restored,account].map(database=>database.delete()));}
 });

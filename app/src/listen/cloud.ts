@@ -23,12 +23,13 @@ export async function discoverRecording(
     .parse(await response.json());
 }
 export async function readCompanion(
-  account: Session,
+  account: Session | undefined,
   database: StudyDatabase,
   collectionId: string,
   signal?: AbortSignal,
 ) {
   const cached = await database.listenCompanions.get(collectionId);
+  if (!account) return cached ?? {collectionId,revision:0,active:null,tracks:[]};
   if (cached?.pending) return cached;
   const result = await request(
     '/rest/v1/study_listen_companions?select=companion&collection_id=eq.' + encodeURIComponent(collectionId),
@@ -49,11 +50,15 @@ export async function readCompanion(
     return remote;
   });
 }
-export async function saveCompanion(account: Session, database: StudyDatabase, record: Companion) {
+export async function saveCompanion(account: Session | undefined, database: StudyDatabase, record: Companion) {
   const companion = companionSchema.parse({
     ...record,
     mutationId: record.mutationId ?? crypto.randomUUID(),
   });
+  if(!account) {
+    await database.listenCompanions.put(companion);
+    return companion;
+  }
   await database.listenCompanions.put({ ...companion, pending: true });
   if (!navigator.onLine) return companion;
   const result = await sendCompanion(account, companion);
@@ -71,7 +76,7 @@ export async function saveCompanion(account: Session, database: StudyDatabase, r
 
 // Stage every tap locally. Only one request runs at a time, and intervening
 // taps collapse into a single snapshot based on the acknowledged revision.
-export function trackWriter(account: Session, database: StudyDatabase, initial: Companion) {
+export function trackWriter(account: Session | undefined, database: StudyDatabase, initial: Companion) {
   let base = initial;
   let latest: Companion | undefined;
   let staging = Promise.resolve();
@@ -86,7 +91,7 @@ export function trackWriter(account: Session, database: StudyDatabase, initial: 
     });
     const snapshot = latest;
     staging = staging.then(async () => {
-      await database.listenCompanions.put({ ...snapshot, revision: base.revision, pending: true });
+      await database.listenCompanions.put({ ...snapshot, revision: base.revision, pending: Boolean(account) });
     });
   }
   async function flush() {
@@ -96,6 +101,7 @@ export function trackWriter(account: Session, database: StudyDatabase, initial: 
       await staging;
       if (latest) continue;
       const snapshot = { ...current, revision: base.revision };
+      if (!account) { base=snapshot; continue; }
       if (!navigator.onLine) return { ...snapshot, pending: true };
       const response = await sendCompanion(account, snapshot);
       base = response;

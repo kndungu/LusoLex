@@ -1,3 +1,4 @@
+import { publicCourses } from './public-courses';
 import { useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { ChevronDown, ChevronRight } from 'lucide-react';
@@ -106,7 +107,7 @@ export function VocabularyPanel({snapshot, vocabulary, account}: {snapshot: Stud
   const count = vocabulary.startedIds.size;
   const next = nextStep(count);
   const installed = snapshot.packs.flatMap(p => p.entries.map(e => e.id));
-  const local = [...portugueseCore.map(e => e.id), ...snapshot.packs.filter(p => p.kind !== 'practice' && p.kind !== 'draft').flatMap(p => p.entries.map(e => e.id))];
+  const local = [...publicCourses.flatMap(course=>course.ids), ...portugueseCore.map(e => e.id), ...snapshot.packs.filter(p => p.kind !== 'practice' && p.kind !== 'draft').flatMap(p => p.entries.filter(e=>e.pos!=='Unreviewed').map(e => e.id))];
   const stats = breakdown(view === 1 ? installed : dictionary ?? local,vocabulary);
   return <section className="panel section-panel ll-vocabulary">
     <h2>{fmt(count)} meanings studied</h2>
@@ -117,7 +118,7 @@ export function VocabularyPanel({snapshot, vocabulary, account}: {snapshot: Stud
       <Track label="Next milestone" value={count} max={next}/>
       <div className="ll-steps">{milestones(count).map(step => <span key={step} data-earned={step<=count}>{step<=count && '✓ '}{fmt(step)}</span>)}</div>
     </> : <>
-      {view === 0 && <p className="small">{dictionary ? 'Shared LusoLex vocabulary' : 'Local vocabulary · core and downloaded non-demo packs'}{status === 'checking' ? ' · Checking for updates…' : status === 'local' && account ? dictionary ? ' · Last synced version' : ' · Full dictionary unavailable locally' : ''}</p>}
+      {view === 0 && <p className="small">{dictionary ? 'Shared LusoLex vocabulary' : 'Core vocabulary and public courses, including uninstalled packs'}{status === 'checking' ? ' · Checking for updates…' : status === 'local' && account ? dictionary ? ' · Last synced version' : ' · Full dictionary unavailable locally' : ''}</p>}
       <Segments stats={stats} title={view === 0 && !dictionary ? 'Local vocabulary' : views[view]}/><Legend stats={stats}/>
       <p className="small muted">{view === 1 ? 'Includes every meaning in your downloaded collections, even when media is pending.' : 'Coverage changes as the library grows. Your lifetime count stays with you.'} Established means you’ve retained the meaning across its available core skills.</p>
       {!view && account && status === 'local' && <button className="button secondary compact" onClick={() => setRefresh(n => n+1)}>Download shared dictionary and media</button>}

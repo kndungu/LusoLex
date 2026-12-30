@@ -20,7 +20,7 @@ export type CloudOperation = {
   key: string; value: unknown; base?: string | null;
 };
 export type PendingOperation = CloudOperation & { order?: number };
-type CloudState = { key: 'sync'; cursor: number; sessionVersions?: Record<string, string>; selection: string | null; enrolled?: string[]; enrollmentBackfilled?: boolean; activityGoalsBackfilled?: boolean; productionPrioritySignature?: string; migrated?: boolean };
+type CloudState = { key: 'sync'; cursor: number; sessionVersions?: Record<string, string>; selection: string | null; enrolled?: string[]; enrollmentBackfilled?: boolean; activityGoalsBackfilled?: boolean; productionPrioritySignature?: string; guestRevision?: string; migrated?: boolean };
 export const initialCloudState: CloudState = { key: 'sync', cursor: 0, selection: null };
 
 export class StudyDatabase extends Dexie {
