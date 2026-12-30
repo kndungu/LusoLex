@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { LoginForm, PasswordForm } from './email-access';
+import { useEffect, useRef, useState } from 'react';
 import { liveQuery } from 'dexie';
 import type { Session as AuthSession } from '@supabase/supabase-js';
 import { makeBackup, mergeStudyHistory } from './backup';
-import { cloudAuth, exchangeStudy, installCloudPack, listCloudPacks, signIn, type CatalogPack } from './cloud';
+import { cloudAuth, exchangeStudy, installCloudPack, listCloudPacks, type CatalogPack } from './cloud';
 import { syncStudy } from './cloud-sync';
 import { availableCourses,downloadCourse } from './course-library';
 import { resolveCourse, starterId } from './public-courses';
@@ -10,12 +11,21 @@ import { db, installPack, initialize, initialCloudState, queueCloud, readStudy, 
 import { digest } from './pack';
 import { defaultSettings } from './study';
 
+let signingOut = false;
+
 export function useCloudSession() {
   const [session, setSession] = useState<AuthSession | null | undefined>(cloudAuth ? undefined : null);
   const [error, setError] = useState('');
   useEffect(() => {
     if (!cloudAuth) return;
-    const { data } = cloudAuth.onAuthStateChange((_event, current) => setSession(current));
+    let signedIn = false;
+    const { data } = cloudAuth.onAuthStateChange((event, current) => {
+      if (current) setError('');
+      else if (event === 'SIGNED_OUT' && signedIn && !signingOut)
+        setError('Your session ended. You’re now studying as a guest. Sign in again to resume your account.');
+      signedIn = Boolean(current);
+      setSession(current);
+    });
     void cloudAuth.getSession().then(({ error }) => {
       if (error) setError(error.message);
     });
@@ -28,6 +38,7 @@ export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
   const latest = useRef(session);
   latest.current = session;
   const [syncError, setSyncError] = useState('');
+  const [pending, setPending] = useState(0);
   const [hydrated, setHydrated] = useState(false);
   const [catalog, setCatalog] = useState<CatalogPack[]>([]);
   const [catalogState, setCatalogState] = useState<'loading' | 'ready' | 'unavailable'>('loading');
@@ -128,6 +139,7 @@ export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
     const refresh = () => { if (!document.hidden) void synchronize(true); };
     const watch = liveQuery(() => database.outbox.count()).subscribe({
       next(count) {
+        setPending(count);
         if (!count) return;
         clearTimeout(timer);
         timer = setTimeout(() => { void synchronize(); }, 400);
@@ -137,7 +149,7 @@ export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
     run.current = refresh;
     window.addEventListener('online', refresh);
     document.addEventListener('visibilitychange', refresh);
-    const poll = setInterval(() => { if (!document.hidden) void synchronize(); }, 15_000);
+    const poll = setInterval(() => { if (!document.hidden) void synchronize(); }, 60_000);
     void synchronize(true);
 
     return () => {
@@ -151,7 +163,7 @@ export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
     };
   }, [database, userId]);
 
-  return { syncError, hydrated, catalog, catalogState, syncNow: () => run.current() };
+  return { pending, syncError, hydrated, catalog, catalogState, syncNow: () => run.current() };
 }
 
 async function guestTransfer(){
@@ -216,14 +228,16 @@ export async function bringLocalProgress(database: StudyDatabase, selection?: st
   });
 }
 
-export function CloudAccount({ account, hydrated, syncNow, busy, guestRevision, error, onMigrate, perform }: {
-  account?: AuthSession; hydrated: boolean; syncNow: () => void; busy: boolean;
+export function CloudAccount({ account, pending, hydrated, syncNow, busy, guestRevision, error, onMigrate, perform }: {
+  account?: AuthSession; pending:number; hydrated: boolean; syncNow: () => void; busy: boolean;
   guestRevision?: string; error: string; onMigrate: (revision:string) => Promise<void>; perform: (action: () => Promise<void>) => void;
 }) {
+  const [previewError,setPreviewError]=useState(false);
   const [preview,setPreview]=useState<{revision:string;words:number;answers:number;sentences:number}>();
   const userId = account?.user.id;
   useEffect(() => {
     setPreview(undefined);
+    setPreviewError(false);
     if (!userId || !hydrated) return;
     let active=true;
     void guestTransfer().then(({backup,source,revision})=>{
@@ -232,51 +246,36 @@ export function CloudAccount({ account, hydrated, syncNow, busy, guestRevision, 
       if(reviews.length || introductions.length || sessions.length || backup.reviews.length ||
         packs.some(p=>p.kind!=='practice' && p.kind!=='source' && p.id!==starterId) || JSON.stringify(config)!==JSON.stringify(defaultSettings))
         setPreview({revision,words:introductions.length,answers:reviews.length,sentences:Object.keys(config.sentenceCompletions??{}).length});
-    }).catch(()=>{if(active)setPreview(undefined);});
+    }).catch(()=>{if(active)setPreviewError(true);});
     return ()=>{active=false;};
   },[guestRevision,userId,hydrated]);
   if (!cloudAuth) return null;
   const auth = cloudAuth;
   const canMigrate = hydrated && preview;
 
-  function submitCredentials(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const credentials = new FormData(form);
-    perform(async () => {
-      await signIn(String(credentials.get('email')), String(credentials.get('password')));
-      form.reset();
-    });
-  }
-
   return <section className="panel section-panel" aria-labelledby="account-heading">
     <h2 id="account-heading">LusoLex account</h2>
     {error && <p className="message error">{error}</p>}
     {account ? <>
       <p>{account.user.email}</p>
-      <p className="muted">Progress syncs automatically.</p>
+      <p className="muted">{pending ? 'Changes are saved on this browser and waiting to sync.' : hydrated ? 'Progress syncs automatically.' : 'Connecting to your account…'}</p>
+      {previewError && <p role="alert">Couldn’t read this browser’s guest history. Reopen Settings to retry.</p>}
       {canMigrate && <p className="muted">Guest history on this browser includes {canMigrate.words} words, {canMigrate.answers} answers and {canMigrate.sentences} sentences. Only merge if this is your own progress. Duplicate answers are skipped. Existing account preferences take priority. Guest-created packs and recordings stay in this browser.</p>}
       <div className="button-group">
         {canMigrate && <button className="button secondary" disabled={busy}
           onClick={() => perform(()=>onMigrate(canMigrate.revision))}>Bring this device’s progress</button>}
         <button className="button secondary" disabled={busy} onClick={syncNow}>Sync now</button>
         <button className="button subtle" disabled={busy} onClick={() => perform(async () => {
-          const { error } = await auth.signOut({ scope: 'local' });
-          if (error) throw error;
-          location.hash = 'today';
+          if (pending && !window.confirm('Some changes are still on this browser. Sign back in here to finish syncing them. Sign out anyway?')) return;
+          signingOut = true;
+          try {
+            const { error } = await auth.signOut({ scope: 'local' });
+            if (error) throw error;
+            location.hash = 'today';
+          } finally { signingOut = false; }
         })}>Sign out</button>
       </div>
-    </> : <>
-      <p className="muted">Sign in to sync your library and practice across devices.</p>
-      <form className="preferences-form" method="post" onSubmit={submitCredentials}>
-        <label className="input-label">Email
-          <input type="email" name="email" autoComplete="username" autoCapitalize="none" spellCheck={false} required />
-        </label>
-        <label className="input-label">Password
-          <input type="password" name="password" autoComplete="current-password" required />
-        </label>
-        <button className="button primary" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
-      </form>
-    </>}
+      <details><summary>Change password</summary><PasswordForm userId={account.user.id}/></details>
+    </> : <LoginForm/>}
   </section>;
 }

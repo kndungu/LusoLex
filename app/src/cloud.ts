@@ -15,7 +15,7 @@ const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string |
 export const cloudSourceAuthoring = import.meta.env.VITE_LUSOLEX_SOURCE_PACKS === 'true';
 
 export const cloudAuth = endpoint && publishableKey
-  ? createClient(endpoint, publishableKey, { auth: { detectSessionInUrl: false } }).auth : undefined;
+  ? createClient(endpoint, publishableKey, { auth: { detectSessionInUrl: false, flowType: "pkce" } }).auth : undefined;
 
 export async function signIn(email: string, password: string) {
   const { error } = await cloudAuth!.signInWithPassword({ email: email.trim(), password });
@@ -212,4 +212,15 @@ export async function saveSourcePack(database: StudyDatabase, session: AuthSessi
   const [row] = await listSourceReleases(session, undefined, key);
   if (!row || row.collection_id !== collectionId) throw new Error('The saved release could not be verified.');
   return installSourceRelease(database, session, row);
+}
+
+
+export async function registrationOpen(signal: AbortSignal) {
+  const response = await fetch(new URL('/auth/v1/settings', endpoint!), {
+    headers: { apikey: publishableKey! }, cache: 'no-store',
+    signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]),
+  });
+  if (!response.ok) throw new Error('Account settings unavailable');
+  const settings = await response.json();
+  return settings.disable_signup === false && settings.external?.email === true;
 }

@@ -143,7 +143,7 @@ export function App() {
       }
     }
     void check();
-    const interval=window.setInterval(check,15000);
+    const interval=window.setInterval(()=>{if(!document.hidden)void check();},60000);
     window.addEventListener('online',check);
     window.addEventListener('focus',check);
     return ()=>{controller.abort();window.clearInterval(interval);window.removeEventListener('online',check);window.removeEventListener('focus',check);};
@@ -208,7 +208,7 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
     };
     void initialize(database).then(async () => {
       if (disposed) return;
-      if (!database.account && !await database.packs.get(starter.key)) {
+      if (!await database.packs.get(starter.key)) {
         await installPack(starter,[],database);
       }
       if (disposed) return;
@@ -282,6 +282,7 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
   const pack = selectedPack
     ?? snapshot?.packs.find((candidate) => !account && candidate.id === starter.id)
     ?? snapshot?.packs.find((candidate) => candidate.id === filmId && ['pilot', 'preview', 'complete'].includes(candidate.kind))
+    ?? snapshot?.packs.find(candidate => candidate.id === starter.id)
     ?? snapshot?.packs[0];
   const focus = selectionUnavailable ? undefined : pack;
 
@@ -514,6 +515,7 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
           {page === 'today' && <p className="today-date">{dateLabel.format(now)}</p>}
         </header>}
         {fatal && <><Blank icon={<CircleHelp size={24} />} title="Local storage is unavailable">{fatal}</Blank><MaintenancePanel busy={busy} account={Boolean(account)} resetAvailable={resetAvailable} error={maintenanceError} onAction={maintain}/></>}
+        {!account && authError && page !== 'settings' && <p role="alert" className="message error">{authError} <a href="#settings">Sign in</a></p>}
         {account && cloud.syncError && <div role="alert" className="message error">
           <span>{cloud.syncError}</span>
           <button type="button" className="button secondary compact" disabled={!online} onClick={cloud.syncNow}>Retry sync</button>

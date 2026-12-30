@@ -50,3 +50,12 @@ Apply the Listen migration, deploy `youtube-discovery` with the Supabase CLI or 
 The service worker installs the small application shell first. Shared images and digest-checked audio use a separate runtime cache; the app warms the current offline media index in the background. Existing precached shared media is copied locally during the transition. A daily audio bundle can change during publication, so a missing digest falls back to its immutable individual recording.
 
 Use Settings → Maintenance → Refresh app to replace the application shell while retaining IndexedDB, account authentication and cached media. If startup stalls, open the direct recovery page at `/LusoLex/media-today/maintenance.html`. Both require a working connection. Delete all device data signs out and removes this browser's LusoLex databases and storage, including unsynced or local-only data, without deleting the cloud account. Reset account deletes personal cloud history, source packs, listening metadata and preferences after typed confirmation. Shared access grants and the authentication account remain. A server epoch guards every personal write, and updated devices switch to a clean local database when they discover a new epoch. An offline device sees the reset after reconnecting and updating; older clients are prevented from syncing the deleted state. Test destructive behaviour against isolated databases and simulated accounts only.
+
+## Email confirmation and password recovery
+
+For the hosted app, allow both exact returns in Supabase Authentication → URL Configuration.
+
+- `https://kndungu.github.io/LusoLex/?account=signup`
+- `https://kndungu.github.io/LusoLex/?account=recover`
+
+Keep email confirmation enabled. Check sender delivery with a controlled mailbox, confirm the template preserves the confirmation URL, and test password reset for a pilot account. Request and open the email in the same browser profile. A link opened outside an installed PWA may lack its PKCE verifier. If this happens, request a fresh link from the browser that handles email links and use the new password in the PWA. Verify signup in staging before allowing public registrations. The Settings form checks the live policy on mount, so opening registration requires no frontend release. Avoid enabling anonymous database access to support signup.

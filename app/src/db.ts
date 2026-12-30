@@ -377,7 +377,7 @@ async function activePacks(database: StudyDatabase) {
 
 export async function startMixedReview(focusId: string | undefined, practiceAudio: boolean, now = new Date(), database = db, selectedSkills?: readonly Skill[]) {
   return database.transaction('rw', [database.packs, database.collections, database.settings, database.introductions,
-    database.progress, database.sessions, database.outbox, database.cloudState, database.reviews], async () => {
+    database.progress, database.sessions, database.outbox, database.cloudState, database.reviews, database.reviewWords, database.reviewDays, database.historyState], async () => {
     for (const session of await database.sessions.toArray()) await reconcileStudySession(database, session, now);
     const sessions = await database.sessions.toArray();
     const saved = sessions.find(({ id }) => id === mixedReviewId)

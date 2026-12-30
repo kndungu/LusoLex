@@ -76,3 +76,21 @@ IndexedDB v7 adds a chronological review index, due-date index and derived day a
 With Node 24, run `LUSOLEX_CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node tests/history-benchmark.mjs` from app. A local Chrome run across 200,000 synthetic events measured 4,289 ms for the full read, 100 ms for the indexed read, 2 ms for calendar aggregation and 7,825 ms for one-time indexing including an interruption and reopen. All 200,000 events were counted. This measures data access in a test profile, excluding UI rendering. The study planner still examines per-skill progress to include unscheduled and newly eligible skills. The due-date index is available for future query narrowing.
 
 Parity tests compare the old and new views across timezone changes, late and duplicate events, transaction rollback, listening and delayed recall. Existing review events and schedules survive rebuilding. The isolated guest browser suite covers offline usage and resumed sessions.
+
+## Release 6 · Account continuity
+
+Release 5 was verified live at Pages 69609ce. Foundations is available to fresh accounts as well as guests. Opening Settings as a guest fetches the provider’s public signup policy. A closed or unreachable registration service keeps account creation hidden. Sign-in remains available. Guest learning never waits for the registration check.
+
+The email link opens in the browser that initiated the request. Supabase exchanges a single-use code using PKCE. LusoLex removes the code from the address, refuses to replace an active account, and shows a recovery form only for an authenticated recovery exchange. Settings also supports a signed-in password change. A session ending in another tab returns the learner to the separate guest profile with a notice. Signing out while changes are pending requires confirmation. Signing back in on that browser resumes pending sync. The app checks for remote changes once per visible minute and still reacts to local saves, reconnects and foregrounding.
+
+Run the following from app after a configured Pages build.
+
+```sh
+LUSOLEX_CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node tests/account-browser.mjs
+```
+
+The test uses temporary Chrome profiles and a simulated Supabase backend. It studies a word, checks the consent boundary, verifies O Mundo and the introduction on a second profile after reload, signs out across tabs and checks guest retention. It exercises both signup policies, confirmation, expired and wrong-browser links, password mismatch and successful recovery. No real email is sent.
+
+### Remaining release checks
+
+The live project currently allows email sign-in and disables registration. Keep the pilot closed until a sender and both redirect URLs in docs/hosting.md pass a real mailbox test. Confirm the full handoff with two signed-in profiles on a test backend. Verify installed iPad and Android behaviour, especially email links opening outside the installed app. Guest source text and recordings remain local and can travel in a personal backup. The public selections still have the media limits recorded above. The shell still exceeds the 2.5 MB target.
