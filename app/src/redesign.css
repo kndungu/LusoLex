@@ -428,3 +428,13 @@ body:has(.word-sheet[open]) {overflow:hidden}
 .response-dialect .dialect-emoji {font-size:1.5rem}
 .dialect-choice-legend,.sentence-answer-label {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .dialect-choice-legend {margin-bottom:8px;font-size:.86rem;font-weight:650}
+
+.course-listen { display:grid; gap:1rem; padding:clamp(1rem,4vw,2rem); margin-block:1rem; }
+.course-listen h2,.course-listen p { margin:0; }
+.course-listen select,.course-listen progress { width:100%; min-width:0; }
+.course-listen p[lang] { font-size:clamp(1.25rem,4vw,1.8rem); line-height:1.35; margin-block:1rem; }
+.course-listen summary { cursor:pointer; }
+.course-listen .button-group { align-items:center; justify-content:space-between; }
+
+.course-listen .audio-wrap:has(.timed-words) + p[lang] { display:none; }
+.course-listen .timed-words { font-size:1.2rem; }

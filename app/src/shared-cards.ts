@@ -62,3 +62,9 @@ export function enrichSharedPack(pack: Pack): Pack {
   });
   return entries.every((entry,index) => entry === pack.entries[index]) ? pack : { ...pack, entries, ...(pack.kind === 'source' ? { sourceAudioLocales: audioLocales } : {}) };
 }
+
+// Construct a course from the same sense records used for enrichment.
+export function sharedBrazilianEntries(): Entry[] {
+  return Object.values(cards).filter(card => card.entry.locale === 'pt-BR').map(({entry}) =>
+    enrichSharedEntry({...entry, register:'Neutral', forms:[entry.lemma], media:{}}, 'pt-BR'));
+}

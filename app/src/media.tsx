@@ -1,3 +1,4 @@
+import { verifiedMedia } from './offline-media';
 import { pronunciationFor, alternatePronunciations, speakerVariation, isGoogleRecording } from './pronunciations';
 import { ListeningContext } from "./listening";
 import { useContext, useEffect, useRef, useState } from 'react';
@@ -46,6 +47,9 @@ function useAsset(id: string | undefined) {
 
 const audioBatches = new Map<string, Promise<Record<string, string>>>();
 function loadSharedAudio(digest: string) {
+  return verifiedMedia(digest,'mp3').catch(()=>loadLegacyAudio(digest));
+}
+function loadLegacyAudio(digest: string) {
   const bundle = sharedAudioBundle(digest);
   if (!bundle) return Promise.reject(new Error('Unknown recording'));
   let pending = audioBatches.get(bundle);
@@ -63,14 +67,6 @@ function loadSharedAudio(digest: string) {
     const actual = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(byte => byte.toString(16).padStart(2,'0')).join('');
     if (actual !== digest) throw new Error('Recording checksum differs');
     return new Blob([bytes], { type: 'audio/mpeg' });
-  }).catch(async () => {
-    audioBatches.delete(bundle);
-    const response=await fetch(import.meta.env.BASE_URL+'shared-media/'+digest+'.mp3');
-    if(!response.ok)throw new Error('Audio download unavailable');
-    const blob=await response.blob();
-    const actual=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()))].map(byte=>byte.toString(16).padStart(2,'0')).join('');
-    if(actual!==digest)throw new Error('Recording checksum differs');
-    return blob;
   });
 }
 

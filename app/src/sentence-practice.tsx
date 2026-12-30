@@ -191,6 +191,11 @@ export function SentencePractice({ snapshot, now, onSentenceComplete }: {
     let cancelled = false;
     const ids = studiedIds(snapshot.introductions, snapshot.progress);
     const candidates = sentenceCandidates(snapshot.packs, ids);
+    const starter=snapshot.packs.find(p=>p.id==='public-foundations');
+    if(starter && (ids.size<10 || candidates.length < (snapshot.config.dailySentences ?? 3))) {
+      const initial=new Set(starter.entries.slice(0,10).map(e=>e.id));
+      candidates.push(...sentenceCandidates([starter],initial));
+    }
     void Promise.all(candidates.map(async candidate => {
       const { pack, entry } = candidate;
       const locale = pack.sourceAudioLocales?.[entry.id] ?? entry.locale;
@@ -200,7 +205,7 @@ export function SentencePractice({ snapshot, now, onSentenceComplete }: {
       if (!cancelled) { setPool(items); setError(false); }
     }).catch(() => { if (!cancelled) setError(true); });
     return () => { cancelled = true; };
-  }, [snapshot.packs, snapshot.introductions, snapshot.progress, refresh]);
+  }, [snapshot.packs, snapshot.introductions, snapshot.progress, snapshot.config.dailySentences, refresh]);
 
   const plan = useMemo(() => sentenceQueue(pool ?? [],snapshot,currentTime), [pool,snapshot,currentTime]);
   const ready = plan.available.filter(item => !skipped.has(item.sentenceId));

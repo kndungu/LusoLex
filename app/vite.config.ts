@@ -107,7 +107,7 @@ export default defineConfig(({ mode }) => {
         workbox: {
           globPatterns: ['**/*.{html,js,css,svg,png,ico,webp,woff2,webmanifest}', 'assets/rain-*.mp3'],
           maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
-          globIgnores: ['**/source-audio-worker-*.js','shared-media/**','**/maintenance.html','maintenance-sw.js'],
+          globIgnores: ['**/english-worker-*.js','**/pdf-*.js','**/worker.min-*.js','**/source-audio-worker-*.js','shared-media/**','**/maintenance.html','maintenance-sw.js'],
           importScripts: ['maintenance-sw.js'],
           runtimeCaching: [{
             urlPattern: ({url,sameOrigin}) => sameOrigin && url.pathname.includes('/shared-media/') && /\.(webp|mp3)$/.test(url.pathname),

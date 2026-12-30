@@ -4,7 +4,8 @@ import type { Session as AuthSession } from '@supabase/supabase-js';
 import { makeBackup, mergeStudyHistory } from './backup';
 import { cloudAuth, exchangeStudy, installCloudPack, listCloudPacks, signIn, type CatalogPack } from './cloud';
 import { syncStudy } from './cloud-sync';
-import { db, initialize, initialCloudState, queueCloud, readStudy, reconcileDownloadedSessions, selectCloudCollection, updateSettings, type StudyDatabase } from './db';
+import { publicCourses,resolveCourse,starterId } from './public-courses';
+import { db, installPack, initialize, initialCloudState, queueCloud, readStudy, reconcileDownloadedSessions, selectCloudCollection, updateSettings, type StudyDatabase } from './db';
 import { defaultSettings } from './study';
 
 export function useCloudSession() {
@@ -83,6 +84,12 @@ export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
           database.collections.toArray(), database.cloudState.get('sync'), database.sessions.toArray(),
         ]);
         const chosen = new Set([...installed.map(({ id }) => id), ...(preferences?.enrolled ?? []), preferences?.selection]);
+        for (const item of publicCourses) {
+          if (!chosen.has(item.id) || installed.some(row=>row.id===item.id)) continue;
+          const pack=await resolveCourse(item.id);
+          abort.signal.throwIfAborted();
+          await installPack(pack,[],database);
+        }
         for (const release of releases.filter(({ collection_id }) => chosen.has(collection_id))
           .sort((a, b) => Number(b.collection_id === preferences?.selection) - Number(a.collection_id === preferences?.selection))) {
           await installCloudPack(database, activeAuth, release, abort.signal).catch(() => { /* Keep serving downloaded packs. */ });
@@ -160,10 +167,21 @@ export async function bringLocalProgress(database: StudyDatabase, selection?: st
     }
     if (assets.length) await database.assets.bulkPut(assets);
     await mergeStudyHistory(database, backup, true);
-    await updateSettings(backup.settings, database);
+    const existing = (await database.settings.get('settings'))?.value;
+    // Keep established preferences. updateSettings merges sentence events independently.
+    await updateSettings(current.cursor && existing ? {
+      ...existing, sentenceReviews:backup.settings.sentenceReviews,
+      sentenceCompletions:backup.settings.sentenceCompletions,
+      reviewSnoozes:backup.settings.reviewSnoozes,
+      activityGoals:{...backup.settings.activityGoals,...existing.activityGoals},
+    } : backup.settings, database);
+    for(const item of publicCourses) {
+      if(source.packs.some(p=>p.id===item.id) && !current.enrolled?.includes(item.id))
+        await selectCloudCollection(database,item.id);
+    }
     if (selection || source.packs.length > 1) {
       const selected = source.packs.find((pack) => pack.id === selection) ?? source.packs.find((pack) => pack.kind !== 'practice');
-      if (selected) await selectCloudCollection(database, selected.id);
+      if (current.selection || selected) await selectCloudCollection(database, current.selection ?? selected!.id);
     }
     for (const session of source.sessions) {
       if (await database.sessions.get(session.id)) continue;
@@ -185,7 +203,7 @@ export function CloudAccount({ account, hydrated, syncNow, busy, migrated, error
     let active = true;
     void readStudy(db).then(({ reviews, introductions, config, sessions, packs }) => {
       if (active) setHasLocalProgress(Boolean(reviews.length || introductions.length || sessions.length
-        || packs.some((pack) => pack.kind !== 'practice') || JSON.stringify(config) !== JSON.stringify(defaultSettings)));
+        || packs.some((pack) => pack.kind !== 'practice' && pack.id!==starterId) || JSON.stringify(config) !== JSON.stringify(defaultSettings)));
     }).catch(() => { if (active) setHasLocalProgress(false); });
     return () => { active = false; };
   }, [migrated, userId]);
@@ -209,7 +227,7 @@ export function CloudAccount({ account, hydrated, syncNow, busy, migrated, error
     {account ? <>
       <p>{account.user.email}</p>
       <p className="muted">Progress syncs automatically.</p>
-      {canMigrate && <p className="muted">Copy existing practice history and preferences from this device into your account.</p>}
+      {canMigrate && <p className="muted">Merge this browser’s learning history and public courses. Existing account preferences take priority. Your local copy stays on this device.</p>}
       <div className="button-group">
         {canMigrate && <button className="button secondary" disabled={busy}
           onClick={() => perform(onMigrate)}>Bring this device’s progress</button>}

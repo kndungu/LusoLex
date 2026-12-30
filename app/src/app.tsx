@@ -1,3 +1,4 @@
+import { CourseListening } from './course-listening';
 import { ListenPlayer, ListenDemo } from './listen/ListenPlayer';
 import { listenEnabled, songPack } from './listen/model';
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
@@ -21,10 +22,11 @@ import { activatePack, db, endSession, initialize, installPack, readStudy, recor
 import { makeBackup, previewBackup, restoreBackup, settingsSchema, type Backup } from './backup';
 import { AssetImage, AudioButton, localeVoice, useVoices } from './media';
 import { syncPackCatalog } from './pack-catalog';
+import { starter, publicCourses, resolveCourse } from './public-courses';
 import { verifyPackFile, type Entry, type Pack } from './pack';
 import { GoalCelebration, useGoalCelebration } from './goal-celebration';
 import { UpdateNotice } from './update-notice';
-import { useOfflineMedia } from './offline-media';
+import { prepareMedia, resources, useOfflineMedia } from './offline-media';
 import { MaintenancePanel, type MaintenanceAction } from './maintenance-panel';
 import { accountDatabaseName, fetchAccountEpoch, rememberEpoch, storedEpoch, removeDeviceData, resetAccount, refreshApp, ensureOnline, type AccountSession } from './maintenance';
 import { BufferPanel } from './buffer-panel';
@@ -58,7 +60,6 @@ type Perform = (action: () => Promise<void>) => void;
 const number = new Intl.NumberFormat('en');
 const dateLabel = new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric' });
 const filmId = 'cidade-de-deus-2002';
-const catalogDefaultKey = 'lusolex.catalog.default';
 const selectedCollectionKey = 'lusolex.collection.selected';
 const collectionKinds: Record<Pack['kind'], string> = {
   practice: 'Sample practice', course: 'Vocabulary course', draft: 'Text draft', pilot: 'Media pilot',
@@ -108,7 +109,7 @@ function Blank({ icon, title, children }: { icon: ReactNode; title: string; chil
 }
 
 export function App() {
-  useOfflineMedia();
+
   const { session, error } = useCloudSession();
   const userId = session?.user.id;
   const [epochState, setEpochState] = useState<{id:string;epoch:number;ready:boolean}>();
@@ -180,9 +181,7 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
   const [collection, setCollection] = useState<string | null>(() => {
     try { return localStorage.getItem(selectedCollectionKey); } catch { return null; }
   });
-  const [catalogDefault, setCatalogDefault] = useState<string | null>(() => {
-    try { return localStorage.getItem(catalogDefaultKey); } catch { return null; }
-  });
+  const [installing,setInstalling]=useState('');
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -205,20 +204,15 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
     };
     void initialize(database).then(async () => {
       if (disposed) return;
-      try {
-        const catalog = navigator.onLine && !database.account ? await syncPackCatalog(database) : undefined;
-        if (catalog && !disposed) {
-          setCatalogDefault(catalog.defaultCollection ?? null);
-          try {
-            if (catalog.defaultCollection) localStorage.setItem(catalogDefaultKey, catalog.defaultCollection);
-            else localStorage.removeItem(catalogDefaultKey);
-          } catch { /* IndexedDB is enough to use installed collections. */ }
-          if (catalog.failures.length) setError(catalog.failures.join(' '));
-        }
-      } catch (problem) {
-        if (!disposed) setError(problem instanceof Error ? problem.message : 'The local pilot could not be loaded.');
+      if (!database.account && !await database.packs.get(starter.key)) {
+        await installPack(starter,[],database);
       }
       if (disposed) return;
+      if (!database.account && import.meta.env.BASE_URL==='/' && navigator.onLine) {
+        void syncPackCatalog(database).then(result=>{
+          if (!disposed && result?.defaultCollection && !localStorage.getItem(selectedCollectionKey)) setCollection(result.defaultCollection);
+        }).catch(()=>{ /* The local pilot is optional. */ });
+      }
       subscription = liveQuery(() => readStudy(database)).subscribe({
         next: (value) => { if (!disposed) setSnapshot(value); },
         error: onError,
@@ -267,10 +261,11 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
   const selectedPack = snapshot?.packs.find((candidate) => candidate.id === selected);
   const selectionUnavailable = Boolean(account && selected && !selectedPack);
   const pack = selectedPack
-    ?? snapshot?.packs.find((candidate) => !account && candidate.id === catalogDefault)
+    ?? snapshot?.packs.find((candidate) => !account && candidate.id === starter.id)
     ?? snapshot?.packs.find((candidate) => candidate.id === filmId && ['pilot', 'preview', 'complete'].includes(candidate.kind))
     ?? snapshot?.packs[0];
   const focus = selectionUnavailable ? undefined : pack;
+  useOfflineMedia(snapshot,focus);
   const buffer = useMemo(() => snapshot ? studyBuffer(snapshot, focus, now) : undefined, [snapshot, focus, now]);
   useEffect(() => {
     if (buffer && account && cloud.hydrated) void publishProductionPriority(database, buffer).catch(() => { /* The next snapshot retries; syncing uses the existing outbox. */ });
@@ -508,8 +503,10 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
           onClick={() => { setNotice(''); setStudyOffer(undefined); }}><X size={17} /></button></div>}
         {studyOffer && page === 'library' && <SourceStudyOffer pack={studyOffer} snapshot={snapshot}
           busy={busy} onStudy={() => { learn('learn', studyOffer); setStudyOffer(undefined); }} />}
-        {page === 'listen' && listenEnabled && !studyCollection && <ListenHome songs={songs} play={playCollection}
-          create={account && cloudSourceAuthoring ? () => {setCreatingSource(true);go('library');} : undefined} />}
+        {page === 'listen' && listenEnabled && !studyCollection && <>
+          {snapshot && <CourseListening packs={snapshot.packs} focus={focus?.id} profile={database.name}/>}
+          <ListenHome songs={songs} play={playCollection}
+          create={account && cloudSourceAuthoring ? () => {setCreatingSource(true);go('library');} : undefined} /></>}
         {page === 'listen' && listenEnabled && account && listenPack && <ListenPlayer key={listenPack.id} account={account} pack={listenPack} backLabel={fromListen ? 'Listen' : 'Library'} initialQuery={listenQuery} onBack={()=>{if (!fromListen) setBrowsing(listenPack.id);setListenQuery(undefined);go(fromListen ? 'listen' : 'library');}}/>}
         {page === 'listen' && listenEnabled && studyCollection==='demo' && <ListenDemo/>}
         {page === 'listen' && studyCollection && studyCollection!=='demo' && (!listenEnabled || !account || !listenPack) && <p className="muted">This recording is unavailable. <a href="#library">Browse Library</a></p>}
@@ -529,14 +526,37 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
               }} />}
           <div className="pack-shelf">
           {listenEnabled && <ListenFeature song={songs.find(p=>p.id===libraryPack?.id) ?? songs[0]} play={playCollection}/>}
-          <Collections sessions={snapshot.sessions} packs={snapshot.packs} focus={focus?.id} browsed={libraryPack?.id} vocabulary={vocabulary!}
+          <Collections sessions={snapshot.sessions} packs={snapshot.packs.filter(p=>p.kind!=='practice'||p.id===focus?.id||snapshot.sessions.some(s=>s.packKey===p.key)||snapshot.introductions.some(i=>i.entryId.startsWith('demo-')))} focus={focus?.id} browsed={libraryPack?.id} vocabulary={vocabulary!}
             busy={busy} onBrowse={id=>{setBrowsing(id);requestAnimationFrame(()=>document.getElementById('pack-dictionary')?.focus());}} onFocus={selectCollection} />
           <div id="pack-dictionary" tabIndex={-1} className="dictionary-pane">
           {libraryPack?.kind === 'source' && <SourceExplorer key={'source:' + libraryPack.key} pack={libraryPack}
             refresh={account && cloudSourceAuthoring ? { run: () => refreshSource(libraryPack), disabled: busy || !online } : undefined}/>}
           {libraryPack && <Library key={libraryPack.key} pack={libraryPack} snapshot={snapshot} voices={voices} />}
           </div>
-          {cloudAuth && <AvailablePacks account={Boolean(account)} online={online} state={cloud.catalogState}
+          <section className="collections" aria-label="Public courses">
+            <h2>Discover</h2>
+            <div className="collection-grid">
+            {publicCourses.filter(item=>!snapshot.packs.some(p=>p.id===item.id || p.title===item.title)).map(item=>
+              <button type="button" className="panel collection-card" key={item.id} disabled={busy || !online}
+                onClick={()=>perform(async()=>{
+                  setDownloading(item.id);setInstalling('Preparing…');
+                  try {
+                    const course=await resolveCourse(item.id);
+                    await prepareMedia(resources(course),setInstalling);
+                    await installPack(course,[],database);
+                    if(account) await selectCloudCollection(database,course.id);
+                    else selectGuestCollection(course.id);
+                    setBrowsing(course.id);
+                  } finally {setDownloading(undefined);setInstalling('');}
+                })}>
+                {item.cover?<PackCrest pack={item} size={36}/>:<CloudDownload size={20}/>}
+                <span><strong>{item.title}</strong><small>{item.cover?'European':'Brazilian'} Portuguese · {item.ids.length} words</small></span>
+                <small>{downloading===item.id?installing:online?'Install':'Connect to install'}</small>
+              </button>)}
+            </div>
+            {!account && <p className="muted small">Progress stays in this browser. <a href="#settings">Back up or sign in</a> to keep a copy.</p>}
+          </section>
+          {account && cloudAuth && <AvailablePacks account={Boolean(account)} online={online} state={cloud.catalogState}
             releases={cloud.catalog.filter((release) => !snapshot.packs.some((item) => item.id === release.collection_id))}
             busy={busy} downloading={downloading} onChoose={chooseOnlinePack} onRetry={cloud.syncNow} />}
           {buffer && snapshot.packs.some(pack => pack.kind !== 'practice') && <details className="quiet-tools"><summary>Study buffer</summary><BufferPanel buffer={buffer} hasFocus={Boolean(focus && focus.kind !== 'practice')} /></details>}

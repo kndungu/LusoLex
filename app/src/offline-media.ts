@@ -1,34 +1,99 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { digest, type Pack, type Entry } from './pack';
+import { imageForEntry, isStudyReady, sharedVisualDigest } from './study';
+import { sharedAudioDigest } from './shared-cards';
+import { pronunciationFor } from './pronunciations';
+import type { StudySnapshot } from './db';
 
-// Warm optional offline media independently of service worker installation.
-// Keep an exact version marker only when all assets were fetched successfully.
-export function useOfflineMedia() {
-  useEffect(()=>{
-    const controller=new AbortController();
-    let warming=false;
-    async function warm(){
-      if(warming||!navigator.onLine || !navigator.serviceWorker?.controller || document.hidden)return;
-      warming=true;
-      try{
-        const base=import.meta.env.BASE_URL;
-        const response=await fetch(base+'shared-media/offline-index.json',{signal:controller.signal,cache:'no-store'});
-        if(!response.ok)return;
-        const index=await response.json() as {version:string;files:string[]};
-        if(!index.version || !Array.isArray(index.files) || localStorage.getItem('lusolex.offline-media')===index.version)return;
-        const queue=index.files.filter(path=>/^shared-media\/[a-z0-9-]+\.(webp|json)$/.test(path));
-        let failed=false;
-        const work=async()=>{while(queue.length&&!controller.signal.aborted){
-          const path=queue.shift()!;
-          try {const response=await fetch(base+path,{signal:controller.signal});if(!response.ok)failed=true;else await response.arrayBuffer();}
-          catch {failed=true;}
-        }};
-        await Promise.all([work(),work(),work()]);
-        if(!failed&&!controller.signal.aborted)localStorage.setItem('lusolex.offline-media',index.version);
-      }catch{/* Media downloads never block the app. */}finally{warming=false;}
+const base = import.meta.env.BASE_URL;
+const pending = new Map<string,Promise<Blob>>();
+export function verifiedMedia(hash:string, extension:'mp3'|'webp', pin=false) {
+  const url=base+'shared-media/'+hash+'.'+extension;
+  const key=url+(pin?'#pin':'');
+  if (!pending.has(key)) pending.set(key,(async()=>{
+    const cache = 'caches' in window ? await caches.open('lusolex-media-v1-'+base).catch(()=>undefined) : undefined;
+    if(pin && !cache) throw new Error('Offline storage unavailable. Check your browser storage permissions.');
+    const saved=await cache?.match(url);
+    const response=saved ?? await fetch(url,{signal:AbortSignal.timeout(15000)});
+    const blob=await response.blob();
+    if(!response.ok || await digest(await blob.arrayBuffer())!==hash){
+      await cache?.delete(url);
+      throw new Error('Could not verify a learning resource. Please retry.');
     }
-    const timer=window.setTimeout(warm,1800);
+    if(!saved && cache) {
+      const write=cache.put(url,new Response(blob));
+      if(pin) await write; else await write.catch(()=>{});
+    }
+    return blob;
+  })().finally(()=>pending.delete(key)));
+  return pending.get(key)!;
+}
+
+export function resources(pack:Pack, entries:Entry[]=pack.entries) {
+  const files=new Map<string,'mp3'|'webp'>();
+  for(const entry of entries){
+    const locale=pack.sourceAudioLocales?.[entry.id] ?? entry.locale;
+    for(const kind of ['word','example'] as const){
+      const text=kind==='word'?entry.lemma:entry.example?.sentence;
+      if(!text) continue;
+      const hash=pronunciationFor({sense:entry.id,locale,kind,text})?.sha256 ??
+        sharedAudioDigest(kind==='word'?entry.media.word_audio:entry.media.example_audio);
+      if(hash) files.set(hash,'mp3');
+    }
+    const image=sharedVisualDigest(imageForEntry(entry) ?? '');
+    if(image) files.set(image,'webp');
+  }
+  return files;
+}
+
+export async function prepareMedia(files:ReturnType<typeof resources>,progress?:(message:string)=>void,signal?:AbortSignal){
+  const queue=[...files];
+  let done=0, failed=false;
+  async function worker(){
+    while(queue.length && !failed && !signal?.aborted){
+      const [hash,format]=queue.shift()!;
+      try { await verifiedMedia(hash,format,true); }
+      catch(error){failed=true;throw error;}
+      if(!failed) progress?.(++done+' / '+files.size);
+    }
+  }
+  await Promise.all([worker(),worker(),worker()]);
+}
+
+export function upcomingMedia(snapshot:StudySnapshot,focus:Pack,now:number) {
+  const started=new Set(snapshot.introductions.map(r=>r.entryId));
+  const due=new Set(snapshot.progress.filter(r=>r.card.due.getTime()<=now+2*86400000).map(r=>r.entryId));
+  const files=new Map<string,'mp3'|'webp'>();
+  let allowance=snapshot.config.dailyNew*3;
+  const seen=new Set<string>();
+  for (const pack of [focus,...snapshot.packs.filter(p=>p.id!==focus.id)]){
+    if(pack.kind==='practice') continue;
+    const entries=pack.entries.filter(entry=>{
+      if(!isStudyReady(entry,pack)) return false;
+      if(due.has(entry.id)) return true;
+      if(started.has(entry.id)||seen.has(entry.id)||allowance<=0) return false;
+      seen.add(entry.id); allowance--; return true;
+    });
+    for(const [hash,format] of resources(pack,entries)) files.set(hash,format);
+  }
+  return files;
+}
+
+export function useOfflineMedia(snapshot:StudySnapshot|undefined,focus:Pack|undefined){
+  const prepared=useRef(new Set<string>());
+  useEffect(()=>{
+    if(!snapshot||!focus) return;
+    const controller=new AbortController();
+    const warm=()=>{
+      if(document.hidden||!navigator.onLine) return;
+      const files=upcomingMedia(snapshot,focus,Date.now());
+      for(const hash of prepared.current) files.delete(hash);
+      void prepareMedia(files,undefined,controller.signal).then(()=>{
+        if(!controller.signal.aborted) for(const hash of files.keys()) prepared.current.add(hash);
+      }).catch(()=>{ /* Retry on reconnect or the next study update. */ });
+    };
+    const timer=setTimeout(warm,1800);
     window.addEventListener('online',warm);
-    navigator.serviceWorker?.addEventListener('controllerchange',warm);
-    return ()=>{controller.abort();window.clearTimeout(timer);window.removeEventListener('online',warm);navigator.serviceWorker?.removeEventListener('controllerchange',warm)};
-  },[]);
+    return ()=>{clearTimeout(timer);controller.abort();window.removeEventListener('online',warm);};
+  },[snapshot,focus]);
 }
