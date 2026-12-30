@@ -22,7 +22,8 @@ import { activatePack, db, endSession, initialize, installPack, readStudy, recor
 import { makeBackup, previewBackup, restoreBackup, settingsSchema, type Backup } from './backup';
 import { AssetImage, AudioButton, localeVoice, useVoices } from './media';
 import { syncPackCatalog } from './pack-catalog';
-import { starter, publicCourses, resolveCourse } from './public-courses';
+import { useCourseFeed,newer,downloadCourse } from './course-library';
+import { starter, publicCourses } from './public-courses';
 import { verifyPackFile, type Entry, type Pack } from './pack';
 import { GoalCelebration, useGoalCelebration } from './goal-celebration';
 import { UpdateNotice } from './update-notice';
@@ -181,6 +182,7 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
   const [collection, setCollection] = useState<string | null>(() => {
     try { return localStorage.getItem(selectedCollectionKey); } catch { return null; }
   });
+  const courses=useCourseFeed(database);
   const [installing,setInstalling]=useState('');
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
@@ -537,22 +539,23 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
           <section className="collections" aria-label="Public courses">
             <h2>Discover</h2>
             <div className="collection-grid">
-            {publicCourses.filter(item=>!snapshot.packs.some(p=>p.id===item.id || p.title===item.title)).map(item=>
+            {courses.filter(item=>newer(item,snapshot.releases) && !snapshot.packs.some(p=>p.id!==item.id && p.title===item.title)).map(item=>
               <button type="button" className="panel collection-card" key={item.id} disabled={busy || !online}
                 onClick={()=>perform(async()=>{
                   setDownloading(item.id);setInstalling('Preparing…');
                   try {
-                    const course=await resolveCourse(item.id);
+                    const course=await downloadCourse(item);
                     await prepareMedia(resources(course),setInstalling);
                     await installPack(course,[],database);
+                    if(snapshot.packs.some(p=>p.id===course.id)) return;
                     if(account) await selectCloudCollection(database,course.id);
                     else selectGuestCollection(course.id);
                     setBrowsing(course.id);
                   } finally {setDownloading(undefined);setInstalling('');}
                 })}>
                 {item.cover?<PackCrest pack={item} size={36}/>:<CloudDownload size={20}/>}
-                <span><strong>{item.title}</strong><small>{item.cover?'European':'Brazilian'} Portuguese · {item.ids.length} words</small></span>
-                <small>{downloading===item.id?installing:online?'Install':'Connect to install'}</small>
+                <span><strong>{item.title}</strong><small>{item.locale==='pt-PT'?'European':'Brazilian'} Portuguese · {item.count} words{item.mediaBytes>0 && ` · ${(item.mediaBytes/1e6).toFixed(1)} MB`}</small></span>
+                <small>{downloading===item.id?installing:online?snapshot.packs.some(p=>p.id===item.id)?'Update':'Install':'Connect to install'}</small>
               </button>)}
             </div>
             {!account && <p className="muted small">Progress stays in this browser. <a href="#settings">Back up or sign in</a> to keep a copy.</p>}
@@ -1036,7 +1039,7 @@ function Preferences({ snapshot, busy, perform, notify, select, accountPanel, ma
       {preview && <div className="restore-preview">
         <h3>Backup contents</h3><p>{preview.reviews.length} reviews · {preview.introductions.length} introduced words</p>
         {preview.personal?.length && <p>{preview.personal.length} private packs with source text. Reattach local audio files after restoring.</p>}
-        {preview.releases.some((key) => !snapshot.releases.some((pack) => pack.key === key) && !(!database.account && (publicCourses.some(c=>key===c.id+'@1.0.0') || preview.personal?.some(row=>key===row.id+'@1.0.0'))))
+        {preview.releases.some((key) => !snapshot.releases.some((pack) => pack.key === key) && !(!database.account && (publicCourses.some(c=>key.startsWith(c.id+'@')) || preview.personal?.some(row=>key===row.id+'@1.0.0'))))
           && <p className="muted">Some collections need to be reinstalled to use the restored progress.</p>}
         <label className="checkbox"><input type="checkbox" checked={restoreSettings}
           onChange={(event) => setRestoreSettings(event.target.checked)} /> Restore practice preferences too</label>

@@ -37,3 +37,19 @@ TypeScript, 105 Vitest checks and the expanded guest browser test passed. Chrome
 ### Resume here
 
 Start with git status -sb and git log -3 --oneline, then run the checks above. Next, exercise migration between two isolated real authenticated profiles on a test backend, including reinstallation and reset. Add storage controls, per-day activity summaries, and an independent versioned discovery feed. Verify iPad and Android installs. Review missing public audio before expanding Sporting, Vitória and Cidade. Keep the starter and public selections distinct from the private full editions. Verify signups and recovery before opening registration.
+
+## Release 3 · Public catalogue
+
+The Pages build emits courses/catalog.json and immutable SHA-256 course files from the pinned public vocabulary. The app reads local data first and checks the catalogue in the background on launch and every 15 minutes while visible. Entries use their existing sense IDs and explicit recording dialect. Existing releases stay available for old sessions and manual rollback. A rejected download leaves an Update button in Discover. Older clients can continue using their installed copies.
+
+For a content change, update the approved shared resources or course definitions and run the following from app with Node 24. Review course-versions.json and commit it with the source. Normal builds reject unversioned changes. To roll back for all learners publish the previous definitions as a higher revision.
+
+```sh
+pnpm content:prepare
+pnpm typecheck
+pnpm test
+# After committing and pushing the reviewed source to main
+sh tools/publish-content.sh
+```
+
+The content-only publisher uses the existing gh-pages tree and a temporary Git index. It adds generated catalogue files and checked assets, retaining the application shell. Verify the served courses/catalog.json against dist/courses/catalog.json. Use the full Pages build for changes to application code. Source imports and the initial offline fallback still use the embedded lexical dataset.

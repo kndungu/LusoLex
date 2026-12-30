@@ -105,8 +105,9 @@ export function AudioButton({ onSlow, sense, locale, kind, repeatable, id, text,
   const experience = history.byWord.get(sense);
   const original = sharedAudioDigest(id);
   const query = {sense,locale,kind,text};
-  const primary = pronunciationFor(query);
-  const recordings = alternatePronunciations(query);
+  const reference = pronunciationFor(query);
+  const primary = id?.startsWith('published-audio:') && reference?.sha256!==original ? undefined : reference;
+  const recordings = id?.startsWith('published-audio:') && !primary ? [] : alternatePronunciations(query);
   const google = isGoogleRecording(primary);
   const originalAlternative = Boolean(!google && id && primary?.role==='primary' && primary.sha256!==original);
   const alternativeIds = [...recordings.map(record=>record.sha256),...(originalAlternative ? ['original'] : [])];

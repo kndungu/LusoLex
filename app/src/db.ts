@@ -252,7 +252,7 @@ export async function activatePendingActivityGoal(database = db, now = new Date(
   });
 }
 
-function compareVersions(first: string, second: string) {
+export function compareVersions(first: string, second: string) {
   const values = second.split('.').map(Number);
   const difference = first.split('.').map((part, index) => Number(part) - values[index]);
   return difference.find((item) => item !== 0) ?? 0;

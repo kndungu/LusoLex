@@ -4,7 +4,8 @@ import { sourceDocumentSchema,sourceCardsSchema } from './source-pack';
 import { companionSchema } from './listen/model';
 import { localeSchema } from './pack';
 import { buildGuestSource } from './guest-source';
-import { publicCourses,resolveCourse } from './public-courses';
+import { availableCourses,downloadCourse } from './course-library';
+import { resolveCourse } from './public-courses';
 import { db, installPack, queueCloud, readStudy, updateSettings, type StudyDatabase } from './db';
 import { isTuitionMarker, tuitionStages } from './tuition';
 import { cardId, contextKinds, schedule, skills, type Review, type Settings } from './study';
@@ -112,11 +113,17 @@ export async function restoreBackup(input: Backup, restoreSettings: boolean, dat
   const personal=await Promise.all((backup.personal??[]).map(async row=>({
     row, pack:await buildGuestSource(row.title,row.locale,row.document,row.cards,row.id),
   })));
-  const courses=database.account?[]:await Promise.all(publicCourses.filter(c=>backup.releases.includes(c.id+'@1.0.0')).map(c=>resolveCourse(c.id)));
+  const courses=database.account?[]:await Promise.all(availableCourses()
+    .filter(c=>backup.releases.some(key=>key.startsWith(c.id+'@')))
+    .map(async item=>{
+      const existing=await database.collections.get(item.id);
+      if(existing) return;
+      return downloadCourse(item).catch(()=>resolveCourse(item.id).catch(()=>undefined));
+    }));
   return database.transaction('rw', [database.reviews, database.introductions, database.progress, database.settings,
     database.sessions, database.outbox,database.packs,database.collections,database.sourceMaps,database.listenCompanions,
     database.assets,database.cloudState], async () => {
-    for(const course of courses) await installPack(course,[],database);
+    for(const course of courses) if(course) await installPack(course,[],database);
     for(const {row,pack} of personal){
       await installPack(pack,[],database);
       await database.sourceMaps.put({packKey:pack.key,document:row.document,cards:row.cards});

@@ -4,7 +4,8 @@ import type { Session as AuthSession } from '@supabase/supabase-js';
 import { makeBackup, mergeStudyHistory } from './backup';
 import { cloudAuth, exchangeStudy, installCloudPack, listCloudPacks, signIn, type CatalogPack } from './cloud';
 import { syncStudy } from './cloud-sync';
-import { publicCourses,resolveCourse,starterId } from './public-courses';
+import { availableCourses,downloadCourse } from './course-library';
+import { starterId } from './public-courses';
 import { db, installPack, initialize, initialCloudState, queueCloud, readStudy, reconcileDownloadedSessions, selectCloudCollection, updateSettings, type StudyDatabase } from './db';
 import { digest } from './pack';
 import { defaultSettings } from './study';
@@ -85,9 +86,10 @@ export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
           database.collections.toArray(), database.cloudState.get('sync'), database.sessions.toArray(),
         ]);
         const chosen = new Set([...installed.map(({ id }) => id), ...(preferences?.enrolled ?? []), preferences?.selection]);
-        for (const item of publicCourses) {
+        for (const item of availableCourses()) {
           if (!chosen.has(item.id) || installed.some(row=>row.id===item.id)) continue;
-          const pack=await resolveCourse(item.id);
+          const pack=await downloadCourse(item,abort.signal).catch(()=>undefined);
+          if(!pack) continue;
           abort.signal.throwIfAborted();
           await installPack(pack,[],database);
         }
@@ -159,7 +161,7 @@ export async function bringLocalProgress(database: StudyDatabase, selection?: st
   await initialize(db);
   const {backup,source,revision}=await guestTransfer();
   if(confirmedRevision && revision!==confirmedRevision) throw new Error('Guest progress changed. Reopen Settings to check it before merging.');
-  const assets=source.releases.some(p=>p.kind!=='source' && p.kind!=='practice' && !publicCourses.some(c=>c.id===p.id))
+  const assets=source.releases.some(p=>p.kind!=='source' && p.kind!=='practice' && !availableCourses().some(c=>c.id===p.id))
     ? await db.assets.toArray() : [];
   await database.transaction('rw', [
     database.reviews, database.introductions, database.progress, database.cloudState, database.settings, database.outbox,
@@ -190,7 +192,7 @@ export async function bringLocalProgress(database: StudyDatabase, selection?: st
       reviewSnoozes:backup.settings.reviewSnoozes,
       activityGoals:{...backup.settings.activityGoals,...existing.activityGoals},
     } : backup.settings, database);
-    for(const item of publicCourses) {
+    for(const item of availableCourses()) {
       if(source.packs.some(p=>p.id===item.id) && !current.enrolled?.includes(item.id))
         await selectCloudCollection(database,item.id);
     }

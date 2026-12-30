@@ -25,7 +25,7 @@ export function sharedAudioBundle(digest: string) {
   const date = audioDays.get(digest);
   return date ? `shared-media/audio-${date}.json` : undefined;
 }
-export const sharedAudioDigest = (id?: string) => /^shared-audio:([a-f0-9]{64})$/.exec(id ?? '')?.[1];
+export const sharedAudioDigest = (id?: string) => /^(?:shared|published)-audio:([a-f0-9]{64})$/.exec(id ?? '')?.[1];
 
 export function enrichSharedEntry(entry: Entry, locale: Locale): Entry {
   const card = cards[`${entry.id}:${locale}`];

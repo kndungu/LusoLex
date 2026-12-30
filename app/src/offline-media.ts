@@ -36,7 +36,8 @@ export function resources(pack:Pack, entries:Entry[]=pack.entries) {
     for(const kind of ['word','example'] as const){
       const text=kind==='word'?entry.lemma:entry.example?.sentence;
       if(!text) continue;
-      const hash=pronunciationFor({sense:entry.id,locale,kind,text})?.sha256 ??
+      const ref=kind==='word'?entry.media.word_audio:entry.media.example_audio;
+      const hash=ref?.startsWith('published-audio:') ? sharedAudioDigest(ref) : pronunciationFor({sense:entry.id,locale,kind,text})?.sha256 ??
         sharedAudioDigest(kind==='word'?entry.media.word_audio:entry.media.example_audio);
       if(hash) files.set(hash,'mp3');
     }

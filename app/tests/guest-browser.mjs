@@ -4,11 +4,19 @@ import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 const hits=[];
 let broken=false;
+let edition='';
+const catalog=JSON.parse(await readFile('dist/courses/catalog.json','utf8'));
+const mundo=catalog.courses.find(c=>c.id==='public-mundo');
 const server=createServer(async(req,res)=>{
   try{
     const file=req.url.split('?')[0].replace(/^\/LusoLex\//,'')||'index.html';
     if(file.includes('..'))throw Error();
-    const data=await readFile('dist/'+file);
+    let data=await readFile('dist/'+file);
+    if(edition && file==='courses/catalog.json'){
+      const changed={...mundo,version:'1.0.2',title:'Updated Mundo'};
+      data=Buffer.from(JSON.stringify({...catalog,courses:catalog.courses.map(c=>c.id===mundo.id?changed:c)}));
+    }
+    if(edition==='broken' && file==='courses/'+mundo.sha256+'.json') data=Buffer.from('[]');
     hits.push([file,data.length]);
     if(broken && file.endsWith('.mp3')){res.writeHead(503).end();return;}
     res.setHeader('content-type',({js:'application/javascript',html:'text/html',css:'text/css',json:'application/json',mp3:'audio/mpeg',webp:'image/webp',svg:'image/svg+xml'})[file.split('.').pop()]||'application/octet-stream');
@@ -29,7 +37,7 @@ try{
   await go('today');
   await page.getByText('Portuguese Foundations',{exact:true}).first().waitFor();
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  await page.waitForTimeout(3000);
+  for(let n=0;n<100 && hits.filter(([f])=>f.startsWith('shared-media/')).length<85;n++) await page.waitForTimeout(100);
   const media=hits.filter(([file])=>file.startsWith('shared-media/'));
   assert.ok(media.length>0 && media.length<105 && media.every(([file])=>!file.endsWith('.json')));
   console.log('Starter media',media.length,'requests',media.reduce((sum,[,n])=>sum+n,0),'bytes');
@@ -50,6 +58,15 @@ try{
     await button(new RegExp(name+'.*Install')).click();
     await button(new RegExp(name+'.*Browse vocabulary')).waitFor();
   }
+  assert.ok(hits.some(([file])=>file==='courses/'+mundo.sha256+'.json'));
+  edition='broken';
+  await page.reload();
+  await button(/Updated Mundo.*Update/).waitFor();
+  await button(/O Mundo.*Browse vocabulary/).waitFor();
+  edition='fixed';
+  await page.reload();
+  await button(/Updated Mundo.*Browse vocabulary/).waitFor();
+  console.log('PASS content-only update, rejected corrupt edition and kept old course until retry');
   await page.context().setOffline(true);
   await page.reload();
   await button(/Cidade de Deus.*Browse vocabulary/).waitFor();
