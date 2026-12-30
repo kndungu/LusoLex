@@ -23,21 +23,17 @@
 .sentence-answer-area { padding:16px; border-radius:16px; background:var(--soft-neutral); }
 .sentence-builder .sentence-answer-label { display:flex;justify-content:space-between;align-items:center;margin-bottom:12px; }
 .sentence-answer-label strong,.sentence-bank h3 { font-size:.9rem;font-weight:650;letter-spacing:-.01em; }
-.sentence-answer-label small,.sentence-selection small { color:var(--muted);font-size:.77rem; }
+.sentence-answer-label small { color:var(--muted);font-size:.77rem; }
 .sentence-builder .sentence-tray { min-height:50px;justify-content:flex-start;gap:8px; }
 .sentence-builder .sentence-answer { min-height:60px;background:transparent;padding:0;border-radius:0; }
 .sentence-builder .sentence-tile { border:1px solid var(--control-edge);border-bottom-width:3px;box-shadow:none;padding:9px 13px;min-height:46px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab; }
 .sentence-builder[data-mode] .sentence-tile.placed:not(.misplaced) { background:var(--soft-green);color:var(--action);border-color:color-mix(in srgb,var(--action) 28%,var(--edge)); }
-.sentence-builder .sentence-tile[aria-pressed=true] { outline:2px solid var(--action);outline-offset:1px; }
 .sentence-builder .sentence-tile.dragging { opacity:.4; }
 .sentence-builder .sentence-tile.drop-before { box-shadow:-5px 0 0 var(--action); }
 .sentence-builder .sentence-tile.drop-after { box-shadow:5px 0 0 var(--action); }
 .sentence-builder .drop-tray { outline:2px dashed var(--action);outline-offset:3px; }
 .sentence-builder .sentence-bank h3 { margin:0 0 9px; }
 .sentence-builder .sentence-bank {min-height:74px;}
-.sentence-selection { border-top:1px solid var(--edge);margin-top:11px;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap; }
-.sentence-move-actions { display:flex;gap:5px; }
-.sentence-move-actions .button { min-width:44px;min-height:44px;padding:8px; }
 .sentence-drag-preview { position:fixed; z-index:100;pointer-events:none;transform:translate(-50%,-50%);background:var(--action);color:var(--paper);padding:11px 15px;border-radius:12px;font-weight:650;box-shadow:0 8px 20px #0003;white-space:nowrap; }
 .sentence-feedback:empty { display:none; }
 .sentence-feedback .message { margin:0; }
@@ -70,7 +66,6 @@
   .sentence-builder[data-mode] { gap:16px; }
   .sentence-answer-area { padding:12px; }
   .sentence-builder .sentence-tile { padding:8px 11px; }
-  .sentence-selection { gap:5px; }
   .sentence-footer .button.primary { flex:1; }
   .sentence-meaning { padding:18px; }
   .sentence-speaking-panel { padding:12px; }

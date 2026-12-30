@@ -35,8 +35,8 @@ try {
   const answer=page.getByRole('group',{name:'Your sentence'});
   const answerWords=()=>answer.locator('button').allTextContents();
   assert.deepEqual(await answerWords(),words);
-  const target=answer.getByRole('button',{name:'preparar, select to move'});
-  const source=answer.getByRole('button',{name:'vamos, select to move'});
+  const target=answer.getByRole('button',{name:'preparar, return to word bank'});
+  const source=answer.getByRole('button',{name:'vamos, return to word bank'});
   // Real touch drag, without a visible drag handle.
   const sourceBox=await source.boundingBox(), targetBox=await target.boundingBox();
   const cdp=await context.newCDPSession(page);
@@ -44,17 +44,15 @@ try {
   await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:targetBox.x+4,y:targetBox.y+targetBox.height/2}]});
   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   assert.deepEqual(await answerWords(),['nós','vamos','preparar','o','café','mais','tarde']);
-  // A tapped placed tile remains in the answer and is independently movable.
-  await answer.getByRole('button',{name:'nós, select to move'}).click();
-  await answer.getByRole('button',{name:'vamos, select to move'}).click();
-  assert.equal((await answerWords()).length,7);
-  await page.getByRole('button',{name:'Move selected word right'}).click();
-  assert.deepEqual(await answerWords(),words);
+  // The compact UI has no separate move controls or redundant audio caption.
+  assert.equal(await page.locator('.sentence-selection, .sentence-move-actions, .sentence-audio-panel > small').count(),0);
+  await answer.getByRole('button',{name:'vamos, return to word bank'}).click();
+  assert.deepEqual(await answerWords(),['nós','preparar','o','café','mais','tarde']);
   await page.getByRole('button',{name:'Undo',exact:true}).click();
   assert.deepEqual(await answerWords(),['nós','vamos','preparar','o','café','mais','tarde']);
-  await answer.getByRole('button',{name:'vamos, select to move'}).press('ArrowRight');
+  await answer.getByRole('button',{name:'vamos, return to word bank'}).press('ArrowRight');
   assert.deepEqual(await answerWords(),words);
-  await answer.getByRole('button',{name:'vamos, select to move'}).press('ArrowLeft');
+  await answer.getByRole('button',{name:'vamos, return to word bank'}).press('ArrowLeft');
   assert.deepEqual(await answerWords(),['nós','vamos','preparar','o','café','mais','tarde']);
   await page.reload();
   await page.getByRole('heading',{name:'Build what you hear'}).waitFor();
