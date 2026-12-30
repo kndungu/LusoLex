@@ -53,3 +53,18 @@ sh tools/publish-content.sh
 ```
 
 The content-only publisher uses the existing gh-pages tree and a temporary Git index. It adds generated catalogue files and checked assets, retaining the application shell. Verify the served courses/catalog.json against dist/courses/catalog.json. Use the full Pages build for changes to application code. Source imports and the initial offline fallback still use the embedded lexical dataset.
+
+## Release 4 · Offline storage
+
+The Release 3 catalogue was verified live at Pages 30b6781. Settings → Offline storage measures cached shared MP3 and WebP files on demand. Counts exclude imported binaries, recordings, bundled software and IndexedDB history. A shared file appears in each relevant collection but counts once in the device total.
+
+- Automatic stages due media, active sessions, Deep Dive and the remaining new-word allowance plus two days. The installer uses a bounded selection too.
+- Keep all learning media verifies shared card files and repairs corrupt copies. It excludes third-party streams, personal files and optional alternate speakers.
+- On demand skips proactive downloads for that collection, except media required by unfinished sessions. Playing audio can still cache it.
+- Clear downloads switches to on demand. It keeps required files in other automatic or fully downloaded collections, old session references and reservations recorded by other local profiles. Only downloaded media is removed.
+
+Checks on the Pages build passed TypeScript, 106 unit tests and the mobile Chrome guest flow. The browser test checks corrupt course rejection, content-only update, download removal, shared file retention, corrupt audio repair, offline import, reload and playback. Unit tests cover an active session pinned to an earlier edition. The shell still exceeds the proposed 2.5 MB goal. Physical iPad and Android checks and a long-history benchmark remain outstanding.
+
+## Next checkpoint
+
+Continue Batch B with indexed history summaries and account continuity. Start with the guest/browser checks above. Use sh tools/publish-content.sh --check to compare generated content to Pages without publishing. For new media releases keep course-versions.json in the same commit as the reviewed content. A standalone catalogue publication leaves the existing shell unchanged.

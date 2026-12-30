@@ -5,7 +5,7 @@ import { makeBackup, mergeStudyHistory } from './backup';
 import { cloudAuth, exchangeStudy, installCloudPack, listCloudPacks, signIn, type CatalogPack } from './cloud';
 import { syncStudy } from './cloud-sync';
 import { availableCourses,downloadCourse } from './course-library';
-import { starterId } from './public-courses';
+import { resolveCourse, starterId } from './public-courses';
 import { db, installPack, initialize, initialCloudState, queueCloud, readStudy, reconcileDownloadedSessions, selectCloudCollection, updateSettings, type StudyDatabase } from './db';
 import { digest } from './pack';
 import { defaultSettings } from './study';
@@ -101,6 +101,12 @@ export function useCloudSync(database: StudyDatabase, session?: AuthSession) {
         for (const packKey of sessionKeys) {
           if (await database.packs.get(packKey)) continue;
           try {
+            if(packKey.startsWith('public-') && packKey.endsWith('@1.0.0')){
+              const fallback=await resolveCourse(packKey.split('@')[0]);
+              abort.signal.throwIfAborted();
+              await installPack(fallback,[],database);
+              continue;
+            }
             const release = (await listCloudPacks(activeAuth, abort.signal, packKey)).find((row) => row.pack_key === packKey);
             if (release) await installCloudPack(database, activeAuth, release, abort.signal);
           } catch { /* An unavailable release should not prevent syncing other collections. */ }

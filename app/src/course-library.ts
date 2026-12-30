@@ -2,7 +2,7 @@ import {useEffect,useState} from 'react';
 import {feedSchema,decodeCourse,type CourseRelease} from './course-feed';
 import {publicCourses,resolveCourse} from './public-courses';
 import {installPack,compareVersions,type StudyDatabase} from './db';
-import {prepareMedia,resources} from './offline-media';
+import {prepareMedia,resources,installResources} from './offline-media';
 import type {Pack} from './pack';
 
 const storageKey='lusolex.public-feed.v1';
@@ -62,7 +62,7 @@ export function useCourseFeed(database:StudyDatabase){
             const next=await downloadCourse(item,signal);
             const old=await database.packs.get(active.packKey);
             if(!old || old.kind!=='course') continue;
-            const changes=resources(next);
+            const changes=await installResources(database,next);
             for(const hash of resources(old).keys()) changes.delete(hash);
             await prepareMedia(changes,undefined,signal);
             signal.throwIfAborted();

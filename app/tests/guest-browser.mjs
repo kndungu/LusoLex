@@ -67,6 +67,36 @@ try{
   await page.reload();
   await button(/Updated Mundo.*Browse vocabulary/).waitFor();
   console.log('PASS content-only update, rejected corrupt edition and kept old course until retry');
+  await go('settings');
+  await page.getByText('Offline storage',{exact:true}).click();
+  const packRow=page.locator('.download-pack').filter({hasText:'Marcha'});
+  const before=await packRow.locator('progress').evaluate(el=>el.value);
+  const title=page.locator('.download-pack').filter({hasText:'Updated Mundo'});
+  const protectedCount=await title.locator('progress').evaluate(el=>el.value);
+  await packRow.getByText('Clear downloads').click();
+  await page.waitForFunction(count=>{
+    const row=[...document.querySelectorAll('.download-pack')].find(el=>el.innerText.includes('Marcha'));
+    return row?.querySelector('progress').value<count;
+  },before);
+  assert.equal(await title.locator('progress').evaluate(el=>el.value),protectedCount);
+  assert.equal(await packRow.locator('select').inputValue(),'demand');
+  await packRow.getByText('Download all').click();
+  await packRow.getByText('Verify and repair').waitFor();
+  const rows=JSON.parse(await readFile('dist/courses/'+mundo.sha256+'.json','utf8'));
+  const hash=rows[0].recording;
+  await page.evaluate(async hash=>{
+    const cache=await caches.open('lusolex-media-v1-/LusoLex/');
+    await cache.put('/LusoLex/shared-media/'+hash+'.mp3',new Response('damaged'));
+  },hash);
+  await title.getByText('Download all').click();
+  await title.getByText('Verify and repair').waitFor();
+  assert.ok(await page.evaluate(async hash=>{
+    const cached=await (await caches.open('lusolex-media-v1-/LusoLex/')).match('/LusoLex/shared-media/'+hash+'.mp3');
+    return (await cached.blob()).size>100;
+  },hash));
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  console.log('PASS mobile storage controls, protected shared files, download and corrupt file repair');
+  await go('library');
   await page.context().setOffline(true);
   await page.reload();
   await button(/Cidade de Deus.*Browse vocabulary/).waitFor();

@@ -83,3 +83,26 @@ test('private text and listening metadata round-trip by opt-in only, never into 
     expect(await restored.outbox.count()).toBe(0);
   }finally{await Promise.all([local,restored,account].map(database=>database.delete()));}
 });
+
+import { sessionMedia, reservedMedia,installResources } from './offline-media';
+import { startSession } from './db';
+test('storage modes bound new downloads and protect the release used by a suspended session',async()=>{
+  const local=new StudyDatabase(crypto.randomUUID());
+  try{
+    await initialize(local);
+    await installPack(starter,[],local);
+    await updateSettings({...defaultSettings,dailyNew:2},local);
+    expect(await installResources(local,starter)).toEqual(resources(starter,starter.entries.slice(0,6)));
+    const snapshot=await readStudy(local);
+    expect(upcomingMedia(snapshot,starter,Date.now(),{[starter.id]:'demand'}).size).toBe(0);
+    expect(upcomingMedia(snapshot,starter,Date.now(),{[starter.id]:'full'})).toEqual(resources(starter));
+    expect(await startSession(starter.key,'learn',false,new Date(),local)).toBe(true);
+    const update={...starter,key:starter.id+'@1.0.2',version:'1.0.2',entries:starter.entries.slice(12)};
+    await installPack(update,[],local);
+    const active=await readStudy(local);
+    expect(active.sessions[0].packKey).toBe(starter.key);
+    const pinned=sessionMedia(active);
+    expect(pinned.size).toBeGreaterThan(0);
+    expect(reservedMedia(active,{},starter.id)).toEqual(new Set(pinned.keys()));
+  }finally{await local.delete();}
+});

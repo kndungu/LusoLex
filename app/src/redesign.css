@@ -438,3 +438,13 @@ body:has(.word-sheet[open]) {overflow:hidden}
 
 .course-listen .audio-wrap:has(.timed-words) + p[lang] { display:none; }
 .course-listen .timed-words { font-size:1.2rem; }
+
+.downloads {display:grid;gap:12px;min-width:0}
+.download-total {font-size:2rem;letter-spacing:-.04em}
+.download-meter {height:9px;border-radius:8px;overflow:hidden;background:#dca447}
+.download-meter span {display:block;height:100%;background:var(--action)}
+.download-labels {display:flex;justify-content:space-between;font-size:.85rem;gap:10px;flex-wrap:wrap}
+.download-pack {display:grid;gap:9px;border-top:1px solid var(--edge);padding-block:16px;min-width:0;overflow-wrap:anywhere}
+.download-pack progress,.download-pack select {width:100%;min-width:0;accent-color:var(--action)}
+.download-pack select {background:var(--paper);color:var(--ink);border:1px solid var(--edge);border-radius:12px;padding:12px;font:inherit}
+.download-pack .button-group {display:flex;flex-wrap:wrap;gap:6px}

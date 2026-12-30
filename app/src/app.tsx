@@ -1,3 +1,4 @@
+import {StoragePanel} from './storage-panel';
 import { CourseListening } from './course-listening';
 import { ListenPlayer, ListenDemo } from './listen/ListenPlayer';
 import { listenEnabled, songPack } from './listen/model';
@@ -27,7 +28,7 @@ import { starter, publicCourses } from './public-courses';
 import { verifyPackFile, type Entry, type Pack } from './pack';
 import { GoalCelebration, useGoalCelebration } from './goal-celebration';
 import { UpdateNotice } from './update-notice';
-import { prepareMedia, resources, useOfflineMedia } from './offline-media';
+import { prepareMedia, installResources, useOfflineMedia } from './offline-media';
 import { MaintenancePanel, type MaintenanceAction } from './maintenance-panel';
 import { accountDatabaseName, fetchAccountEpoch, rememberEpoch, storedEpoch, removeDeviceData, resetAccount, refreshApp, ensureOnline, type AccountSession } from './maintenance';
 import { BufferPanel } from './buffer-panel';
@@ -267,7 +268,7 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
     ?? snapshot?.packs.find((candidate) => candidate.id === filmId && ['pilot', 'preview', 'complete'].includes(candidate.kind))
     ?? snapshot?.packs[0];
   const focus = selectionUnavailable ? undefined : pack;
-  useOfflineMedia(snapshot,focus);
+
   const buffer = useMemo(() => snapshot ? studyBuffer(snapshot, focus, now) : undefined, [snapshot, focus, now]);
   useEffect(() => {
     if (buffer && account && cloud.hydrated) void publishProductionPriority(database, buffer).catch(() => { /* The next snapshot retries; syncing uses the existing outbox. */ });
@@ -304,6 +305,7 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
     [snapshot, now, practiceAudio, showVocabulary]);
   const tuition = useMemo(() => snapshot ? tuitionCases(snapshot, now, practiceAudio) : [], [snapshot, now, practiceAudio]);
   const saved = tuition.filter(inQueue).sort((a,b) => a.startedAt.localeCompare(b.startedAt));
+  useOfflineMedia(snapshot,focus,database.name,saved.map(item=>item.entry.id).join(','));
   const roundKey = 'lusolex.manual-round:' + database.name;
   const [batch, setBatch] = useState<string[]>(() => {
     try {
@@ -545,7 +547,7 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
                   setDownloading(item.id);setInstalling('Preparing…');
                   try {
                     const course=await downloadCourse(item);
-                    await prepareMedia(resources(course),setInstalling);
+                    await prepareMedia(await installResources(database,course),setInstalling);
                     await installPack(course,[],database);
                     if(snapshot.packs.some(p=>p.id===course.id)) return;
                     if(account) await selectCloudCollection(database,course.id);
@@ -554,7 +556,7 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
                   } finally {setDownloading(undefined);setInstalling('');}
                 })}>
                 {item.cover?<PackCrest pack={item} size={36}/>:<CloudDownload size={20}/>}
-                <span><strong>{item.title}</strong><small>{item.locale==='pt-PT'?'European':'Brazilian'} Portuguese · {item.count} words{item.mediaBytes>0 && ` · ${(item.mediaBytes/1e6).toFixed(1)} MB`}</small></span>
+                <span><strong>{item.title}</strong><small>{item.locale==='pt-PT'?'European':'Brazilian'} Portuguese · {item.count} words{item.mediaBytes>0 && ` · ${(item.mediaBytes/1e6).toFixed(1)} MB total`}</small></span>
                 <small>{downloading===item.id?installing:online?snapshot.packs.some(p=>p.id===item.id)?'Update':'Install':'Connect to install'}</small>
               </button>)}
             </div>
@@ -996,6 +998,7 @@ function Preferences({ snapshot, busy, perform, notify, select, accountPanel, ma
       </form>
     </section>
     {accountPanel}
+    <StoragePanel snapshot={snapshot}/>
     {maintenancePanel}
     <details className="panel settings-tools" id="packs"><summary><CloudDownload size={19}/> Collection packs</summary>
     <section className="section-panel">
