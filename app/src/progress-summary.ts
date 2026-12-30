@@ -129,7 +129,16 @@ export function summarizeProgress(snapshot: StudySnapshot, now: Date, practiceAu
   });
   const byDay = new Map(days.map((day) => [day.date, day]));
   const bySkill = new Map<Skill, { answers: number; correct: number }>();
-  for (const review of reviews) {
+  for(const row of snapshot.history?.days??[]){
+    const day=byDay.get(row.date);
+    if(!day)continue;
+    day.answers=row.count;
+    for(const [skill,tally] of row.skills){
+      const t=bySkill.get(skill)??{answers:0,correct:0};
+      t.answers+=tally.total;t.correct+=tally.correct;bySkill.set(skill,t);
+    }
+  }
+  for (const review of snapshot.history?[]:reviews) {
     const day = byDay.get(dayKey(new Date(review.at), config.timezone));
     if (!day) continue;
     day.answers++;
@@ -146,7 +155,9 @@ export function summarizeProgress(snapshot: StudySnapshot, now: Date, practiceAu
     recall,
     due: global.due.length,
     upcoming: scheduledNext,
-    established, transfer, dimensions, opportunity, delayed: [delayedChecks(reviews, 7), delayedChecks(reviews, 30)],
+    established, transfer, dimensions, opportunity, delayed: [7,30].map((interval,i)=>snapshot.history?
+      snapshot.history.words.reduce((t,w)=>({interval,total:t.total+w.delayed[i].total,correct:t.correct+w.delayed[i].correct}),{interval,total:0,correct:0})
+      :delayedChecks(reviews,interval)),
     packs,
     days,
     accuracy: skills.flatMap((skill) => {

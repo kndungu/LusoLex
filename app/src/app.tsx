@@ -1,3 +1,4 @@
+import {prepareHistory} from './history-index';
 import {StoragePanel} from './storage-panel';
 import { CourseListening } from './course-listening';
 import { ListenPlayer, ListenDemo } from './listen/ListenPlayer';
@@ -216,8 +217,23 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
           if (!disposed && result?.defaultCollection && !localStorage.getItem(selectedCollectionKey)) setCollection(result.defaultCollection);
         }).catch(()=>{ /* The local pilot is optional. */ });
       }
-      subscription = liveQuery(() => readStudy(database)).subscribe({
-        next: (value) => { if (!disposed) setSnapshot(value); },
+      await prepareHistory(database,()=>disposed);
+      if(disposed) return;
+      let rebuilding=false;
+      subscription = liveQuery(async () => {
+        // Keep the last consistent snapshot visible during a timezone reindex.
+        const state=await database.historyState.get('history');
+        if(!state?.ready)return undefined;
+        return readStudy(database,true);
+      }).subscribe({
+        next: (value) => {
+          if(disposed)return;
+          if(value)setSnapshot(value);
+          if(!value?.history && !rebuilding){
+            rebuilding=true;
+            void prepareHistory(database,()=>disposed).catch(onError).finally(()=>{rebuilding=false;});
+          }
+        },
         error: onError,
       });
     }).catch(onError);
@@ -353,7 +369,7 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
   const feedbackEntry = feedback && sessionPack?.entries.find(entry => entry.id === feedback.entryId);
   const priorFailure = feedback && snapshot?.reviews.filter(review => review.entryId === feedback.entryId && review.skill === feedback.skill && !review.selfAssessed).sort((a,b) => a.at.localeCompare(b.at)).at(-1);
   const hint = feedbackEntry && feedback?.result !== 'correct' && priorFailure && priorFailure.result !== 'correct'
-    ? tuitionGuidance(feedbackEntry, feedback.skill, snapshot!.reviews.filter(review => review.entryId === feedback.entryId && review.skill === feedback.skill && review.result !== 'correct').length).text : undefined;
+    ? tuitionGuidance(feedbackEntry, feedback.skill, snapshot!.history?.words.find(w=>w.entryId===feedback.entryId)?.failures.get(feedback.skill) ?? snapshot!.reviews.filter(review => review.entryId === feedback.entryId && review.skill === feedback.skill && review.result !== 'correct').length).text : undefined;
   function openTuition(key?: string) {
     setBatch(key ? [key] : saved.slice(0,5).map(item => item.key));
     setRoundIndex(0);
@@ -386,7 +402,7 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
   function startDaily(intent: 'review' | 'learn' | 'daily', selectedSkills?: readonly Skill[]) {
     if (recommend(() => startDaily(intent,selectedSkills))) return;
     perform(async () => {
-      const current = await readStudy(database);
+      const current = await readStudy(database,true);
       const target = current.packs.find(({ id }) => id === focus?.id);
       if (intent !== 'learn') {
         const review = await startMixedReview(target?.id, practiceAudio, new Date(), database, selectedSkills);
@@ -401,7 +417,7 @@ function StudyWorkspace({ account, authError, maintain, maintenanceError, resetA
   function continueElsewhere(candidate: Pack) {
     if (recommend(() => continueElsewhere(candidate))) return;
     perform(async () => {
-      const current = await readStudy(database);
+      const current = await readStudy(database,true);
       const active = current.packs.find(item => item.id === focus?.id);
       const plan = globalDailyPlan(current.packs, active, current.introductions, current.progress, current.config, new Date(), practiceAudio);
       const paused = current.sessions.find(s => s.id === candidate.id && s.type === 'learn');

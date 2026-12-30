@@ -80,7 +80,7 @@ export async function syncStudy(database: StudyDatabase, exchange: Exchange, sig
     const page = pageSchema.parse(await exchange(state.cursor, operations.map(({ order: _order, ...op }) => op)));
     signal?.throwIfAborted();
     const committed = await database.transaction('rw', [
-      database.cloudState, database.outbox, database.settings, database.reviews, database.introductions,
+      database.cloudState, database.outbox, database.settings, database.reviews, database.reviewWords, database.reviewDays, database.historyState, database.introductions,
       database.progress, database.packs, database.sessions,
     ], async () => {
       const current = await database.cloudState.get('sync') ?? { ...initialCloudState };

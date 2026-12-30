@@ -1,3 +1,4 @@
+import {indexNew,evidence,type WordSummary,type DaySummary,type IndexState,type HistoryIndex} from './history-index';
 import Dexie, { type EntityTable } from 'dexie';
 import { createEmptyCard, Rating, type Grade } from 'ts-fsrs';
 import type { Asset, Pack } from './pack';
@@ -28,6 +29,9 @@ export class StudyDatabase extends Dexie {
   collections!: EntityTable<Collection, 'id'>;
   assets!: EntityTable<Asset, 'id'>;
   progress!: EntityTable<Progress, 'id'>;
+  historyState!: EntityTable<IndexState,'id'>;
+  reviewWords!: EntityTable<WordSummary,'entryId'>;
+  reviewDays!: EntityTable<DaySummary,'date'>;
   reviews!: EntityTable<Review, 'id'>;
   introductions!: EntityTable<Introduction, 'entryId'>;
   sessions!: EntityTable<Session, 'id'>;
@@ -53,6 +57,8 @@ export class StudyDatabase extends Dexie {
     });
     this.version(2).stores({ outbox: '++order', cloudState: 'key' });
     this.version(3).stores({ lexiconPacks: 'key', sourceMaps: 'packKey' });
+    this.version(7).stores({reviews:'id, entryId, at, [at+id]',progress:'id, entryId, card.due',
+      reviewWords:'entryId',reviewDays:'date',historyState:'id'});
     this.version(6).stores({listenAudio:'hash'});
     this.version(5).stores({ listenCompanions: 'collectionId' });
     this.version(4).stores({ sessions: 'id, &sessionId' }).upgrade(async (transaction) => {
@@ -102,7 +108,7 @@ export async function publishProductionPriority(database: StudyDatabase, report:
 }
 
 export async function reconcileDownloadedSessions(database: StudyDatabase) {
-  await database.transaction('rw', [database.sessions, database.packs, database.reviews, database.progress, database.settings, database.cloudState, database.outbox], async () => {
+  await database.transaction('rw', [database.sessions, database.packs, database.reviews, database.reviewWords, database.reviewDays, database.historyState, database.progress, database.settings, database.cloudState, database.outbox], async () => {
     for (const session of await database.sessions.toArray()) await reconcileStudySession(database, session);
   });
 }
@@ -118,7 +124,7 @@ export async function selectCloudCollection(database: StudyDatabase, selection: 
 
 export async function initialize(database = db) {
   await database.transaction('rw', [
-    database.packs, database.collections, database.settings, database.sessions, database.reviews, database.progress,
+    database.packs, database.collections, database.settings, database.sessions, database.reviews, database.reviewWords, database.reviewDays, database.historyState, database.progress,
     database.outbox, database.cloudState,
   ], async () => {
     if (!(await database.packs.get(practice.key))) await database.packs.add(practice);
@@ -177,20 +183,38 @@ export async function reconcileStudySession(database: StudyDatabase, session: Se
   await queueCloud(database, 'pack-session', session.id, updated);
 }
 
-export async function readStudy(database = db) {
+// A draft keystroke changes sessions, not the immutable history. Reuse projections
+// until a committed event or a rebuilt index changes the history marker.
+const viewCache=new WeakMap<StudyDatabase,{token:string;history:HistoryIndex;rows:Review[]}>();
+export async function readStudy(database = db, compact=false) {
   return database.transaction('r', [
     database.packs, database.collections, database.settings, database.progress,
-    database.introductions, database.sessions, database.reviews, database.cloudState,
+    database.introductions, database.sessions, database.reviews, database.reviewWords, database.reviewDays, database.historyState, database.cloudState,
   ], async () => {
-    const [active, releases, config, progress, introductions, sessions, reviews, cloudState] = await Promise.all([
-      database.collections.toArray(), database.packs.toArray(), database.settings.get('settings'),
+    const state=compact?await database.historyState.get('history'):undefined;
+    const config=await database.settings.get('settings');
+    let history:HistoryIndex|undefined;
+    let rows:Review[]|undefined;
+    if(state?.ready && state.zone===(config?.value??defaultSettings).timezone && state.total===await database.reviews.count()){
+      const token=state.generation+':'+state.total;
+      const cached=viewCache.get(database);
+      if(cached?.token===token){
+        history=cached.history;rows=cached.rows;
+      }else{
+        const [words,days]=await Promise.all([database.reviewWords.toArray(),database.reviewDays.toArray()]);
+        history={words,days};rows=evidence(words);
+        viewCache.set(database,{token,history,rows});
+      }
+    }
+    const [active, releases, progress, introductions, sessions, reviews, cloudState] = await Promise.all([
+      database.collections.toArray(), database.packs.toArray(),
       database.progress.toArray(), database.introductions.toArray(), database.sessions.toArray(),
-      database.reviews.toArray(), database.cloudState.get('sync'),
+      rows??database.reviews.toArray(), database.cloudState.get('sync'),
     ]);
     const activeKeys = new Set(active.map((record) => record.packKey));
     return {
       packs: releases.filter((pack) => activeKeys.has(pack.key)),
-      releases, config: config?.value ?? defaultSettings, progress, introductions, sessions, reviews: reviews.filter(review => !isTuitionMarker(review)), tuitionEvents: reviews.filter(review => Boolean(review.tuition)), cloudState,
+      ...(history?{history}:{}), releases, config: config?.value ?? defaultSettings, progress, introductions, sessions, reviews: reviews.filter(review => !isTuitionMarker(review)), tuitionEvents: reviews.filter(review => Boolean(review.tuition)), cloudState,
     };
   });
 }
@@ -305,7 +329,7 @@ export async function activatePack(key: string, database = db) {
 export async function startSession(packKey: string, intent: 'learn' | 'review', practiceAudio: boolean, now = new Date(), database = db, focused = false) {
   return database.transaction('rw', [
     database.packs, database.collections, database.settings, database.introductions, database.progress, database.sessions,
-    database.outbox, database.cloudState, database.reviews,
+    database.outbox, database.cloudState, database.reviews, database.reviewWords, database.reviewDays, database.historyState,
   ], async () => {
     const pack = await database.packs.get(packKey);
     if (!pack) throw new Error('This collection is unavailable');
@@ -422,7 +446,7 @@ export async function advanceSession(
   now = new Date(), database = db,
 ) {
   return database.transaction('rw', [
-    database.sessions, database.packs, database.progress, database.reviews, database.introductions,
+    database.sessions, database.packs, database.progress, database.reviews, database.reviewWords, database.reviewDays, database.historyState, database.introductions,
     database.outbox, database.cloudState, database.settings,
   ], async () => {
     const session = await database.sessions.where('sessionId').equals(sessionId).first();
@@ -473,7 +497,7 @@ export async function restoreReviewWord(entryId: string, database = db, now = ne
 }
 
 export async function skipReview(sessionId: string, index: number, now = new Date(), database = db) {
-  return database.transaction('rw', [database.sessions, database.settings, database.collections, database.outbox, database.cloudState, database.packs, database.reviews, database.progress], async () => {
+  return database.transaction('rw', [database.sessions, database.settings, database.collections, database.outbox, database.cloudState, database.packs, database.reviews, database.reviewWords, database.reviewDays, database.historyState, database.progress], async () => {
     const session = await database.sessions.where('sessionId').equals(sessionId).first();
     if (!session || session.type !== 'review' || session.cursor !== index || (session.feedback && session.feedback.result !== 'incorrect')) return false;
     if (session.feedback) await recordReview(database, session.feedback);
@@ -510,6 +534,7 @@ async function recordReview(database: StudyDatabase, review: Review, desired = r
     : (review.result === 'near_miss' || review.assisted) ? Math.min(Rating.Hard, desired) as Grade : desired;
   const old = await database.progress.get(cardId(review.entryId, review.skill));
   await database.reviews.add({ ...review, rating });
+  await indexNew(database,[{...review,rating}]);
   await queueCloud(database, 'review', review.id, { ...review, rating });
   if (!isTuitionMarker(review) && review.result === 'correct' && !review.assisted && !review.selfAssessed) {
     const settings = (await database.settings.get('settings'))?.value ?? defaultSettings;
@@ -521,7 +546,7 @@ async function recordReview(database: StudyDatabase, review: Review, desired = r
 
 export async function endSession(sessionId: string, database = db) {
   await database.transaction('rw', [
-    database.sessions, database.outbox, database.cloudState, database.reviews, database.progress, database.settings,
+    database.sessions, database.outbox, database.cloudState, database.reviews, database.reviewWords, database.reviewDays, database.historyState, database.progress, database.settings,
   ], async () => {
     const session = await database.sessions.where('sessionId').equals(sessionId).first();
     if (session?.sessionId === sessionId) {
@@ -534,9 +559,9 @@ export async function endSession(sessionId: string, database = db) {
 
 // Every tuition transition is an immutable synchronized event. Guided steps never modify FSRS.
 export async function recordTuition(key: string, previous: string, stage: TuitionStage, answer: string, practiceAudio: boolean, database = db, now = new Date()) {
-  return database.transaction('rw', [database.reviews, database.progress, database.packs, database.collections,
+  return database.transaction('rw', [database.reviews, database.reviewWords, database.reviewDays, database.historyState, database.progress, database.packs, database.collections,
     database.settings, database.introductions, database.sessions, database.outbox, database.cloudState], async () => {
-    const snapshot = await readStudy(database);
+    const snapshot = await readStudy(database,true);
     const item = tuitionCases(snapshot, now, practiceAudio).find(candidate => candidate.key === key);
     if (!item || item.previous !== previous) return false;
     const expected = tuitionTransition(item.stage);
@@ -555,7 +580,7 @@ export async function recordTuition(key: string, previous: string, stage: Tuitio
 
 export async function startTuition(entryId: string, skill: Skill, database = db, now = new Date(), remove = false) {
   if (isSelfAssessment(skill)) skill = 'meaning';
-  await database.transaction('rw', [database.reviews, database.progress, database.settings, database.outbox, database.cloudState], async () => {
+  await database.transaction('rw', [database.reviews, database.reviewWords, database.reviewDays, database.historyState, database.progress, database.settings, database.outbox, database.cloudState], async () => {
     const config = (await database.settings.get('settings'))?.value ?? defaultSettings;
     const sessionId = crypto.randomUUID();
     await recordReview(database, { id: sessionId + ':0', sessionId, entryId, skill, at: now.toISOString(), answer: remove ? manualRemove : manualStart,

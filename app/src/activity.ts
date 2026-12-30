@@ -1,3 +1,4 @@
+import type {HistoryIndex} from './history-index';
 import { dayKey, type Review, type Settings } from './study';
 
 export const defaultActivityGoal = 30;
@@ -23,12 +24,12 @@ export function activatePendingGoal(settings: Settings, now: Date) {
   return { ...settings, activityGoals: { ...settings.activityGoals, [today]: pending } };
 }
 
-export function activityHistory(reviews: readonly Review[], settings: Settings, now: Date) {
+export function activityHistory(reviews: readonly Review[], settings: Settings, now: Date, index?:HistoryIndex) {
   const today = dayKey(now, settings.timezone);
   const days = new Map<string, Review[]>();
   const ids = new Set<string>();
   let first = today;
-  for (const review of reviews) {
+  for (const review of index?[]:reviews) {
     if (ids.has(review.id)) continue;
     ids.add(review.id);
     const date = dayKey(new Date(review.at), settings.timezone);
@@ -38,22 +39,29 @@ export function activityHistory(reviews: readonly Review[], settings: Settings, 
     answers.push(review);
     days.set(date, answers);
   }
+  const counts=new Map<string,number>();
+  if(index){
+    for(const day of index.days)if(day.count && day.date<=today){
+      counts.set(day.date,day.count);
+      if(day.date<first) first=day.date;
+    }
+  }else for(const [date,rows] of days)counts.set(date,rows.length);
   const goals = Object.entries(activatePendingGoal(settings, now).activityGoals ?? {}).sort(([a], [b]) => a.localeCompare(b));
   function goal(date: string) {
     return goals.findLast(([effective]) => effective <= date)?.[1] ?? defaultActivityGoal;
   }
-  function count(date: string) { return days.get(date)?.length ?? 0; }
+  function count(date: string) { return counts.get(date) ?? 0; }
   function totals(start: string, end: string) {
     let answers = 0, active = 0, completed = 0;
-    for (const [date, records] of days) {
+    for (const [date, records] of counts) {
       if (date < start || date >= end) continue;
-      answers += records.length;
+      answers += records;
       active++;
-      if (records.length >= goal(date)) completed++;
+      if (records >= goal(date)) completed++;
     }
     return { answers, active, completed };
   }
-  return { today, first, days, goal, count, totals };
+  return { today, first, days, counts, goal, count, totals };
 }
 export type ActivityHistory = ReturnType<typeof activityHistory>;
 
@@ -67,8 +75,8 @@ export function reachedDailyGoal(before: DailyGoalProgress, after: DailyGoalProg
 export type Measure = 'Answers' | 'New words' | 'Sentences';
 
 export function calendarHistory(reviews: readonly Review[], introductions: readonly {introducedAt: string}[],
-  settings: Settings, now: Date, measure: Measure) {
-  const base = activityHistory(reviews, settings, now);
+  settings: Settings, now: Date, measure: Measure,index?:HistoryIndex) {
+  const base = activityHistory(reviews, settings, now,index);
   const counts = new Map<string, number>();
   let first = base.first;
   function add(at: string, source: Measure) {
@@ -79,7 +87,7 @@ export function calendarHistory(reviews: readonly Review[], introductions: reado
   }
   for (const item of introductions) add(item.introducedAt, 'New words');
   for (const at of Object.values(settings.sentenceCompletions ?? {})) add(at, 'Sentences');
-  if (measure === 'Answers') for (const [date, records] of base.days) counts.set(date, records.length);
+  if (measure === 'Answers') for (const [date, records] of base.counts) counts.set(date, records);
   const goal = (date: string) => measure === 'Answers' ? base.goal(date) :
     measure === 'New words' ? settings.dailyNew : settings.dailySentences ?? defaultSentenceGoal;
   function totals(start: string, end: string) {

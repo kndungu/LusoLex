@@ -3,8 +3,8 @@ import type { StudySnapshot } from './db';
 import type { Pack } from './pack';
 import { dayKey } from './study';
 
-export function dailyTotals({reviews, introductions, config}: Pick<StudySnapshot,'reviews'|'introductions'|'config'>, now: Date) {
-  const history = activityHistory(reviews, config, now);
+export function dailyTotals({reviews, introductions, config,history:index}: Pick<StudySnapshot,'reviews'|'introductions'|'config'|'history'>, now: Date) {
+  const history = activityHistory(reviews, config, now,index);
   const date = history.today;
   return { date, count: history.count(date), goal: history.goal(date), target: config.dailyNew,
     sentenceGoal: config.dailySentences ?? defaultSentenceGoal,

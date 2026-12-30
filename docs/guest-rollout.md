@@ -68,3 +68,11 @@ Checks on the Pages build passed TypeScript, 106 unit tests and the mobile Chrom
 ## Next checkpoint
 
 Continue Batch B with indexed history summaries and account continuity. Start with the guest/browser checks above. Use sh tools/publish-content.sh --check to compare generated content to Pages without publishing. For new media releases keep course-versions.json in the same commit as the reviewed content. A standalone catalogue publication leaves the existing shell unchanged.
+
+## Release 5 · History indexing
+
+IndexedDB v7 adds a chronological review index, due-date index and derived day and word summaries. Original reviews remain authoritative. Indexing checkpoints every 4,000 events. A timezone change triggers recalculation. New events update the index in the review transaction. Late sync arrivals replay the affected meanings. Draft changes reuse the existing in-memory projection. The learning screens use compact snapshots. Backup export and guest transfer use complete snapshots.
+
+With Node 24, run `LUSOLEX_CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node tests/history-benchmark.mjs` from app. A local Chrome run across 200,000 synthetic events measured 4,289 ms for the full read, 100 ms for the indexed read, 2 ms for calendar aggregation and 7,825 ms for one-time indexing including an interruption and reopen. All 200,000 events were counted. This measures data access in a test profile, excluding UI rendering. The study planner still examines per-skill progress to include unscheduled and newly eligible skills. The due-date index is available for future query narrowing.
+
+Parity tests compare the old and new views across timezone changes, late and duplicate events, transaction rollback, listening and delayed recall. Existing review events and schedules survive rebuilding. The isolated guest browser suite covers offline usage and resumed sessions.

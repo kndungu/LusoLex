@@ -1,3 +1,4 @@
+import {indexNew} from './history-index';
 import { z } from 'zod';
 import { createEmptyCard } from 'ts-fsrs';
 import { sourceDocumentSchema,sourceCardsSchema } from './source-pack';
@@ -120,7 +121,7 @@ export async function restoreBackup(input: Backup, restoreSettings: boolean, dat
       if(existing) return;
       return downloadCourse(item).catch(()=>resolveCourse(item.id).catch(()=>undefined));
     }));
-  return database.transaction('rw', [database.reviews, database.introductions, database.progress, database.settings,
+  return database.transaction('rw', [database.reviews, database.reviewWords, database.reviewDays, database.historyState, database.introductions, database.progress, database.settings,
     database.sessions, database.outbox,database.packs,database.collections,database.sourceMaps,database.listenCompanions,
     database.assets,database.cloudState], async () => {
     for(const course of courses) if(course) await installPack(course,[],database);
@@ -145,15 +146,15 @@ export async function mergeStudyHistory(database: StudyDatabase,
   backup: Pick<Backup, 'reviews' | 'introductions' | 'seeds'>, publish = false) {
   if (!backup.reviews.length && !backup.introductions.length && !backup.seeds.length) return 0;
   const [reviews, introductions, progress] = await Promise.all([
-    database.reviews.toArray(), database.introductions.toArray(), database.progress.toArray(),
+    database.reviews.bulkGet(backup.reviews.map(r=>r.id)), database.introductions.toArray(), database.progress.toArray(),
   ]);
-  const seen = new Map(reviews.map((review) => [review.id, review]));
+  const seen = new Map(reviews.filter((r):r is Review=>!!r).map((review) => [review.id, review]));
   const recovered = [];
   const affected = new Set<string>();
   for (const review of backup.reviews) {
     const local = seen.get(review.id);
     if (local && sameReview(local, review)) continue;
-    if (local && publish) throw new Error('Backup contains a conflicting review ID');
+    if (local) throw new Error('Backup contains a conflicting review ID');
     recovered.push(review);
     seen.set(review.id, review);
     if (!isTuitionMarker(review)) affected.add(cardId(review.entryId, review.skill));
@@ -165,7 +166,9 @@ export async function mergeStudyHistory(database: StudyDatabase,
     if (!local || row.introducedAt < local.introducedAt) earliest.set(row.entryId, row);
   }
   const newIntroductions = [...earliest.values()];
-  const combined = [...seen.values()].sort((a, b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id));
+  const changed=[...new Set(recovered.filter(r=>!isTuitionMarker(r)).map(r=>r.entryId))];
+  const prior=changed.length ? await database.reviews.where('entryId').anyOf(changed).toArray() : [];
+  const combined = [...prior,...recovered].sort((a, b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id));
   const states = new Map(progress.map((state) => [state.id, state]));
   for (const id of affected) states.delete(id);
   for (const review of combined) {
@@ -185,6 +188,7 @@ export async function mergeStudyHistory(database: StudyDatabase,
     });
   }
   await database.reviews.bulkPut(recovered);
+  await indexNew(database,recovered);
   await database.introductions.bulkPut(newIntroductions);
   await database.progress.bulkPut([...affected].map((id) => states.get(id)!).concat(seedCards));
   if (publish) {

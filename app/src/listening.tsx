@@ -2,11 +2,20 @@ import { createContext, useMemo, type ReactNode } from 'react';
 import { isListeningSkill, type Review, type Settings } from './study';
 import type { StudySnapshot } from './db';
 
-export function listeningHistory(reviews: Review[]) {
+export function listeningHistory(reviews: Review[],index?:StudySnapshot["history"]) {
   const byWord = new Map<string, { streak:number; attempts:number }>();
   const dialects = { 'pt-BR': {total:0,correct:0}, 'pt-PT': {total:0,correct:0} };
   const read = new Set<string>();
-  for (const review of [...reviews].sort((a,b)=>a.at.localeCompare(b.at))) {
+  for(const word of index?.words??[]){
+    if(word.read)read.add(word.entryId);
+    const attempts=word.br.total+word.pt.total;
+    if(attempts)byWord.set(word.entryId,{attempts,streak:word.streak});
+    for(const locale of ['pt-BR','pt-PT'] as const){
+      const t=locale==='pt-BR'?word.br:word.pt;
+      dialects[locale].total+=t.total;dialects[locale].correct+=t.correct;
+    }
+  }
+  for (const review of [...(index?[]:reviews)].sort((a,b)=>a.at.localeCompare(b.at))) {
     if (review.selfAssessed) continue;
     const good = review.result === 'correct' && !review.assisted;
     if (review.skill === 'meaning' && good) read.add(review.entryId);
@@ -24,12 +33,12 @@ export function listeningHistory(reviews: Review[]) {
 type Preferences = { history: ReturnType<typeof listeningHistory>; accent: Settings['accent']; voices: SpeechSynthesisVoice[] };
 export const ListeningContext = createContext<Preferences>({history:listeningHistory([]),accent:'source',voices:[]});
 export function ListeningProvider({snapshot,voices,children}:{snapshot?:StudySnapshot;voices:SpeechSynthesisVoice[];children:ReactNode}) {
-  const history = useMemo(()=>listeningHistory(snapshot?.reviews ?? []),[snapshot?.reviews]);
+  const history = useMemo(()=>listeningHistory(snapshot?.reviews ?? [],snapshot?.history),[snapshot?.reviews]);
   return <ListeningContext.Provider value={{history,accent:snapshot?.config.accent ?? 'source',voices}}>{children}</ListeningContext.Provider>;
 }
 
 export function ListeningStats({snapshot}:{snapshot:StudySnapshot}) {
-  const {dialects,struggling} = useMemo(()=>listeningHistory(snapshot.reviews),[snapshot.reviews]);
+  const {dialects,struggling} = useMemo(()=>listeningHistory(snapshot.reviews,snapshot.history),[snapshot.reviews]);
   const entries = new Map(snapshot.packs.flatMap(pack=>pack.entries.map(entry=>[entry.id,entry.lemma] as const)));
   const sentences = Object.values(snapshot.config.sentenceReviews ?? {});
   const measured = sentences.filter(s=>s.slowed!==undefined);

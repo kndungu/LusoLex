@@ -170,7 +170,7 @@ export async function bringLocalProgress(database: StudyDatabase, selection?: st
   const assets=source.releases.some(p=>p.kind!=='source' && p.kind!=='practice' && !availableCourses().some(c=>c.id===p.id))
     ? await db.assets.toArray() : [];
   await database.transaction('rw', [
-    database.reviews, database.introductions, database.progress, database.cloudState, database.settings, database.outbox,
+    database.reviews, database.reviewWords, database.reviewDays, database.historyState, database.introductions, database.progress, database.cloudState, database.settings, database.outbox,
     database.sessions, database.packs, database.assets, database.collections,
   ], async () => {
     const current = await database.cloudState.get('sync') ?? initialCloudState;

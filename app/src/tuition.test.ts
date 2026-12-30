@@ -16,7 +16,7 @@ it('requires an explicit save, persists guidance, restarts on a miss, and confir
   try {
     await initialize(a); await initialize(b);
     const reviews = [0,1,2].map(n => { const sessionId = crypto.randomUUID(); return {id: sessionId+':0',sessionId,entryId:'demo-janela',skill:'meaning' as const,at:at(n).toISOString(),answer:'door',result:'incorrect' as const,rating:Rating.Again as const,retention:.9}; });
-    await a.transaction('rw', a.reviews,a.introductions,a.progress,a.outbox, async () => mergeStudyHistory(a,{reviews,introductions:[],seeds:[]},true));
+    await a.transaction('rw', [a.reviews,a.introductions,a.progress,a.outbox,a.historyState,a.reviewWords,a.reviewDays], async () => mergeStudyHistory(a,{reviews,introductions:[],seeds:[]},true));
     const events: (CloudOperation & {sequence:number})[] = [];
     const exchange: Exchange = async (after,pending) => {
       for (const op of pending) if (!events.some(event => event.id === op.id)) events.push({...op,sequence:events.length+1});

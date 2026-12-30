@@ -30,7 +30,7 @@ function Ring({ count, goal, children, small = false }: { count: number; goal: n
 }
 
 export function TodayActivity({ snapshot, now }: { snapshot: StudySnapshot; now: Date }) {
-  const history = useMemo(() => activityHistory(snapshot.reviews, snapshot.config, now), [snapshot.reviews, snapshot.config, now]);
+  const history = useMemo(() => activityHistory(snapshot.reviews, snapshot.config, now,snapshot.history), [snapshot.reviews, snapshot.config, now]);
   const dates = Array.from({ length: 7 }, (_, i) => calendarDate(dayTime(history.today) - (6 - i) * dayMs));
   const left = history.goal(history.today) - history.count(history.today);
   return <section className="week-activity" aria-label="Study activity">
@@ -84,7 +84,7 @@ function Totals({ history, start, end }: { history: ActivityHistory; start: stri
 function DayWords({ history, date, snapshot }: { history: ActivityHistory; date: string; snapshot: StudySnapshot }) {
   const reviews = history.days.get(date) ?? [];
   const entries = new Map([...snapshot.releases, ...snapshot.packs].flatMap(pack => pack.entries.map(entry => [entry.id, entry] as const)));
-  const words = new Map<string, number>();
+  const words = new Map(snapshot.history?.days.find(day=>day.date===date)?.words);
   for (const review of reviews) words.set(review.entryId, (words.get(review.entryId) ?? 0) + 1);
   const known = [...words].flatMap(([id, count]) => entries.has(id) ? [{ entry: entries.get(id)!, count }] : []);
   const n = history.count(date), goal = history.goal(date);
@@ -102,7 +102,7 @@ function DayWords({ history, date, snapshot }: { history: ActivityHistory; date:
 
 export function ActivityCalendar({ snapshot, now }: { snapshot: StudySnapshot; now: Date }) {
   const [measure,setMeasure] = useState<Measure>('Answers');
-  const history = useMemo(() => calendarHistory(snapshot.reviews,snapshot.introductions,snapshot.config,now,measure),
+  const history = useMemo(() => calendarHistory(snapshot.reviews,snapshot.introductions,snapshot.config,now,measure,snapshot.history),
     [snapshot.reviews,snapshot.introductions,snapshot.config,now,measure]);
   const answerLabel = (n: number) => quantity(n,measure);
   const picker = <div className="measure-picker" role="group" aria-label="Study measure">{measures.map(m =>
