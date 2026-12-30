@@ -1,7 +1,7 @@
 import { LocalRecording } from './session';
 import { ExerciseCue } from './exercise-cue';
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
-import { ArrowLeft, ArrowRight, Check, Undo2, Lightbulb, Mic, ChevronRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Undo2, Redo2, Lightbulb, Mic, ChevronRight, Minus, Trash2 } from 'lucide-react';
 import { AudioButton } from './media';
 import { type Entry, type Pack } from './pack';
 import { pronunciationFor, alternatePronunciations } from "./pronunciations";
@@ -45,14 +45,15 @@ export function reorderBlocks(picked:number[], word:number, target?:number, afte
 
 type Drop = { area:'answer'|'bank'; target?:number; after?:boolean };
 type Drag = { id:number; x:number; y:number; drop?:Drop };
-function WordBlocks({tiles,order,picked,wrong,enabled,disabled,onChange}:{
-  tiles:string[];order:number[];picked:number[];wrong:number;enabled:boolean;disabled:boolean;
-  onChange:(next:number[])=>void;
+function WordBlocks({tiles,order,picked,selected,wrong,enabled,disabled,onSelect,onChange}:{
+  tiles:string[];order:number[];picked:number[];selected?:number;wrong:number;enabled:boolean;disabled:boolean;
+  onSelect:(id:number|undefined)=>void;onChange:(next:number[],selected?:number)=>void;
 }) {
   const box=useRef<HTMLDivElement>(null);
   const pointer=useRef<{id:number;pointer:number;x:number;y:number;dragging:boolean}|undefined>(undefined);
   const suppressClick=useRef(false);
   const [drag,setDrag]=useState<Drag>();
+  const selectedPosition=picked.indexOf(selected??-1);
   function dropAt(x:number,y:number):Drop|undefined {
     const element=document.elementFromPoint(x,y);
     if(!element||!box.current?.contains(element))return;
@@ -70,7 +71,7 @@ function WordBlocks({tiles,order,picked,wrong,enabled,disabled,onChange}:{
       return;
     }
     if(!picked.includes(id)&&!enabled)return;
-    onChange(reorderBlocks(picked,id,drop.target,drop.after));
+    onChange(reorderBlocks(picked,id,drop.target,drop.after),id);
   }
   function start(event:ReactPointerEvent<HTMLButtonElement>,id:number){
     if(disabled||event.button!==0||(!enabled&&!picked.includes(id)))return;
@@ -91,12 +92,12 @@ function WordBlocks({tiles,order,picked,wrong,enabled,disabled,onChange}:{
     setDrag(undefined);
     if(active.dragging){suppressClick.current=true;applyDrop(active.id,dropAt(event.clientX,event.clientY));}
   }
-  function moveWord(id:number,direction:number){
+  function moveWord(id:number,direction:number,focusWord=false){
     const index=picked.indexOf(id),to=index+direction;
     if(index<0||to<0||to>=picked.length||disabled)return;
     const next=[...picked];[next[index],next[to]]=[next[to],next[index]];
-    onChange(next);
-    requestAnimationFrame(()=>box.current?.querySelector<HTMLButtonElement>('.sentence-answer [data-word-id="'+id+'"]')?.focus());
+    onChange(next,id);
+    if(focusWord)requestAnimationFrame(()=>box.current?.querySelector<HTMLButtonElement>('.sentence-answer [data-word-id="'+id+'"]')?.focus());
   }
   function tile(id:number,placed:boolean,position?:number){
     const drop=drag?.drop;
@@ -105,23 +106,35 @@ function WordBlocks({tiles,order,picked,wrong,enabled,disabled,onChange}:{
       className={'sentence-tile'+(placed?' placed':'')+(wrong===position&&placed?' misplaced':'')+
         (drag?.id===id?' dragging':'')+(target?(drop?.after?' drop-after':' drop-before'):'')}
       disabled={disabled||(!placed&&!enabled)}
-      aria-label={placed?tiles[id]+', return to word bank':tiles[id]}
+      aria-label={placed?tiles[id]+', select to move':tiles[id]}
+      aria-pressed={placed?selected===id:undefined}
       aria-keyshortcuts={placed?'ArrowLeft ArrowRight Delete Backspace':undefined}
       onPointerDown={event=>start(event,id)} onPointerMove={move} onPointerUp={end}
       onPointerCancel={()=>{pointer.current=undefined;setDrag(undefined);}}
-      onClick={()=>{if(suppressClick.current){suppressClick.current=false;return;}onChange(placed?picked.filter(value=>value!==id):[...picked,id]);}}
+      onClick={()=>{if(suppressClick.current){suppressClick.current=false;return;}if(placed)onSelect(selected===id?undefined:id);else onChange([...picked,id]);}}
       onKeyDown={event=>{
         if(!placed||disabled)return;
-        if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();moveWord(id,event.key==='ArrowLeft'?-1:1);}
+        if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();moveWord(id,event.key==='ArrowLeft'?-1:1,true);}
         else if(event.key==='Delete'||event.key==='Backspace'){event.preventDefault();onChange(picked.filter(value=>value!==id));}
       }}>{tiles[id]}</button>;
   }
   return <div ref={box} className="sentence-blocks">
     <section className={'sentence-answer-area'+(drag?.drop?.area==='answer'&&drag.drop.target===undefined?' drop-tray':'')}>
-      <div className="sentence-answer-label"><strong>Your answer</strong><small>{picked.length} / {tiles.length} {tiles.some(t=>t.includes(' '))?'groups':'words'}</small></div>
+      <div className="sentence-answer-label"><strong>Your answer</strong><div className="sentence-answer-actions">
+        <small>{picked.length} / {tiles.length} {tiles.some(t=>t.includes(' '))?'groups':'words'}</small>
+        <button type="button" className="button subtle compact sentence-clear" aria-label="Clear all" disabled={disabled||!picked.length} onClick={()=>onChange([])}><Trash2 size={16}/> Clear</button>
+      </div></div>
       <div className="sentence-tray sentence-answer" role="group" aria-label="Your sentence">
         {picked.length?picked.map((id,index)=>tile(id,true,index)):<span className="muted">{enabled?'Tap or drag words here.':'Play the sentence to begin.'}</span>}
       </div>
+      {selectedPosition>=0&&<div className="sentence-selection" role="group" aria-label="Selected word controls">
+        <strong className="sentence-selected-word" aria-live="polite">{tiles[selected!]}</strong>
+        <div className="sentence-move-actions">
+          <button type="button" className="button secondary compact" aria-label="Move selected word left" disabled={disabled||selectedPosition===0} onClick={()=>moveWord(selected!,-1)}><ArrowLeft size={18}/></button>
+          <button type="button" className="button secondary compact" aria-label="Move selected word right" disabled={disabled||selectedPosition===picked.length-1} onClick={()=>moveWord(selected!,1)}><ArrowRight size={18}/></button>
+          <button type="button" className="button secondary compact" aria-label="Return selected word to bank" disabled={disabled} onClick={()=>onChange(picked.filter(id=>id!==selected))}><Minus size={18}/></button>
+        </div>
+      </div>}
     </section>
     <section className={'sentence-bank'+(drag?.drop?.area==='bank'?' drop-tray':'')}>
       <h3>Word bank</h3>
@@ -160,7 +173,7 @@ export function sentenceCandidates(packs: Pack[], ids: Set<string>) {
 
 type Outcome = Pick<SentenceReview, 'sentenceId' | 'rating'>;
 type Scheduled = Candidate & { sentenceId: string };
-type Attempt = { slowed?: boolean; id?: string; written?: boolean; picked: number[]; misses: number; hint: boolean; blockHint?: boolean; done: boolean; guided: boolean; seed: number };
+type Attempt = { slowed?: boolean; id?: string; written?: boolean; picked: number[]; past?: number[][]; future?: number[][]; misses: number; hint: boolean; blockHint?: boolean; done: boolean; guided: boolean; seed: number };
 function initialAttempt(): Attempt {
   return { id: crypto.randomUUID(), picked: [], misses: 0, hint: false, done: false, guided: false, seed: Math.floor(Math.random() * 2 ** 32) };
 }
@@ -176,7 +189,7 @@ export function SentenceBuilder({ candidate, onNext, onSkip, onSentenceComplete,
   });
   const [played, setPlayed] = useState(false);
   const [speakAlong,setSpeakAlong]=useState(false);
-  const [history,setHistory]=useState<number[][]>([]);
+  const [selected,setSelected]=useState<number>();
   const [failed, setFailed] = useState(false);
   const [checked, setChecked] = useState(false);
   const saving = useRef(false);
@@ -203,13 +216,24 @@ export function SentenceBuilder({ candidate, onNext, onSkip, onSentenceComplete,
     setAttempt(next);
     try { localStorage.setItem(storageKey, JSON.stringify(next)); } catch { /* Practice remains usable. */ }
   }
-  function changeBlocks(picked:number[]) {
-    if(attempt.done||saving.current||picked.length===attempt.picked.length&&picked.every((v,i)=>v===attempt.picked[i]))return;
-    setChecked(false);setHistory(previous=>[...previous.slice(-49),attempt.picked]);update({picked});
+  const past=attempt.past??[];
+  const future=attempt.future??[];
+  function changeBlocks(picked:number[],selection?:number) {
+    if(attempt.done||saving.current)return;
+    setSelected(selection);
+    if(picked.length===attempt.picked.length&&picked.every((v,i)=>v===attempt.picked[i]))return;
+    setChecked(false);
+    update({picked,past:[...past.slice(-49),attempt.picked],future:[]});
   }
   function undo(){
-    if(!history.length||saving.current)return;
-    setChecked(false);update({picked:history.at(-1)!});setHistory(previous=>previous.slice(0,-1));
+    if(!past.length||saving.current)return;
+    setChecked(false);setSelected(undefined);
+    update({picked:past.at(-1)!,past:past.slice(0,-1),future:[...future,attempt.picked]});
+  }
+  function redo(){
+    if(!future.length||saving.current)return;
+    setChecked(false);setSelected(undefined);
+    update({picked:future.at(-1)!,past:[...past.slice(-49),attempt.picked],future:future.slice(0,-1)});
   }
   async function check() {
     if (saving.current || attempt.done) return;
@@ -264,17 +288,18 @@ export function SentenceBuilder({ candidate, onNext, onSkip, onSentenceComplete,
     <header className="sentence-result-heading"><div className="practice-cue"><ExerciseCue mode="blocks"/><small className="exercise-locale">{locale==='pt-BR'?'Brazilian Portuguese':'European Portuguese'}{attempt.guided&&' · Word groups'}</small></div><h2>Build what you hear</h2></header>
     <div className="sentence-audio-panel">{audio('Play sentence')}</div>
     {(failed||attempt.written) && <div className="example-box" role="status">Recording unavailable. You can practise from the written sentence instead.<p lang={locale}>{example.sentence}</p></div>}
-    <div lang={locale}><WordBlocks tiles={tiles} order={order} picked={attempt.picked} wrong={checked?mismatch:-1}
-      enabled={enabled} disabled={busy} onChange={changeBlocks}/></div>
+    <div lang={locale}><WordBlocks tiles={tiles} order={order} picked={attempt.picked} selected={selected} wrong={checked?mismatch:-1}
+      enabled={enabled} disabled={busy} onSelect={setSelected} onChange={changeBlocks}/></div>
     <div aria-live="polite" className="sentence-feedback">
       {saveError&&<p role="alert">{saveError}</p>}
       {checked&&mismatch>=0&&<p className="message">Almost. Move the highlighted block to fix the order.</p>}
       {attempt.blockHint&&<p className="hint-copy">Next block · {tiles[mismatch>=0?mismatch:attempt.picked.length]}</p>}
       {attempt.hint&&<div className="example-box">{example.translation}</div>}
     </div>
-    {!attempt.guided&&attempt.misses>0&&<button className="button secondary compact" disabled={busy} onClick={()=>{setChecked(false);setHistory([]);update({guided:true,picked:[],hint:false,blockHint:false});}}>Try word groups</button>}
+    {!attempt.guided&&attempt.misses>0&&<button className="button secondary compact" disabled={busy} onClick={()=>{setChecked(false);setSelected(undefined);update({guided:true,picked:[],past:[],future:[],hint:false,blockHint:false});}}>Try word groups</button>}
     <div className="sentence-footer"><div className="sentence-aux-actions">
-      <button className="button subtle compact" disabled={busy||!history.length} onClick={undo}><Undo2 size={16}/> Undo</button>
+      <button type="button" className="button subtle compact sentence-history-action" aria-label="Undo" disabled={busy||!past.length} onClick={undo}><Undo2 size={19}/></button>
+      <button type="button" className="button subtle compact sentence-history-action" aria-label="Redo" disabled={busy||!future.length} onClick={redo}><Redo2 size={19}/></button>
       <button className="button subtle compact" disabled={busy||attempt.blockHint} onClick={()=>update({hint:true,blockHint:attempt.hint})}><Lightbulb size={16}/>{attempt.hint?'Next block':'Show hint'}</button>
       <button className="button subtle compact" disabled={busy} onClick={onSkip}>Skip</button>
     </div><button className="button primary" disabled={busy||!enabled||attempt.picked.length!==tiles.length} onClick={check}>Check answer <ArrowRight size={17}/></button></div>

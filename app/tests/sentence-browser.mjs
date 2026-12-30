@@ -35,8 +35,8 @@ try {
   const answer=page.getByRole('group',{name:'Your sentence'});
   const answerWords=()=>answer.locator('button').allTextContents();
   assert.deepEqual(await answerWords(),words);
-  const target=answer.getByRole('button',{name:'preparar, return to word bank'});
-  const source=answer.getByRole('button',{name:'vamos, return to word bank'});
+  const target=answer.getByRole('button',{name:'preparar, select to move'});
+  const source=answer.getByRole('button',{name:'vamos, select to move'});
   // Real touch drag, without a visible drag handle.
   const sourceBox=await source.boundingBox(), targetBox=await target.boundingBox();
   const cdp=await context.newCDPSession(page);
@@ -44,18 +44,47 @@ try {
   await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:targetBox.x+4,y:targetBox.y+targetBox.height/2}]});
   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   assert.deepEqual(await answerWords(),['nós','vamos','preparar','o','café','mais','tarde']);
-  // The compact UI has no separate move controls or redundant audio caption.
-  assert.equal(await page.locator('.sentence-selection, .sentence-move-actions, .sentence-audio-panel > small').count(),0);
-  await answer.getByRole('button',{name:'vamos, return to word bank'}).click();
+  // Contextual controls only open for a selected word; the audio caption stays absent.
+  const controls=page.getByRole('group',{name:'Selected word controls'});
+  assert.equal(await page.locator('.sentence-audio-panel > small').count(),0);
+  await controls.waitFor();
+  await page.getByRole('button',{name:'Move selected word right'}).click();
+  assert.deepEqual(await answerWords(),words);
+  await page.getByRole('button',{name:'Move selected word left'}).click();
+  assert.deepEqual(await answerWords(),['nós','vamos','preparar','o','café','mais','tarde']);
+  await answer.getByRole('button',{name:'vamos, select to move'}).click();
+  assert.equal(await controls.count(),0);
+  await answer.getByRole('button',{name:'nós, select to move'}).click();
+  assert.equal(await page.getByRole('button',{name:'Move selected word left'}).isEnabled(),false);
+  await answer.getByRole('button',{name:'vamos, select to move'}).click();
+  await page.getByRole('button',{name:'Return selected word to bank'}).click();
   assert.deepEqual(await answerWords(),['nós','preparar','o','café','mais','tarde']);
+  assert.equal(await controls.count(),0);
   await page.getByRole('button',{name:'Undo',exact:true}).click();
   assert.deepEqual(await answerWords(),['nós','vamos','preparar','o','café','mais','tarde']);
-  await answer.getByRole('button',{name:'vamos, return to word bank'}).press('ArrowRight');
-  assert.deepEqual(await answerWords(),words);
-  await answer.getByRole('button',{name:'vamos, return to word bank'}).press('ArrowLeft');
+  await page.getByRole('button',{name:'Redo',exact:true}).click();
+  assert.deepEqual(await answerWords(),['nós','preparar','o','café','mais','tarde']);
+  await page.getByRole('button',{name:'Undo',exact:true}).click();
+  await page.getByRole('button',{name:'Clear all',exact:true}).click();
+  assert.deepEqual(await answerWords(),[]);
+  assert.equal(await page.getByRole('button',{name:'Redo',exact:true}).isEnabled(),false);
+  await page.getByRole('button',{name:'Undo',exact:true}).click();
   assert.deepEqual(await answerWords(),['nós','vamos','preparar','o','café','mais','tarde']);
+  await answer.getByRole('button',{name:'vamos, select to move'}).press('ArrowRight');
+  assert.deepEqual(await answerWords(),words);
+  await answer.getByRole('button',{name:'vamos, select to move'}).press('ArrowLeft');
+  assert.deepEqual(await answerWords(),['nós','vamos','preparar','o','café','mais','tarde']);
+  for(const width of [320,390,820]){
+    await page.setViewportSize({width,height:844});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth));
+  }
+  await page.setViewportSize({width:390,height:844});
   await page.reload();
   await page.getByRole('heading',{name:'Build what you hear'}).waitFor();
+  assert.deepEqual(await answerWords(),['nós','vamos','preparar','o','café','mais','tarde']);
+  await page.getByRole('button',{name:'Undo',exact:true}).click();
+  assert.deepEqual(await answerWords(),words);
+  await page.getByRole('button',{name:'Redo',exact:true}).click();
   assert.deepEqual(await answerWords(),['nós','vamos','preparar','o','café','mais','tarde']);
   await page.getByRole('button',{name:'Play sentence',exact:true}).click();
   await page.getByRole('button',{name:'Check answer',exact:true}).click();
@@ -111,5 +140,5 @@ try {
     }
   }
   assert.deepEqual(errors,[]);
-  console.log('PASS manual audio, touch reorder, keyboard moves, persisted answer, meaning reveal, speak along, offline resume and scheduling');
+  console.log('PASS contextual editing, clear/undo/redo, touch and keyboard moves, persisted answer/history, manual audio, meaning reveal, speak along, offline resume and scheduling');
 } finally { await browser.close(); }
