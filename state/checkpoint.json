@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Opt-in private pack copy, Listen metadata transfer and WebKit offline media fixes. 110 unit checks, guest and simulated account tests in Chromium and WebKit, maintenance and Listen passed.",
-  "next_action": "Verify published build. Next check real mail delivery, test-account sync, installed iPad and Android, remaining seven PT words and example.",
+  "last_completed_unit": "Practice redesign: individually movable plain word blocks, manual playback, meaning-first answer and optional Speak Along. 111 unit tests and Chromium mobile/offline practice regression passed.",
+  "next_action": "Verify the published Practice build. Revalidate the older Vitoria Google audio import fixture and existing physical-device/cloud checks.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",
   "blockers": [],
@@ -243,14 +243,14 @@
   "listen_followup": {
     "pending": [
       "Authenticated production discovery and physical iPad/Android playback verification",
-      "Vitória recording selection and private matching lyrics",
+      "Vit\u00f3ria recording selection and private matching lyrics",
       "Pilot recording timing correction"
     ],
     "test_command": "cd app && ./node_modules/.bin/vitest run",
     "quality_checks": [
       "tsc and 97 Vitest tests",
       "Pages production build",
-      "Two isolated Chrome profiles with simulated cloud and YouTube, draft resume and publish, layouts 320–1024px",
+      "Two isolated Chrome profiles with simulated cloud and YouTube, draft resume and publish, layouts 320\u20131024px",
       "Spoken sample playback, study and offline browser suites"
     ],
     "next_command": "cd app && ./node_modules/.bin/vitest run"

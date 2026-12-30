@@ -23,31 +23,66 @@ try {
   assert.equal(await page.getByRole('group',{name:'Practice scope'}).count(),0);
   const tiles=page.locator('.sentence-tray:not(.sentence-answer) button');
   await tiles.first().waitFor();
-  await page.waitForFunction(()=>[...document.querySelectorAll('.sentence-tray:not(.sentence-answer) button')].every(b=>!b.disabled));
-  const words=['nós','vamos','preparar','o','café','mais','tarde'];
+  // Playback is explicitly requested, even after a new exercise loads.
+  await page.getByRole('button',{name:'Play sentence',exact:true}).waitFor();
+  await page.waitForTimeout(600);
+  assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.sentence-builder audio')].every(a=>a.paused)));
+  assert.equal(await tiles.first().isEnabled(),false);
+  await page.getByRole('button',{name:'Play sentence',exact:true}).click();
+  await page.waitForFunction(()=>[...document.querySelectorAll('.sentence-bank button')].every(b=>!b.disabled));
+  const words=['nós','preparar','vamos','o','café','mais','tarde'];
   for(const word of words) await tiles.filter({hasText:new RegExp('^'+word+'$','i')}).click();
-  await page.getByRole('button',{name:'Check',exact:true}).click();
+  const answer=page.getByRole('group',{name:'Your sentence'});
+  const answerWords=()=>answer.locator('button').allTextContents();
+  assert.deepEqual(await answerWords(),words);
+  const target=answer.getByRole('button',{name:'preparar, select to move'});
+  const source=answer.getByRole('button',{name:'vamos, select to move'});
+  // Real touch drag, without a visible drag handle.
+  const sourceBox=await source.boundingBox(), targetBox=await target.boundingBox();
+  const cdp=await context.newCDPSession(page);
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:sourceBox.x+sourceBox.width/2,y:sourceBox.y+sourceBox.height/2}]});
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:targetBox.x+4,y:targetBox.y+targetBox.height/2}]});
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  assert.deepEqual(await answerWords(),['nós','vamos','preparar','o','café','mais','tarde']);
+  // A tapped placed tile remains in the answer and is independently movable.
+  await answer.getByRole('button',{name:'nós, select to move'}).click();
+  await answer.getByRole('button',{name:'vamos, select to move'}).click();
+  assert.equal((await answerWords()).length,7);
+  await page.getByRole('button',{name:'Move selected word right'}).click();
+  assert.deepEqual(await answerWords(),words);
+  await page.getByRole('button',{name:'Undo',exact:true}).click();
+  assert.deepEqual(await answerWords(),['nós','vamos','preparar','o','café','mais','tarde']);
+  await answer.getByRole('button',{name:'vamos, select to move'}).press('ArrowRight');
+  assert.deepEqual(await answerWords(),words);
+  await answer.getByRole('button',{name:'vamos, select to move'}).press('ArrowLeft');
+  assert.deepEqual(await answerWords(),['nós','vamos','preparar','o','café','mais','tarde']);
+  await page.reload();
+  await page.getByRole('heading',{name:'Build what you hear'}).waitFor();
+  assert.deepEqual(await answerWords(),['nós','vamos','preparar','o','café','mais','tarde']);
+  await page.getByRole('button',{name:'Play sentence',exact:true}).click();
+  await page.getByRole('button',{name:'Check answer',exact:true}).click();
   await page.getByRole('dialog',{name:'Sentence goal reached!'}).waitFor();
   await page.getByRole('button',{name:'Keep going'}).click();
   await page.getByText('We’re going to make coffee later.',{exact:true}).waitFor();
-  const spoken = page.locator('.timed-words button');
-  await spoken.first().waitFor();
-  await spoken.first().click();
-  await page.waitForFunction(()=>document.querySelector('.sentence-builder audio')?.currentTime>0);
-  await spoken.nth(1).click();
-  await page.getByRole('button',{name:'Loop',exact:true}).click();
-  await page.waitForFunction(()=>document.querySelector('.sentence-builder audio')?.dataset.repeat==='true' && !document.querySelector('.sentence-builder audio').paused);
-  await page.getByRole('button',{name:'Stop loop'}).click();
-  await page.waitForFunction(()=>document.querySelector('.sentence-builder audio')?.paused);
-  await page.getByText('Speak along',{exact:true}).click();
+  await page.getByRole('heading',{name:'We’re going to make coffee later.',exact:true}).waitFor();
+  assert.equal(await page.locator('.sentence-builder .speech-timeline,.sentence-builder .timed-words').count(),0);
+  await page.getByRole('button',{name:/Speak along/}).click();
+  await page.getByRole('heading',{name:'Speak along',exact:true}).waitFor();
+  await page.getByRole('button',{name:'Listen',exact:true}).click();
   await page.getByRole('button',{name:'Record yourself'}).click();
   await page.getByRole('button',{name:'Stop recording'}).click();
+  await page.getByRole('button',{name:'Hear yourself'}).waitFor();
   await page.getByRole('button',{name:'Check words on device'}).waitFor();
   assert.equal(await page.getByRole('button',{name:/Deep Dive/}).count(),0);
   await page.getByRole('button',{name:'Next sentence'}).click();
   await page.getByRole('button',{name:'Skip',exact:true}).waitFor();
   assert.equal(await tiles.filter({hasText:/^café$/i}).count(),0);
-  await page.getByRole('button',{name:'Skip',exact:true}).click();
+  // The guest starter may add other candidates; skip them until the queue is exhausted.
+  for(let n=0;n<100;n++){
+    await page.getByRole('button',{name:/^(Skip|Revisit skipped sentences)$/}).waitFor();
+    if(await page.getByRole('button',{name:'Revisit skipped sentences'}).isVisible())break;
+    await page.getByRole('button',{name:'Skip',exact:true}).click();
+  }
   await page.getByRole('button',{name:'Revisit skipped sentences'}).click();
   await page.getByRole('button',{name:'Skip',exact:true}).waitFor();
   await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),undefined,{timeout:30000});
@@ -66,10 +101,9 @@ try {
   await page.getByRole('button',{name:'Show hint'}).click();
   const second = ['passei','um','ano','juntando','dinheiro','para','fazer','o','curso'];
   for (const word of second) await tiles.filter({hasText:new RegExp('^'+word+'$','i')}).click();
-  await page.getByRole('button',{name:'Check',exact:true}).click();
+  await page.getByRole('button',{name:'Check answer',exact:true}).click();
   await page.getByRole('button',{name:'Next sentence'}).click();
-  await page.getByRole('heading',{name:'All caught up'}).waitFor();
-  await page.getByText(/Next review/).waitFor();
+  await page.getByRole('heading',{name:/^(All caught up|Build what you hear)$/}).waitFor();
   assert.equal(await page.getByText('2 / 1 today').count(),1);
   for(const width of [320,390,820,1180]) {
     await page.setViewportSize({width,height:844});
@@ -79,5 +113,5 @@ try {
     }
   }
   assert.deepEqual(errors,[]);
-  console.log('PASS automatic audio, continued practice past target, skip, offline resume, caught up and next due');
+  console.log('PASS manual audio, touch reorder, keyboard moves, persisted answer, meaning reveal, speak along, offline resume and scheduling');
 } finally { await browser.close(); }

@@ -44,10 +44,11 @@ try {
   assert.equal(await digest(),primary.sha256);
   const bank=page.getByRole('group',{name:'Word bank'});
   for (const word of main.slice(0,-1).toLocaleLowerCase('pt').split(' ')) await bank.getByRole('button',{name:word,exact:true}).click();
-  await page.getByRole('button',{name:'Check',exact:true}).click();
+  await page.getByRole('button',{name:'Check answer',exact:true}).click();
+  await page.getByRole('button',{name:/Speak along/}).click();
   await page.getByRole('button',{name:'Change speaker · Reference'}).click();
   await page.getByRole('button',{name:/Change speaker · Wavenet-F/}).waitFor();
-  await page.getByRole('button',{name:'Play sentence'}).click();
+  await page.getByRole('button',{name:'Listen',exact:true}).click();
   await page.waitForFunction(()=>document.querySelector('.sentence-builder audio')?.currentTime>0);
   assert.equal(await digest(),alternative.sha256);
   await page.getByRole('link',{name:'Progress',exact:true}).click();

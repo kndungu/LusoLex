@@ -1,0 +1,77 @@
+/* Listen and build: independent word tiles, meaning-first reveal, optional recording. */
+.practice-room .practice-goal {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 14px 18px;
+  border: 1px solid var(--edge);
+  border-radius: 17px;
+}
+.practice-room .practice-goal .session-progress,
+.practice-room .practice-goal .session-progress span { color: var(--muted); }
+.practice-room .practice-goal progress { accent-color: var(--action); }
+.sentence-builder[data-mode] { border-top: 1px solid var(--edge); gap: 20px; }
+.sentence-builder .sentence-result-heading { display: grid; gap: 10px; }
+.sentence-builder .sentence-result-heading .button { justify-self: start; padding-left: 0; }
+.sentence-builder .practice-cue { display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; }
+.sentence-builder h2 { font:400 clamp(1.7rem,4vw,2.1rem)/1.13 var(--display-type); }
+.sentence-audio-panel { background:var(--soft-neutral); border-radius:15px; padding:14px; display:grid; gap:6px; }
+.sentence-audio-panel .audio-wrap { margin:0; width:100%; }
+.sentence-audio-panel .audio-controls { justify-content:space-between; gap:8px; }
+.sentence-audio-panel .audio-controls .button:first-child { background:var(--action);color:var(--paper);min-height:46px;padding:10px 15px; }
+.sentence-audio-panel .audio-controls .speed { background:var(--paper);border:1px solid var(--edge);min-height:42px;padding:8px 14px; }
+.sentence-blocks { display:grid; gap:17px; }
+.sentence-answer-area { padding:16px; border-radius:16px; background:var(--soft-neutral); }
+.sentence-builder .sentence-answer-label { display:flex;justify-content:space-between;align-items:center;margin-bottom:12px; }
+.sentence-answer-label strong,.sentence-bank h3 { font-size:.9rem;font-weight:650;letter-spacing:-.01em; }
+.sentence-answer-label small,.sentence-selection small { color:var(--muted);font-size:.77rem; }
+.sentence-builder .sentence-tray { min-height:50px;justify-content:flex-start;gap:8px; }
+.sentence-builder .sentence-answer { min-height:60px;background:transparent;padding:0;border-radius:0; }
+.sentence-builder .sentence-tile { border:1px solid var(--control-edge);border-bottom-width:3px;box-shadow:none;padding:9px 13px;min-height:46px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab; }
+.sentence-builder[data-mode] .sentence-tile.placed:not(.misplaced) { background:var(--soft-green);color:var(--action);border-color:color-mix(in srgb,var(--action) 28%,var(--edge)); }
+.sentence-builder .sentence-tile[aria-pressed=true] { outline:2px solid var(--action);outline-offset:1px; }
+.sentence-builder .sentence-tile.dragging { opacity:.4; }
+.sentence-builder .sentence-tile.drop-before { box-shadow:-5px 0 0 var(--action); }
+.sentence-builder .sentence-tile.drop-after { box-shadow:5px 0 0 var(--action); }
+.sentence-builder .drop-tray { outline:2px dashed var(--action);outline-offset:3px; }
+.sentence-builder .sentence-bank h3 { margin:0 0 9px; }
+.sentence-builder .sentence-bank {min-height:74px;}
+.sentence-selection { border-top:1px solid var(--edge);margin-top:11px;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap; }
+.sentence-move-actions { display:flex;gap:5px; }
+.sentence-move-actions .button { min-width:44px;min-height:44px;padding:8px; }
+.sentence-drag-preview { position:fixed; z-index:100;pointer-events:none;transform:translate(-50%,-50%);background:var(--action);color:var(--paper);padding:11px 15px;border-radius:12px;font-weight:650;box-shadow:0 8px 20px #0003;white-space:nowrap; }
+.sentence-feedback:empty { display:none; }
+.sentence-feedback .message { margin:0; }
+.sentence-footer { display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px;padding-top:16px;border-top:1px solid var(--edge); }
+.sentence-footer .button.primary { min-height:46px;min-width:135px;margin:0; }
+.sentence-aux-actions { display:flex;align-items:center;flex-wrap:wrap;gap:4px; }
+.sentence-aux-actions .button { padding-inline:6px; }
+.sentence-success { display:flex;align-items:center;gap:7px;color:var(--action);font-size:.88rem;font-weight:650; }
+.sentence-meaning { border-radius:16px;background:var(--soft-green);padding:22px;display:grid;gap:9px; }
+.sentence-meaning>small { color:var(--action);text-transform:uppercase;letter-spacing:.08em;font-weight:650;font-size:.73rem; }
+.sentence-meaning h2 { font-size:clamp(1.85rem,5vw,2.5rem);line-height:1.13; }
+.sentence-source p { font-size:1.18rem;font-weight:550; }
+.sentence-source small { display:block;margin-top:3px; }
+.sentence-replay .audio-wrap,.sentence-reference-row .audio-wrap { margin:0; }
+.sentence-vocab strong { color:var(--action); }
+.sentence-speak-cta { display:flex;gap:12px;align-items:center;justify-content:space-between;text-align:left;background:var(--paper);border:1px solid var(--edge);color:var(--ink);border-radius:14px;min-height:74px;padding:13px; }
+.sentence-speak-icon { flex:none;width:42px;height:42px;border-radius:12px;background:var(--soft-neutral);display:grid;place-items:center;color:var(--action); }
+.sentence-speak-cta span:nth-child(2) { flex:1;min-width:0; }
+.sentence-speak-cta strong,.sentence-speak-cta small { display:block; }
+.sentence-speak-cta small { color:var(--muted);font-size:.79rem;margin-top:4px; }
+.sentence-reference { font:400 clamp(1.45rem,4vw,1.9rem)/1.25 var(--display-type); }
+.sentence-speaking-panel { background:var(--soft-neutral);border-radius:16px;padding:16px;display:grid;gap:14px; }
+.sentence-reference-row { display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap; }
+.sentence-reference-row small,.recording-caption small { display:block;color:var(--muted);font-size:.78rem;margin-top:3px; }
+.practice-recording { border-top:1px solid var(--edge);padding-top:14px;justify-content:space-between; }
+.practice-recording .recording-caption { flex:1;min-width:120px; }
+.practice-recording .button.secondary { background:var(--paper); }
+.practice-recording audio[hidden] { display:none; }
+@media(max-width:560px) {
+  .sentence-builder[data-mode] { gap:16px; }
+  .sentence-answer-area { padding:12px; }
+  .sentence-builder .sentence-tile { padding:8px 11px; }
+  .sentence-selection { gap:5px; }
+  .sentence-footer .button.primary { flex:1; }
+  .sentence-meaning { padding:18px; }
+  .sentence-speaking-panel { padding:12px; }
+}

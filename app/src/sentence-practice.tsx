@@ -1,7 +1,7 @@
 import { LocalRecording } from './session';
 import { ExerciseCue } from './exercise-cue';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Undo2 } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { ArrowLeft, ArrowRight, Check, Undo2, X, Lightbulb, Mic, ChevronRight } from 'lucide-react';
 import { AudioButton } from './media';
 import { type Entry, type Pack } from './pack';
 import { pronunciationFor, alternatePronunciations } from "./pronunciations";
@@ -34,6 +34,116 @@ export function scrambledIndices(words: string[], seed: number) {
 export function firstMismatch(words: string[], picked: number[]) {
   return picked.findIndex((index, position) => words[index] !== words[position]);
 }
+// Keep tile identity independent of its text, including repeated Portuguese words.
+export function reorderBlocks(picked:number[], word:number, target?:number, after=false) {
+  if(word===target)return picked;
+  const next=picked.filter(id=>id!==word);
+  const position=target===undefined ? next.length : next.indexOf(target);
+  next.splice(position<0?next.length:position+(after?1:0),0,word);
+  return next;
+}
+
+type Drop = { area:'answer'|'bank'; target?:number; after?:boolean };
+type Drag = { id:number; x:number; y:number; drop?:Drop };
+function WordBlocks({tiles,order,picked,selected,wrong,enabled,disabled,onSelect,onChange}:{
+  tiles:string[];order:number[];picked:number[];selected?:number;wrong:number;enabled:boolean;disabled:boolean;
+  onSelect:(id:number|undefined)=>void;onChange:(next:number[])=>void;
+}) {
+  const box=useRef<HTMLDivElement>(null);
+  const pointer=useRef<{id:number;pointer:number;x:number;y:number;dragging:boolean}|undefined>(undefined);
+  const suppressClick=useRef(false);
+  const [drag,setDrag]=useState<Drag>();
+  const selectedPosition=picked.indexOf(selected??-1);
+  function dropAt(x:number,y:number):Drop|undefined {
+    const element=document.elementFromPoint(x,y);
+    if(!element||!box.current?.contains(element))return;
+    if(element.closest('.sentence-bank'))return {area:'bank'};
+    if(!element.closest('.sentence-answer'))return;
+    const tile=element.closest<HTMLElement>('[data-word-id]');
+    if(!tile)return {area:'answer'};
+    const rect=tile.getBoundingClientRect();
+    return {area:'answer',target:Number(tile.dataset.wordId),after:x>rect.left+rect.width/2};
+  }
+  function applyDrop(id:number,drop?:Drop){
+    if(!drop)return;
+    if(drop.area==='bank'){
+      if(picked.includes(id)){onChange(picked.filter(value=>value!==id));onSelect(undefined);}
+      return;
+    }
+    if(!picked.includes(id)&&!enabled)return;
+    onSelect(id);
+    onChange(reorderBlocks(picked,id,drop.target,drop.after));
+  }
+  function start(event:ReactPointerEvent<HTMLButtonElement>,id:number){
+    if(disabled||event.button!==0||(!enabled&&!picked.includes(id)))return;
+    suppressClick.current=false;
+    pointer.current={id,pointer:event.pointerId,x:event.clientX,y:event.clientY,dragging:false};
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+  function move(event:ReactPointerEvent<HTMLButtonElement>){
+    const active=pointer.current;if(!active||active.pointer!==event.pointerId)return;
+    if(!active.dragging&&Math.hypot(event.clientX-active.x,event.clientY-active.y)<9)return;
+    active.dragging=true;
+    event.preventDefault();
+    setDrag({id:active.id,x:event.clientX,y:event.clientY,drop:dropAt(event.clientX,event.clientY)});
+  }
+  function end(event:ReactPointerEvent<HTMLButtonElement>){
+    const active=pointer.current;if(!active||active.pointer!==event.pointerId)return;
+    pointer.current=undefined;
+    setDrag(undefined);
+    if(active.dragging){suppressClick.current=true;applyDrop(active.id,dropAt(event.clientX,event.clientY));}
+  }
+  function moveSelected(id:number,direction:number,focus=false){
+    const index=picked.indexOf(id),to=index+direction;
+    if(index<0||to<0||to>=picked.length||disabled)return;
+    const next=[...picked];[next[index],next[to]]=[next[to],next[index]];
+    onSelect(id);onChange(next);
+    if(focus)requestAnimationFrame(()=>box.current?.querySelector<HTMLButtonElement>('.sentence-answer [data-word-id="'+id+'"]')?.focus());
+  }
+  function tile(id:number,placed:boolean,position?:number){
+    const drop=drag?.drop;
+    const target=placed&&drop?.area==='answer'&&drop.target===id&&drag?.id!==id;
+    return <button key={id} type="button" data-word-id={id}
+      className={'sentence-tile'+(placed?' placed':'')+(wrong===position&&placed?' misplaced':'')+
+        (drag?.id===id?' dragging':'')+(target?(drop?.after?' drop-after':' drop-before'):'')}
+      disabled={disabled||(!placed&&!enabled)}
+      aria-label={placed?tiles[id]+', select to move':tiles[id]}
+      aria-pressed={placed?selected===id:undefined}
+      onPointerDown={event=>start(event,id)} onPointerMove={move} onPointerUp={end}
+      onPointerCancel={()=>{pointer.current=undefined;setDrag(undefined);}}
+      onClick={()=>{if(suppressClick.current){suppressClick.current=false;return;}if(placed)onSelect(selected===id?undefined:id);else {onSelect(id);onChange([...picked,id]);}}}
+      onKeyDown={event=>{
+        if(!placed||disabled)return;
+        if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();moveSelected(id,event.key==='ArrowLeft'?-1:1,true);}
+        else if(event.key==='Delete'||event.key==='Backspace'){event.preventDefault();onChange(picked.filter(value=>value!==id));onSelect(undefined);}
+      }}>{tiles[id]}</button>;
+  }
+  return <div ref={box} className="sentence-blocks">
+    <section className={'sentence-answer-area'+(drag?.drop?.area==='answer'&&drag.drop.target===undefined?' drop-tray':'')}>
+      <div className="sentence-answer-label"><strong>Your answer</strong><small>{picked.length} / {tiles.length} {tiles.some(t=>t.includes(' '))?'groups':'words'}</small></div>
+      <div className="sentence-tray sentence-answer" role="group" aria-label="Your sentence">
+        {picked.length?picked.map((id,index)=>tile(id,true,index)):<span className="muted">{enabled?'Tap or drag words here.':'Play the sentence to begin.'}</span>}
+      </div>
+      <div className="sentence-selection">
+        <small aria-live="polite">{selectedPosition>=0?'Selected · '+tiles[selected!]:'Drag a word or select it to move.'}</small>
+        <div className="sentence-move-actions">
+          <button type="button" className="button secondary compact" aria-label="Move selected word left" disabled={disabled||selectedPosition<=0} onClick={()=>moveSelected(selected!,-1)}><ArrowLeft size={17}/></button>
+          <button type="button" className="button secondary compact" aria-label="Move selected word right" disabled={disabled||selectedPosition<0||selectedPosition===picked.length-1} onClick={()=>moveSelected(selected!,1)}><ArrowRight size={17}/></button>
+          <button type="button" className="button secondary compact" aria-label="Return selected word to bank" disabled={disabled||selectedPosition<0} onClick={()=>{onChange(picked.filter(id=>id!==selected));onSelect(undefined);}}><X size={17}/></button>
+        </div>
+      </div>
+    </section>
+    <section className={'sentence-bank'+(drag?.drop?.area==='bank'?' drop-tray':'')}>
+      <h3>Word bank</h3>
+      <div className="sentence-tray" role="group" aria-label="Word bank">
+        {order.filter(id=>!picked.includes(id)).map(id=>tile(id,false))}
+        {picked.length===tiles.length&&<small className="muted">All words placed.</small>}
+      </div>
+    </section>
+    {drag&&<div className="sentence-drag-preview" aria-hidden="true" style={{left:drag.x,top:drag.y}}>{tiles[drag.id]}</div>}
+  </div>;
+}
+
 type Candidate = { entry: Entry; pack: Pack; key: string };
 export function sentenceCandidates(packs: Pack[], ids: Set<string>) {
   const seen = new Set<string>();
@@ -76,6 +186,8 @@ export function SentenceBuilder({ candidate, onNext, onSkip, onSentenceComplete,
   });
   const [played, setPlayed] = useState(false);
   const [selected, setSelected] = useState<number>();
+  const [speakAlong,setSpeakAlong]=useState(false);
+  const [history,setHistory]=useState<number[][]>([]);
   const [failed, setFailed] = useState(false);
   const [checked, setChecked] = useState(false);
   const saving = useRef(false);
@@ -102,19 +214,13 @@ export function SentenceBuilder({ candidate, onNext, onSkip, onSentenceComplete,
     setAttempt(next);
     try { localStorage.setItem(storageKey, JSON.stringify(next)); } catch { /* Practice remains usable. */ }
   }
-  function toggle(index: number) {
-    if (attempt.done || saving.current) return;
-    setChecked(false);
-    setSelected(index);
-    update({ picked: attempt.picked.includes(index) ? attempt.picked.filter(x => x !== index) : [...attempt.picked, index] });
+  function changeBlocks(picked:number[]) {
+    if(attempt.done||saving.current||picked.length===attempt.picked.length&&picked.every((v,i)=>v===attempt.picked[i]))return;
+    setChecked(false);setHistory(previous=>[...previous.slice(-49),attempt.picked]);update({picked});
   }
-  function move(direction: number) {
-    if (saving.current) return;
-    const index = attempt.picked.indexOf(selected ?? -1);
-    if (index < 0 || index + direction < 0 || index + direction >= attempt.picked.length) return;
-    const picked = [...attempt.picked];
-    [picked[index], picked[index + direction]] = [picked[index + direction], picked[index]];
-    setChecked(false); update({ picked });
+  function undo(){
+    if(!history.length||saving.current)return;
+    setChecked(false);setSelected(undefined);update({picked:history.at(-1)!});setHistory(previous=>previous.slice(0,-1));
   }
   async function check() {
     if (saving.current || attempt.done) return;
@@ -138,41 +244,54 @@ export function SentenceBuilder({ candidate, onNext, onSkip, onSentenceComplete,
     }
     else update({ misses: attempt.misses + 1 });
   }
-  const enabled = played || failed;
-  return <article className="panel sentence-builder" data-mode="blocks">
-    <div className="practice-cue"><ExerciseCue mode="blocks"/><small className="exercise-locale">{locale}{attempt.guided && ' · Word groups'}</small></div>
-    <h2>Build what you hear</h2>
-
-    <AudioButton sense={entry.id} locale={locale} kind="example" repeatable={attempt.done} onSlow={()=>{ if (!attempt.done && !attempt.slowed) update({slowed:true}); }} id={entry.media.example_audio} text={example.sentence} label="Play sentence" autoPlay={Boolean(sentenceId) && !attempt.done} onFailure={audioFailed} onPlayback={audioPlayed}/>
-    {failed && <div className="example-box" role="status">Recording unavailable. You can practise from the written sentence instead.<p lang={locale}>{example.sentence}</p></div>}
-    <div className="sentence-tray sentence-answer" lang={locale} role="group" aria-label="Your sentence">
-      {attempt.picked.length ? attempt.picked.map((index, position) => <button key={index} type="button" className={'sentence-tile placed' + (checked && mismatch === position ? ' misplaced' : '')} onClick={() => toggle(index)} disabled={attempt.done} aria-label={tiles[index] + ', return to bank'}>{tiles[index]}</button>) : <span className="muted">Tap the words in the order you hear them</span>}
+  const enabled = played || failed || Boolean(attempt.written);
+  const audio = (label:string, practice = false) => <AudioButton key={practice?'speak':'meaning'} sense={entry.id} locale={locale}
+    kind="example" initialRate={1} speakerChoice={practice} id={entry.media.example_audio} text={example.sentence} label={label}
+    onSlow={!attempt.done?()=>{if(!attempt.slowed)update({slowed:true})}:undefined}
+    onFailure={!attempt.done?audioFailed:undefined} onPlayback={!attempt.done?audioPlayed:undefined}/>;
+  if(attempt.done)return <article className="panel sentence-builder sentence-complete" data-mode="blocks">
+    {speakAlong?<><header className="sentence-result-heading">
+      <button className="button subtle compact" onClick={()=>setSpeakAlong(false)}><ArrowLeft size={17}/> Back to meaning</button>
+      <h2>Speak along</h2><p className="muted">Listen to the speaker, then say the whole sentence.</p>
+    </header>
+    <div className="sentence-meaning"><p lang={locale} className="sentence-reference">{example.sentence}</p><p className="muted">{example.translation}</p></div>
+    <section className="sentence-speaking-panel">
+      <div className="sentence-reference-row"><div><strong>Reference recording</strong><small>{locale==='pt-BR'?'Brazilian Portuguese':'European Portuguese'}</small></div>{audio('Listen',true)}</div>
+      <LocalRecording reference={example.sentence} practice/>
+    </section></>:<>
+    <header className="sentence-result-heading">
+      <div className="sentence-success"><Check size={18}/>{attempt.misses||attempt.hint||attempt.guided||attempt.written||failed?'Practice complete':'Correct order!'}</div>
+      <h2>You understood it.</h2>
+    </header>
+    <section className="sentence-meaning"><small>Meaning in English</small><h2>{example.translation}</h2></section>
+    <div className="sentence-source"><div><p lang={locale}>{example.sentence}</p><small className="muted">{locale==='pt-BR'?'Brazilian Portuguese':'European Portuguese'}</small></div></div>
+    <div className="sentence-replay">{audio('Play sentence')}</div>
+    <p className="sentence-vocab muted"><strong lang={locale}>{entry.lemma}</strong> · {entry.gloss}</p>
+    <button className="sentence-speak-cta" onClick={()=>setSpeakAlong(true)}><span className="sentence-speak-icon"><Mic size={19}/></span><span><strong>Speak along</strong><small>Listen, repeat and compare your pronunciation.</small></span><ChevronRight size={18}/></button>
+    </>}
+    <div className="sentence-footer"><small className="muted">{speakAlong?'Optional practice':'Sentence saved'}</small><button className="button primary" onClick={onNext}>Next sentence <ArrowRight size={18}/></button></div>
+  </article>;
+  return <article className="panel sentence-builder sentence-build" data-mode="blocks">
+    <header className="sentence-result-heading"><div className="practice-cue"><ExerciseCue mode="blocks"/><small className="exercise-locale">{locale==='pt-BR'?'Brazilian Portuguese':'European Portuguese'}{attempt.guided&&' · Word groups'}</small></div><h2>Build what you hear</h2></header>
+    <div className="sentence-audio-panel">{audio('Play sentence')}<small className="muted">{played?'Listen again whenever you need.':'Ready when you are.'}</small></div>
+    {(failed||attempt.written) && <div className="example-box" role="status">Recording unavailable. You can practise from the written sentence instead.<p lang={locale}>{example.sentence}</p></div>}
+    <div lang={locale}><WordBlocks tiles={tiles} order={order} picked={attempt.picked} selected={selected} wrong={checked?mismatch:-1}
+      enabled={enabled} disabled={busy} onSelect={setSelected} onChange={changeBlocks}/></div>
+    <div aria-live="polite" className="sentence-feedback">
+      {saveError&&<p role="alert">{saveError}</p>}
+      {checked&&mismatch>=0&&<p className="message">Almost. Move the highlighted block to fix the order.</p>}
+      {attempt.blockHint&&<p className="hint-copy">Next block · {tiles[mismatch>=0?mismatch:attempt.picked.length]}</p>}
+      {attempt.hint&&<div className="example-box">{example.translation}</div>}
     </div>
-    <div className="sentence-tray" lang={locale} role="group" aria-label="Word bank">
-      {order.map(index => <button key={index} className="sentence-tile" disabled={!enabled || attempt.done || attempt.picked.includes(index)} onClick={() => toggle(index)}>{tiles[index]}</button>)}
-    </div>
-    <div aria-live="polite">
-      {saveError && <p role="alert">{saveError}</p>}
-      {attempt.done ? <div className="example-box"><strong><Check size={18}/> {attempt.misses || attempt.hint || attempt.guided || attempt.written || failed ? 'Practice complete' : 'Correct order!'}</strong><p lang={locale}>{example.sentence}</p><p>{example.translation}</p><p><strong>{entry.lemma}</strong> · {entry.gloss}</p></div>
-        : checked && mismatch >= 0 ? <p className="message">Listen again from block {mismatch + 1}. Tap a placed block to return it.</p> : null}
-      {!attempt.done && attempt.blockHint && <p className="hint-copy">Next block · {tiles[mismatch >= 0 ? mismatch : attempt.picked.length]}</p>}
-      {!attempt.done && attempt.hint && <div className="example-box">{example.translation}</div>}
-    </div>
-    {attempt.done && <details className="shadow-practice"><summary>Speak along</summary>
-      <p className="muted small">Listen, record yourself and compare your rhythm with the sentence above.</p>
-      <LocalRecording reference={example.sentence}/>
-    </details>}
-    {attempt.done ? <button className="button primary" onClick={onNext}>Next sentence <ArrowRight size={18}/></button> : <div className="sentence-actions">
-      {attempt.picked.length > 1 && <><button className="button subtle compact" aria-label="Move last selected left" disabled={selected === undefined || attempt.picked.indexOf(selected) <= 0} onClick={() => move(-1)}><ArrowLeft size={17}/></button>
-      <button className="button subtle compact" aria-label="Move right" disabled={selected === undefined || !attempt.picked.includes(selected) || attempt.picked.indexOf(selected) === attempt.picked.length - 1} onClick={() => move(1)}><ArrowRight size={17}/></button></>}
-      <button className="button subtle" disabled={busy || !attempt.picked.length} onClick={() => {setChecked(false); update({ picked: attempt.picked.slice(0, -1) });}}><Undo2 size={16}/> Undo</button>
-      <button className="button subtle" onClick={() => update({ hint: true, blockHint: attempt.hint })} disabled={busy || attempt.blockHint}>{attempt.hint ? 'Next block' : 'Show hint'}</button>
-      {!attempt.guided && attempt.misses > 0 && <button className="button secondary" disabled={busy} onClick={() => { setChecked(false); update({ guided: true, picked: [], hint: false }); }}>Try word groups</button>}
-      <button className="button subtle" disabled={busy} onClick={onSkip}>Skip</button>
-      <button className="button primary" disabled={busy || !enabled || attempt.picked.length !== tiles.length} onClick={check}>Check</button>
-    </div>}
+    {!attempt.guided&&attempt.misses>0&&<button className="button secondary compact" disabled={busy} onClick={()=>{setChecked(false);setSelected(undefined);setHistory([]);update({guided:true,picked:[],hint:false,blockHint:false});}}>Try word groups</button>}
+    <div className="sentence-footer"><div className="sentence-aux-actions">
+      <button className="button subtle compact" disabled={busy||!history.length} onClick={undo}><Undo2 size={16}/> Undo</button>
+      <button className="button subtle compact" disabled={busy||attempt.blockHint} onClick={()=>update({hint:true,blockHint:attempt.hint})}><Lightbulb size={16}/>{attempt.hint?'Next block':'Show hint'}</button>
+      <button className="button subtle compact" disabled={busy} onClick={onSkip}>Skip</button>
+    </div><button className="button primary" disabled={busy||!enabled||attempt.picked.length!==tiles.length} onClick={check}>Check answer <ArrowRight size={17}/></button></div>
   </article>;
 }
+
 export function SentencePractice({ snapshot, now, onSentenceComplete }: {
   snapshot: StudySnapshot; now: Date; onSentenceComplete: (id: string, result?: Outcome) => Promise<void>;
 }) {

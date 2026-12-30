@@ -97,9 +97,9 @@ export function AssetImage({ id, label }: { id: string; label: string }) {
     : loading ? null : <p className="muted small">Image unavailable.</p>;
 }
 
-export function AudioButton({ onSlow, sense, locale, kind, repeatable, id, text, label, voice, onFailure, onPlayback, slowHint, autoPlay }: {
+export function AudioButton({ onSlow, sense, locale, kind, repeatable, id, text, label, voice, onFailure, onPlayback, slowHint, autoPlay, initialRate, speakerChoice }: {
   onSlow?:()=>void; sense: string; locale: Locale; kind: 'word' | 'example'; repeatable?: boolean;
-  autoPlay?: boolean; slowHint?: boolean; id?: string; text: string; label: string; voice?: SpeechSynthesisVoice; onFailure?: () => void; onPlayback?: () => void;
+  autoPlay?: boolean; slowHint?: boolean; initialRate?: number; speakerChoice?: boolean; id?: string; text: string; label: string; voice?: SpeechSynthesisVoice; onFailure?: () => void; onPlayback?: () => void;
 }) {
   const {history,accent,voices} = useContext(ListeningContext);
   const experience = history.byWord.get(sense);
@@ -139,7 +139,7 @@ export function AudioButton({ onSlow, sense, locale, kind, repeatable, id, text,
     if (preferred && sharedAudio===preferred && !shared.loading && !shared.url) reject(old=>old.includes(preferred)?old:[...old,preferred]);
   }, [preferred, sharedAudio, shared.loading, shared.url]);
   const [error, setError] = useState(false);
-  const [rate,setRate] = useState(slowHint || experience?.streak===0 ? 0.8 : 1);
+  const [rate,setRate] = useState(initialRate ?? (slowHint || experience?.streak===0 ? 0.8 : 1));
   const [duration,setDuration] = useState(0);
   useEffect(()=>{setDuration(0);setRange(undefined);},[url]);
   const [range,setRange] = useState<{start:number;end:number}>();
@@ -303,13 +303,13 @@ export function AudioButton({ onSlow, sense, locale, kind, repeatable, id, text,
         setPosition(audio.currentTime);
         if (audio.paused) void audio.play().catch(failed);
       }}/>}
-    {repeatable && alternativeIds.length>0 && <button className="button subtle compact" type="button" onClick={()=>{
+    {(repeatable || speakerChoice) && alternativeIds.length>0 && <button className="button subtle compact" type="button" onClick={()=>{
       player.current?.pause();
       setLoop(false);
       const choices = [undefined,...alternativeIds.filter(id=>!rejected.includes(id))];
       setSelected(choices[(choices.indexOf(selected)+1)%choices.length]);
     }}>Change speaker · {selected==='original' ? 'Original voice' : variant?.speaker.replace(/^pt-(BR|PT)-/,'') ?? 'Reference'}</button>}
-    {repeatable && !google && alternate && <button className="button subtle compact" type="button" onClick={()=>hearAlternate(alternate)}>Hear another speaker · {alternate.lang}</button>}
+    {(repeatable || speakerChoice) && !google && alternate && <button className="button subtle compact" type="button" onClick={()=>hearAlternate(alternate)}>Hear another speaker · {alternate.lang}</button>}
     {timings && timings.length > 0 && url && <div className="timed-words" aria-label="Tap a word to hear it in the sentence">
       {timings.map((word,index) => <button key={index} type="button" className={position >= word.start && position < word.end ? 'spoken' : ''}
         aria-pressed={phraseStart===index || Boolean(range && word.start>=range.start && word.end<=range.end)} onClick={() => {

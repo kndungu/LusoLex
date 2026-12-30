@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { sentenceWords, scrambledIndices, firstMismatch } from './sentence-practice';
+import { sentenceWords, scrambledIndices, firstMismatch, reorderBlocks } from './sentence-practice';
 import { sentenceCards, sentenceIdentity, sentenceQueue, sentenceRating } from './sentence-schedule';
 import { defaultSettings, schedule, type Review } from './study';
 import { Rating } from 'ts-fsrs';
@@ -40,4 +40,15 @@ it('prioritises due, difficult and recent sentences, deduplicates packs and resp
   const words = sentenceWords('Vou à rua e à loja.');
   expect(await sentenceIdentity('pt-BR',words)).toEqual(await sentenceIdentity('pt-BR',sentenceWords('Vou à rua e à loja!')));
   expect(await sentenceIdentity('pt-PT',words)).not.toEqual(await sentenceIdentity('pt-BR',words));
+});
+
+
+it('moves individual blocks without losing repeated words or rebuilding the answer', () => {
+  const placed = [0, 3, 2, 1, 4];
+  expect(reorderBlocks(placed, 1, 3)).toEqual([0, 1, 3, 2, 4]);
+  expect(reorderBlocks(placed, 3, 2, true)).toEqual([0, 2, 3, 1, 4]);
+  expect(reorderBlocks(placed, 4, 4)).toBe(placed);
+  expect(reorderBlocks(placed, 2)).toEqual([0, 3, 1, 4, 2]);
+  expect(reorderBlocks([0, 2], 1, 2)).toEqual([0, 1, 2]);
+  expect(placed).toEqual([0, 3, 2, 1, 4]);
 });

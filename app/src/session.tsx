@@ -1,6 +1,6 @@
 import { AnswerField, DialectFlag, expectedDialect, ExerciseCue, exerciseMode, useLanguageRetry } from './exercise-cue';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import { Check, ChevronLeft, Mic, X, Lightbulb, Focus, Clock, Eye, StepForward } from 'lucide-react';
+import { Check, ChevronLeft, Mic, Headphones, Pause, X, Lightbulb, Focus, Clock, Eye, StepForward } from 'lucide-react';
 import { Rating, type Grade } from 'ts-fsrs';
 import { cardHints } from './card-hints';
 import { advanceSession, saveDraft, submitAnswer, useCardHint, skipReview } from './db';
@@ -242,7 +242,7 @@ export function SessionView({ session, pack, voices, busy, perform, performRevie
   </div>;
 }
 
-export function LocalRecording({reference}:{reference?:string} = {}) {
+export function LocalRecording({reference, practice = false}:{reference?:string; practice?:boolean} = {}) {
   const blob = useRef<Blob | undefined>(undefined);
   const [analysing,setAnalysing] = useState(false);
   async function compare() {
@@ -273,6 +273,8 @@ export function LocalRecording({reference}:{reference?:string} = {}) {
   const [requesting, setRequesting] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   const [url, setUrl] = useState<string>();
+  const playback = useRef<HTMLAudioElement>(null);
+  const [playing,setPlaying]=useState(false);
   const [message, setMessage] = useState('');
   useEffect(() => {
     active.current = true;
@@ -284,7 +286,7 @@ export function LocalRecording({reference}:{reference?:string} = {}) {
       if (urlRef.current) URL.revokeObjectURL(urlRef.current);
     };
   }, []);
-  if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') return null;
+  if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') return practice ? <p className="muted small">Microphone recording is unavailable on this device. You can still practise aloud.</p> : null;
   async function toggle() {
     if (recorder.current?.state === 'recording') { recorder.current.stop(); return; }
     if (requesting) return;
@@ -319,12 +321,15 @@ export function LocalRecording({reference}:{reference?:string} = {}) {
     }
     finally { if (active.current) setRequesting(false); }
   }
-  return <div className="recording-controls">
-    <button className="button secondary compact" type="button" disabled={requesting || analysing} onClick={() => void toggle()}><Mic size={16} />{recording ? 'Stop recording' : 'Record yourself'}</button>
-    {url && !recording && <audio src={url} controls onPlay={event=>{
+  return <div className={'recording-controls'+(practice?' practice-recording':'')}>
+    {practice&&<div className="recording-caption"><strong>Your recording</strong><small>{recording?'Recording…':url?'Ready to compare':'Record when you’re ready'}</small></div>}
+    <button className={practice? "button primary compact":"button secondary compact"} type="button" disabled={requesting || analysing} onClick={() => void toggle()}><Mic size={16} />{recording ? 'Stop recording' : 'Record yourself'}</button>
+    {url && !recording && <audio ref={playback} src={url} controls={!practice} hidden={practice} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onPlay={event=>{
+      setPlaying(true);
       const current = event.currentTarget;
       document.querySelectorAll('audio').forEach(audio=>{ if (audio!==current) audio.pause(); });
     }}/>}
+    {practice&&url&&!recording&&<button className="button secondary" type="button" onClick={()=>{const audio=playback.current;if(!audio)return;if(audio.paused)void audio.play().catch(()=>setMessage('Playback unavailable. Record again to retry.'));else audio.pause();}}>{playing?<Pause size={17}/>:<Headphones size={17}/>} {playing?'Pause recording':'Hear yourself'}</button>}
     {url && reference && !recording && <button className="button subtle compact" type="button" disabled={analysing}
       onClick={()=>void compare()}>Check words on device</button>}
     {message && <small className="muted" role="status">{message}</small>}
