@@ -93,3 +93,6 @@ body:has(#root:empty) { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .launch-track::before { margin-inline: auto; animation: none; }
 }
+
+.launch-recovery { color: #b7d6d3; font-size: .82rem; opacity: 0; animation: launch-recovery-show .2s 8s forwards; }
+@keyframes launch-recovery-show { to { opacity: 1; } }

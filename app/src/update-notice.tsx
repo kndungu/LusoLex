@@ -5,7 +5,7 @@ import { Download } from 'lucide-react';
 export function UpdateNotice({ safe }: { safe: boolean }) {
   const registration = useRef<ServiceWorkerRegistration | undefined>(undefined);
   const { needRefresh: [needRefresh], updateServiceWorker } = useRegisterSW({
-    onRegisteredSW: (_url, worker) => { registration.current = worker; },
+    onRegisteredSW: (_url, worker) => { registration.current = worker; if(navigator.onLine) void worker?.update().catch(()=>{}); },
   });
   useEffect(() => {
     function refresh() {
@@ -13,9 +13,13 @@ export function UpdateNotice({ safe }: { safe: boolean }) {
     }
     document.addEventListener('visibilitychange', refresh);
     window.addEventListener('online', refresh);
+    window.addEventListener('focus', refresh);
+    const timer = window.setInterval(refresh, 60_000);
     return () => {
       document.removeEventListener('visibilitychange', refresh);
       window.removeEventListener('online', refresh);
+      window.removeEventListener('focus', refresh);
+      window.clearInterval(timer);
     };
   }, []);
   useEffect(() => {

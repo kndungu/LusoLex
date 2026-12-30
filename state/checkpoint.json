@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "cidade-de-deus-2002",
   "current_task": "P07",
-  "last_completed_unit": "Recovered 80 of 96 legacy audio items, leaving 16 of 864 recorded items without a Google reference. 106 validated recording rows, 91 unique files. Python recovery and voice tests, 102 Vitest tests, TypeScript and Pages build passed.",
+  "last_completed_unit": "Maintenance controls, scoped refresh/device deletion and account reset with epoch guard. Required PWA cache reduced to 44 files/4.2 MB. Isolated SQL and two-browser tests, 102 Vitest checks and Pages build passed. Supabase migration installed and confirmed zero actual resets.",
   "next_action": "Continue Google-first daily audio production. Targeted review of the remaining 89 legacy-only items before promotion. Start with python3 -m author.google_audio --replace-legacy.",
   "source_revision": "6e1eb366c611209a53f517b395fd0913a3a3c92ffc47920f3e8bec407da534a4",
   "registry_revision": "sqlite-schema-4",

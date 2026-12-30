@@ -63,6 +63,14 @@ function loadSharedAudio(digest: string) {
     const actual = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(byte => byte.toString(16).padStart(2,'0')).join('');
     if (actual !== digest) throw new Error('Recording checksum differs');
     return new Blob([bytes], { type: 'audio/mpeg' });
+  }).catch(async () => {
+    audioBatches.delete(bundle);
+    const response=await fetch(import.meta.env.BASE_URL+'shared-media/'+digest+'.mp3');
+    if(!response.ok)throw new Error('Audio download unavailable');
+    const blob=await response.blob();
+    const actual=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()))].map(byte=>byte.toString(16).padStart(2,'0')).join('');
+    if(actual!==digest)throw new Error('Recording checksum differs');
+    return blob;
   });
 }
 

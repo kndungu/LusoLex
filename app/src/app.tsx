@@ -24,6 +24,9 @@ import { syncPackCatalog } from './pack-catalog';
 import { verifyPackFile, type Entry, type Pack } from './pack';
 import { GoalCelebration, useGoalCelebration } from './goal-celebration';
 import { UpdateNotice } from './update-notice';
+import { useOfflineMedia } from './offline-media';
+import { MaintenancePanel, type MaintenanceAction } from './maintenance-panel';
+import { accountDatabaseName, fetchAccountEpoch, rememberEpoch, storedEpoch, removeDeviceData, resetAccount, refreshApp, ensureOnline, type AccountSession } from './maintenance';
 import { BufferPanel } from './buffer-panel';
 import { studyBuffer } from './study-buffer';
 import { publishProductionPriority, reconcileDownloadedSessions } from './db';
@@ -105,16 +108,70 @@ function Blank({ icon, title, children }: { icon: ReactNode; title: string; chil
 }
 
 export function App() {
+  useOfflineMedia();
   const { session, error } = useCloudSession();
   const userId = session?.user.id;
-  const database = useMemo(() => userId ? new StudyDatabase(`lusolex-account-${userId}`, userId) : db, [userId]);
+  const [epochState, setEpochState] = useState<{id:string;epoch:number;ready:boolean}>();
+  const [maintaining,setMaintaining] = useState(false);
+  const [maintenanceError,setMaintenanceError] = useState('');
+  const epoch = userId && epochState?.id === userId ? epochState.epoch : userId ? storedEpoch(userId) : 0;
+  const scopedAccount = useMemo(() => session ? {...session, lusolexEpoch:epoch} : undefined,[session,epoch]);
+  const database = useMemo(() => userId ? new StudyDatabase(accountDatabaseName(userId,epoch),userId) : db,[userId,epoch]);
+  useEffect(()=>{
+    if(!session || !userId || maintaining) return;
+    const controller=new AbortController();
+    async function check(){
+      if(controller.signal.aborted)return;
+      if(!navigator.onLine){setEpochState({id:userId!,epoch:storedEpoch(userId!),ready:false});return;}
+      try{
+        const remote=await fetchAccountEpoch(session!,controller.signal);
+        if(controller.signal.aborted)return;
+        const previous=storedEpoch(userId!);
+        if(remote<previous)throw new Error('Account version is stale.');
+        rememberEpoch(userId!,remote);
+        setEpochState({id:userId!,epoch:remote,ready:true});
+        if(remote!==previous) {
+          database.close();
+          void removeDeviceData(userId!,remote).catch(()=>{});
+        }
+      }catch{
+        if(!controller.signal.aborted)setEpochState(old=>old && old.id===userId?{...old,ready:false}:{id:userId!,epoch:storedEpoch(userId!),ready:false});
+      }
+    }
+    void check();
+    const interval=window.setInterval(check,15000);
+    window.addEventListener('online',check);
+    window.addEventListener('focus',check);
+    return ()=>{controller.abort();window.clearInterval(interval);window.removeEventListener('online',check);window.removeEventListener('focus',check);};
+  },[userId,session?.access_token,maintaining,database]);
+  async function maintain(action:MaintenanceAction){
+    setMaintenanceError('');
+    if(action==='refresh') {try{await refreshApp();}catch(e){setMaintenanceError(String(e));}return;}
+    if(action==='device') {try {await ensureOnline();} catch(e) {setMaintenanceError(String(e));return;}}
+    setMaintaining(true);
+    // Let the workspace unmount and stop its sync subscriptions before deleting IndexedDB.
+    await new Promise(resolve=>setTimeout(resolve,80));
+    try{
+      database.close();
+      if(action==='device') {await removeDeviceData();await refreshApp(true);}
+      else if(scopedAccount){
+        const next=await resetAccount(scopedAccount,'RESET ACCOUNT');
+        await removeDeviceData(scopedAccount.user.id,next);
+        location.reload();
+      }
+    }catch(e){setMaintenanceError(e instanceof Error?e.message:String(e));setMaintaining(false);}
+  }
   if (session === undefined) return null;
+  if(maintaining)return <main className="launch-screen"><div className="launch-content"><h1>LusoLex</h1><p role="status">Applying maintenance…</p></div></main>;
   return <StudyDatabaseContext.Provider value={database}>
-    <StudyWorkspace key={userId ?? 'guest'} account={session ?? undefined} authError={error} />
+    <StudyWorkspace key={database.name} account={scopedAccount} authError={error}
+      maintain={maintain} maintenanceError={maintenanceError} resetAvailable={Boolean(userId && epochState?.id===userId && epochState.ready)}/>
   </StudyDatabaseContext.Provider>;
 }
 
-function StudyWorkspace({ account, authError }: { account?: AuthSession; authError: string }) {
+function StudyWorkspace({ account, authError, maintain, maintenanceError, resetAvailable }: {
+  account?: AccountSession; authError: string; maintain:(action:MaintenanceAction)=>Promise<void>; maintenanceError:string; resetAvailable:boolean;
+}) {
   const database = useStudyDatabase();
   const { achievement, celebrateReview, dismiss } = useGoalCelebration(database);
   const [snapshot, setSnapshot] = useState<StudySnapshot>();
@@ -441,7 +498,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
             <button type="button" className="button primary compact" disabled={!online || busy} onClick={() => setCreatingSource(true)}>Create a pack</button>}
           {page === 'today' && <p className="today-date">{dateLabel.format(now)}</p>}
         </header>}
-        {fatal && <Blank icon={<CircleHelp size={24} />} title="Local storage is unavailable">{fatal}</Blank>}
+        {fatal && <><Blank icon={<CircleHelp size={24} />} title="Local storage is unavailable">{fatal}</Blank><MaintenancePanel busy={busy} account={Boolean(account)} resetAvailable={resetAvailable} error={maintenanceError} onAction={maintain}/></>}
         {account && cloud.syncError && <div role="alert" className="message error">
           <span>{cloud.syncError}</span>
           <button type="button" className="button secondary compact" disabled={!online} onClick={cloud.syncNow}>Retry sync</button>
@@ -492,6 +549,7 @@ function StudyWorkspace({ account, authError }: { account?: AuthSession; authErr
         {snapshot && pack && page === 'settings' && <Preferences key={JSON.stringify(snapshot.config)}
           snapshot={snapshot} busy={busy} perform={perform} notify={setNotice}
           select={(id) => account ? selectCloudCollection(database, id) : selectGuestCollection(id)}
+          maintenancePanel={<MaintenancePanel busy={busy} account={Boolean(account)} resetAvailable={resetAvailable} error={maintenanceError} onAction={maintain}/>}
           accountPanel={<CloudAccount {...cloud} account={account} busy={busy} migrated={Boolean(snapshot.cloudState?.migrated)}
             error={authError} perform={perform} onMigrate={async () => {
               await bringLocalProgress(database, collection);
@@ -824,8 +882,8 @@ function WordDetail({ entry, demo, voices, hideTiming, studyReady, audioLocale, 
   </article></dialog>;
 }
 
-function Preferences({ snapshot, busy, perform, notify, select, accountPanel }: {
-  snapshot: StudySnapshot; busy: boolean; perform: Perform; notify: (message: string) => void; select: (id: string) => void | Promise<void>; accountPanel: ReactNode;
+function Preferences({ snapshot, busy, perform, notify, select, accountPanel, maintenancePanel }: {
+  snapshot: StudySnapshot; busy: boolean; perform: Perform; notify: (message: string) => void; select: (id: string) => void | Promise<void>; accountPanel: ReactNode; maintenancePanel:ReactNode;
 }) {
   const database = useStudyDatabase();
   const [form, setForm] = useState(snapshot.config);
@@ -913,6 +971,7 @@ function Preferences({ snapshot, busy, perform, notify, select, accountPanel }: 
       </form>
     </section>
     {accountPanel}
+    {maintenancePanel}
     <details className="panel settings-tools" id="packs"><summary><CloudDownload size={19}/> Collection packs</summary>
     <section className="section-panel">
 

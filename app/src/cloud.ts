@@ -30,6 +30,7 @@ export async function signIn(email: string, password: string) {
 export async function request(path: string, session: AuthSession, options: RequestInit = {}) {
   const headers = new Headers(options.headers);
   headers.set('apikey', publishableKey!);
+  headers.set('x-client-info', 'lusolex-epoch-' + String((session as AuthSession & {lusolexEpoch?:number}).lusolexEpoch ?? 0));
   const signal = options.signal ? AbortSignal.any([options.signal, AbortSignal.timeout(20000)]) : AbortSignal.timeout(20000);
   const send = (token: string) => {
     headers.set('Authorization', `Bearer ${token}`);

@@ -50,6 +50,8 @@ function sharedVisualFiles() {
   for (const [day, batch] of audioBatches) {
     assets.set(`shared-media/audio-${day}.json`, Buffer.from(JSON.stringify(batch)));
   }
+  const offline = [...assets.keys()].filter(name => name.endsWith('.webp') || name.endsWith('.json'));
+  assets.set('shared-media/offline-index.json', Buffer.from(JSON.stringify({version:createHash('sha256').update(JSON.stringify(offline.map(name => [name,createHash('sha256').update(assets.get(name)!).digest('hex')]))).digest('hex'), files:offline})));
   return assets;
 }
 
@@ -74,6 +76,7 @@ export default defineConfig(({ mode }) => {
         },
         generateBundle() {
           for (const [fileName, source] of sharedVisualFiles()) this.emitFile({ type: 'asset', fileName, source });
+          this.emitFile({type:'asset',fileName:'maintenance-version.json',source:JSON.stringify({version:Date.now().toString(36)})});
         },
       },
       {
@@ -102,15 +105,24 @@ export default defineConfig(({ mode }) => {
           icons: iconManifest.icons?.map((icon) => ({ ...icon, src: base + icon.src.replace(/^\//, '') })),
         },
         workbox: {
-          globPatterns: ['**/*.{html,js,css,svg,png,ico,webp,woff2,webmanifest}', 'shared-media/audio-*.json','assets/rain-*.mp3'],
+          globPatterns: ['**/*.{html,js,css,svg,png,ico,webp,woff2,webmanifest}', 'assets/rain-*.mp3'],
           maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
-          globIgnores: ['**/source-audio-worker-*.js'],
+          globIgnores: ['**/source-audio-worker-*.js','shared-media/**','**/maintenance.html','maintenance-sw.js'],
+          importScripts: ['maintenance-sw.js'],
           runtimeCaching: [{
+            urlPattern: ({url,sameOrigin}) => sameOrigin && url.pathname.includes('/shared-media/') && /\.(webp|mp3)$/.test(url.pathname),
+            handler:'CacheFirst',
+            options:{cacheName:'lusolex-media-v1-'+base,cacheableResponse:{statuses:[200]}},
+          },{
+            urlPattern:({url,sameOrigin}) => sameOrigin && url.pathname.includes('/shared-media/') && url.pathname.endsWith('.json'),
+            handler:'NetworkFirst',
+            options:{cacheName:'lusolex-media-v1-'+base,networkTimeoutSeconds:3,cacheableResponse:{statuses:[200]}},
+          },{
             urlPattern: /^https:\/\/vitoriasc\.pt\/wp-content\/uploads\/2021\/07\/Logo-512x512-1\.png$/,
             handler: 'CacheFirst',
-            options: { cacheName: 'club-crests', cacheableResponse: { statuses: [0, 200] } },
+            options: { cacheName: 'lusolex-crests-v1-'+base, cacheableResponse: { statuses: [0, 200] } },
           }],
-          navigateFallbackDenylist: [/^\/(?:LusoLex\/)?media-today(?:\/|$)/],
+          navigateFallbackDenylist: [/^\/(?:LusoLex\/)?media-today(?:\/|$)/,/maintenance\.html$/],
           cleanupOutdatedCaches: true,
           clientsClaim: true,
         },
